@@ -9,7 +9,7 @@ from .process import WorkerJob
 from .snapshot import export_selection
 
 PACKAGE = __package__
-STAGES = {"P00": "Reading snapshot", "P02": "Analyzing mesh", "P03": "Repairing mesh", "P06": "Simplifying and checking", "P14": "Validating exported GLB"}
+STAGES = {"P00": "Reading snapshot", "P02": "Analyzing mesh", "P03": "Repairing mesh", "P06": "Simplifying and checking", "P11": "Checking rendered appearance", "P14": "Validating exported GLB"}
 ACTIVE = None
 
 

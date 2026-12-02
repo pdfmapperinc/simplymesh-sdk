@@ -184,3 +184,18 @@ if __name__ == "__main__":
     parser.add_argument("--seam", action="store_true")
     arguments = parser.parse_args()
     grid(arguments.output, arguments.size, arguments.curvature, arguments.seam)
+
+
+def position_mesh(path, positions, faces):
+    """Small, source-independent indexed triangle fixture."""
+    vertex_bytes = b"".join(struct.pack("<3f", *p) for p in positions)
+    index_bytes = b"".join(struct.pack("<3H", *f) for f in faces)
+    doc = {"asset":{"version":"2.0"}, "scene":0, "scenes":[{"nodes":[0]}], "nodes":[{"mesh":0}],
+           "meshes":[{"primitives":[{"attributes":{"POSITION":0},"indices":1}]}],
+           "buffers":[{"byteLength":len(vertex_bytes)+len(index_bytes)}],
+           "bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":len(vertex_bytes),"target":34962},
+                          {"buffer":0,"byteOffset":len(vertex_bytes),"byteLength":len(index_bytes),"target":34963}],
+           "accessors":[{"bufferView":0,"componentType":5126,"type":"VEC3","count":len(positions),
+                         "min":list(map(min,zip(*positions))),"max":list(map(max,zip(*positions)))},
+                        {"bufferView":1,"componentType":5123,"type":"SCALAR","count":3*len(faces)}]}
+    path.write_bytes(encode_glb(doc,vertex_bytes+index_bytes))

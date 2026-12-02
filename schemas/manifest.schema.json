@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Asset Optimizer package manifest 1.0",
+  "title": "Asset Optimizer package manifest 2.0",
   "type": "object",
   "required": ["schema_version", "status", "report", "coordinate_frame", "lods"],
   "properties": {
-    "schema_version": {"const": "1.0"},
+    "schema_version": {"const": "2.0"},
     "status": {"enum": ["success", "partial", "failed"]},
     "report": {"const": "report.json"},
     "coordinate_frame": {
@@ -15,14 +15,15 @@
       "maxItems": 4,
       "items": {
         "type": "object",
-        "required": ["lod", "file", "triangles", "bytes", "target_met", "fallback"],
+        "required": ["lod", "file", "triangles", "bytes", "target_met", "fallback", "verification"],
         "properties": {
           "lod": {"type": "integer", "minimum": 0, "maximum": 3},
           "file": {"type": "string", "pattern": "^LOD[0-3]\\.glb$"},
           "triangles": {"type": "integer", "minimum": 1},
           "bytes": {"type": "integer", "minimum": 28},
           "target_met": {"type": "boolean"},
-          "fallback": {"type": "boolean"}
+          "fallback": {"type": "boolean"},
+          "verification": {"enum": ["geometry_only", "sampled_visual"]}
         }
       }
     }

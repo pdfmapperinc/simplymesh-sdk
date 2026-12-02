@@ -10,7 +10,7 @@ def read_levels(directory):
     levels = manifest["lods"]
     if (not isinstance(levels, list) or len(levels) > 4
             or not levels or levels[0].get("lod") != 0
-            or manifest.get("schema_version") != "1.0" or manifest.get("report") != "report.json"
+            or manifest.get("schema_version") != "2.0" or report.get("schema_version") != "2.0" or manifest.get("report") != "report.json"
             or manifest.get("status") not in {"success", "partial"}
             or report.get("status") != manifest["status"] or report.get("accepted_lods") != levels):
         raise ValueError("Worker manifest and report do not match")
@@ -22,8 +22,14 @@ def read_levels(directory):
         expected = f"LOD{identifier}.glb"
         if (type(identifier) is not int or not previous_id < identifier <= 3
                 or type(count) is not int or not 0 < count < previous_count or level["file"] != expected
+                or level.get("verification") != "sampled_visual" or level.get("fallback") is not False
                 or (directory / expected).stat().st_size != level["bytes"]):
             raise ValueError("Worker output contains an invalid LOD")
+        candidate = next((c for c in report["lod_candidates"] if c["lod"] == identifier), None)
+        checks = candidate["visual_attempts"][-2:] if candidate and candidate["status"] == "accepted" else []
+        if (len(checks) != 2 or [v["check"]["phase"] for v in checks] != ["selection","holdout"]
+                or any(v["triangles"] != count or v["check"]["status"] != "passed" for v in checks)):
+            raise ValueError("Missing final visual verification")
         previous_id, previous_count = identifier, count
     return levels
 

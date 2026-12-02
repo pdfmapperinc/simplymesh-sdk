@@ -25,6 +25,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="assetopt-ext-") as directory:
         staged = Path(directory) / "assetopt"
         shutil.copytree(source / "blender_addon", staged, ignore=shutil.ignore_patterns("__pycache__", "binaries"))
+        shutil.copy2(source / "blender_headless" / "visual_qa.py", staged / "visual_qa.py")
         manifest = staged / "blender_manifest.toml"
         text = manifest.read_text(encoding="utf-8")
         manifest.write_text(text.replace("[permissions]", f'platforms = ["{args.platform}"]\n\n[permissions]'), encoding="utf-8")

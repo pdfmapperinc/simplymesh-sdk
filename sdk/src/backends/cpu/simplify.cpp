@@ -1,4 +1,5 @@
 #include "assetopt/backend.hpp"
+#include "guarded.hpp"
 
 #include <meshoptimizer.h>
 
@@ -24,7 +25,7 @@ public:
                             float relative_error, const SimplificationTuning& tuning) const override {
         const auto stats = measure(input);
         const double diagonal = stats.bounds.diagonal();
-        Simplification result{input, 0.0f, {}};
+        Simplification result{input, 0.0f, {}, 0, {}};
         if (target_triangles >= stats.triangles || diagonal == 0.0 || stats.degenerate_triangles ||
             stats.nonmanifold_edges || stats.inconsistent_winding_edges) return result;
 
@@ -70,13 +71,15 @@ public:
                     (stats.bounds.min[axis] + stats.bounds.max[axis]) * 0.5) / diagonal);
             }
             const bool render_split = wedge_counts[vertex] > 1;
-            const bool locked = border[vertex] || extrema[vertex] || additional[vertex] || render_split;
+            const bool locked = border[vertex] || extrema[vertex] || additional[vertex] ||
+                (render_split && !tuning.permissive_with_protected_seams);
             result.locks.boundary += border[vertex];
             result.locks.extrema += extrema[vertex];
             result.locks.additional += additional[vertex];
             result.locks.render_splits += render_split;
             result.locks.total += locked;
             if (locked) locks[i] = meshopt_SimplifyVertex_Lock;
+            else if (render_split) locks[i] = meshopt_SimplifyVertex_Protect;
         }
 
         std::vector<float> weights;
@@ -96,6 +99,7 @@ public:
         }
         std::vector<Index> simplified(indices.size());
         unsigned options = meshopt_SimplifyLockBorder | meshopt_SimplifyErrorAbsolute;
+        if (tuning.permissive_with_protected_seams) options |= meshopt_SimplifyPermissive;
         if (tuning.preserve_folds) options |= meshopt_SimplifyPreserveFolds;
         if (tuning.regularize_light) options |= meshopt_SimplifyRegularizeLight;
         const auto count = meshopt_simplifyWithAttributes(simplified.data(), indices.data(), indices.size(),
@@ -104,6 +108,12 @@ public:
             weights.empty() ? nullptr : weights.data(), weights.size(), locks.data(),
             std::max(std::size_t{1}, target_triangles) * 3, relative_error,
             options, &result.estimated_error);
+        if (tuning.trace) {
+            tuning.trace->normalized_positions = positions;
+            tuning.trace->input_indices = indices;
+            tuning.trace->output_indices.assign(simplified.begin(), simplified.begin() + count);
+            tuning.trace->explicit_locks = locks;
+        }
         if (!count) return result;
         result.primitive.corners.clear();
         result.primitive.corners.reserve(count);
@@ -111,6 +121,11 @@ public:
             const auto wedge = simplified[i];
             result.primitive.corners.push_back({wedge_vertex[wedge], wedge});
         }
+        if (tuning.guarded_replay) {
+            result.primitive = replay_safe_collapses(input, result.primitive, locks,
+                relative_error * diagonal, target_triangles, result.guarded_collapses);
+        }
+        result.locked_wedges = std::move(locks);
         return result;
     }
 };

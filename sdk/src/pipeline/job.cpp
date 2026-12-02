@@ -1,4 +1,9 @@
 #include "assetopt/application.hpp"
+#include "diagnostics.hpp"
+#include "visual.hpp"
+
+#include <map>
+#include <set>
 
 #include "assetopt/backend.hpp"
 #include "assetopt/build_info.hpp"
@@ -30,6 +35,10 @@ using Clock = std::chrono::steady_clock;
 
 volatile std::sig_atomic_t interrupted = 0;
 void on_interrupt(int) { interrupted = 1; }
+
+struct ResourceLimit : std::runtime_error {
+    using std::runtime_error::runtime_error;
+};
 
 class Cancelled : public std::runtime_error {
 public:
@@ -127,7 +136,7 @@ public:
 
     void send(const char* event, Json fields = Json::object()) {
         if (!id_) return;
-        fields["schema_version"] = "1.0";
+        fields["schema_version"] = "2.0";
         fields["seq"] = ++seq_;
         fields["job_id"] = *id_;
         fields["event"] = event;
@@ -388,27 +397,6 @@ RepairJob repair_scene(const SceneAsset& scene, const fs::path& cancel) {
     return result;
 }
 
-std::vector<Index> new_defect_neighborhood(const Primitive& source, const Primitive& candidate) {
-    const auto original_edges = edge_incidence(source);
-    const auto after_edges = edge_incidence(candidate);
-    std::vector<bool> seeds(source.positions.size());
-    for (const auto& [edge, use] : after_edges) {
-        const auto old = original_edges.find(edge);
-        const auto original_count = old == original_edges.end() ? 0u : old->second.count;
-        const bool new_nonmanifold = use.count > 2 && use.count > original_count;
-        const bool new_winding = use.count == 2 && use.orientation != 0 &&
-            (original_count != 2 || old->second.orientation == 0);
-        if (new_nonmanifold || new_winding) seeds[edge.first] = seeds[edge.second] = true;
-    }
-    auto locked = seeds;
-    for (const auto& [edge, _] : original_edges) {
-        if (seeds[edge.first] || seeds[edge.second]) locked[edge.first] = locked[edge.second] = true;
-    }
-    std::vector<Index> result;
-    for (Index i = 0; i < locked.size(); ++i) if (locked[i]) result.push_back(i);
-    return result;
-}
-
 Json locks_json(const SimplificationLocks& locks) {
     return {{"locked_render_vertices", locks.total}, {"boundary", locks.boundary}, {"bounds_extrema", locks.extrema},
         {"attribute_or_topology_split", locks.render_splits}, {"adaptive_topology", locks.additional}};
@@ -420,8 +408,12 @@ struct LevelCandidate {
     std::size_t target{};
 };
 
-LevelCandidate build_level(const SceneAsset& source, const Level& settings,
-                           const SimplificationBackend& backend, const fs::path& cancel) {
+struct TriedPlans {
+    std::set<std::tuple<std::size_t, std::size_t, std::size_t, bool>> keys;
+};
+
+LevelCandidate build_level(const SceneAsset& source, const Level& settings, const SimplificationBackend& backend,
+                           TriedPlans& tried, const std::function<void()>& checkpoint) {
     LevelCandidate level;
     level.scene = source;
     for (std::size_t i = 0; i < source.meshes.size(); ++i) {
@@ -431,95 +423,100 @@ LevelCandidate build_level(const SceneAsset& source, const Level& settings,
             const auto target = target_for(source_faces, settings.ratio);
             level.target += target;
             auto log = Json::array();
-            bool accepted = false;
-            std::string reason = "no_candidate_passed";
             const auto diagnosed = analyze(primitive);
             const auto partition = partition_faces(primitive, diagnosed.geometry);
             const auto frozen = partition.frozen.size() / 3;
-            if (partition.safe.corners.empty()) {
-                reason = "input_topology_requires_repair";
-            } else if (target >= source_faces) {
-                reason = "already_at_target";
-            } else {
-                const std::array ratios{settings.ratio, (settings.ratio + 1) * 0.5,
-                    1 - (1 - settings.ratio) * 0.25, 1 - (1 - settings.ratio) * 0.06,
-                    1 - (1 - settings.ratio) * 0.02};
-                std::size_t previous_target = 0;
-                std::size_t best_count = source_faces;
-                const bool protect_folds = !primitive.attribute("NORMAL");
-                for (const double ratio : ratios) {
-                    const auto attempt_target = target_for(source_faces, ratio);
-                    if (attempt_target == previous_target ||
-                        (best_count < source_faces && attempt_target >= best_count)) continue;
-                    previous_target = attempt_target;
-                    const auto safe_target = attempt_target > frozen ? attempt_target - frozen : 1;
-                    std::vector<Index> adaptive_locks;
-                    for (unsigned strategy = 0; strategy < 3; ++strategy) {
-                        check_cancel(cancel);
-                        const SimplificationTuning tuning{adaptive_locks, strategy != 0 && protect_folds, strategy == 2};
-                        auto candidate = backend.simplify(partition.safe, safe_target,
-                            static_cast<float>(settings.limits.maximum), tuning);
-                        candidate.primitive.corners.insert(candidate.primitive.corners.end(),
-                            partition.frozen.begin(), partition.frozen.end());
-                        const auto count = candidate.primitive.corners.size() / 3;
-                        Json record = {{"target_triangles", attempt_target}, {"triangles", count},
-                            {"strategy", strategy == 0 ? "attribute_default" : strategy == 1
-                                ? "selective_topology_locks" : "selective_locks_regularize_light"},
-                            {"locks", locks_json(candidate.locks)},
-                            {"meshoptimizer_estimate_over_diagonal", candidate.estimated_error}};
-                        if (count >= source_faces) {
-                            record["status"] = "no_reduction";
-                            reason = "protected_geometry_or_error_limit";
-                            log.push_back(std::move(record));
-                            break;
-                        }
-                        auto quality = compare(primitive, candidate.primitive, settings.limits);
-                        if (quality.violations.empty()) {
-                            const auto topology = analyze(candidate.primitive);
-                            if (topology.bow_ties.size() > diagnosed.bow_ties.size()) {
-                                quality.violations.emplace_back("disconnected_vertex_fans_added");
-                            }
-                            if (topology.edge_components != diagnosed.edge_components) {
-                                quality.violations.emplace_back("edge_connected_component_count_changed");
-                            }
-                            if (topology.coincident_faces > diagnosed.coincident_faces) {
-                                quality.violations.emplace_back("coincident_faces_added");
-                            }
-                        }
-                        record["status"] = quality.violations.empty() ? "accepted" : "rejected";
-                        record["quality"] = metrics_json(quality, settings.limits);
-                        log.push_back(std::move(record));
-                        if (quality.violations.empty()) {
-                            if (count < best_count) {
-                                level.scene.meshes[i].primitives[j] = std::move(candidate.primitive);
-                                best_count = count;
-                            }
-                            accepted = true;
-                            reason = "passed_independent_checks";
-                            if (count <= attempt_target || strategy == 2) break;
-                            continue;
-                        }
-                        auto flagged = new_defect_neighborhood(primitive, candidate.primitive);
-                        if (strategy == 0 && flagged.empty()) {
-                            if (!protect_folds) break;
-                        }
-                        std::vector<Index> combined;
-                        std::ranges::set_union(adaptive_locks, flagged, std::back_inserter(combined));
-                        adaptive_locks = std::move(combined);
-                    }
-                    if (accepted) break;
+            bool accepted = false;
+            std::string reason = "no_geometry_candidate";
+            const auto try_plan = [&](std::size_t budget, bool guarded) {
+                if (partition.safe.corners.empty() || budget >= source_faces ||
+                    !tried.keys.emplace(i, j, budget, guarded).second)
+                    return false;
+                checkpoint();
+                const auto start = Clock::now();
+                const auto safe_target = budget > frozen ? budget - frozen : 1;
+                auto candidate =
+                    backend.simplify(partition.safe, safe_target, static_cast<float>(settings.limits.maximum),
+                                     {{}, false, false, nullptr, guarded});
+                candidate.primitive.corners.insert(candidate.primitive.corners.end(), partition.frozen.begin(),
+                                                   partition.frozen.end());
+                const auto count = candidate.primitive.corners.size() / 3;
+                auto locks = locks_json(candidate.locks);
+                locks["fraction_of_used_wedges"] = double(candidate.locks.total) / diagnosed.geometry.render_vertices;
+                std::map<Index, std::set<Index>> components;
+                for (std::size_t k = 0; k < primitive.corners.size(); ++k) {
+                    components[diagnosed.face_component[k / 3]].insert(primitive.corners[k].wedge);
                 }
+                locks["by_component"] = Json::array();
+                for (const auto& [id, wedges] : components) {
+                    const auto locked = std::ranges::count_if(wedges, [&](auto w) {
+                        return w < candidate.locked_wedges.size() && candidate.locked_wedges[w];
+                    });
+                    locks["by_component"].push_back(
+                        {{"component", id}, {"wedges", wedges.size()}, {"explicit_locked", locked}});
+                }
+                auto quality = compare(primitive, candidate.primitive, settings.limits);
+                const auto topology = analyze(candidate.primitive);
+                if (topology.bow_ties.size() > diagnosed.bow_ties.size())
+                    quality.violations.emplace_back("disconnected_vertex_fans_added");
+                if (topology.edge_components != diagnosed.edge_components)
+                    quality.violations.emplace_back("edge_connected_component_count_changed");
+                if (topology.coincident_faces > diagnosed.coincident_faces)
+                    quality.violations.emplace_back("coincident_faces_added");
+                // Candidate and reference use the same vertex IDs before export.
+                // Catch a new defect even if a different old defect disappeared.
+                unsigned new_edges = 0;
+                for (const auto& [edge, uses] : topology.edges) {
+                    if (uses.size() <= 2) continue;
+                    const auto old = diagnosed.edges.find(edge);
+                    if (old == diagnosed.edges.end() || uses.size() > old->second.size()) ++new_edges;
+                }
+                if (new_edges && topology.geometry.nonmanifold_edges <= diagnosed.geometry.nonmanifold_edges) {
+                    quality.violations.emplace_back("new_nonmanifold_edge_identity");
+                }
+                accepted = count < source_faces && quality.violations.empty();
+                reason = accepted ? "passed_geometry" : count >= source_faces ? "no_reduction" : "geometry_rejected";
+                log.push_back({{"target_triangles", budget},
+                               {"triangles", count},
+                               {"status", accepted ? "accepted" : "rejected"},
+                               {"selection_reason", guarded ? "previous_geometry_rejection_on_position_only_mesh"
+                                                            : "attribute_aware_proposal"},
+                               {"strategy", guarded ? "guarded_link_replay" : "attribute_default"},
+                               {"locks", std::move(locks)},
+                               {"guarded_collapses", candidate.guarded_collapses},
+                               {"new_nonmanifold_edges", new_edges},
+                               {"nonmanifold_edges", topology.geometry.nonmanifold_edges},
+                               {"bow_ties", topology.bow_ties.size()},
+                               {"meshoptimizer_estimate_over_diagonal", candidate.estimated_error},
+                               {"stop_reason", "not_exposed_by_meshoptimizer"},
+                               {"quality", metrics_json(quality, settings.limits)},
+                               {"duration_ms", milliseconds(start)}});
+                if (accepted) level.scene.meshes[i].primitives[j] = std::move(candidate.primitive);
+                return accepted;
+            };
+            // At most three plans in this pass. Only position-only surfaces can
+            // replay the proposal without introducing a corner-attribute transfer.
+            if (!try_plan(target, false) && !partition.safe.corners.empty()) {
+                if (primitive.attributes.empty() && !log.empty() && log.back()["status"] == "rejected")
+                    try_plan(target, true);
+                if (!accepted) try_plan(target_for(source_faces, (1 + settings.ratio) * 0.5), false);
             }
-            level.primitives.push_back({{"mesh", i}, {"primitive", j}, {"input_triangles", source_faces},
-                {"target_triangles", target}, {"status", accepted ? "accepted" : "source_retained"},
-                {"reason", reason}, {"input_faces_frozen_for_topology", frozen}, {"attempts", std::move(log)}});
+            level.primitives.push_back({{"mesh", i},
+                                        {"primitive", j},
+                                        {"input_triangles", source_faces},
+                                        {"target_triangles", target},
+                                        {"status", accepted ? "accepted" : "source_retained"},
+                                        {"reason", reason},
+                                        {"input_faces_frozen_for_topology", frozen},
+                                        {"attempts", std::move(log)}});
         }
     }
     return level;
 }
 
 int optimize(const Arguments& args, Events& events) {
-    args.allow({"--out", "--levels", "--preset", "--ratio", "--events", "--cancel-file"});
+    args.allow({"--out", "--levels", "--preset", "--ratio", "--events", "--cancel-file", "--visual-channel",
+                "--visual-timeout"});
     if (args.positional.size() != 1 || args.get("--out").empty()) {
         throw InputError("usage: assetopt optimize input.glb --out new_directory [--levels 1|2|3|4] [--preset quality]");
     }
@@ -553,7 +550,26 @@ int optimize(const Arguments& args, Events& events) {
     const Transaction transaction(output);
     const auto package = transaction.staging() / "package";
     fs::create_directory(package);
+    const auto timeout_text = args.get("--visual-timeout", "180");
+    if (timeout_text.empty() || timeout_text.size() > 3 ||
+        !std::ranges::all_of(timeout_text, [](char c) { return c >= '0' && c <= '9'; }))
+        throw InputError("invalid visual timeout");
+    const int timeout = std::stoi(timeout_text);
+    if (timeout < 1 || timeout > 300) throw InputError("visual timeout must be 1..300 seconds");
+    VisualProvider visual(path_from_utf8(args.get("--visual-channel")), package, std::chrono::seconds(timeout));
+    const auto checkpoint = [&] {
+        check_cancel(cancel);
+        if (Clock::now() - start > std::chrono::minutes(15)) throw ResourceLimit("job time budget");
+    };
     const auto asset = read_glb(input);
+    std::uint64_t work_bytes = 0;
+    for (const auto& mesh : asset.scene.meshes)
+        for (const auto& primitive : mesh.primitives) {
+            // Conservative admission estimate for adjacency, QA, proposal and repair copies.
+            work_bytes += primitive.corners.size() * 768ull +
+                          primitive.wedge_count * (512ull + 96ull * primitive.attributes.size());
+        }
+    if (work_bytes > 1536ull * 1024 * 1024) throw ResourceLimit("estimated topology working set exceeds job budget");
     const auto before = measure(asset.scene);
     const double input_ms = milliseconds(start);
     events.send("progress", {{"stage", "P02"}, {"job_fraction", 0.04}});
@@ -581,7 +597,8 @@ int optimize(const Arguments& args, Events& events) {
     auto warnings = Json::array();
     auto validation = Json::array();
     std::size_t previous = repaired.geometry.triangles;
-    bool all_targets_met = !repair.has_remaining_defects;
+    bool all_targets_met = !repair.has_remaining_defects && visual.enabled();
+    if (!visual.enabled()) warnings.push_back({{"code", "VISUAL_QA_UNVERIFIED"}});
     if (repair.has_remaining_defects) warnings.push_back({{"code", "INPUT_TOPOLOGY_UNREPAIRED"}});
     for (unsigned id = 0; id < count; ++id) {
         check_cancel(cancel);
@@ -589,54 +606,142 @@ int optimize(const Arguments& args, Events& events) {
         auto settings = levels[id];
         if (override_ratio) settings.ratio = *override_ratio;
         events.send("progress", {{"stage", "P06"}, {"lod", id}, {"job_fraction", 0.18 + 0.8 * id / count}});
-        auto candidate = build_level(repair.scene, settings, backend, cancel);
-        const auto after = measure(candidate.scene);
-        const auto world_delta = world_bounds_delta(before.world_bounds, after.world_bounds);
-        const auto triangles = after.geometry.triangles;
-        const auto from_triangles = before.geometry.triangles;
-        const bool reduced = triangles < previous;
-        const bool within_bounds = world_delta <= settings.limits.maximum;
         const auto label = "LOD" + std::to_string(id);
-        Json record = {{"lod", id}, {"target_triangles", candidate.target}, {"target_ratio", settings.ratio},
-                       {"metrics", stats_json(after)}, {"triangle_reduction_fraction", 1.0 - double(triangles) / from_triangles},
-                       {"world_bounds_delta_over_diagonal", world_delta},
-                       {"primitives", std::move(candidate.primitives)}};
-        if (reduced && within_bounds) {
-            check_cancel(cancel);
-            events.send("progress", {{"stage", "P14"}, {"lod", id}, {"job_fraction", 0.18 + 0.8 * (id + 0.75) / count}});
-            const auto file = label + ".glb";
-            write_glb(asset, candidate.scene, package / file);
+        const auto file = label + ".glb";
+        const auto requested_ratio = settings.ratio;
+        std::size_t target = 0;
+        for (const auto& mesh : repair.scene.meshes)
+            for (const auto& primitive : mesh.primitives) {
+                target += target_for(primitive.corners.size() / 3, requested_ratio);
+            }
+        Json record = {{"lod", id},
+                       {"target_triangles", target},
+                       {"target_ratio", requested_ratio},
+                       {"primitives", Json::array()},
+                       {"metrics", stats_json(repaired)},
+                       {"triangle_reduction_fraction", 0},
+                       {"status", "skipped"},
+                       {"visual_attempts", Json::array()}};
+        TriedPlans tried;
+        std::optional<SceneAsset> rejected_visual;
+        bool accepted = false;
+        const bool fallback_allowed = !visual.enabled() && !repair.has_remaining_defects;
+        std::string reason = "NO_DISTINCT_REDUCTION";
+        for (unsigned pass = 0; pass < 2; ++pass) {
+            checkpoint();
+            if (pass) settings.ratio = 1 - (1 - requested_ratio) / 3;
+            auto candidate = build_level(repair.scene, settings, backend, tried, checkpoint);
+            for (auto& primitive : candidate.primitives) {
+                primitive["pass"] = pass;
+                record["primitives"].push_back(std::move(primitive));
+            }
+            const auto after = measure(candidate.scene);
+            const auto triangles = after.geometry.triangles;
+            if (triangles >= previous || (id && double(previous - triangles) / previous < 0.05)) {
+                const bool geometry_accepted = std::ranges::any_of(
+                    record.at("primitives"), [](const auto& p) { return p.at("status") == "accepted"; });
+                reason = geometry_accepted ? "NO_DISTINCT_REDUCTION" : "NO_GEOMETRY_CANDIDATE";
+                if (!pass && id == 0 && triangles == repaired.geometry.triangles) continue;
+                break;
+            }
+            const auto delta = world_bounds_delta(before.world_bounds, after.world_bounds);
+            if (delta > settings.limits.maximum) {
+                reason = "WORLD_BOUNDS_LIMIT";
+                continue;
+            }
+            if (rejected_visual && equivalent_geometry(*rejected_visual, candidate.scene)) {
+                reason = "DUPLICATE_VISUAL_CANDIDATE";
+                break;
+            }
+            events.send("progress", {{"stage","P14"},{"lod",id},{"job_fraction",0.18+0.8*(id+0.5)/count}});
+            write_glb(asset, candidate.scene, package / file, PositionEncoding::preserve_exact_u16);
             const auto decoded = read_glb(package / file);
             if (!equivalent_geometry(candidate.scene, decoded.scene) || !equivalent_payload(asset, decoded)) {
-                throw std::runtime_error("export roundtrip changed an attribute, material, image or transform");
+                fs::remove(package / file);
+                reason = "DECODE_ROUNDTRIP_MISMATCH";
+                continue;
             }
-            const bool target_met = triangles <= candidate.target;
+            auto decoded_metrics = Json::array();
+            bool decoded_valid = true;
+            for (std::size_t m = 0; m < decoded.scene.meshes.size(); ++m) {
+                const auto& parts = decoded.scene.meshes[m].primitives;
+                for (std::size_t j = 0; j < parts.size(); ++j) {
+                    const auto q = compare(repair.scene.meshes[m].primitives[j], parts[j], settings.limits);
+                    decoded_valid &= q.violations.empty();
+                    decoded_metrics.push_back(metrics_json(q, settings.limits));
+                }
+            }
+            record["decoded_quality"] = std::move(decoded_metrics);
+            if (!decoded_valid) {
+                fs::remove(package / file);
+                reason = "DECODED_GEOMETRY_REJECTED";
+                continue;
+            }
+            record["metrics"] = stats_json(after);
+            record["world_bounds_delta_over_diagonal"] = delta;
+            record["triangle_reduction_fraction"] = 1 - double(triangles) / before.geometry.triangles;
+            if (visual.enabled()) {
+                events.send("progress",
+                            {{"stage", "P11"}, {"lod", id}, {"job_fraction", 0.18 + 0.8 * (id + 0.5) / count}});
+                auto selection = visual.evaluate(id, false, file, checkpoint);
+                const auto verdict = selection.at("status").get<std::string>();
+                record["visual_attempts"].push_back(
+                    {{"pass", pass}, {"triangles", triangles}, {"bytes",fs::file_size(package/file)}, {"check", std::move(selection)}});
+                if (verdict != "passed") {
+                    fs::remove(package / file);
+                    reason = verdict == "rejected" ? "VISUAL_SELECTION_REJECTED" : "VISUAL_PROVIDER_ERROR";
+                    if (verdict != "rejected") break;
+                    rejected_visual = std::move(candidate.scene);
+                    continue;
+                }
+                auto final = visual.evaluate(id, true, file, checkpoint);
+                const auto final_verdict = final.at("status").get<std::string>();
+                record["visual_attempts"].push_back(
+                    {{"pass", pass}, {"triangles", triangles}, {"bytes",fs::file_size(package/file)}, {"check", std::move(final)}});
+                if (final_verdict != "passed") {
+                    reason = final_verdict == "rejected" ? "VISUAL_HOLDOUT_REJECTED" : "VISUAL_PROVIDER_ERROR";
+                    fs::remove(package / file);
+                    break; // Holdout is a final veto. Never tune this LOD with these observations.
+                }
+            }
+            const bool target_met = triangles <= target;
             if (!target_met) {
                 all_targets_met = false;
                 warnings.push_back({{"lod", id}, {"code", "LOD_BUDGET_UNMET"}});
             }
             record["status"] = "accepted";
             record["target_met"] = target_met;
-            accepted_lods.push_back({{"lod", id}, {"file", file}, {"triangles", triangles},
-                {"bytes", fs::file_size(package / file)}, {"target_met", target_met}, {"fallback", false}});
-            validation.push_back({{"lod", id}, {"geometry_and_corner_streams", "matched"},
-                {"scene_transforms_materials_embedded_images", "matched"}, {"decoder", "cgltf"}});
+            accepted_lods.push_back({{"lod", id},
+                                     {"file", file},
+                                     {"triangles", triangles},
+                                     {"bytes", fs::file_size(package / file)},
+                                     {"target_met", target_met},
+                                     {"fallback", false},
+                                     {"verification", visual.enabled() ? "sampled_visual" : "geometry_only"}});
+            validation.push_back({{"lod", id},
+                                  {"geometry_and_corner_streams", "matched"},
+                                  {"scene_transforms_materials_embedded_images", "matched"},
+                                  {"decoder", "cgltf"},
+                                  {"position_encoding", "exact per-accessor"}});
             previous = triangles;
-        } else {
+            accepted = true;
+            break;
+        }
+        if (!accepted) {
             all_targets_met = false;
-            record["status"] = "skipped";
-            const auto reason = within_bounds ? "NO_DISTINCT_REDUCTION" : "WORLD_BOUNDS_LIMIT";
             record["reason"] = reason;
             warnings.push_back({{"lod", id}, {"code", reason}});
-            if (id == 0 && !repair.has_remaining_defects) {
-                fs::copy_file(package / "source_repaired.glb", package / "LOD0.glb");
-                accepted_lods.push_back({{"lod", 0}, {"file", "LOD0.glb"}, {"triangles", previous},
-                    {"bytes", fs::file_size(package / "LOD0.glb")}, {"target_met", false},
-                    {"fallback", true}});
+            if (id == 0 && fallback_allowed) {
+                fs::copy_file(package / "source_repaired.glb", package / file);
+                accepted_lods.push_back({{"lod", 0},
+                                         {"file", file},
+                                         {"triangles", previous},
+                                         {"bytes", fs::file_size(package / file)},
+                                         {"target_met", false},
+                                         {"fallback", true},
+                                         {"verification", "geometry_only"}});
                 validation.push_back({{"lod", 0}, {"decoder", "cgltf"}, {"reference_roundtrip", "matched"}});
                 record["status"] = "fallback";
-                record["metrics"] = stats_json(repaired);
-                record["triangle_reduction_fraction"] = 1.0 - double(repaired.geometry.triangles) / from_triangles;
                 warnings.push_back({{"lod", 0}, {"code", "LOD0_REFERENCE_FALLBACK"}});
             }
         }
@@ -646,29 +751,68 @@ int optimize(const Arguments& args, Events& events) {
     }
     const bool failed = accepted_lods.empty();
     const char* status = failed ? "failed" : all_targets_met ? "success" : "partial";
+    const auto failure_message =
+        failed ? "No compatible LOD0: " + candidates.front().value("reason", std::string("validation failed"))
+               : std::string();
     auto errors = Json::array();
-    if (failed) errors.push_back({{"code", "NO_VALID_LOD0"}, {"message", "No compatible LOD0 passed validation"}});
+    if (failed) errors.push_back({{"code", "NO_VALID_LOD0"}, {"message", failure_message}});
     const Json report = {
-        {"schema_version", "1.0"}, {"status", status}, {"input", {{"file", utf8(input.filename())},
-            {"bytes", fs::file_size(input)}, {"metrics", stats_json(before)}, {"pivots", pivots_json(asset.scene)}}},
-        {"classification", "static_glb"}, {"resolved_config", {{"preset", "quality"}, {"levels", count}}},
-        {"execution_environment", environment()}, {"compute_plan", {{"simplification", backend.name()},
-            {"quality", "cpu/bidirectional_sampling"}}},
+        {"schema_version", "2.0"},
+        {"status", status},
+        {"input",
+         {{"file", utf8(input.filename())},
+          {"bytes", fs::file_size(input)},
+          {"metrics", stats_json(before)},
+          {"pivots", pivots_json(asset.scene)}}},
+        {"classification", "static_glb"},
+        {"resolved_config",
+         {{"preset", "quality"},
+          {"levels", count},
+          {"attempts_per_primitive_per_level", 6},
+          {"min_inter_lod_reduction", 0.05},
+          {"visual_timeout_seconds", timeout},
+          {"wall_time_seconds", 900},
+          {"estimated_working_set_limit_bytes", 1536ull * 1024 * 1024},
+          {"visual_iou_limits", silhouette_limits},
+          {"linear_rgb_mae_max", 0.04},
+          {"hole_pixel_floor", 4},
+          {"hole_pixel_fraction", 0.0005}}},
+        {"execution_environment", environment()},
+        {"compute_plan", {{"simplification", backend.name()}, {"quality", "cpu/bidirectional_sampling"}}},
         {"analysis", {{"original", std::move(repair.before)}, {"repaired", std::move(repair.after)}}},
-        {"repair", {{"metrics", stats_json(repaired)}, {"actions", std::move(repair.actions)},
-            {"source_original", "source_original.glb"}, {"source_repaired", "source_repaired.glb"},
-            {"mapping", "mapping.json"}, {"mask", "repair_mask.json"}}},
-        {"quality", {{"distance", "bidirectional deterministic point-to-triangle sampling in primitive local coordinates"},
-            {"normal", "sampled shading normals, or geometric normals when absent"},
-            {"visual", nullptr}, {"visual_reason", "run the optional headless visual QA tool for rendered comparisons"}}},
-        {"lod_candidates", std::move(candidates)}, {"accepted_lods", accepted_lods},
-        {"export_validation", std::move(validation)}, {"warnings", std::move(warnings)}, {"errors", std::move(errors)},
-        {"performance", {{"input_ms", input_ms}, {"analyze_and_repair_ms", repair_ms}, {"total_before_publish_ms", milliseconds(start)}}},
-        {"resource_accounting", resources()}
-    };
-    const Json manifest = {{"schema_version", "1.0"}, {"status", status}, {"report", "report.json"},
-        {"coordinate_frame", {{"up", "Y"}, {"handedness", "right"}, {"unit_scale_m", 1}}},
-        {"lods", accepted_lods}};
+        {"repair",
+         {{"metrics", stats_json(repaired)},
+          {"actions", std::move(repair.actions)},
+          {"source_original", "source_original.glb"},
+          {"source_repaired", "source_repaired.glb"},
+          {"mapping", "mapping.json"},
+          {"mask", "repair_mask.json"}}},
+        {"quality",
+         {{"distance", "bidirectional deterministic point-to-triangle sampling in primitive local coordinates"},
+          {"normal", "sampled shading normals, or geometric normals when absent"},
+          {"visual", visual.enabled() ? "provider_required" : "unverified"},
+          {"visual_reason",
+           visual.enabled()
+               ? "six selection views and two independent final holdouts required for every published LOD"
+               : "standalone geometry-only verification"}}},
+        {"lod_candidates", std::move(candidates)},
+        {"accepted_lods", accepted_lods},
+        {"export_validation", std::move(validation)},
+        {"warnings", std::move(warnings)},
+        {"errors", std::move(errors)},
+        {"performance",
+         {{"input_ms", input_ms},
+          {"analyze_and_repair_ms", repair_ms},
+          {"visual_wait_ms", visual.wait_ms()},
+          {"native_ms", milliseconds(start) - visual.wait_ms()},
+          {"total_before_publish_ms", milliseconds(start)}}},
+        {"resource_accounting", resources()},
+        {"estimated_working_set_bytes", work_bytes}};
+    const Json manifest = {{"schema_version", "2.0"},
+                           {"status", status},
+                           {"report", "report.json"},
+                           {"coordinate_frame", {{"up", "Y"}, {"handedness", "right"}, {"unit_scale_m", 1}}},
+                           {"lods", accepted_lods}};
     write_json(package / "report.json", report);
     write_json(package / "manifest.json", manifest);
     check_cancel(cancel);
@@ -676,7 +820,7 @@ int optimize(const Arguments& args, Events& events) {
     const auto published = utf8(output / "manifest.json");
     if (events.enabled()) {
         Json fields = {{"status", status}, {"job_fraction", 1.0}, {"manifest", published}};
-        if (failed) fields.update({{"code", "NO_VALID_LOD0"}, {"message", "No compatible LOD0 passed validation"}});
+        if (failed) fields.update({{"code", "NO_VALID_LOD0"}, {"message", failure_message}});
         events.send("finished", std::move(fields));
     }
     else emit({{"status", status}, {"manifest", published}, {"accepted_lods", accepted_lods.size()}});
@@ -685,7 +829,7 @@ int optimize(const Arguments& args, Events& events) {
 
 int resolve_manifest(const fs::path& path) {
     const auto manifest = read_json(path);
-    if (manifest.at("schema_version") != "1.0" || manifest.at("report") != "report.json" ||
+    if (manifest.at("schema_version") != "2.0" || manifest.at("report") != "report.json" ||
         (manifest.at("status") != "success" && manifest.at("status") != "partial" &&
          manifest.at("status") != "failed")) {
         throw InputError("unsupported manifest contract");
@@ -696,7 +840,8 @@ int resolve_manifest(const fs::path& path) {
         throw InputError("invalid manifest levels");
     }
     const auto report = read_json(path.parent_path() / "report.json");
-    if (report.at("accepted_lods") != lods || report.at("status") != manifest.at("status")) {
+    if (report.at("schema_version") != manifest.at("schema_version") || report.at("accepted_lods") != lods ||
+        report.at("status") != manifest.at("status")) {
         throw InputError("report does not match manifest");
     }
     int previous_id = -1;
@@ -706,6 +851,26 @@ int resolve_manifest(const fs::path& path) {
         if (id <= previous_id || id > 3) throw InputError("invalid LOD number or order");
         const std::string expected = "LOD" + std::to_string(id) + ".glb";
         if (lod.at("file") != expected) throw InputError("invalid manifest filename");
+        const auto verification = lod.at("verification").get<std::string>();
+        if ((verification != "sampled_visual" && verification != "geometry_only") ||
+            (manifest.at("status") == "success" &&
+             (verification != "sampled_visual" || lod.at("fallback") != false))) {
+            throw InputError("invalid LOD verification status");
+        }
+        if (verification == "sampled_visual") {
+            const auto& candidates = report.at("lod_candidates");
+            const auto entry = std::ranges::find_if(candidates, [&](const auto& c) { return c.at("lod") == id; });
+            if (entry == candidates.end() || entry->at("status") != "accepted")
+                throw InputError("missing accepted visual candidate");
+            const auto& attempts = entry->at("visual_attempts");
+            if (attempts.size() < 2) throw InputError("missing selection or holdout");
+            for (unsigned i = 0; i < 2; ++i) {
+                const auto& attempt = attempts.at(attempts.size() - 2 + i);
+                if (attempt.at("triangles") != lod.at("triangles") || attempt.at("check").at("status") != "passed" ||
+                    attempt.at("check").at("phase") != (i ? "holdout" : "selection"))
+                    throw InputError("visual evidence mismatch");
+            }
+        }
         const auto file = path.parent_path() / expected;
         const auto stats = measure(read_glb(file).scene);
         if (stats.geometry.triangles >= previous_count || stats.geometry.triangles != lod.at("triangles") ||
@@ -783,10 +948,14 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
         } else if (command == "capabilities") {
             args.allow({"--json"});
             if (!args.positional.empty()) throw InputError("capabilities does not take positional arguments");
-            emit({{"execution_environment", environment()}, {"backend", cpu_backend().name()},
-                  {"formats", {"glb"}}, {"glb_input_extensions", {"KHR_mesh_quantization", "KHR_texture_transform", "EXT_texture_webp"}},
-                  {"max_lods", 4}, {"gpu_backends", Json::array()},
-                  {"worker_events", "jsonl"}, {"visual_qa", false}});
+            emit({{"execution_environment", environment()},
+                  {"backend", cpu_backend().name()},
+                  {"formats", {"glb"}},
+                  {"glb_input_extensions", {"KHR_mesh_quantization", "KHR_texture_transform", "EXT_texture_webp"}},
+                  {"max_lods", 4},
+                  {"gpu_backends", Json::array()},
+                  {"worker_events", "jsonl"},
+                  {"visual_qa", "optional_job_channel_v1"}});
         } else if (worker) {
             throw InputError("worker expects optimize, version or capabilities");
         } else if (command == "inspect" || command == "validate") {
@@ -808,6 +977,26 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
                 transaction.publish(staged);
             }
             emit(result);
+        } else if (command == "diagnose") {
+            args.allow({"--out", "--strategy", "--ratio", "--lod"});
+            if (args.positional.size() != 1 || args.get("--out").empty()) throw InputError("diagnose needs input and --out report.json");
+            const auto strategy = args.get("--strategy", "baseline");
+            if (strategy != "baseline" && strategy != "endpoints" && strategy != "ring" && strategy != "guarded" &&
+                strategy != "components" && strategy != "folds" && strategy != "regularize" && strategy != "permissive")
+                throw InputError("unknown diagnostic strategy");
+            const auto ratio_text = args.get("--ratio", "0.4");
+            std::size_t consumed{};
+            double ratio{};
+            try { ratio = std::stod(ratio_text, &consumed); }
+            catch (const std::exception&) { throw InputError("invalid diagnostic ratio"); }
+            const auto lod = args.get("--lod","0");
+            if (lod.size() != 1 || lod[0] < '0' || lod[0] > '3') throw InputError("diagnostic level must be 0..3");
+            if (!(ratio > 0 && ratio < 1) || consumed != ratio_text.size()) throw InputError("invalid diagnostic ratio");
+            const Transaction tx(path_from_utf8(args.get("--out")));
+            const auto report = diagnose_reduction(path_from_utf8(args.positional.front()), tx.staging(), ratio, strategy, levels.at(lod[0]-'0').limits);
+            const auto file = tx.staging() / "trace.json";
+            write_json(file, report);
+            tx.publish(file);
         } else if (command == "roundtrip") {
             args.allow({"--out"});
             if (args.positional.size() != 1 || args.get("--out").empty()) throw InputError("roundtrip expects input and --out");
@@ -817,20 +1006,24 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
             if (args.positional.size() != 2) throw InputError("quality expects source and candidate GLB paths");
             compare_paths(args.positional[0], args.positional[1]);
         } else if (command == "--help") {
-            std::cout << "assetopt <version|capabilities|inspect|validate|roundtrip|optimize|quality>\n";
+            std::cout << "assetopt <version|capabilities|inspect|validate|roundtrip|optimize|quality|diagnose>\n";
         } else {
             throw InputError("unknown command: " + command);
         }
         return 0;
     } catch (const std::exception& error) {
         const bool cancelled = dynamic_cast<const Cancelled*>(&error) != nullptr;
+        const bool limited = dynamic_cast<const ResourceLimit*>(&error) != nullptr;
         const bool invalid = dynamic_cast<const InputError*>(&error) != nullptr ||
                              dynamic_cast<const Json::exception*>(&error) != nullptr;
         const char* status = cancelled ? "cancelled" : "failed";
-        const char* code = cancelled ? "CANCELLED" : invalid ? "INVALID_OR_UNSUPPORTED_INPUT" : "PROCESSING_ERROR";
+        const char* code = cancelled ? "CANCELLED"
+                           : limited ? "RESOURCE_LIMIT"
+                           : invalid ? "INVALID_OR_UNSUPPORTED_INPUT"
+                                     : "PROCESSING_ERROR";
         events.send("finished", {{"status", status}, {"code", code}, {"message", error.what()}});
         std::cerr << code << ": " << error.what() << '\n';
-        return cancelled ? 130 : invalid ? 3 : 4;
+        return cancelled ? 130 : limited ? 5 : invalid ? 3 : 4;
     }
 }
 

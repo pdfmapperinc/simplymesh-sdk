@@ -102,7 +102,7 @@ def main(directory):
     defective = directory / "defective.glb"
     frozen_output = directory / "frozen result"
     grid(defective, curvature=0.025, defective=True)
-    run("optimize", defective, "--out", frozen_output, "--levels", "1")
+    run("optimize", defective, "--out", frozen_output, "--levels", "1", codes=(2,))
     dirty_report = json.loads((frozen_output / "report.json").read_text())
     assert len(dirty_report["accepted_lods"]) == 1 and not dirty_report["accepted_lods"][0]["fallback"]
     assert dirty_report["input"]["metrics"]["degenerate_triangles"] == 1

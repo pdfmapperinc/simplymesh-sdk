@@ -2,6 +2,7 @@
 import json
 import math
 import sys
+import time
 from collections import deque
 from pathlib import Path
 
@@ -162,13 +163,13 @@ def add_lights(scene, center, width):
         data.energy = energy * width * width
 
 
-def render(scene, camera, center, width, destination):
+def render(scene, camera, center, width, destination, views=VIEWS):
     destination.mkdir()
     images = {}
     camera.data.ortho_scale = width * 1.13
     camera.data.clip_start = width * 0.001
     camera.data.clip_end = width * 20
-    for name, direction, _ in VIEWS:
+    for name, direction, _ in views:
         # Small subpixel camera shifts can change binary contours, so the source
         # frame and camera transform are reused unchanged for every render.
         camera.location = center + Vector(direction).normalized() * (3 * width)
@@ -185,12 +186,12 @@ def clear_asset(objects):
         bpy.data.objects.remove(obj, do_unlink=True)
 
 
-def compare_variant(out, label, originals, variant, iou_limit):
+def compare_variant(out, label, originals, variant, iou_limit, views=VIEWS):
     rows = []
     strip = []
     folder = out / f"difference-{label}"
     folder.mkdir()
-    for name, _, holdout in VIEWS:
+    for name, _, holdout in views:
         before, after = originals[name], variant[name]
         metrics, difference = compare(before, after)
         metrics.update(view=name, holdout=holdout)
@@ -249,5 +250,69 @@ def main():
     print("ASSETOPT_VISUAL_QA", out / "visual_report.json")
 
 
+class Session:
+    def __init__(self):
+        self.scene, self.camera = setup(256)
+        self.frame = None
+        self.cache = {}
+
+    def images(self, path, destination, views):
+        objects, meshes = import_asset(path)
+        try:
+            if self.frame is None:
+                self.frame = reference_frame(meshes)
+                add_lights(self.scene, *self.frame)
+            return render(self.scene, self.camera, *self.frame, destination, views)
+        finally:
+            clear_asset(objects)
+            bpy.data.orphans_purge(do_recursive=True)
+
+    def check(self, request):
+        phase, lod = request["phase"], request["lod"]
+        if request["protocol"] != 1 or request["size"] != 256 or phase not in {"selection","holdout"} or not 0 <= lod < 4:
+            raise ValueError("Unsupported visual request")
+        views = [v for v in VIEWS if v[2] == (phase == "holdout")]
+        out = Path(request["evidence"])
+        if phase not in self.cache:
+            original = self.images(request["original"],out/"original",views)
+            repaired = self.images(request["repaired"],out/"repaired",views)
+            repair = compare_variant(out,"original_repaired",original,repaired,IOU_LIMITS[0],views)
+            self.cache[phase] = original,repaired,repair
+        original,repaired,repair = self.cache[phase]
+        after = self.images(request["candidate"],out/"candidate",views)
+        comparisons = {"original_repaired":repair,
+                       "repaired_candidate":compare_variant(out,"repaired_candidate",repaired,after,IOU_LIMITS[lod],views),
+                       "original_candidate":compare_variant(out,"original_candidate",original,after,IOU_LIMITS[lod],views)}
+        result = {key:request[key] for key in ("protocol","id","phase","size","lod")}
+        result.update(renderer="Cycles CPU / Blender "+bpy.app.version_string, comparisons=comparisons)
+        if sys.platform == "darwin":
+            import resource
+            result["renderer_peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        return result
+
+
+def serve(channel):
+    session = Session()
+    # A normal supervisor stops us at worker exit. Bound idle lifetime if it disappears.
+    for seq in range(1, 17):
+        request = channel / f"request-{seq}.json"
+        deadline = time.monotonic()+300
+        while not request.is_file():
+            if (channel/"stop").exists() or not channel.is_dir() or time.monotonic() >= deadline:
+                return
+            time.sleep(0.04)
+        payload = json.loads(request.read_text(encoding="utf-8"))
+        if payload["id"] != seq:
+            raise ValueError("Visual sequence mismatch")
+        result = session.check(payload)
+        temporary = channel / f"response-{seq}.tmp"
+        temporary.write_text(json.dumps(result,allow_nan=False),encoding="utf-8")
+        temporary.replace(channel / f"response-{seq}.json")
+
+
 if __name__ == "__main__":
-    main()
+    args = sys.argv[sys.argv.index("--")+1:]
+    if args[0] == "--serve":
+        serve(Path(args[1]))
+    else:
+        main()

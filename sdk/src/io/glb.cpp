@@ -246,7 +246,7 @@ void check_material_uv(const cgltf_material& material, Primitive& primitive) {
     }
 }
 
-Primitive read_primitive(const cgltf_data& data, const cgltf_primitive& from, bool quantized) {
+Primitive read_primitive(const cgltf_data& data, const cgltf_primitive& from, bool quantized, TopologyView view) {
     if (from.type != cgltf_primitive_type_triangles || from.targets_count || from.has_draco_mesh_compression ||
         from.extensions_count || from.mappings_count) {
         throw InputError("expected an uncompressed, static triangle primitive");
@@ -316,7 +316,7 @@ Primitive read_primitive(const cgltf_data& data, const cgltf_primitive& from, bo
         if (index >= count) throw InputError("triangle index out of range");
         result.corners.push_back({static_cast<Index>(index), static_cast<Index>(index)});
     }
-    infer_exact_seams(result);
+    if (view == TopologyView::canonical) infer_exact_seams(result);
     return result;
 }
 
@@ -392,7 +392,7 @@ std::size_t add_accessor(Json& document, Json accessor, std::size_t offset, std:
     return accessors.size() - 1;
 }
 
-void encode_primitive(Json& document, Json& output, Bytes& bin, const Primitive& primitive) {
+void encode_primitive(Json& document, Json& output, Bytes& bin, const Primitive& primitive, bool packed) {
     constexpr auto unused = std::numeric_limits<Index>::max();
     std::vector<Index> remap(primitive.wedge_count, unused);
     std::vector<Corner> vertices;
@@ -423,11 +423,20 @@ void encode_primitive(Json& document, Json& output, Bytes& bin, const Primitive&
     for (const auto c : vertices) {
         const auto& position = primitive.positions[c.vertex];
         bounds.add({position[0], position[1], position[2]});
-        for (const auto x : position) append_float(bin, x);
+        for (const auto x : position) {
+            if (packed) {
+                const auto value = static_cast<std::uint16_t>(x);
+                bin.push_back(std::byte(value & 255));
+                bin.push_back(std::byte(value >> 8));
+            } else append_float(bin, x);
+        }
+        if (packed) { bin.push_back(std::byte{}); bin.push_back(std::byte{}); }
+
     }
-    Json attributes = {{"POSITION", add_accessor(document, {{"componentType", 5126}, {"count", vertices.size()},
+    Json attributes = {{"POSITION", add_accessor(document, {{"componentType", packed ? 5123 : 5126}, {"count", vertices.size()},
         {"type", "VEC3"}, {"min", bounds.min}, {"max", bounds.max}}, position_offset,
         bin.size() - position_offset, 34962)}};
+    if (packed) document["bufferViews"].back()["byteStride"] = 8;
     for (const auto& stream : primitive.attributes) {
         const std::size_t attribute_offset = bin.size();
         for (const auto c : vertices) {
@@ -442,7 +451,7 @@ void encode_primitive(Json& document, Json& output, Bytes& bin, const Primitive&
 
 }
 
-GlbAsset read_glb(const std::filesystem::path& path) {
+GlbAsset read_glb(const std::filesystem::path& path, TopologyView view) {
     const auto bytes = load_file(path);
     GlbAsset asset;
     try {
@@ -496,7 +505,7 @@ GlbAsset read_glb(const std::filesystem::path& path) {
         if (mesh.weights_count) throw InputError("morph weights are unsupported");
         auto& target = asset.scene.meshes.emplace_back();
         for (std::size_t j = 0; j < mesh.primitives_count; ++j) {
-            target.primitives.push_back(read_primitive(*data, mesh.primitives[j], quantized));
+            target.primitives.push_back(read_primitive(*data, mesh.primitives[j], quantized, view));
         }
     }
     for (std::size_t i = 0; i < data->nodes_count; ++i) {
@@ -515,7 +524,7 @@ GlbAsset read_glb(const std::filesystem::path& path) {
     return asset;
 }
 
-void write_glb(const GlbAsset& envelope, const SceneAsset& scene, const std::filesystem::path& path) {
+void write_glb(const GlbAsset& envelope, const SceneAsset& scene, const std::filesystem::path& path, PositionEncoding encoding) {
     measure(scene);
     Json document = envelope.document;
     remove_geometry_extensions(document);
@@ -526,7 +535,17 @@ void write_glb(const GlbAsset& envelope, const SceneAsset& scene, const std::fil
         const auto& mesh = scene.meshes[i];
         for (std::size_t j = 0; j < mesh.primitives.size(); ++j) {
             auto& primitive = document.at("meshes").at(i).at("primitives").at(j);
-            encode_primitive(document, primitive, bin, mesh.primitives[j]);
+            const auto& original = envelope.document.at("accessors").at(primitive.at("attributes").at("POSITION").get<std::size_t>());
+            const bool packed = encoding == PositionEncoding::preserve_exact_u16 &&
+                original.at("componentType") == 5123 && !original.value("normalized",false) &&
+                std::ranges::all_of(mesh.primitives[j].positions, [](const Vec3& v) {
+                    return std::ranges::all_of(v, [](float x){ return x >= 0 && x <= 65535 && std::trunc(x) == x; });
+                });
+            if (packed) for (auto key : {"extensionsUsed","extensionsRequired"}) {
+                auto& list = document[key];
+                if (std::find(list.begin(),list.end(),Json(quantization)) == list.end()) list.push_back(quantization);
+            }
+            encode_primitive(document, primitive, bin, mesh.primitives[j], packed);
         }
     }
     for (std::size_t i = 0; i < envelope.images.size(); ++i) {

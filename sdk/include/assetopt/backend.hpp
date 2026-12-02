@@ -7,10 +7,19 @@
 
 namespace assetopt {
 
+struct SimplifierTrace {
+    std::vector<Vec3> normalized_positions;
+    std::vector<Index> input_indices, output_indices;
+    std::vector<unsigned char> explicit_locks;
+};
+
 struct SimplificationTuning {
     std::span<const Index> additional_locks{};
     bool preserve_folds{};
     bool regularize_light{};
+    SimplifierTrace* trace{};
+    bool guarded_replay{};
+    bool permissive_with_protected_seams{}; // Diagnostic comparison only.
 };
 
 struct SimplificationLocks {
@@ -25,6 +34,8 @@ struct Simplification {
     Primitive primitive;
     float estimated_error{};
     SimplificationLocks locks;
+    std::size_t guarded_collapses{};
+    std::vector<unsigned char> locked_wedges;
 };
 
 class SimplificationBackend {

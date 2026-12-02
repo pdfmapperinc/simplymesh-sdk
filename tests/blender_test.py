@@ -1,4 +1,5 @@
 """Run with Blender's Python. Exercise the real snapshot, binary, and import."""
+import json
 import hashlib
 import os
 import sys
@@ -47,7 +48,7 @@ assert extension.output_root(bpy.context) == output_directory
 
 
 def wait(job):
-    deadline = time.monotonic() + 30
+    deadline = time.monotonic() + 240
     updates = []
     while time.monotonic() < deadline:
         code, events = job.poll()
@@ -68,6 +69,9 @@ def verify_extension():
         assert code in {0, 2}, (code, job.error(), events)
         assert events[0]["event"] == "started" and events[-1]["event"] == "finished"
         assert hashlib.sha256(job.input.read_bytes()).hexdigest() == snapshot_hash
+        manifest = json.loads((job.output/"manifest.json").read_text())
+        assert all(lod["verification"] == "sampled_visual" for lod in manifest["lods"])
+        assert any(e.get("stage") == "P11" for e in events)
         result = bpy.ops.assetopt.import_result(directory=str(job.output))
         assert result == {"FINISHED"}
         root, = [collection for collection in bpy.context.scene.collection.children if "assetopt_report" in collection]
@@ -113,12 +117,15 @@ else:
             bpy.ops.wm.quit_blender()
         return None
 
-    deadline = time.monotonic() + 25
+    deadline = time.monotonic() + 240
     phase = "import"
 
     def finish():
         global phase
         if extension.ACTIVE is not None and time.monotonic() < deadline:
+            if phase == "await-renderer" and extension.ACTIVE.job.visual.process is not None:
+                assert bpy.ops.assetopt.cancel() == {"FINISHED"}
+                phase = "cancel"
             return 0.1
         try:
             assert extension.ACTIVE is None
@@ -128,8 +135,7 @@ else:
                 assert "Imported" in wm.assetopt_stage, wm.assetopt_stage
                 assert Path(wm.assetopt_report).is_file()
                 assert bpy.ops.assetopt.optimize() == {"RUNNING_MODAL"}
-                assert bpy.ops.assetopt.cancel() == {"FINISHED"}
-                phase = "cancel"
+                phase = "await-renderer"
                 return 0.15
             assert wm.assetopt_stage == "Cancelled", wm.assetopt_stage
             collection_count = sum("assetopt_report" in col for col in bpy.context.scene.collection.children)

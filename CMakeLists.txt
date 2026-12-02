@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(assetopt VERSION 0.2.0 LANGUAGES CXX)
+project(assetopt VERSION 0.3.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -36,10 +36,10 @@ target_include_directories(assetopt_core PUBLIC sdk/include "${CMAKE_CURRENT_BIN
 target_include_directories(assetopt_core SYSTEM PRIVATE "${CGLTF_INCLUDE_DIR}")
 target_link_libraries(assetopt_core PUBLIC nlohmann_json::nlohmann_json)
 
-add_library(assetopt_backend_cpu STATIC sdk/src/backends/cpu/simplify.cpp)
+add_library(assetopt_backend_cpu STATIC sdk/src/backends/cpu/simplify.cpp sdk/src/backends/cpu/guarded.cpp)
 target_link_libraries(assetopt_backend_cpu PUBLIC assetopt_core PRIVATE meshoptimizer::meshoptimizer)
 
-add_library(assetopt_application STATIC sdk/src/pipeline/job.cpp)
+add_library(assetopt_application STATIC sdk/src/pipeline/job.cpp sdk/src/pipeline/diagnostics.cpp sdk/src/pipeline/visual.cpp)
 target_link_libraries(assetopt_application PUBLIC assetopt_core)
 target_link_libraries(assetopt_application PRIVATE assetopt_backend_cpu)
 
@@ -62,6 +62,9 @@ if(BUILD_TESTING)
   target_link_libraries(assetopt_tests PRIVATE assetopt_backend_cpu)
   assetopt_warnings(assetopt_tests)
   add_test(NAME core COMMAND assetopt_tests)
+  add_test(NAME v3_topology_visual_contract COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/v3_regression.py"
+    "$<TARGET_FILE:assetopt_cli>" "$<TARGET_FILE:assetopt_worker>")
   add_test(NAME cli_roundtrip_lods COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_test.py"
     "$<TARGET_FILE:assetopt_cli>" "$<TARGET_FILE:assetopt_worker>")

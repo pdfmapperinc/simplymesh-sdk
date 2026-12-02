@@ -31,7 +31,7 @@ def main():
         output = root / "model results"
         process = subprocess.run(
             [blender, *flags, "--python-exit-code", "1", "--python", test, "--", output],
-            env=env, capture_output=True, text=True, timeout=45,
+            env=env, capture_output=True, text=True, timeout=260,
         )
         print(process.stdout, end="")
         if process.stderr:
