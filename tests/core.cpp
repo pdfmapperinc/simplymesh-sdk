@@ -5,6 +5,7 @@
 #include <iostream>
 #include <cfenv>
 #include "assetopt/intersections.hpp"
+#include "assetopt/protection.hpp"
 
 namespace {
 
@@ -125,6 +126,13 @@ void test_independent_checks() {
 
 int main() {
     try {
+        auto patch = square();
+        assetopt::IntersectionAnalysis inventory;
+        inventory.complete = true;
+        inventory.findings[{{assetopt::FaceAddress{0,0,0,0},assetopt::FaceAddress{1,0,0,0}}}]="semantic_unknown/point_contact";
+        const auto map=assetopt::protect_defects(patch,assetopt::analyze(patch),inventory,0,0,{11,14},false);
+        require(map.report["protected_faces"]==1 && map.report["repaired_original_face_reason"][0][1]==11,
+                "full finding catalog and source face required");
         test_corner_seam();
         test_intersection_budgets();
         test_independent_checks();

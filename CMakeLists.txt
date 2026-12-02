@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(assetopt VERSION 0.5.0 LANGUAGES CXX)
+project(assetopt VERSION 0.6.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -29,6 +29,7 @@ add_library(assetopt_core STATIC
   sdk/src/scene/scene.cpp
   sdk/src/geometry/predicates.cpp
   sdk/src/geometry/intersections.cpp
+  sdk/src/geometry/protection.cpp
   sdk/src/geometry/topology.cpp
   sdk/src/repair/repair.cpp
   sdk/src/io/glb.cpp
