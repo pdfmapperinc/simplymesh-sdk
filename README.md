@@ -4,9 +4,9 @@
 
 ## Запуск в Blender на macOS ARM64
 
-1. Установите `out/dist/assetopt-0.2.0-macos_arm64.zip` через **Preferences → Get Extensions → Install from Disk**. Если ZIP ещё не собран, команды приведены ниже.
+1. Установите `out/dist/assetopt-0.3.0-macos_arm64.zip` через **Preferences → Get Extensions → Install from Disk**. Если ZIP ещё не собран, команды приведены ниже.
 2. Выделите статический меш в **Object Mode**. В 3D View нажмите **N → Asset Optimizer → Optimize Asset**.
-3. Расширение покажет прогресс и кнопку **Cancel**. Принятые уровни появятся в **Asset Optimizer Result**. Изначально виден первый принятый уровень. Кнопка **Open Report** открывает JSON с проверками и причинами пропусков.
+3. Расширение покажет прогресс и кнопку **Cancel**. Одна фоновая копия Blender автоматически проверит внешний вид через Cycles CPU. Принятые уровни появятся в **Asset Optimizer Result**. Изначально виден первый принятый уровень. Кнопка **Open Report** открывает JSON с проверками и причинами пропусков.
 
 Папку результатов можно установить в настройках расширения. По умолчанию она находится рядом с сохранённым `.blend`, либо в `~/Asset Optimizer` для новой сцены. Снимок выделения и импорт используют операторы Blender в основном потоке. Вычислительная обработка выполняется в отдельном процессе.
 
@@ -32,7 +32,7 @@ python3 tools/package_extension.py \
   --platform macos-arm64 --out out/dist
 
 python3 tools/test_extension.py /Applications/Blender.app/Contents/MacOS/Blender \
-  out/dist/assetopt-0.2.0-macos_arm64.zip
+  out/dist/assetopt-0.3.0-macos_arm64.zip
 ```
 
 Тест устанавливает пакет в изолированный профиль Blender. Добавьте `--gui`, чтобы проверить модальный оператор в окне Blender.
@@ -52,18 +52,15 @@ assetopt=./build/mac-arm64-cpu-release/assetopt
 "$assetopt" quality input.glb out/first-run/LOD0.glb
 ```
 
-Подготовьте родительский каталог `out/` перед запуском. Для каждого задания нужен новый путь. `optimize` возвращает 0, если выполнены все запрошенные бюджеты, 2 для частичного результата, 3 для недопустимого или неподдерживаемого входа, 4 при сбое обработки, 130 при отмене. При статусе `partial` читайте `manifest.json` и `report.json`. Манифест частичного результата всегда содержит LOD0. Когда исходная совместимая поверхность используется как LOD0, уровень получает отметку `fallback: true`. При отсутствии валидного LOD0 worker завершает обработку со статусом `failed` и сохраняет доступную диагностику. Операции ремонта, защищённые участки и ограничения отражены в отчёте.
+Подготовьте родительский каталог `out/` перед запуском. Для каждого задания нужен новый путь. `optimize` возвращает 0, если выполнены все запрошенные бюджеты и визуальные проверки, 2 для частичного результата, 3 для недопустимого или неподдерживаемого входа, 4 при сбое обработки, 5 при превышении лимита ресурсов, 130 при отмене. При статусе `partial` читайте `manifest.json` и `report.json`. Манифест частичного результата всегда содержит LOD0. Когда исходная совместимая поверхность используется как LOD0, уровень получает отметку `fallback: true`. При отсутствии валидного LOD0 worker завершает обработку со статусом `failed` и сохраняет доступную диагностику. Операции ремонта, защищённые участки и ограничения отражены в отчёте.
 
-В пакете сохраняются исходный снимок, `source_repaired.glb`, карта граней и углов `mapping.json` и маска изменений `repair_mask.json`. Для визуального сравнения используйте отдельный запуск Blender.
+В пакете сохраняются исходный снимок, `source_repaired.glb`, карта граней и углов `mapping.json` и маска изменений `repair_mask.json`. Standalone без renderer выдаёт геометрически проверенный пакет со статусом `partial` и `verification=geometry_only`. Для того же выбора кандидата, что и на кнопке Blender, запустите команду из корня проекта.
 
 ```sh
-python3 tools/visual_qa.py \
-  --blender /Applications/Blender.app/Contents/MacOS/Blender \
-  --source out/first-run/source_original.glb \
-  --reference out/first-run/source_repaired.glb \
-  --candidate out/first-run/LOD0.glb --out out/first-run-visual --gate
+python3 tools/run_visual_job.py --worker build/mac-arm64-cpu-release/assetopt_worker \
+  --blender /Applications/Blender.app/Contents/MacOS/Blender input.glb --out out/visual-run
 ```
 
-`--gate` возвращает 2 при отклонении хотя бы одного сравнения. Основной C++ worker выполняет собственные геометрические и структурные проверки. Внешний рендер запускается отдельным инструментом.
+Режим `assetopt diagnose input.glb --out out/trace.json --strategy baseline --ratio 0.4 --lod 0` сохраняет восемь стадий выбранного эксперимента, идентификаторы дефектных рёбер и соседние грани. Отдельный `tools/visual_qa.py` также доступен для сравнения готовых файлов. Версии протокола и политика чтения старых пакетов описаны в [контракте worker](docs/visual-contract.md).
 
 Результат измеряется в локальных координатах примитивов и проверяется по габаритам сцены. Манифест и GLB публикуются вместе после повторного чтения GLB. Документация форматов, проверки и ограничения описаны в [архитектуре](docs/architecture.md) и [отчёте этапа](PROGRESS.md). Сравнение с Decimate и результаты Low/Medium Pilot приведены в [benchmarks/m2.md](benchmarks/m2.md).

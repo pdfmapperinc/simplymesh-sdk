@@ -1,0 +1,4245 @@
+{
+  "accepted_lods": [],
+  "analysis": {
+    "original": [
+      {
+        "attribute_seam_edges": 0,
+        "attribute_streams": [],
+        "boundary_chains": 0,
+        "boundary_edges": 1136,
+        "boundary_loops": 64,
+        "boundary_regions": [
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 32,
+            "perimeter_over_diagonal": 0.15421164194884304,
+            "type": "loop",
+            "vertices": 32
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 36,
+            "perimeter_over_diagonal": 0.28807419099819565,
+            "type": "loop",
+            "vertices": 36
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.02795188568501492,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03558195801269442,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03814630153166521,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.05231312680814265,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03875604245687522,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.026642570738915572,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 17,
+            "perimeter_over_diagonal": 0.12971788269995915,
+            "type": "branched",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.04655462074861451,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 6,
+            "perimeter_over_diagonal": 0.036082603449810007,
+            "type": "loop",
+            "vertices": 6
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 25,
+            "perimeter_over_diagonal": 0.092981716598702,
+            "type": "loop",
+            "vertices": 25
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 13,
+            "perimeter_over_diagonal": 0.07061535355642379,
+            "type": "loop",
+            "vertices": 13
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.021648053616931985,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03957559328920451,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.035711636595223036,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.015588685441332286,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03129295469777111,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 11,
+            "perimeter_over_diagonal": 0.07909702860086283,
+            "type": "loop",
+            "vertices": 11
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 25,
+            "perimeter_over_diagonal": 0.08726765774983948,
+            "type": "loop",
+            "vertices": 25
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09502154179874647,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09374728901986967,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03839866108843781,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03483902294265776,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 11,
+            "perimeter_over_diagonal": 0.05232720557941005,
+            "type": "loop",
+            "vertices": 11
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 63,
+            "perimeter_over_diagonal": 0.19402178867736494,
+            "type": "branched",
+            "vertices": 62
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 19,
+            "perimeter_over_diagonal": 0.10562253382281239,
+            "type": "loop",
+            "vertices": 19
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.02368900780590476,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03082764257513035,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.09658495340556962,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09646932096726234,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.040021362643624415,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 29,
+            "perimeter_over_diagonal": 0.13260810395660724,
+            "type": "loop",
+            "vertices": 29
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 12,
+            "perimeter_over_diagonal": 0.07151224422239869,
+            "type": "loop",
+            "vertices": 12
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03311199396626669,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 35,
+            "perimeter_over_diagonal": 0.14299835238976133,
+            "type": "loop",
+            "vertices": 35
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.024857662484153588,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09923044539261854,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.09714519601206671,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03306330710379673,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 17,
+            "perimeter_over_diagonal": 0.1039696953544539,
+            "type": "loop",
+            "vertices": 17
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.10286527922960993,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09527683464785358,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09725850444420554,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 28,
+            "perimeter_over_diagonal": 0.17777729859546823,
+            "type": "loop",
+            "vertices": 28
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 30,
+            "perimeter_over_diagonal": 0.08694831458699155,
+            "type": "loop",
+            "vertices": 30
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.09354547142020199,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09583840455618976,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 10,
+            "perimeter_over_diagonal": 0.11223194231371297,
+            "type": "loop",
+            "vertices": 10
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09749782051405877,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09627446620996385,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 13,
+            "perimeter_over_diagonal": 0.10738860612443411,
+            "type": "loop",
+            "vertices": 13
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 31,
+            "perimeter_over_diagonal": 0.16805838188256564,
+            "type": "loop",
+            "vertices": 31
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 25,
+            "perimeter_over_diagonal": 0.1204775043993997,
+            "type": "loop",
+            "vertices": 25
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.011851267918767889,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 25,
+            "perimeter_over_diagonal": 0.12672268208210805,
+            "type": "loop",
+            "vertices": 25
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 20,
+            "perimeter_over_diagonal": 0.10072309286111117,
+            "type": "loop",
+            "vertices": 20
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 34,
+            "perimeter_over_diagonal": 0.09730750850339885,
+            "type": "loop",
+            "vertices": 34
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 27,
+            "perimeter_over_diagonal": 0.12013947605702532,
+            "type": "loop",
+            "vertices": 27
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 26,
+            "perimeter_over_diagonal": 0.11512149427704071,
+            "type": "loop",
+            "vertices": 26
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 27,
+            "perimeter_over_diagonal": 0.12326210260827233,
+            "type": "loop",
+            "vertices": 27
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 39,
+            "perimeter_over_diagonal": 0.15499176581214247,
+            "type": "loop",
+            "vertices": 39
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 31,
+            "perimeter_over_diagonal": 0.09982026319083322,
+            "type": "loop",
+            "vertices": 31
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 38,
+            "perimeter_over_diagonal": 0.14277243738613316,
+            "type": "loop",
+            "vertices": 38
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 28,
+            "perimeter_over_diagonal": 0.12883163263601188,
+            "type": "loop",
+            "vertices": 28
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 38,
+            "perimeter_over_diagonal": 0.16089485658370012,
+            "type": "branched",
+            "vertices": 37
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 20,
+            "perimeter_over_diagonal": 0.1018942097062921,
+            "type": "loop",
+            "vertices": 20
+          }
+        ],
+        "bow_tie_vertices": 97,
+        "branched_boundaries": 3,
+        "coincident_faces": 6,
+        "degenerate_faces": 1,
+        "degenerate_uv_faces": 0,
+        "edge_components": 94,
+        "equivalent_duplicate_faces": 0,
+        "equivalent_render_wedges": 0,
+        "exact_zero_area_faces": 1,
+        "excess_render_vertices_at_shared_positions": 0,
+        "material": -1,
+        "mesh": 0,
+        "minimum_triangle_shape": 0.0,
+        "near_or_coincident_vertex_pairs": 0,
+        "nonmanifold_edges": 1,
+        "normal_seam_edges": 0,
+        "primitive": 0,
+        "protected_vertices": 1193,
+        "render_vertices": 15667,
+        "short_edges": 0,
+        "sliver_faces": 1,
+        "spatial_search_truncated": false,
+        "spatial_tolerance_local": 0.0020301396429802557,
+        "suspicious_small_islands_preserved": 5,
+        "topology_vertices": 15667,
+        "triangles": 30226,
+        "unused_render_vertices": 0,
+        "unused_topology_entries": 0,
+        "uv_seam_edges": 0,
+        "vertex_components": 77,
+        "winding_conflicts": 0
+      }
+    ],
+    "repaired": [
+      {
+        "attribute_seam_edges": 0,
+        "attribute_streams": [],
+        "boundary_chains": 0,
+        "boundary_edges": 1139,
+        "boundary_loops": 70,
+        "boundary_regions": [
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 32,
+            "perimeter_over_diagonal": 0.15421164194884304,
+            "type": "loop",
+            "vertices": 32
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 36,
+            "perimeter_over_diagonal": 0.28807419099819576,
+            "type": "loop",
+            "vertices": 36
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.027951885685014926,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03558195801269442,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03814630153166521,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.05231312680814265,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03875604245687522,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.026642570738915572,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 17,
+            "perimeter_over_diagonal": 0.12971788269995918,
+            "type": "loop",
+            "vertices": 17
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.04655462074861451,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 6,
+            "perimeter_over_diagonal": 0.036082603449810007,
+            "type": "loop",
+            "vertices": 6
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 25,
+            "perimeter_over_diagonal": 0.092981716598702,
+            "type": "loop",
+            "vertices": 25
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 13,
+            "perimeter_over_diagonal": 0.07061535355642379,
+            "type": "loop",
+            "vertices": 13
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.021648053616931985,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03957559328920451,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.035711636595223036,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.015588685441332286,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03129295469777111,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 11,
+            "perimeter_over_diagonal": 0.07909702860086282,
+            "type": "loop",
+            "vertices": 11
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 25,
+            "perimeter_over_diagonal": 0.08726765774983948,
+            "type": "loop",
+            "vertices": 25
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09502154179874647,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09374728901986967,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03839866108843781,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03483902294265776,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 35,
+            "perimeter_over_diagonal": 0.09856192219622427,
+            "type": "loop",
+            "vertices": 35
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 28,
+            "perimeter_over_diagonal": 0.09545986648114066,
+            "type": "loop",
+            "vertices": 28
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 19,
+            "perimeter_over_diagonal": 0.1056225338228124,
+            "type": "loop",
+            "vertices": 19
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.02368900780590476,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03082764257513035,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.09658495340556962,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09646932096726234,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 11,
+            "perimeter_over_diagonal": 0.05232720557941005,
+            "type": "loop",
+            "vertices": 11
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.040021362643624415,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 29,
+            "perimeter_over_diagonal": 0.13260810395660724,
+            "type": "loop",
+            "vertices": 29
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 12,
+            "perimeter_over_diagonal": 0.07151224422239869,
+            "type": "loop",
+            "vertices": 12
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03311199396626669,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 35,
+            "perimeter_over_diagonal": 0.14299835238976133,
+            "type": "loop",
+            "vertices": 35
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.024857662484153588,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09923044539261854,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.09714519601206671,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03306330710379673,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 17,
+            "perimeter_over_diagonal": 0.1039696953544539,
+            "type": "loop",
+            "vertices": 17
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.10286527922960993,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09527683464785358,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09725850444420553,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 28,
+            "perimeter_over_diagonal": 0.17777729859546823,
+            "type": "loop",
+            "vertices": 28
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 30,
+            "perimeter_over_diagonal": 0.08694831458699155,
+            "type": "loop",
+            "vertices": 30
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.09354547142020199,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09583840455618976,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 10,
+            "perimeter_over_diagonal": 0.11223194231371297,
+            "type": "loop",
+            "vertices": 10
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09749782051405877,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 16,
+            "perimeter_over_diagonal": 0.09627446620996385,
+            "type": "loop",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 13,
+            "perimeter_over_diagonal": 0.10738860612443411,
+            "type": "loop",
+            "vertices": 13
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 31,
+            "perimeter_over_diagonal": 0.16805838188256564,
+            "type": "loop",
+            "vertices": 31
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 25,
+            "perimeter_over_diagonal": 0.12047750439939968,
+            "type": "loop",
+            "vertices": 25
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.01185126791876789,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 25,
+            "perimeter_over_diagonal": 0.12672268208210805,
+            "type": "loop",
+            "vertices": 25
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 20,
+            "perimeter_over_diagonal": 0.10072309286111115,
+            "type": "loop",
+            "vertices": 20
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.009555992892942428,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 34,
+            "perimeter_over_diagonal": 0.09730750850339884,
+            "type": "loop",
+            "vertices": 34
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 27,
+            "perimeter_over_diagonal": 0.12013947605702532,
+            "type": "loop",
+            "vertices": 27
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 26,
+            "perimeter_over_diagonal": 0.11512149427704071,
+            "type": "loop",
+            "vertices": 26
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 27,
+            "perimeter_over_diagonal": 0.12326210260827233,
+            "type": "loop",
+            "vertices": 27
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 39,
+            "perimeter_over_diagonal": 0.15499176581214247,
+            "type": "loop",
+            "vertices": 39
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 31,
+            "perimeter_over_diagonal": 0.09982026319083323,
+            "type": "loop",
+            "vertices": 31
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 38,
+            "perimeter_over_diagonal": 0.14277243738613316,
+            "type": "loop",
+            "vertices": 38
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 28,
+            "perimeter_over_diagonal": 0.12883163263601186,
+            "type": "loop",
+            "vertices": 28
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 28,
+            "perimeter_over_diagonal": 0.12380391071572555,
+            "type": "loop",
+            "vertices": 28
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 10,
+            "perimeter_over_diagonal": 0.0370909458679746,
+            "type": "loop",
+            "vertices": 10
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 20,
+            "perimeter_over_diagonal": 0.1018942097062921,
+            "type": "loop",
+            "vertices": 20
+          }
+        ],
+        "bow_tie_vertices": 0,
+        "branched_boundaries": 0,
+        "coincident_faces": 6,
+        "degenerate_faces": 0,
+        "degenerate_uv_faces": 0,
+        "edge_components": 94,
+        "equivalent_duplicate_faces": 0,
+        "equivalent_render_wedges": 0,
+        "exact_zero_area_faces": 0,
+        "excess_render_vertices_at_shared_positions": 0,
+        "material": -1,
+        "mesh": 0,
+        "minimum_triangle_shape": 0.0009664103378294426,
+        "near_or_coincident_vertex_pairs": 97,
+        "nonmanifold_edges": 1,
+        "normal_seam_edges": 0,
+        "primitive": 0,
+        "protected_vertices": 1141,
+        "render_vertices": 15764,
+        "short_edges": 0,
+        "sliver_faces": 0,
+        "spatial_search_truncated": false,
+        "spatial_tolerance_local": 0.0020301396429802557,
+        "suspicious_small_islands_preserved": 5,
+        "topology_vertices": 15764,
+        "triangles": 30225,
+        "unused_render_vertices": 0,
+        "unused_topology_entries": 0,
+        "uv_seam_edges": 0,
+        "vertex_components": 94,
+        "winding_conflicts": 0
+      }
+    ]
+  },
+  "classification": "static_glb",
+  "compute_plan": {
+    "quality": "cpu/bidirectional_sampling",
+    "simplification": "cpu/meshoptimizer"
+  },
+  "errors": [
+    {
+      "code": "NO_VALID_LOD0",
+      "message": "No compatible LOD0 passed validation"
+    }
+  ],
+  "estimated_working_set_bytes": 77662208,
+  "execution_environment": {
+    "architecture": "arm64",
+    "build": "Release",
+    "compiler": "AppleClang 17.0.0.17000604",
+    "dependencies": {
+      "cgltf": "1.15",
+      "meshoptimizer": "1.3",
+      "nlohmann-json": "3.12.0#2",
+      "vcpkg_baseline": "9eec002df1cd109f8f104cd966a763daf9751489"
+    },
+    "deployment_target": "14.0",
+    "logical_threads": 12,
+    "os": "Darwin",
+    "sdk_version": "0.3.0"
+  },
+  "export_validation": [],
+  "input": {
+    "bytes": 307552,
+    "file": "meshy-2026-11-30T16-07-50-775Z.glb",
+    "metrics": {
+      "boundary_edges": 1136,
+      "components": 77,
+      "degenerate_triangles": 1,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 0,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 0,
+      "mesh_count": 1,
+      "nonmanifold_edges": 1,
+      "primitive_count": 1,
+      "render_vertices": 15667,
+      "textures": 0,
+      "topology_vertices": 15667,
+      "triangles": 30226,
+      "world_bounds_m": {
+        "diagonal": 1.1750375687106416,
+        "max": [
+          0.4748535120925226,
+          0.27513745165924774,
+          0.20970433718321146
+        ],
+        "min": [
+          -0.473388671875,
+          -0.278076171875,
+          -0.209228515625
+        ]
+      }
+    },
+    "pivots": [
+      {
+        "local_matrix_column_major": [
+          5.787964255432598e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.787964255432598e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.787964255432598e-05,
+          0.0,
+          -0.473388671875,
+          -0.278076171875,
+          -0.209228515625,
+          1.0
+        ],
+        "mesh": 0,
+        "node": 0,
+        "world_pivot_m": [
+          -0.473388671875,
+          -0.278076171875,
+          -0.209228515625
+        ]
+      }
+    ]
+  },
+  "lod_candidates": [
+    {
+      "duration_ms": 4265.161167,
+      "lod": 0,
+      "metrics": {
+        "boundary_edges": 1139,
+        "components": 94,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 1,
+        "primitive_count": 1,
+        "render_vertices": 13126,
+        "textures": 0,
+        "topology_vertices": 13126,
+        "triangles": 24949,
+        "world_bounds_m": {
+          "diagonal": 1.1750375687106416,
+          "max": [
+            0.4748535120925226,
+            0.27513745165924774,
+            0.20970433718321146
+          ],
+          "min": [
+            -0.473388671875,
+            -0.278076171875,
+            -0.209228515625
+          ]
+        }
+      },
+      "primitives": [
+        {
+          "attempts": [
+            {
+              "bow_ties": 1,
+              "duration_ms": 76.233959,
+              "guarded_collapses": 0,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 1143,
+                "bounds_extrema": 6,
+                "by_component": [
+                  {
+                    "component": 0,
+                    "explicit_locked": 0,
+                    "wedges": 224
+                  },
+                  {
+                    "component": 343,
+                    "explicit_locked": 31,
+                    "wedges": 832
+                  },
+                  {
+                    "component": 686,
+                    "explicit_locked": 72,
+                    "wedges": 322
+                  },
+                  {
+                    "component": 981,
+                    "explicit_locked": 8,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 1087,
+                    "explicit_locked": 0,
+                    "wedges": 120
+                  },
+                  {
+                    "component": 1281,
+                    "explicit_locked": 8,
+                    "wedges": 177
+                  },
+                  {
+                    "component": 1631,
+                    "explicit_locked": 5,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 1872,
+                    "explicit_locked": 0,
+                    "wedges": 205
+                  },
+                  {
+                    "component": 2055,
+                    "explicit_locked": 0,
+                    "wedges": 103
+                  },
+                  {
+                    "component": 2257,
+                    "explicit_locked": 30,
+                    "wedges": 1439
+                  },
+                  {
+                    "component": 3717,
+                    "explicit_locked": 6,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 4135,
+                    "explicit_locked": 0,
+                    "wedges": 76
+                  },
+                  {
+                    "component": 4283,
+                    "explicit_locked": 0,
+                    "wedges": 232
+                  },
+                  {
+                    "component": 4743,
+                    "explicit_locked": 25,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 5378,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 5572,
+                    "explicit_locked": 27,
+                    "wedges": 822
+                  },
+                  {
+                    "component": 6068,
+                    "explicit_locked": 25,
+                    "wedges": 36
+                  },
+                  {
+                    "component": 6300,
+                    "explicit_locked": 0,
+                    "wedges": 145
+                  },
+                  {
+                    "component": 6590,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 6806,
+                    "explicit_locked": 5,
+                    "wedges": 623
+                  },
+                  {
+                    "component": 7625,
+                    "explicit_locked": 0,
+                    "wedges": 257
+                  },
+                  {
+                    "component": 8103,
+                    "explicit_locked": 0,
+                    "wedges": 51
+                  },
+                  {
+                    "component": 8201,
+                    "explicit_locked": 0,
+                    "wedges": 170
+                  },
+                  {
+                    "component": 8527,
+                    "explicit_locked": 0,
+                    "wedges": 259
+                  },
+                  {
+                    "component": 9045,
+                    "explicit_locked": 2,
+                    "wedges": 193
+                  },
+                  {
+                    "component": 9427,
+                    "explicit_locked": 15,
+                    "wedges": 482
+                  },
+                  {
+                    "component": 10104,
+                    "explicit_locked": 35,
+                    "wedges": 45
+                  },
+                  {
+                    "component": 10157,
+                    "explicit_locked": 28,
+                    "wedges": 38
+                  },
+                  {
+                    "component": 10203,
+                    "explicit_locked": 27,
+                    "wedges": 375
+                  },
+                  {
+                    "component": 10518,
+                    "explicit_locked": 31,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 10737,
+                    "explicit_locked": 0,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 10983,
+                    "explicit_locked": 10,
+                    "wedges": 227
+                  },
+                  {
+                    "component": 11119,
+                    "explicit_locked": 1,
+                    "wedges": 345
+                  },
+                  {
+                    "component": 11622,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 11765,
+                    "explicit_locked": 0,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 11903,
+                    "explicit_locked": 0,
+                    "wedges": 343
+                  },
+                  {
+                    "component": 12585,
+                    "explicit_locked": 1,
+                    "wedges": 357
+                  },
+                  {
+                    "component": 12879,
+                    "explicit_locked": 0,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 13249,
+                    "explicit_locked": 4,
+                    "wedges": 217
+                  },
+                  {
+                    "component": 13653,
+                    "explicit_locked": 29,
+                    "wedges": 37
+                  },
+                  {
+                    "component": 14120,
+                    "explicit_locked": 0,
+                    "wedges": 194
+                  },
+                  {
+                    "component": 14530,
+                    "explicit_locked": 0,
+                    "wedges": 185
+                  },
+                  {
+                    "component": 14867,
+                    "explicit_locked": 3,
+                    "wedges": 109
+                  },
+                  {
+                    "component": 14969,
+                    "explicit_locked": 4,
+                    "wedges": 180
+                  },
+                  {
+                    "component": 15327,
+                    "explicit_locked": 35,
+                    "wedges": 46
+                  },
+                  {
+                    "component": 16073,
+                    "explicit_locked": 0,
+                    "wedges": 200
+                  },
+                  {
+                    "component": 16459,
+                    "explicit_locked": 4,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 16783,
+                    "explicit_locked": 31,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 17002,
+                    "explicit_locked": 0,
+                    "wedges": 51
+                  },
+                  {
+                    "component": 17259,
+                    "explicit_locked": 2,
+                    "wedges": 379
+                  },
+                  {
+                    "component": 17707,
+                    "explicit_locked": 0,
+                    "wedges": 162
+                  },
+                  {
+                    "component": 17905,
+                    "explicit_locked": 38,
+                    "wedges": 127
+                  },
+                  {
+                    "component": 18114,
+                    "explicit_locked": 0,
+                    "wedges": 265
+                  },
+                  {
+                    "component": 18644,
+                    "explicit_locked": 0,
+                    "wedges": 105
+                  },
+                  {
+                    "component": 19052,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 19268,
+                    "explicit_locked": 28,
+                    "wedges": 338
+                  },
+                  {
+                    "component": 19966,
+                    "explicit_locked": 0,
+                    "wedges": 242
+                  },
+                  {
+                    "component": 20251,
+                    "explicit_locked": 30,
+                    "wedges": 40
+                  },
+                  {
+                    "component": 20299,
+                    "explicit_locked": 0,
+                    "wedges": 233
+                  },
+                  {
+                    "component": 21034,
+                    "explicit_locked": 31,
+                    "wedges": 121
+                  },
+                  {
+                    "component": 21386,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 21630,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 21846,
+                    "explicit_locked": 0,
+                    "wedges": 155
+                  },
+                  {
+                    "component": 22152,
+                    "explicit_locked": 44,
+                    "wedges": 300
+                  },
+                  {
+                    "component": 22990,
+                    "explicit_locked": 0,
+                    "wedges": 57
+                  },
+                  {
+                    "component": 23399,
+                    "explicit_locked": 0,
+                    "wedges": 106
+                  },
+                  {
+                    "component": 23531,
+                    "explicit_locked": 25,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 23695,
+                    "explicit_locked": 0,
+                    "wedges": 132
+                  },
+                  {
+                    "component": 24257,
+                    "explicit_locked": 0,
+                    "wedges": 156
+                  },
+                  {
+                    "component": 26230,
+                    "explicit_locked": 0,
+                    "wedges": 160
+                  },
+                  {
+                    "component": 26519,
+                    "explicit_locked": 0,
+                    "wedges": 45
+                  },
+                  {
+                    "component": 26820,
+                    "explicit_locked": 0,
+                    "wedges": 105
+                  },
+                  {
+                    "component": 26970,
+                    "explicit_locked": 0,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 27039,
+                    "explicit_locked": 25,
+                    "wedges": 32
+                  },
+                  {
+                    "component": 27627,
+                    "explicit_locked": 20,
+                    "wedges": 99
+                  },
+                  {
+                    "component": 28277,
+                    "explicit_locked": 0,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 28385,
+                    "explicit_locked": 0,
+                    "wedges": 54
+                  },
+                  {
+                    "component": 28489,
+                    "explicit_locked": 0,
+                    "wedges": 131
+                  },
+                  {
+                    "component": 28762,
+                    "explicit_locked": 34,
+                    "wedges": 44
+                  },
+                  {
+                    "component": 28814,
+                    "explicit_locked": 27,
+                    "wedges": 35
+                  },
+                  {
+                    "component": 28881,
+                    "explicit_locked": 0,
+                    "wedges": 54
+                  },
+                  {
+                    "component": 29179,
+                    "explicit_locked": 26,
+                    "wedges": 33
+                  },
+                  {
+                    "component": 29248,
+                    "explicit_locked": 27,
+                    "wedges": 36
+                  },
+                  {
+                    "component": 29372,
+                    "explicit_locked": 39,
+                    "wedges": 50
+                  },
+                  {
+                    "component": 29431,
+                    "explicit_locked": 0,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 29551,
+                    "explicit_locked": 31,
+                    "wedges": 42
+                  },
+                  {
+                    "component": 29602,
+                    "explicit_locked": 38,
+                    "wedges": 49
+                  },
+                  {
+                    "component": 29660,
+                    "explicit_locked": 0,
+                    "wedges": 44
+                  },
+                  {
+                    "component": 29874,
+                    "explicit_locked": 28,
+                    "wedges": 37
+                  },
+                  {
+                    "component": 29990,
+                    "explicit_locked": 28,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 30033,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 30046,
+                    "explicit_locked": 10,
+                    "wedges": 13
+                  },
+                  {
+                    "component": 30132,
+                    "explicit_locked": 20,
+                    "wedges": 29
+                  },
+                  {
+                    "component": 30168,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  }
+                ],
+                "fraction_of_used_wedges": 0.07288759198173053,
+                "locked_render_vertices": 1149
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.0014195652911439538,
+              "new_nonmanifold_edges": 53,
+              "nonmanifold_edges": 54,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.0008912244787895667,
+                  0.0008440371039698444
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 48.648364670638585,
+                "rms_over_diagonal": 0.000411592580931333,
+                "sampled_max_over_diagonal": 0.004026462375568459,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.0008738321776236044,
+                "surface_p99_over_diagonal": 0.0012674443869025492,
+                "uv_p95": null,
+                "violations": [
+                  "nonmanifold_edges_added",
+                  "boundary_edges_changed",
+                  "surface_p95_budget_exceeded",
+                  "sampled_max_budget_exceeded",
+                  "normal_p95_budget_exceeded",
+                  "disconnected_vertex_fans_added",
+                  "edge_connected_component_count_changed",
+                  "coincident_faces_added"
+                ]
+              },
+              "selection_reason": "attribute_aware_proposal",
+              "status": "rejected",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "attribute_default",
+              "target_triangles": 12090,
+              "triangles": 12075
+            },
+            {
+              "bow_ties": 0,
+              "duration_ms": 130.91825,
+              "guarded_collapses": 4269,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 1143,
+                "bounds_extrema": 6,
+                "by_component": [
+                  {
+                    "component": 0,
+                    "explicit_locked": 0,
+                    "wedges": 224
+                  },
+                  {
+                    "component": 343,
+                    "explicit_locked": 31,
+                    "wedges": 832
+                  },
+                  {
+                    "component": 686,
+                    "explicit_locked": 72,
+                    "wedges": 322
+                  },
+                  {
+                    "component": 981,
+                    "explicit_locked": 8,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 1087,
+                    "explicit_locked": 0,
+                    "wedges": 120
+                  },
+                  {
+                    "component": 1281,
+                    "explicit_locked": 8,
+                    "wedges": 177
+                  },
+                  {
+                    "component": 1631,
+                    "explicit_locked": 5,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 1872,
+                    "explicit_locked": 0,
+                    "wedges": 205
+                  },
+                  {
+                    "component": 2055,
+                    "explicit_locked": 0,
+                    "wedges": 103
+                  },
+                  {
+                    "component": 2257,
+                    "explicit_locked": 30,
+                    "wedges": 1439
+                  },
+                  {
+                    "component": 3717,
+                    "explicit_locked": 6,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 4135,
+                    "explicit_locked": 0,
+                    "wedges": 76
+                  },
+                  {
+                    "component": 4283,
+                    "explicit_locked": 0,
+                    "wedges": 232
+                  },
+                  {
+                    "component": 4743,
+                    "explicit_locked": 25,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 5378,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 5572,
+                    "explicit_locked": 27,
+                    "wedges": 822
+                  },
+                  {
+                    "component": 6068,
+                    "explicit_locked": 25,
+                    "wedges": 36
+                  },
+                  {
+                    "component": 6300,
+                    "explicit_locked": 0,
+                    "wedges": 145
+                  },
+                  {
+                    "component": 6590,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 6806,
+                    "explicit_locked": 5,
+                    "wedges": 623
+                  },
+                  {
+                    "component": 7625,
+                    "explicit_locked": 0,
+                    "wedges": 257
+                  },
+                  {
+                    "component": 8103,
+                    "explicit_locked": 0,
+                    "wedges": 51
+                  },
+                  {
+                    "component": 8201,
+                    "explicit_locked": 0,
+                    "wedges": 170
+                  },
+                  {
+                    "component": 8527,
+                    "explicit_locked": 0,
+                    "wedges": 259
+                  },
+                  {
+                    "component": 9045,
+                    "explicit_locked": 2,
+                    "wedges": 193
+                  },
+                  {
+                    "component": 9427,
+                    "explicit_locked": 15,
+                    "wedges": 482
+                  },
+                  {
+                    "component": 10104,
+                    "explicit_locked": 35,
+                    "wedges": 45
+                  },
+                  {
+                    "component": 10157,
+                    "explicit_locked": 28,
+                    "wedges": 38
+                  },
+                  {
+                    "component": 10203,
+                    "explicit_locked": 27,
+                    "wedges": 375
+                  },
+                  {
+                    "component": 10518,
+                    "explicit_locked": 31,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 10737,
+                    "explicit_locked": 0,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 10983,
+                    "explicit_locked": 10,
+                    "wedges": 227
+                  },
+                  {
+                    "component": 11119,
+                    "explicit_locked": 1,
+                    "wedges": 345
+                  },
+                  {
+                    "component": 11622,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 11765,
+                    "explicit_locked": 0,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 11903,
+                    "explicit_locked": 0,
+                    "wedges": 343
+                  },
+                  {
+                    "component": 12585,
+                    "explicit_locked": 1,
+                    "wedges": 357
+                  },
+                  {
+                    "component": 12879,
+                    "explicit_locked": 0,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 13249,
+                    "explicit_locked": 4,
+                    "wedges": 217
+                  },
+                  {
+                    "component": 13653,
+                    "explicit_locked": 29,
+                    "wedges": 37
+                  },
+                  {
+                    "component": 14120,
+                    "explicit_locked": 0,
+                    "wedges": 194
+                  },
+                  {
+                    "component": 14530,
+                    "explicit_locked": 0,
+                    "wedges": 185
+                  },
+                  {
+                    "component": 14867,
+                    "explicit_locked": 3,
+                    "wedges": 109
+                  },
+                  {
+                    "component": 14969,
+                    "explicit_locked": 4,
+                    "wedges": 180
+                  },
+                  {
+                    "component": 15327,
+                    "explicit_locked": 35,
+                    "wedges": 46
+                  },
+                  {
+                    "component": 16073,
+                    "explicit_locked": 0,
+                    "wedges": 200
+                  },
+                  {
+                    "component": 16459,
+                    "explicit_locked": 4,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 16783,
+                    "explicit_locked": 31,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 17002,
+                    "explicit_locked": 0,
+                    "wedges": 51
+                  },
+                  {
+                    "component": 17259,
+                    "explicit_locked": 2,
+                    "wedges": 379
+                  },
+                  {
+                    "component": 17707,
+                    "explicit_locked": 0,
+                    "wedges": 162
+                  },
+                  {
+                    "component": 17905,
+                    "explicit_locked": 38,
+                    "wedges": 127
+                  },
+                  {
+                    "component": 18114,
+                    "explicit_locked": 0,
+                    "wedges": 265
+                  },
+                  {
+                    "component": 18644,
+                    "explicit_locked": 0,
+                    "wedges": 105
+                  },
+                  {
+                    "component": 19052,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 19268,
+                    "explicit_locked": 28,
+                    "wedges": 338
+                  },
+                  {
+                    "component": 19966,
+                    "explicit_locked": 0,
+                    "wedges": 242
+                  },
+                  {
+                    "component": 20251,
+                    "explicit_locked": 30,
+                    "wedges": 40
+                  },
+                  {
+                    "component": 20299,
+                    "explicit_locked": 0,
+                    "wedges": 233
+                  },
+                  {
+                    "component": 21034,
+                    "explicit_locked": 31,
+                    "wedges": 121
+                  },
+                  {
+                    "component": 21386,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 21630,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 21846,
+                    "explicit_locked": 0,
+                    "wedges": 155
+                  },
+                  {
+                    "component": 22152,
+                    "explicit_locked": 44,
+                    "wedges": 300
+                  },
+                  {
+                    "component": 22990,
+                    "explicit_locked": 0,
+                    "wedges": 57
+                  },
+                  {
+                    "component": 23399,
+                    "explicit_locked": 0,
+                    "wedges": 106
+                  },
+                  {
+                    "component": 23531,
+                    "explicit_locked": 25,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 23695,
+                    "explicit_locked": 0,
+                    "wedges": 132
+                  },
+                  {
+                    "component": 24257,
+                    "explicit_locked": 0,
+                    "wedges": 156
+                  },
+                  {
+                    "component": 26230,
+                    "explicit_locked": 0,
+                    "wedges": 160
+                  },
+                  {
+                    "component": 26519,
+                    "explicit_locked": 0,
+                    "wedges": 45
+                  },
+                  {
+                    "component": 26820,
+                    "explicit_locked": 0,
+                    "wedges": 105
+                  },
+                  {
+                    "component": 26970,
+                    "explicit_locked": 0,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 27039,
+                    "explicit_locked": 25,
+                    "wedges": 32
+                  },
+                  {
+                    "component": 27627,
+                    "explicit_locked": 20,
+                    "wedges": 99
+                  },
+                  {
+                    "component": 28277,
+                    "explicit_locked": 0,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 28385,
+                    "explicit_locked": 0,
+                    "wedges": 54
+                  },
+                  {
+                    "component": 28489,
+                    "explicit_locked": 0,
+                    "wedges": 131
+                  },
+                  {
+                    "component": 28762,
+                    "explicit_locked": 34,
+                    "wedges": 44
+                  },
+                  {
+                    "component": 28814,
+                    "explicit_locked": 27,
+                    "wedges": 35
+                  },
+                  {
+                    "component": 28881,
+                    "explicit_locked": 0,
+                    "wedges": 54
+                  },
+                  {
+                    "component": 29179,
+                    "explicit_locked": 26,
+                    "wedges": 33
+                  },
+                  {
+                    "component": 29248,
+                    "explicit_locked": 27,
+                    "wedges": 36
+                  },
+                  {
+                    "component": 29372,
+                    "explicit_locked": 39,
+                    "wedges": 50
+                  },
+                  {
+                    "component": 29431,
+                    "explicit_locked": 0,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 29551,
+                    "explicit_locked": 31,
+                    "wedges": 42
+                  },
+                  {
+                    "component": 29602,
+                    "explicit_locked": 38,
+                    "wedges": 49
+                  },
+                  {
+                    "component": 29660,
+                    "explicit_locked": 0,
+                    "wedges": 44
+                  },
+                  {
+                    "component": 29874,
+                    "explicit_locked": 28,
+                    "wedges": 37
+                  },
+                  {
+                    "component": 29990,
+                    "explicit_locked": 28,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 30033,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 30046,
+                    "explicit_locked": 10,
+                    "wedges": 13
+                  },
+                  {
+                    "component": 30132,
+                    "explicit_locked": 20,
+                    "wedges": 29
+                  },
+                  {
+                    "component": 30168,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  }
+                ],
+                "fraction_of_used_wedges": 0.07288759198173053,
+                "locked_render_vertices": 1149
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.0014195652911439538,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 1,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.0005550756653406681,
+                  0.0005571866048415602
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 20.43906325274855,
+                "rms_over_diagonal": 0.00024167924296547265,
+                "sampled_max_over_diagonal": 0.002457323719101353,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.000557146765191014,
+                "surface_p99_over_diagonal": 0.0008384575666770652,
+                "uv_p95": null,
+                "violations": [
+                  "surface_p95_budget_exceeded",
+                  "sampled_max_budget_exceeded",
+                  "normal_p95_budget_exceeded"
+                ]
+              },
+              "selection_reason": "previous_geometry_rejection_on_position_only_mesh",
+              "status": "rejected",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "guarded_link_replay",
+              "target_triangles": 12090,
+              "triangles": 21687
+            },
+            {
+              "bow_ties": 0,
+              "duration_ms": 87.279792,
+              "guarded_collapses": 0,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 1143,
+                "bounds_extrema": 6,
+                "by_component": [
+                  {
+                    "component": 0,
+                    "explicit_locked": 0,
+                    "wedges": 224
+                  },
+                  {
+                    "component": 343,
+                    "explicit_locked": 31,
+                    "wedges": 832
+                  },
+                  {
+                    "component": 686,
+                    "explicit_locked": 72,
+                    "wedges": 322
+                  },
+                  {
+                    "component": 981,
+                    "explicit_locked": 8,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 1087,
+                    "explicit_locked": 0,
+                    "wedges": 120
+                  },
+                  {
+                    "component": 1281,
+                    "explicit_locked": 8,
+                    "wedges": 177
+                  },
+                  {
+                    "component": 1631,
+                    "explicit_locked": 5,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 1872,
+                    "explicit_locked": 0,
+                    "wedges": 205
+                  },
+                  {
+                    "component": 2055,
+                    "explicit_locked": 0,
+                    "wedges": 103
+                  },
+                  {
+                    "component": 2257,
+                    "explicit_locked": 30,
+                    "wedges": 1439
+                  },
+                  {
+                    "component": 3717,
+                    "explicit_locked": 6,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 4135,
+                    "explicit_locked": 0,
+                    "wedges": 76
+                  },
+                  {
+                    "component": 4283,
+                    "explicit_locked": 0,
+                    "wedges": 232
+                  },
+                  {
+                    "component": 4743,
+                    "explicit_locked": 25,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 5378,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 5572,
+                    "explicit_locked": 27,
+                    "wedges": 822
+                  },
+                  {
+                    "component": 6068,
+                    "explicit_locked": 25,
+                    "wedges": 36
+                  },
+                  {
+                    "component": 6300,
+                    "explicit_locked": 0,
+                    "wedges": 145
+                  },
+                  {
+                    "component": 6590,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 6806,
+                    "explicit_locked": 5,
+                    "wedges": 623
+                  },
+                  {
+                    "component": 7625,
+                    "explicit_locked": 0,
+                    "wedges": 257
+                  },
+                  {
+                    "component": 8103,
+                    "explicit_locked": 0,
+                    "wedges": 51
+                  },
+                  {
+                    "component": 8201,
+                    "explicit_locked": 0,
+                    "wedges": 170
+                  },
+                  {
+                    "component": 8527,
+                    "explicit_locked": 0,
+                    "wedges": 259
+                  },
+                  {
+                    "component": 9045,
+                    "explicit_locked": 2,
+                    "wedges": 193
+                  },
+                  {
+                    "component": 9427,
+                    "explicit_locked": 15,
+                    "wedges": 482
+                  },
+                  {
+                    "component": 10104,
+                    "explicit_locked": 35,
+                    "wedges": 45
+                  },
+                  {
+                    "component": 10157,
+                    "explicit_locked": 28,
+                    "wedges": 38
+                  },
+                  {
+                    "component": 10203,
+                    "explicit_locked": 27,
+                    "wedges": 375
+                  },
+                  {
+                    "component": 10518,
+                    "explicit_locked": 31,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 10737,
+                    "explicit_locked": 0,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 10983,
+                    "explicit_locked": 10,
+                    "wedges": 227
+                  },
+                  {
+                    "component": 11119,
+                    "explicit_locked": 1,
+                    "wedges": 345
+                  },
+                  {
+                    "component": 11622,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 11765,
+                    "explicit_locked": 0,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 11903,
+                    "explicit_locked": 0,
+                    "wedges": 343
+                  },
+                  {
+                    "component": 12585,
+                    "explicit_locked": 1,
+                    "wedges": 357
+                  },
+                  {
+                    "component": 12879,
+                    "explicit_locked": 0,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 13249,
+                    "explicit_locked": 4,
+                    "wedges": 217
+                  },
+                  {
+                    "component": 13653,
+                    "explicit_locked": 29,
+                    "wedges": 37
+                  },
+                  {
+                    "component": 14120,
+                    "explicit_locked": 0,
+                    "wedges": 194
+                  },
+                  {
+                    "component": 14530,
+                    "explicit_locked": 0,
+                    "wedges": 185
+                  },
+                  {
+                    "component": 14867,
+                    "explicit_locked": 3,
+                    "wedges": 109
+                  },
+                  {
+                    "component": 14969,
+                    "explicit_locked": 4,
+                    "wedges": 180
+                  },
+                  {
+                    "component": 15327,
+                    "explicit_locked": 35,
+                    "wedges": 46
+                  },
+                  {
+                    "component": 16073,
+                    "explicit_locked": 0,
+                    "wedges": 200
+                  },
+                  {
+                    "component": 16459,
+                    "explicit_locked": 4,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 16783,
+                    "explicit_locked": 31,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 17002,
+                    "explicit_locked": 0,
+                    "wedges": 51
+                  },
+                  {
+                    "component": 17259,
+                    "explicit_locked": 2,
+                    "wedges": 379
+                  },
+                  {
+                    "component": 17707,
+                    "explicit_locked": 0,
+                    "wedges": 162
+                  },
+                  {
+                    "component": 17905,
+                    "explicit_locked": 38,
+                    "wedges": 127
+                  },
+                  {
+                    "component": 18114,
+                    "explicit_locked": 0,
+                    "wedges": 265
+                  },
+                  {
+                    "component": 18644,
+                    "explicit_locked": 0,
+                    "wedges": 105
+                  },
+                  {
+                    "component": 19052,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 19268,
+                    "explicit_locked": 28,
+                    "wedges": 338
+                  },
+                  {
+                    "component": 19966,
+                    "explicit_locked": 0,
+                    "wedges": 242
+                  },
+                  {
+                    "component": 20251,
+                    "explicit_locked": 30,
+                    "wedges": 40
+                  },
+                  {
+                    "component": 20299,
+                    "explicit_locked": 0,
+                    "wedges": 233
+                  },
+                  {
+                    "component": 21034,
+                    "explicit_locked": 31,
+                    "wedges": 121
+                  },
+                  {
+                    "component": 21386,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 21630,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 21846,
+                    "explicit_locked": 0,
+                    "wedges": 155
+                  },
+                  {
+                    "component": 22152,
+                    "explicit_locked": 44,
+                    "wedges": 300
+                  },
+                  {
+                    "component": 22990,
+                    "explicit_locked": 0,
+                    "wedges": 57
+                  },
+                  {
+                    "component": 23399,
+                    "explicit_locked": 0,
+                    "wedges": 106
+                  },
+                  {
+                    "component": 23531,
+                    "explicit_locked": 25,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 23695,
+                    "explicit_locked": 0,
+                    "wedges": 132
+                  },
+                  {
+                    "component": 24257,
+                    "explicit_locked": 0,
+                    "wedges": 156
+                  },
+                  {
+                    "component": 26230,
+                    "explicit_locked": 0,
+                    "wedges": 160
+                  },
+                  {
+                    "component": 26519,
+                    "explicit_locked": 0,
+                    "wedges": 45
+                  },
+                  {
+                    "component": 26820,
+                    "explicit_locked": 0,
+                    "wedges": 105
+                  },
+                  {
+                    "component": 26970,
+                    "explicit_locked": 0,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 27039,
+                    "explicit_locked": 25,
+                    "wedges": 32
+                  },
+                  {
+                    "component": 27627,
+                    "explicit_locked": 20,
+                    "wedges": 99
+                  },
+                  {
+                    "component": 28277,
+                    "explicit_locked": 0,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 28385,
+                    "explicit_locked": 0,
+                    "wedges": 54
+                  },
+                  {
+                    "component": 28489,
+                    "explicit_locked": 0,
+                    "wedges": 131
+                  },
+                  {
+                    "component": 28762,
+                    "explicit_locked": 34,
+                    "wedges": 44
+                  },
+                  {
+                    "component": 28814,
+                    "explicit_locked": 27,
+                    "wedges": 35
+                  },
+                  {
+                    "component": 28881,
+                    "explicit_locked": 0,
+                    "wedges": 54
+                  },
+                  {
+                    "component": 29179,
+                    "explicit_locked": 26,
+                    "wedges": 33
+                  },
+                  {
+                    "component": 29248,
+                    "explicit_locked": 27,
+                    "wedges": 36
+                  },
+                  {
+                    "component": 29372,
+                    "explicit_locked": 39,
+                    "wedges": 50
+                  },
+                  {
+                    "component": 29431,
+                    "explicit_locked": 0,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 29551,
+                    "explicit_locked": 31,
+                    "wedges": 42
+                  },
+                  {
+                    "component": 29602,
+                    "explicit_locked": 38,
+                    "wedges": 49
+                  },
+                  {
+                    "component": 29660,
+                    "explicit_locked": 0,
+                    "wedges": 44
+                  },
+                  {
+                    "component": 29874,
+                    "explicit_locked": 28,
+                    "wedges": 37
+                  },
+                  {
+                    "component": 29990,
+                    "explicit_locked": 28,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 30033,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 30046,
+                    "explicit_locked": 10,
+                    "wedges": 13
+                  },
+                  {
+                    "component": 30132,
+                    "explicit_locked": 20,
+                    "wedges": 29
+                  },
+                  {
+                    "component": 30168,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  }
+                ],
+                "fraction_of_used_wedges": 0.07288759198173053,
+                "locked_render_vertices": 1149
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.0006964934291318059,
+              "new_nonmanifold_edges": 22,
+              "nonmanifold_edges": 23,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.00033983245433273206,
+                  0.0003372175356544543
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 15.720907657542316,
+                "rms_over_diagonal": 0.00014477979603674075,
+                "sampled_max_over_diagonal": 0.0031594076014282726,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.00033791373292267325,
+                "surface_p99_over_diagonal": 0.0005124051381578601,
+                "uv_p95": null,
+                "violations": [
+                  "nonmanifold_edges_added",
+                  "boundary_edges_changed",
+                  "sampled_max_budget_exceeded",
+                  "coincident_faces_added"
+                ]
+              },
+              "selection_reason": "attribute_aware_proposal",
+              "status": "rejected",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "attribute_default",
+              "target_triangles": 21158,
+              "triangles": 21157
+            }
+          ],
+          "input_faces_frozen_for_topology": 8,
+          "input_triangles": 30225,
+          "mesh": 0,
+          "pass": 0,
+          "primitive": 0,
+          "reason": "geometry_rejected",
+          "status": "source_retained",
+          "target_triangles": 12090
+        },
+        {
+          "attempts": [
+            {
+              "bow_ties": 0,
+              "duration_ms": 90.068417,
+              "guarded_collapses": 0,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 1143,
+                "bounds_extrema": 6,
+                "by_component": [
+                  {
+                    "component": 0,
+                    "explicit_locked": 0,
+                    "wedges": 224
+                  },
+                  {
+                    "component": 343,
+                    "explicit_locked": 31,
+                    "wedges": 832
+                  },
+                  {
+                    "component": 686,
+                    "explicit_locked": 72,
+                    "wedges": 322
+                  },
+                  {
+                    "component": 981,
+                    "explicit_locked": 8,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 1087,
+                    "explicit_locked": 0,
+                    "wedges": 120
+                  },
+                  {
+                    "component": 1281,
+                    "explicit_locked": 8,
+                    "wedges": 177
+                  },
+                  {
+                    "component": 1631,
+                    "explicit_locked": 5,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 1872,
+                    "explicit_locked": 0,
+                    "wedges": 205
+                  },
+                  {
+                    "component": 2055,
+                    "explicit_locked": 0,
+                    "wedges": 103
+                  },
+                  {
+                    "component": 2257,
+                    "explicit_locked": 30,
+                    "wedges": 1439
+                  },
+                  {
+                    "component": 3717,
+                    "explicit_locked": 6,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 4135,
+                    "explicit_locked": 0,
+                    "wedges": 76
+                  },
+                  {
+                    "component": 4283,
+                    "explicit_locked": 0,
+                    "wedges": 232
+                  },
+                  {
+                    "component": 4743,
+                    "explicit_locked": 25,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 5378,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 5572,
+                    "explicit_locked": 27,
+                    "wedges": 822
+                  },
+                  {
+                    "component": 6068,
+                    "explicit_locked": 25,
+                    "wedges": 36
+                  },
+                  {
+                    "component": 6300,
+                    "explicit_locked": 0,
+                    "wedges": 145
+                  },
+                  {
+                    "component": 6590,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 6806,
+                    "explicit_locked": 5,
+                    "wedges": 623
+                  },
+                  {
+                    "component": 7625,
+                    "explicit_locked": 0,
+                    "wedges": 257
+                  },
+                  {
+                    "component": 8103,
+                    "explicit_locked": 0,
+                    "wedges": 51
+                  },
+                  {
+                    "component": 8201,
+                    "explicit_locked": 0,
+                    "wedges": 170
+                  },
+                  {
+                    "component": 8527,
+                    "explicit_locked": 0,
+                    "wedges": 259
+                  },
+                  {
+                    "component": 9045,
+                    "explicit_locked": 2,
+                    "wedges": 193
+                  },
+                  {
+                    "component": 9427,
+                    "explicit_locked": 15,
+                    "wedges": 482
+                  },
+                  {
+                    "component": 10104,
+                    "explicit_locked": 35,
+                    "wedges": 45
+                  },
+                  {
+                    "component": 10157,
+                    "explicit_locked": 28,
+                    "wedges": 38
+                  },
+                  {
+                    "component": 10203,
+                    "explicit_locked": 27,
+                    "wedges": 375
+                  },
+                  {
+                    "component": 10518,
+                    "explicit_locked": 31,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 10737,
+                    "explicit_locked": 0,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 10983,
+                    "explicit_locked": 10,
+                    "wedges": 227
+                  },
+                  {
+                    "component": 11119,
+                    "explicit_locked": 1,
+                    "wedges": 345
+                  },
+                  {
+                    "component": 11622,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 11765,
+                    "explicit_locked": 0,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 11903,
+                    "explicit_locked": 0,
+                    "wedges": 343
+                  },
+                  {
+                    "component": 12585,
+                    "explicit_locked": 1,
+                    "wedges": 357
+                  },
+                  {
+                    "component": 12879,
+                    "explicit_locked": 0,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 13249,
+                    "explicit_locked": 4,
+                    "wedges": 217
+                  },
+                  {
+                    "component": 13653,
+                    "explicit_locked": 29,
+                    "wedges": 37
+                  },
+                  {
+                    "component": 14120,
+                    "explicit_locked": 0,
+                    "wedges": 194
+                  },
+                  {
+                    "component": 14530,
+                    "explicit_locked": 0,
+                    "wedges": 185
+                  },
+                  {
+                    "component": 14867,
+                    "explicit_locked": 3,
+                    "wedges": 109
+                  },
+                  {
+                    "component": 14969,
+                    "explicit_locked": 4,
+                    "wedges": 180
+                  },
+                  {
+                    "component": 15327,
+                    "explicit_locked": 35,
+                    "wedges": 46
+                  },
+                  {
+                    "component": 16073,
+                    "explicit_locked": 0,
+                    "wedges": 200
+                  },
+                  {
+                    "component": 16459,
+                    "explicit_locked": 4,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 16783,
+                    "explicit_locked": 31,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 17002,
+                    "explicit_locked": 0,
+                    "wedges": 51
+                  },
+                  {
+                    "component": 17259,
+                    "explicit_locked": 2,
+                    "wedges": 379
+                  },
+                  {
+                    "component": 17707,
+                    "explicit_locked": 0,
+                    "wedges": 162
+                  },
+                  {
+                    "component": 17905,
+                    "explicit_locked": 38,
+                    "wedges": 127
+                  },
+                  {
+                    "component": 18114,
+                    "explicit_locked": 0,
+                    "wedges": 265
+                  },
+                  {
+                    "component": 18644,
+                    "explicit_locked": 0,
+                    "wedges": 105
+                  },
+                  {
+                    "component": 19052,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 19268,
+                    "explicit_locked": 28,
+                    "wedges": 338
+                  },
+                  {
+                    "component": 19966,
+                    "explicit_locked": 0,
+                    "wedges": 242
+                  },
+                  {
+                    "component": 20251,
+                    "explicit_locked": 30,
+                    "wedges": 40
+                  },
+                  {
+                    "component": 20299,
+                    "explicit_locked": 0,
+                    "wedges": 233
+                  },
+                  {
+                    "component": 21034,
+                    "explicit_locked": 31,
+                    "wedges": 121
+                  },
+                  {
+                    "component": 21386,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 21630,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 21846,
+                    "explicit_locked": 0,
+                    "wedges": 155
+                  },
+                  {
+                    "component": 22152,
+                    "explicit_locked": 44,
+                    "wedges": 300
+                  },
+                  {
+                    "component": 22990,
+                    "explicit_locked": 0,
+                    "wedges": 57
+                  },
+                  {
+                    "component": 23399,
+                    "explicit_locked": 0,
+                    "wedges": 106
+                  },
+                  {
+                    "component": 23531,
+                    "explicit_locked": 25,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 23695,
+                    "explicit_locked": 0,
+                    "wedges": 132
+                  },
+                  {
+                    "component": 24257,
+                    "explicit_locked": 0,
+                    "wedges": 156
+                  },
+                  {
+                    "component": 26230,
+                    "explicit_locked": 0,
+                    "wedges": 160
+                  },
+                  {
+                    "component": 26519,
+                    "explicit_locked": 0,
+                    "wedges": 45
+                  },
+                  {
+                    "component": 26820,
+                    "explicit_locked": 0,
+                    "wedges": 105
+                  },
+                  {
+                    "component": 26970,
+                    "explicit_locked": 0,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 27039,
+                    "explicit_locked": 25,
+                    "wedges": 32
+                  },
+                  {
+                    "component": 27627,
+                    "explicit_locked": 20,
+                    "wedges": 99
+                  },
+                  {
+                    "component": 28277,
+                    "explicit_locked": 0,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 28385,
+                    "explicit_locked": 0,
+                    "wedges": 54
+                  },
+                  {
+                    "component": 28489,
+                    "explicit_locked": 0,
+                    "wedges": 131
+                  },
+                  {
+                    "component": 28762,
+                    "explicit_locked": 34,
+                    "wedges": 44
+                  },
+                  {
+                    "component": 28814,
+                    "explicit_locked": 27,
+                    "wedges": 35
+                  },
+                  {
+                    "component": 28881,
+                    "explicit_locked": 0,
+                    "wedges": 54
+                  },
+                  {
+                    "component": 29179,
+                    "explicit_locked": 26,
+                    "wedges": 33
+                  },
+                  {
+                    "component": 29248,
+                    "explicit_locked": 27,
+                    "wedges": 36
+                  },
+                  {
+                    "component": 29372,
+                    "explicit_locked": 39,
+                    "wedges": 50
+                  },
+                  {
+                    "component": 29431,
+                    "explicit_locked": 0,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 29551,
+                    "explicit_locked": 31,
+                    "wedges": 42
+                  },
+                  {
+                    "component": 29602,
+                    "explicit_locked": 38,
+                    "wedges": 49
+                  },
+                  {
+                    "component": 29660,
+                    "explicit_locked": 0,
+                    "wedges": 44
+                  },
+                  {
+                    "component": 29874,
+                    "explicit_locked": 28,
+                    "wedges": 37
+                  },
+                  {
+                    "component": 29990,
+                    "explicit_locked": 28,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 30033,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 30046,
+                    "explicit_locked": 10,
+                    "wedges": 13
+                  },
+                  {
+                    "component": 30132,
+                    "explicit_locked": 20,
+                    "wedges": 29
+                  },
+                  {
+                    "component": 30168,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  }
+                ],
+                "fraction_of_used_wedges": 0.07288759198173053,
+                "locked_render_vertices": 1149
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.0005021821707487106,
+              "new_nonmanifold_edges": 14,
+              "nonmanifold_edges": 15,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.00019515627826949053,
+                  0.0002007367265050504
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 7.862106727324537,
+                "rms_over_diagonal": 8.698229868279393e-05,
+                "sampled_max_over_diagonal": 0.002842310815806309,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.00019793002438630143,
+                "surface_p99_over_diagonal": 0.00032963086156904845,
+                "uv_p95": null,
+                "violations": [
+                  "nonmanifold_edges_added",
+                  "boundary_edges_changed",
+                  "sampled_max_budget_exceeded",
+                  "coincident_faces_added"
+                ]
+              },
+              "selection_reason": "attribute_aware_proposal",
+              "status": "rejected",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "attribute_default",
+              "target_triangles": 24180,
+              "triangles": 24179
+            },
+            {
+              "bow_ties": 0,
+              "duration_ms": 109.881416,
+              "guarded_collapses": 2638,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 1143,
+                "bounds_extrema": 6,
+                "by_component": [
+                  {
+                    "component": 0,
+                    "explicit_locked": 0,
+                    "wedges": 224
+                  },
+                  {
+                    "component": 343,
+                    "explicit_locked": 31,
+                    "wedges": 832
+                  },
+                  {
+                    "component": 686,
+                    "explicit_locked": 72,
+                    "wedges": 322
+                  },
+                  {
+                    "component": 981,
+                    "explicit_locked": 8,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 1087,
+                    "explicit_locked": 0,
+                    "wedges": 120
+                  },
+                  {
+                    "component": 1281,
+                    "explicit_locked": 8,
+                    "wedges": 177
+                  },
+                  {
+                    "component": 1631,
+                    "explicit_locked": 5,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 1872,
+                    "explicit_locked": 0,
+                    "wedges": 205
+                  },
+                  {
+                    "component": 2055,
+                    "explicit_locked": 0,
+                    "wedges": 103
+                  },
+                  {
+                    "component": 2257,
+                    "explicit_locked": 30,
+                    "wedges": 1439
+                  },
+                  {
+                    "component": 3717,
+                    "explicit_locked": 6,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 4135,
+                    "explicit_locked": 0,
+                    "wedges": 76
+                  },
+                  {
+                    "component": 4283,
+                    "explicit_locked": 0,
+                    "wedges": 232
+                  },
+                  {
+                    "component": 4743,
+                    "explicit_locked": 25,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 5378,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 5572,
+                    "explicit_locked": 27,
+                    "wedges": 822
+                  },
+                  {
+                    "component": 6068,
+                    "explicit_locked": 25,
+                    "wedges": 36
+                  },
+                  {
+                    "component": 6300,
+                    "explicit_locked": 0,
+                    "wedges": 145
+                  },
+                  {
+                    "component": 6590,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 6806,
+                    "explicit_locked": 5,
+                    "wedges": 623
+                  },
+                  {
+                    "component": 7625,
+                    "explicit_locked": 0,
+                    "wedges": 257
+                  },
+                  {
+                    "component": 8103,
+                    "explicit_locked": 0,
+                    "wedges": 51
+                  },
+                  {
+                    "component": 8201,
+                    "explicit_locked": 0,
+                    "wedges": 170
+                  },
+                  {
+                    "component": 8527,
+                    "explicit_locked": 0,
+                    "wedges": 259
+                  },
+                  {
+                    "component": 9045,
+                    "explicit_locked": 2,
+                    "wedges": 193
+                  },
+                  {
+                    "component": 9427,
+                    "explicit_locked": 15,
+                    "wedges": 482
+                  },
+                  {
+                    "component": 10104,
+                    "explicit_locked": 35,
+                    "wedges": 45
+                  },
+                  {
+                    "component": 10157,
+                    "explicit_locked": 28,
+                    "wedges": 38
+                  },
+                  {
+                    "component": 10203,
+                    "explicit_locked": 27,
+                    "wedges": 375
+                  },
+                  {
+                    "component": 10518,
+                    "explicit_locked": 31,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 10737,
+                    "explicit_locked": 0,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 10983,
+                    "explicit_locked": 10,
+                    "wedges": 227
+                  },
+                  {
+                    "component": 11119,
+                    "explicit_locked": 1,
+                    "wedges": 345
+                  },
+                  {
+                    "component": 11622,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 11765,
+                    "explicit_locked": 0,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 11903,
+                    "explicit_locked": 0,
+                    "wedges": 343
+                  },
+                  {
+                    "component": 12585,
+                    "explicit_locked": 1,
+                    "wedges": 357
+                  },
+                  {
+                    "component": 12879,
+                    "explicit_locked": 0,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 13249,
+                    "explicit_locked": 4,
+                    "wedges": 217
+                  },
+                  {
+                    "component": 13653,
+                    "explicit_locked": 29,
+                    "wedges": 37
+                  },
+                  {
+                    "component": 14120,
+                    "explicit_locked": 0,
+                    "wedges": 194
+                  },
+                  {
+                    "component": 14530,
+                    "explicit_locked": 0,
+                    "wedges": 185
+                  },
+                  {
+                    "component": 14867,
+                    "explicit_locked": 3,
+                    "wedges": 109
+                  },
+                  {
+                    "component": 14969,
+                    "explicit_locked": 4,
+                    "wedges": 180
+                  },
+                  {
+                    "component": 15327,
+                    "explicit_locked": 35,
+                    "wedges": 46
+                  },
+                  {
+                    "component": 16073,
+                    "explicit_locked": 0,
+                    "wedges": 200
+                  },
+                  {
+                    "component": 16459,
+                    "explicit_locked": 4,
+                    "wedges": 211
+                  },
+                  {
+                    "component": 16783,
+                    "explicit_locked": 31,
+                    "wedges": 125
+                  },
+                  {
+                    "component": 17002,
+                    "explicit_locked": 0,
+                    "wedges": 51
+                  },
+                  {
+                    "component": 17259,
+                    "explicit_locked": 2,
+                    "wedges": 379
+                  },
+                  {
+                    "component": 17707,
+                    "explicit_locked": 0,
+                    "wedges": 162
+                  },
+                  {
+                    "component": 17905,
+                    "explicit_locked": 38,
+                    "wedges": 127
+                  },
+                  {
+                    "component": 18114,
+                    "explicit_locked": 0,
+                    "wedges": 265
+                  },
+                  {
+                    "component": 18644,
+                    "explicit_locked": 0,
+                    "wedges": 105
+                  },
+                  {
+                    "component": 19052,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 19268,
+                    "explicit_locked": 28,
+                    "wedges": 338
+                  },
+                  {
+                    "component": 19966,
+                    "explicit_locked": 0,
+                    "wedges": 242
+                  },
+                  {
+                    "component": 20251,
+                    "explicit_locked": 30,
+                    "wedges": 40
+                  },
+                  {
+                    "component": 20299,
+                    "explicit_locked": 0,
+                    "wedges": 233
+                  },
+                  {
+                    "component": 21034,
+                    "explicit_locked": 31,
+                    "wedges": 121
+                  },
+                  {
+                    "component": 21386,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 21630,
+                    "explicit_locked": 32,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 21846,
+                    "explicit_locked": 0,
+                    "wedges": 155
+                  },
+                  {
+                    "component": 22152,
+                    "explicit_locked": 44,
+                    "wedges": 300
+                  },
+                  {
+                    "component": 22990,
+                    "explicit_locked": 0,
+                    "wedges": 57
+                  },
+                  {
+                    "component": 23399,
+                    "explicit_locked": 0,
+                    "wedges": 106
+                  },
+                  {
+                    "component": 23531,
+                    "explicit_locked": 25,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 23695,
+                    "explicit_locked": 0,
+                    "wedges": 132
+                  },
+                  {
+                    "component": 24257,
+                    "explicit_locked": 0,
+                    "wedges": 156
+                  },
+                  {
+                    "component": 26230,
+                    "explicit_locked": 0,
+                    "wedges": 160
+                  },
+                  {
+                    "component": 26519,
+                    "explicit_locked": 0,
+                    "wedges": 45
+                  },
+                  {
+                    "component": 26820,
+                    "explicit_locked": 0,
+                    "wedges": 105
+                  },
+                  {
+                    "component": 26970,
+                    "explicit_locked": 0,
+                    "wedges": 124
+                  },
+                  {
+                    "component": 27039,
+                    "explicit_locked": 25,
+                    "wedges": 32
+                  },
+                  {
+                    "component": 27627,
+                    "explicit_locked": 20,
+                    "wedges": 99
+                  },
+                  {
+                    "component": 28277,
+                    "explicit_locked": 0,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 28385,
+                    "explicit_locked": 0,
+                    "wedges": 54
+                  },
+                  {
+                    "component": 28489,
+                    "explicit_locked": 0,
+                    "wedges": 131
+                  },
+                  {
+                    "component": 28762,
+                    "explicit_locked": 34,
+                    "wedges": 44
+                  },
+                  {
+                    "component": 28814,
+                    "explicit_locked": 27,
+                    "wedges": 35
+                  },
+                  {
+                    "component": 28881,
+                    "explicit_locked": 0,
+                    "wedges": 54
+                  },
+                  {
+                    "component": 29179,
+                    "explicit_locked": 26,
+                    "wedges": 33
+                  },
+                  {
+                    "component": 29248,
+                    "explicit_locked": 27,
+                    "wedges": 36
+                  },
+                  {
+                    "component": 29372,
+                    "explicit_locked": 39,
+                    "wedges": 50
+                  },
+                  {
+                    "component": 29431,
+                    "explicit_locked": 0,
+                    "wedges": 56
+                  },
+                  {
+                    "component": 29551,
+                    "explicit_locked": 31,
+                    "wedges": 42
+                  },
+                  {
+                    "component": 29602,
+                    "explicit_locked": 38,
+                    "wedges": 49
+                  },
+                  {
+                    "component": 29660,
+                    "explicit_locked": 0,
+                    "wedges": 44
+                  },
+                  {
+                    "component": 29874,
+                    "explicit_locked": 28,
+                    "wedges": 37
+                  },
+                  {
+                    "component": 29990,
+                    "explicit_locked": 28,
+                    "wedges": 34
+                  },
+                  {
+                    "component": 30033,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  },
+                  {
+                    "component": 30046,
+                    "explicit_locked": 10,
+                    "wedges": 13
+                  },
+                  {
+                    "component": 30132,
+                    "explicit_locked": 20,
+                    "wedges": 29
+                  },
+                  {
+                    "component": 30168,
+                    "explicit_locked": 0,
+                    "wedges": 3
+                  }
+                ],
+                "fraction_of_used_wedges": 0.07288759198173053,
+                "locked_render_vertices": 1149
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.0005021821707487106,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 1,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.00025395780947869823,
+                  0.0002514155426516135
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 9.437551899247934,
+                "rms_over_diagonal": 0.00011096817651288593,
+                "sampled_max_over_diagonal": 0.0015952935999070286,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.00025267052454858526,
+                "surface_p99_over_diagonal": 0.0005001776594512422,
+                "uv_p95": null,
+                "violations": []
+              },
+              "selection_reason": "previous_geometry_rejection_on_position_only_mesh",
+              "status": "accepted",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "guarded_link_replay",
+              "target_triangles": 24180,
+              "triangles": 24949
+            }
+          ],
+          "input_faces_frozen_for_topology": 8,
+          "input_triangles": 30225,
+          "mesh": 0,
+          "pass": 1,
+          "primitive": 0,
+          "reason": "passed_geometry",
+          "status": "accepted",
+          "target_triangles": 24180
+        }
+      ],
+      "reason": "VISUAL_HOLDOUT_REJECTED",
+      "status": "skipped",
+      "target_ratio": 0.4,
+      "target_triangles": 12090,
+      "triangle_reduction_fraction": 0.17458479454774034,
+      "visual_attempts": [
+        {
+          "check": {
+            "comparisons": {
+              "original_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 11,
+                    "holdout": false,
+                    "iou": 0.9974595534162322,
+                    "lost_pixels": 8,
+                    "masked_rgb_mae_linear": 0.013466771692037582,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 7468,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 2,
+                    "holdout": false,
+                    "iou": 0.9987955032119914,
+                    "lost_pixels": 7,
+                    "masked_rgb_mae_linear": 0.01728537678718567,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 7470,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.9992831541218637,
+                    "lost_pixels": 2,
+                    "masked_rgb_mae_linear": 0.016989082098007202,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 2790,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.9985627021200144,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.014750276692211628,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 2783,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 3,
+                    "holdout": false,
+                    "iou": 0.9979838709677419,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.002603494795039296,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3469,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 2,
+                    "holdout": false,
+                    "iou": 0.9988462647822325,
+                    "lost_pixels": 2,
+                    "masked_rgb_mae_linear": 0.028910160064697266,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3465,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9974595534162322,
+                "worst_masked_rgb_mae_linear": 0.028910160064697266
+              },
+              "original_repaired": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 7468,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 7470,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2790,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2783,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3469,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3465,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "repaired_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 11,
+                    "holdout": false,
+                    "iou": 0.9974595534162322,
+                    "lost_pixels": 8,
+                    "masked_rgb_mae_linear": 0.013466771692037582,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 7468,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 2,
+                    "holdout": false,
+                    "iou": 0.9987955032119914,
+                    "lost_pixels": 7,
+                    "masked_rgb_mae_linear": 0.01728537678718567,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 7470,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.9992831541218637,
+                    "lost_pixels": 2,
+                    "masked_rgb_mae_linear": 0.016989082098007202,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 2790,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.9985627021200144,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.014750276692211628,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 2783,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 3,
+                    "holdout": false,
+                    "iou": 0.9979838709677419,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.002603494795039296,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3469,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 2,
+                    "holdout": false,
+                    "iou": 0.9988462647822325,
+                    "lost_pixels": 2,
+                    "masked_rgb_mae_linear": 0.028910160064697266,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3465,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9974595534162322,
+                "worst_masked_rgb_mae_linear": 0.028910160064697266
+              }
+            },
+            "duration_ms": 2796.229125,
+            "evidence": "visual/1-selection",
+            "id": 1,
+            "phase": "selection",
+            "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+            "renderer_peak_rss_bytes": 495337472,
+            "status": "passed"
+          },
+          "pass": 1,
+          "triangles": 24949
+        },
+        {
+          "check": {
+            "comparisons": {
+              "original_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 7,
+                "passed_sampled_views": false,
+                "views": [
+                  {
+                    "gained_pixels": 6,
+                    "holdout": true,
+                    "iou": 0.9968726544908681,
+                    "lost_pixels": 19,
+                    "masked_rgb_mae_linear": 0.008460075594484806,
+                    "new_enclosed_background_pixels": 7,
+                    "reference_pixels": 7988,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 3,
+                    "holdout": true,
+                    "iou": 0.9985270049099836,
+                    "lost_pixels": 6,
+                    "masked_rgb_mae_linear": 0.02500416710972786,
+                    "new_enclosed_background_pixels": 2,
+                    "reference_pixels": 6107,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 0.9968726544908681,
+                "worst_iou": 0.9968726544908681,
+                "worst_masked_rgb_mae_linear": 0.02500416710972786
+              },
+              "original_repaired": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 7988,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 6107,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 1.0,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "repaired_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 7,
+                "passed_sampled_views": false,
+                "views": [
+                  {
+                    "gained_pixels": 6,
+                    "holdout": true,
+                    "iou": 0.9968726544908681,
+                    "lost_pixels": 19,
+                    "masked_rgb_mae_linear": 0.008460075594484806,
+                    "new_enclosed_background_pixels": 7,
+                    "reference_pixels": 7988,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 3,
+                    "holdout": true,
+                    "iou": 0.9985270049099836,
+                    "lost_pixels": 6,
+                    "masked_rgb_mae_linear": 0.02500416710972786,
+                    "new_enclosed_background_pixels": 2,
+                    "reference_pixels": 6107,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 0.9968726544908681,
+                "worst_iou": 0.9968726544908681,
+                "worst_masked_rgb_mae_linear": 0.02500416710972786
+              }
+            },
+            "duration_ms": 863.221,
+            "evidence": "visual/2-holdout",
+            "id": 2,
+            "phase": "holdout",
+            "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+            "renderer_peak_rss_bytes": 583450624,
+            "status": "rejected"
+          },
+          "pass": 1,
+          "triangles": 24949
+        }
+      ],
+      "world_bounds_delta_over_diagonal": 0.0
+    }
+  ],
+  "performance": {
+    "analyze_and_repair_ms": 233.45458299999999,
+    "input_ms": 12.383709,
+    "native_ms": 851.6452920000006,
+    "total_before_publish_ms": 4511.095542,
+    "visual_wait_ms": 3659.450125
+  },
+  "quality": {
+    "distance": "bidirectional deterministic point-to-triangle sampling in primitive local coordinates",
+    "normal": "sampled shading normals, or geometric normals when absent",
+    "visual": "provider_required",
+    "visual_reason": "six selection views and two independent final holdouts required for every published LOD"
+  },
+  "repair": {
+    "actions": [
+      {
+        "mesh": 0,
+        "operations": [
+          {
+            "applied": true,
+            "count": 1,
+            "operation": "remove_redundant_zero_area_triangles",
+            "reason": "exactly_redundant_surface"
+          },
+          {
+            "applied": true,
+            "count": 97,
+            "operation": "split_disconnected_vertex_fans",
+            "reason": "split_changed_connectivity_only"
+          },
+          {
+            "applied": false,
+            "count": 70,
+            "operation": "fill_holes_or_bridge_cracks",
+            "reason": "no_independent_evidence_of_accidental_opening"
+          }
+        ],
+        "primitive": 0
+      }
+    ],
+    "mapping": "mapping.json",
+    "mask": "repair_mask.json",
+    "metrics": {
+      "boundary_edges": 1139,
+      "components": 94,
+      "degenerate_triangles": 0,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 0,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 0,
+      "mesh_count": 1,
+      "nonmanifold_edges": 1,
+      "primitive_count": 1,
+      "render_vertices": 15764,
+      "textures": 0,
+      "topology_vertices": 15764,
+      "triangles": 30225,
+      "world_bounds_m": {
+        "diagonal": 1.1750375687106416,
+        "max": [
+          0.4748535120925226,
+          0.27513745165924774,
+          0.20970433718321146
+        ],
+        "min": [
+          -0.473388671875,
+          -0.278076171875,
+          -0.209228515625
+        ]
+      }
+    },
+    "source_original": "source_original.glb",
+    "source_repaired": "source_repaired.glb"
+  },
+  "resolved_config": {
+    "attempts_per_primitive_per_level": 6,
+    "estimated_working_set_limit_bytes": 1610612736,
+    "hole_pixel_floor": 4,
+    "hole_pixel_fraction": 0.0005,
+    "levels": 4,
+    "linear_rgb_mae_max": 0.04,
+    "min_inter_lod_reduction": 0.05,
+    "preset": "quality",
+    "visual_iou_limits": [
+      0.995,
+      0.985,
+      0.97,
+      0.94
+    ],
+    "visual_timeout_seconds": 180,
+    "wall_time_seconds": 900
+  },
+  "resource_accounting": {
+    "method": "getrusage/RUSAGE_SELF; process peak RSS",
+    "peak_rss_bytes": 90030080
+  },
+  "schema_version": "2.0",
+  "status": "failed",
+  "warnings": [
+    {
+      "code": "INPUT_TOPOLOGY_UNREPAIRED"
+    },
+    {
+      "code": "VISUAL_HOLDOUT_REJECTED",
+      "lod": 0
+    }
+  ]
+}

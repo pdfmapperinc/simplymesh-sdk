@@ -1,0 +1,196 @@
+{
+  "blender": "5.2.0 LTS",
+  "renderer": "Cycles CPU",
+  "size": 256,
+  "samples": 12,
+  "seed": 17,
+  "camera_world_center": [
+    0.0,
+    0.000254213809967041,
+    -4.9173831939697266e-06
+  ],
+  "camera_ortho_scale": 1.2425877110676025,
+  "color_metric": "linear RGB converted from Standard sRGB PNG, on the common foreground mask",
+  "comparisons": {
+    "candidate-0-decimate-requested": {
+      "iou_limit": 0.995,
+      "worst_iou": 0.9948783610755442,
+      "worst_holdout_iou": 0.9948968271577546,
+      "worst_masked_rgb_mae_linear": 0.03642785921692848,
+      "new_enclosed_background_pixels": 3,
+      "views": [
+        {
+          "iou": 0.9948783610755442,
+          "reference_pixels": 3900,
+          "lost_pixels": 15,
+          "gained_pixels": 5,
+          "new_enclosed_background_pixels": 1,
+          "masked_rgb_mae_linear": 0.02242490090429783,
+          "view": "front",
+          "holdout": false
+        },
+        {
+          "iou": 0.9961528597076174,
+          "reference_pixels": 3895,
+          "lost_pixels": 11,
+          "gained_pixels": 4,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.03114250674843788,
+          "view": "rear",
+          "holdout": false
+        },
+        {
+          "iou": 0.9955891619407687,
+          "reference_pixels": 3172,
+          "lost_pixels": 12,
+          "gained_pixels": 2,
+          "new_enclosed_background_pixels": 2,
+          "masked_rgb_mae_linear": 0.026636280119419098,
+          "view": "left",
+          "holdout": false
+        },
+        {
+          "iou": 0.9977904040404041,
+          "reference_pixels": 3167,
+          "lost_pixels": 6,
+          "gained_pixels": 1,
+          "new_enclosed_background_pixels": 2,
+          "masked_rgb_mae_linear": 0.03260578587651253,
+          "view": "right",
+          "holdout": false
+        },
+        {
+          "iou": 0.9983255813953489,
+          "reference_pixels": 5371,
+          "lost_pixels": 5,
+          "gained_pixels": 4,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0035125892609357834,
+          "view": "above",
+          "holdout": false
+        },
+        {
+          "iou": 0.9985127347090538,
+          "reference_pixels": 5376,
+          "lost_pixels": 5,
+          "gained_pixels": 3,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.03198118880391121,
+          "view": "below",
+          "holdout": false
+        },
+        {
+          "iou": 0.9948968271577546,
+          "reference_pixels": 4503,
+          "lost_pixels": 19,
+          "gained_pixels": 4,
+          "new_enclosed_background_pixels": 3,
+          "masked_rgb_mae_linear": 0.012623878195881844,
+          "view": "diagonal",
+          "holdout": true
+        },
+        {
+          "iou": 0.9970149253731343,
+          "reference_pixels": 3678,
+          "lost_pixels": 4,
+          "gained_pixels": 7,
+          "new_enclosed_background_pixels": 1,
+          "masked_rgb_mae_linear": 0.03642785921692848,
+          "view": "lower-diagonal",
+          "holdout": true
+        }
+      ],
+      "passed_sampled_views": false
+    },
+    "candidate-1-decimate-achieved": {
+      "iou_limit": 0.995,
+      "worst_iou": 0.9968923418423974,
+      "worst_holdout_iou": 0.9968923418423974,
+      "worst_masked_rgb_mae_linear": 0.02362697757780552,
+      "new_enclosed_background_pixels": 1,
+      "views": [
+        {
+          "iou": 0.9984623270117888,
+          "reference_pixels": 3900,
+          "lost_pixels": 4,
+          "gained_pixels": 2,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.013224849477410316,
+          "view": "front",
+          "holdout": false
+        },
+        {
+          "iou": 0.9982037464716449,
+          "reference_pixels": 3895,
+          "lost_pixels": 5,
+          "gained_pixels": 2,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.01753140613436699,
+          "view": "rear",
+          "holdout": false
+        },
+        {
+          "iou": 0.9990545225338796,
+          "reference_pixels": 3172,
+          "lost_pixels": 2,
+          "gained_pixels": 1,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.017172232270240784,
+          "view": "left",
+          "holdout": false
+        },
+        {
+          "iou": 0.9993686868686869,
+          "reference_pixels": 3167,
+          "lost_pixels": 1,
+          "gained_pixels": 1,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.021276196464896202,
+          "view": "right",
+          "holdout": false
+        },
+        {
+          "iou": 0.9992555369439792,
+          "reference_pixels": 5371,
+          "lost_pixels": 2,
+          "gained_pixels": 2,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0022934821899980307,
+          "view": "above",
+          "holdout": false
+        },
+        {
+          "iou": 0.9990702863518036,
+          "reference_pixels": 5376,
+          "lost_pixels": 3,
+          "gained_pixels": 2,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.02254706248641014,
+          "view": "below",
+          "holdout": false
+        },
+        {
+          "iou": 0.9968923418423974,
+          "reference_pixels": 4503,
+          "lost_pixels": 12,
+          "gained_pixels": 2,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.00741452444344759,
+          "view": "diagonal",
+          "holdout": true
+        },
+        {
+          "iou": 0.9983700081499592,
+          "reference_pixels": 3678,
+          "lost_pixels": 3,
+          "gained_pixels": 3,
+          "new_enclosed_background_pixels": 1,
+          "masked_rgb_mae_linear": 0.02362697757780552,
+          "view": "lower-diagonal",
+          "holdout": true
+        }
+      ],
+      "passed_sampled_views": true
+    }
+  }
+}

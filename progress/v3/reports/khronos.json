@@ -1,0 +1,26 @@
+[
+  {
+    "file": "scoop/LOD0.glb",
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "messages": []
+  },
+  {
+    "file": "webp/LOD0.glb",
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "messages": []
+  },
+  {
+    "file": "scoop/scoop-lod0-float.glb",
+    "numErrors": 0,
+    "numWarnings": 0,
+    "numInfos": 0,
+    "numHints": 0,
+    "messages": []
+  }
+]

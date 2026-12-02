@@ -1,0 +1,158 @@
+{
+  "scoop_source": {
+    "bytes": 318180,
+    "breakdown": {
+      "container_headers": 28,
+      "other_json": 829,
+      "appearance_json": 0,
+      "json_padding": 3,
+      "indices": 190536,
+      "positions": 95088,
+      "attributes": 0,
+      "images": 0,
+      "stride_padding_or_unused_bin": 31696
+    },
+    "accessors": [
+      {
+        "componentType": 5123,
+        "type": "VEC3",
+        "count": 15848
+      },
+      {
+        "componentType": 5123,
+        "type": "SCALAR",
+        "count": 95268
+      }
+    ]
+  },
+  "fish_source": {
+    "bytes": 307552,
+    "breakdown": {
+      "container_headers": 28,
+      "other_json": 829,
+      "appearance_json": 0,
+      "json_padding": 3,
+      "indices": 181356,
+      "positions": 94002,
+      "attributes": 0,
+      "images": 0,
+      "stride_padding_or_unused_bin": 31334
+    },
+    "accessors": [
+      {
+        "componentType": 5123,
+        "type": "VEC3",
+        "count": 15667
+      },
+      {
+        "componentType": 5123,
+        "type": "SCALAR",
+        "count": 90678
+      }
+    ]
+  },
+  "scoop_v2_lod0": {
+    "bytes": 369880,
+    "breakdown": {
+      "container_headers": 28,
+      "other_json": 706,
+      "appearance_json": 0,
+      "json_padding": 2,
+      "indices": 183660,
+      "positions": 185484,
+      "attributes": 0,
+      "images": 0,
+      "stride_padding_or_unused_bin": 0
+    },
+    "accessors": [
+      {
+        "componentType": 5123,
+        "type": "SCALAR",
+        "count": 91830
+      },
+      {
+        "componentType": 5126,
+        "type": "VEC3",
+        "count": 15457
+      }
+    ]
+  },
+  "fish_v2_lod0": {
+    "bytes": 366912,
+    "breakdown": {
+      "container_headers": 28,
+      "other_json": 706,
+      "appearance_json": 0,
+      "json_padding": 2,
+      "indices": 179178,
+      "positions": 186996,
+      "attributes": 0,
+      "images": 0,
+      "stride_padding_or_unused_bin": 2
+    },
+    "accessors": [
+      {
+        "componentType": 5123,
+        "type": "SCALAR",
+        "count": 89589
+      },
+      {
+        "componentType": 5126,
+        "type": "VEC3",
+        "count": 15583
+      }
+    ]
+  },
+  "scoop_v3_float_same_lod": {
+    "bytes": 233080,
+    "breakdown": {
+      "container_headers": 28,
+      "other_json": 705,
+      "appearance_json": 0,
+      "json_padding": 3,
+      "indices": 115260,
+      "positions": 117084,
+      "attributes": 0,
+      "images": 0,
+      "stride_padding_or_unused_bin": 0
+    },
+    "accessors": [
+      {
+        "componentType": 5123,
+        "type": "SCALAR",
+        "count": 57630
+      },
+      {
+        "componentType": 5126,
+        "type": "VEC3",
+        "count": 9757
+      }
+    ]
+  },
+  "scoop_v3_final": {
+    "bytes": 194156,
+    "breakdown": {
+      "container_headers": 28,
+      "other_json": 809,
+      "appearance_json": 0,
+      "json_padding": 3,
+      "indices": 115260,
+      "positions": 58542,
+      "attributes": 0,
+      "images": 0,
+      "stride_padding_or_unused_bin": 19514
+    },
+    "accessors": [
+      {
+        "componentType": 5123,
+        "type": "SCALAR",
+        "count": 57630
+      },
+      {
+        "componentType": 5123,
+        "type": "VEC3",
+        "count": 9757
+      }
+    ]
+  }
+}

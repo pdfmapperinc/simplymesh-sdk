@@ -1,0 +1,1 @@
+WebP 1280 rejected; 2560 passed selection and holdout, source SHA-256 matched

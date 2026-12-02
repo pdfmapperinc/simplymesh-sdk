@@ -1,0 +1,7 @@
+0.1.0 exit=3 INVALID_OR_UNSUPPORTED_INPUT: unsupported manifest contract
+0.2.0 exit=3 INVALID_OR_UNSUPPORTED_INPUT: unsupported manifest contract
+0.3.0/Scoop exit=0 {"lod_count":1,"package_status":"partial","status":"valid"}
+0.3.0/WebP exit=0 {"lod_count":1,"package_status":"partial","status":"valid"}
+0.3.0/Fish exit=4 {"lod_count":0,"package_status":"failed","status":"diagnostic_valid"}
+ZIP worker and renderer byte-identical to tested files.
+3/3 manifests list exactly the published LOD*.glb.

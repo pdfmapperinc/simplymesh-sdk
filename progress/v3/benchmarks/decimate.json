@@ -1,0 +1,1148 @@
+{
+  "requested": {
+    "target": 12702,
+    "quality": {
+      "input": {
+        "boundary_edges": 478,
+        "components": 11,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 16029,
+        "textures": 0,
+        "topology_vertices": 16029,
+        "triangles": 31754,
+        "world_bounds_m": {
+          "diagonal": 1.0996351725904676,
+          "max": [
+            0.474853541887569,
+            0.2233788488629216,
+            0.16379822084854823
+          ],
+          "min": [
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625
+          ]
+        }
+      },
+      "output": {
+        "boundary_edges": 469,
+        "components": 11,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 38091,
+        "textures": 0,
+        "topology_vertices": 6494,
+        "triangles": 12699,
+        "world_bounds_m": {
+          "diagonal": 1.09988732263695,
+          "max": [
+            0.4747441139707824,
+            0.22351519502825035,
+            0.16382726198735398
+          ],
+          "min": [
+            -0.47516286120399903,
+            -0.22358308930268284,
+            -0.1640934375119478
+          ]
+        }
+      },
+      "primitives": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "quality": {
+            "directional_p95_over_diagonal": [
+              0.00038807740741935175,
+              0.00037354665185155444
+            ],
+            "limits": {
+              "normal_p95_degrees": 20.0,
+              "sampled_max_over_diagonal": 0.002,
+              "surface_p95_over_diagonal": 0.0005,
+              "uv_p95": 0.015
+            },
+            "local_bounds_delta_over_diagonal": 0.00028131655544472677,
+            "normal_p95_degrees": 29.791219823296284,
+            "rms_over_diagonal": 0.00018134903763773494,
+            "sampled_max_over_diagonal": 0.0013584941828354187,
+            "samples": 6144,
+            "surface_p95_over_diagonal": 0.00038173691093992167,
+            "surface_p99_over_diagonal": 0.0005318913596920314,
+            "uv_p95": null,
+            "violations": [
+              "boundary_edges_changed",
+              "attribute_layout_changed",
+              "normal_p95_budget_exceeded"
+            ]
+          }
+        }
+      ],
+      "same_payload": false,
+      "same_pivots": true,
+      "world_bounds_delta_over_diagonal": 0.00028131655544473934
+    },
+    "timing": {
+      "evaluation_ms": 28.096125461161137,
+      "evaluated_triangles": 12699,
+      "blender": "5.2.0 LTS"
+    },
+    "wall_ms": 792.5210000000001,
+    "bytes": 991428,
+    "analysis": [
+      {
+        "attribute_seam_edges": 18811,
+        "attribute_streams": [
+          "NORMAL"
+        ],
+        "boundary_chains": 0,
+        "boundary_edges": 469,
+        "boundary_loops": 60,
+        "boundary_regions": [
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03478435093208657,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 48,
+            "perimeter_over_diagonal": 0.37628824410375245,
+            "type": "loop",
+            "vertices": 48
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.023838782913735677,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03294861917039529,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.01628041972274234,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.04037881874348686,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.07157287411992534,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 10,
+            "perimeter_over_diagonal": 0.1362376021146775,
+            "type": "loop",
+            "vertices": 10
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.023934837363016503,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.031669640937620216,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03280730480185238,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.06951806000871891,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.015367207340606913,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.0777799563361174,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 7,
+            "perimeter_over_diagonal": 0.09338223313255892,
+            "type": "loop",
+            "vertices": 7
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.1977914318218917,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.10158946050653692,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.0805382472768951,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 14,
+            "perimeter_over_diagonal": 0.19156533231268652,
+            "type": "loop",
+            "vertices": 14
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 9,
+            "perimeter_over_diagonal": 0.059274996046013315,
+            "type": "loop",
+            "vertices": 9
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 11,
+            "perimeter_over_diagonal": 0.0785414277238224,
+            "type": "loop",
+            "vertices": 11
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.0170663501897548,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 34,
+            "perimeter_over_diagonal": 0.18202000010525565,
+            "type": "loop",
+            "vertices": 34
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.026982268549924467,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.020859895500328997,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06668675395794103,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.05444281134932764,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.032870533366621976,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06840482712084636,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 8,
+            "perimeter_over_diagonal": 0.08033665540474626,
+            "type": "loop",
+            "vertices": 8
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 28,
+            "perimeter_over_diagonal": 0.13226812717661665,
+            "type": "loop",
+            "vertices": 28
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.021385792699799275,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03584166390447219,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 40,
+            "perimeter_over_diagonal": 0.2126250430154701,
+            "type": "loop",
+            "vertices": 40
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.016639807117870584,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 38,
+            "perimeter_over_diagonal": 0.1758662526356509,
+            "type": "loop",
+            "vertices": 38
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.015496229575519,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.01624288061337831,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 7,
+            "perimeter_over_diagonal": 0.03681772251404866,
+            "type": "loop",
+            "vertices": 7
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.020476669248963394,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.034377802044086525,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.024588727042273894,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.014472697547666304,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03280890431818011,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.025439863081052404,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.025735083932453714,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.039735846772283374,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.0317111088038245,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.023971797291191175,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.04673613052105358,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.043726974559117386,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.025360652631726186,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.0620693073953696,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.026188443386440368,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.010993704301156818,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.011519231261209725,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.04233337944858775,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.035456333121002666,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.0647675516702782,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.025536781740385643,
+            "type": "loop",
+            "vertices": 5
+          }
+        ],
+        "bow_tie_vertices": 0,
+        "branched_boundaries": 0,
+        "coincident_faces": 0,
+        "degenerate_faces": 0,
+        "degenerate_uv_faces": 0,
+        "edge_components": 11,
+        "equivalent_duplicate_faces": 0,
+        "equivalent_render_wedges": 0,
+        "exact_zero_area_faces": 0,
+        "excess_render_vertices_at_shared_positions": 31597,
+        "material": -1,
+        "mesh": 0,
+        "minimum_triangle_shape": 0.005173011745770752,
+        "near_or_coincident_vertex_pairs": 25,
+        "nonmanifold_edges": 0,
+        "normal_seam_edges": 18811,
+        "primitive": 0,
+        "protected_vertices": 6494,
+        "render_vertices": 38091,
+        "short_edges": 0,
+        "sliver_faces": 0,
+        "spatial_search_truncated": false,
+        "spatial_tolerance_local": 0.0018973697061867598,
+        "suspicious_small_islands_preserved": 3,
+        "topology_vertices": 6494,
+        "triangles": 12699,
+        "unused_render_vertices": 0,
+        "unused_topology_entries": 31597,
+        "uv_seam_edges": 0,
+        "vertex_components": 11,
+        "winding_conflicts": 0
+      }
+    ]
+  },
+  "achieved": {
+    "target": 19210,
+    "quality": {
+      "input": {
+        "boundary_edges": 478,
+        "components": 11,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 16029,
+        "textures": 0,
+        "topology_vertices": 16029,
+        "triangles": 31754,
+        "world_bounds_m": {
+          "diagonal": 1.0996351725904676,
+          "max": [
+            0.474853541887569,
+            0.2233788488629216,
+            0.16379822084854823
+          ],
+          "min": [
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625
+          ]
+        }
+      },
+      "output": {
+        "boundary_edges": 485,
+        "components": 11,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 57613,
+        "textures": 0,
+        "topology_vertices": 9755,
+        "triangles": 19207,
+        "world_bounds_m": {
+          "diagonal": 1.0995762525760644,
+          "max": [
+            0.4747441139707824,
+            0.22351519502825035,
+            0.16379822084854823
+          ],
+          "min": [
+            -0.47490794309686446,
+            -0.22339371834562288,
+            -0.16407573188846275
+          ]
+        }
+      },
+      "primitives": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "quality": {
+            "directional_p95_over_diagonal": [
+              0.00020723868440924528,
+              0.0001912620497477572
+            ],
+            "limits": {
+              "normal_p95_degrees": 20.0,
+              "sampled_max_over_diagonal": 0.002,
+              "surface_p95_over_diagonal": 0.0005,
+              "uv_p95": 0.015
+            },
+            "local_bounds_delta_over_diagonal": 0.00020998667766626398,
+            "normal_p95_degrees": 17.231218493897273,
+            "rms_over_diagonal": 9.203556973089939e-05,
+            "sampled_max_over_diagonal": 0.0007121330580154881,
+            "samples": 6144,
+            "surface_p95_over_diagonal": 0.00019908347553033003,
+            "surface_p99_over_diagonal": 0.00029575568046048497,
+            "uv_p95": null,
+            "violations": [
+              "boundary_edges_changed",
+              "attribute_layout_changed"
+            ]
+          }
+        }
+      ],
+      "same_payload": false,
+      "same_pivots": true,
+      "world_bounds_delta_over_diagonal": 0.00020998667766627187
+    },
+    "timing": {
+      "evaluation_ms": 22.42683246731758,
+      "evaluated_triangles": 19207,
+      "blender": "5.2.0 LTS"
+    },
+    "wall_ms": 721.104458,
+    "bytes": 1499000,
+    "analysis": [
+      {
+        "attribute_seam_edges": 28564,
+        "attribute_streams": [
+          "NORMAL"
+        ],
+        "boundary_chains": 0,
+        "boundary_edges": 485,
+        "boundary_loops": 61,
+        "boundary_regions": [
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03450602430595402,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.010815692576524014,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 50,
+            "perimeter_over_diagonal": 0.38090258346905165,
+            "type": "loop",
+            "vertices": 50
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.024006820540652476,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03316253222157485,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.037123201380309896,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.040460461759144785,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.059507329847079286,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 10,
+            "perimeter_over_diagonal": 0.1356762823829195,
+            "type": "loop",
+            "vertices": 10
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.02325650314745675,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03167860027728549,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.032816585986561765,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.06953772666404082,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.015371554722711508,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.07782857854669321,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 7,
+            "perimeter_over_diagonal": 0.09345128490427111,
+            "type": "loop",
+            "vertices": 7
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.1989999240830472,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.10161820015928139,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.07966352258764246,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.19411184834632045,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 10,
+            "perimeter_over_diagonal": 0.059925334933404115,
+            "type": "loop",
+            "vertices": 10
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 11,
+            "perimeter_over_diagonal": 0.07847814689534283,
+            "type": "loop",
+            "vertices": 11
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.015462425969596143,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 34,
+            "perimeter_over_diagonal": 0.18061554985716446,
+            "type": "loop",
+            "vertices": 34
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.02710327069804836,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.020865796763609425,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06670561963693815,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.05436976898901473,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.032879832438688826,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06842417884264601,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 8,
+            "perimeter_over_diagonal": 0.08032793536433841,
+            "type": "loop",
+            "vertices": 8
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 30,
+            "perimeter_over_diagonal": 0.13678853577171254,
+            "type": "loop",
+            "vertices": 30
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.021391842739368273,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03585180350920346,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 41,
+            "perimeter_over_diagonal": 0.2145728652456552,
+            "type": "loop",
+            "vertices": 41
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.016644514518381604,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 39,
+            "perimeter_over_diagonal": 0.17440382209098426,
+            "type": "loop",
+            "vertices": 39
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 7,
+            "perimeter_over_diagonal": 0.03689463497672517,
+            "type": "loop",
+            "vertices": 7
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.02048246209755856,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.034387527522378655,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.024701983032949792,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.014476791873000073,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03265706276563813,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.025113162473573845,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.015497988416535543,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.01616253760190709,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.02572710242911947,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03974320761090381,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03172007987474682,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.02397857891131569,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.046749352169786616,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.02570860993669642,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.02532904933619968,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.05733140514436984,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.026090188027983807,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.014660812405219546,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.01574873570877025,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.04225281457848616,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.035177586183295424,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06505916792606621,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.025544006094524063,
+            "type": "loop",
+            "vertices": 5
+          }
+        ],
+        "bow_tie_vertices": 0,
+        "branched_boundaries": 0,
+        "coincident_faces": 0,
+        "degenerate_faces": 0,
+        "degenerate_uv_faces": 0,
+        "edge_components": 11,
+        "equivalent_duplicate_faces": 0,
+        "equivalent_render_wedges": 0,
+        "exact_zero_area_faces": 0,
+        "excess_render_vertices_at_shared_positions": 47858,
+        "material": -1,
+        "mesh": 0,
+        "minimum_triangle_shape": 0.002316143775386141,
+        "near_or_coincident_vertex_pairs": 72,
+        "nonmanifold_edges": 0,
+        "normal_seam_edges": 28564,
+        "primitive": 0,
+        "protected_vertices": 9755,
+        "render_vertices": 57613,
+        "short_edges": 0,
+        "sliver_faces": 0,
+        "spatial_search_truncated": false,
+        "spatial_tolerance_local": 0.001896833092210147,
+        "suspicious_small_islands_preserved": 3,
+        "topology_vertices": 9755,
+        "triangles": 19207,
+        "unused_render_vertices": 0,
+        "unused_topology_entries": 47858,
+        "uv_seam_edges": 0,
+        "vertex_components": 11,
+        "winding_conflicts": 0
+      }
+    ]
+  }
+}

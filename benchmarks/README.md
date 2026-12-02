@@ -30,3 +30,7 @@ python3 benchmarks/compare.py \
 Для второго входа передайте `--input PATH_TO_BoomBox.glb`. BoomBox опубликован Microsoft под CC0 в Khronos glTF Sample Assets. В тесте использован [BoomBox.glb из коммита e124e8d](https://github.com/KhronosGroup/glTF-Sample-Assets/blob/e124e8d8d7330a5372bc2b4d00d39a4a9d7997ea/Models/BoomBox/glTF-Binary/BoomBox.glb). Модель и результаты проверки хранятся локально вне Git.
 
 Папки результатов текущего прогона находятся в `out/benchmark-final/` и `out/benchmark-boombox/`. Исходный JSON сравнений включает фактические метрики, измерения времени, версию сборки и необработанные результаты проверок.
+
+## Сравнение 0.3.0
+
+Из корня проекта запустите `python3 benchmarks/v3_comparison.py --cli build/mac-arm64-cpu-release/assetopt --blender /Applications/Blender.app/Contents/MacOS/Blender --package out/v3/verified/scoop --out out/repeat-decimate`. Обе цели для Decimate вычисляются из фактического пакета. Входом служит тот же repaired reference. Утилита `benchmarks/glb_layout.py` раскладывает размер GLB по категориям байтов. [Данные v3](../progress/v3/progress-v3.md#13-benchmark-results)

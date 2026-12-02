@@ -1,0 +1,131 @@
+{
+  "commit": "ec4ed07b8a09be7dd8c5db3a9a3224bef286ed60",
+  "implementation": "28a5a4145b8f255c5b1904bbe935631870e7840b",
+  "build": {
+    "architecture": "arm64",
+    "build": "Release",
+    "compiler": "AppleClang 17.0.0.17000604",
+    "dependencies": {
+      "cgltf": "1.15",
+      "meshoptimizer": "1.3",
+      "nlohmann-json": "3.12.0#2",
+      "vcpkg_baseline": "9eec002df1cd109f8f104cd966a763daf9751489"
+    },
+    "deployment_target": "14.0",
+    "logical_threads": 12,
+    "os": "Darwin",
+    "sdk_version": "0.2.0"
+  },
+  "os": "15.6.1",
+  "cpu": "Apple M2 Max",
+  "ram_bytes": 34359738368,
+  "sha256": {
+    "assetopt_worker": "657ea9202b25be4f614bf3c1b230d8f987bdbcaffe545b2042e5df0b965fc5cd",
+    "assetopt_tests": "f99f8c7b94325b8259da2106525369cc54c09f1cf8a6d3d8e5b5de408848012c",
+    "assetopt-0.2.0-macos_arm64.zip": "0d30e645eeb421d0ec3206edabc7797d23f698c97bbb4193db05eff0ad67715c",
+    "assetopt": "2c25226661fd72bd236d152d04501e6ac6669b325aab030fd2cb5fab15d59de6"
+  },
+  "model_sha256": {
+    "Scoop": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+    "fish-drying rack": "7d60f037732a40e42b42151fa1dbe1be31fb315e6b8636f622970c921bd99d52"
+  },
+  "ratios": [
+    0.4,
+    0.25,
+    0.12,
+    0.05
+  ],
+  "quality_limits": [
+    {
+      "normal_p95_degrees": 20.0,
+      "sampled_max_over_diagonal": 0.002,
+      "surface_p95_over_diagonal": 0.0005,
+      "uv_p95": 0.015
+    },
+    {
+      "normal_p95_degrees": 20.0,
+      "sampled_max_over_diagonal": 0.005,
+      "surface_p95_over_diagonal": 0.001,
+      "uv_p95": 0.015
+    },
+    {
+      "normal_p95_degrees": 20.0,
+      "sampled_max_over_diagonal": 0.012,
+      "surface_p95_over_diagonal": 0.003,
+      "uv_p95": 0.015
+    },
+    {
+      "normal_p95_degrees": 20.0,
+      "sampled_max_over_diagonal": 0.03,
+      "surface_p95_over_diagonal": 0.008,
+      "uv_p95": 0.015
+    }
+  ],
+  "topology": [
+    "component counts",
+    "new nonmanifold/winding/degenerate/fan/coincident faces",
+    "exact geometric boundary list",
+    "material and attribute layout",
+    "exact decoded geometry, payload, transforms"
+  ],
+  "visual_external_only": {
+    "size": 256,
+    "iou": [
+      0.995,
+      0.985,
+      0.97,
+      0.94
+    ],
+    "rgb_mae": 0.04,
+    "new_enclosed_pixels": "max(4, 0.0005*source pixels)",
+    "training_views": 6,
+    "holdout": 2
+  },
+  "baseline_lods": [
+    {
+      "bytes": 369880,
+      "fallback": false,
+      "file": "LOD0.glb",
+      "lod": 0,
+      "target_met": false,
+      "triangles": 30610
+    },
+    {
+      "bytes": 366472,
+      "fallback": false,
+      "file": "LOD1.glb",
+      "lod": 1,
+      "target_met": false,
+      "triangles": 30326
+    },
+    {
+      "bytes": 363496,
+      "fallback": false,
+      "file": "LOD2.glb",
+      "lod": 2,
+      "target_met": false,
+      "triangles": 30078
+    },
+    {
+      "bytes": 361888,
+      "fallback": false,
+      "file": "LOD3.glb",
+      "lod": 3,
+      "target_met": false,
+      "triangles": 29944
+    }
+  ],
+  "performance": {
+    "analyze_and_repair_ms": 203.914333,
+    "input_ms": 15.538459,
+    "total_before_publish_ms": 3284.598875
+  },
+  "resources": {
+    "method": "getrusage/RUSAGE_SELF; process peak RSS",
+    "peak_rss_bytes": 118456320
+  },
+  "historical_report_sha256": {
+    "fish-historical-report.json": "4803debe765320a0b35e9332499ec3d97f0e100e8cb602fd8b3c64d76db9222d",
+    "scoop-historical-report.json": "d33dd19873b67de5f8c714c20f889ce22c588e2cbe593be8b7e6ded960b14298"
+  }
+}
