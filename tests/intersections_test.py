@@ -25,6 +25,7 @@ GOLDENS = [
     ("overlap", [(1,1,0),(5,1,0),(1,5,0)], (3,4,5), "coplanar_overlap"),
     ("coplanar separated", [(3,3,0),(5,3,0),(3,5,0)], (3,4,5), "disjoint"),
     ("coincident", BASE, (3,4,5), "coincident_triangles"),
+    ("coincident with two shared IDs", [(0,4,0)], (1,0,3), "coincident_triangles"),
     ("near plane", [(0,0,2**-100),(4,0,2**-100),(0,4,2**-100)], (3,4,5), "disjoint"),
     ("near fold", [(2,1,2**-95)], (0,1,3), "shared_edge"),
     ("independent point", [(0,0,0),(-1,0,1),(0,-1,2)], (3,4,5), "point_contact"),
@@ -218,7 +219,7 @@ def main(cli, root):
         assert all(aliases.get(v,v)==expected[k] for k,v in actual.items()), (seed,actual,expected)
         counts.update({"brute_pairs":120,"aabb_pairs":r["potential_pairs"],"intersecting_pairs":len(actual)})
     controller(cli,root)
-    print("14 pair goldens x 6 permutations, exact scale/affine, seam, parts, preserved/moved/new defects")
+    print("15 pair goldens x 6 permutations, exact scale/affine, seam, parts, preserved/moved/new defects")
     print(json.dumps(dict(counts,seeds=[7321,9073,12143]),sort_keys=True))
 
 

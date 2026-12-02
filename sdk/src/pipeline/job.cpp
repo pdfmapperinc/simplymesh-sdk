@@ -1013,7 +1013,8 @@ int resolve_manifest(const fs::path& path) {
             entry->at("selected_candidate_id") != lod.at("candidate_id"))
             throw InputError("selected LOD missing or different in report");
         const auto& scan = entry->at("intersections").at(candidate_id);
-        if (scan.at("sha256") != digest || !report.at("intersections").at("original").at("complete").get<bool>() ||
+        if (scan.at("sha256") != digest || report.at("intersections").at("original").at("complete") != true ||
+            report.at("intersections").at("repaired").at("complete") != true ||
             (kind != "original_compatible" && report.at("intersections").at("repaired").at("status") != "passed"))
             throw InputError("missing intersection reference or file binding");
         for (const auto phase : {"native", "decoded"})

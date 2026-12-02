@@ -94,6 +94,8 @@ Hit classify(const Face &fa, const Face &fb) {
                 ++ai;
             while (std::ranges::find(fa.vertices, fb.vertices[bi]) != fa.vertices.end())
                 ++bi;
+            if (equal_point(a[ai], b[bi]))
+                return Hit::coincident;
             const auto &u = a[(ai + 1) % 3];
             const auto &v = a[(ai + 2) % 3];
             return orient2(u, v, a[ai], ax) == orient2(u, v, b[bi], ax) ? Hit::overlap : Hit::edge;

@@ -51,7 +51,8 @@ def read_levels(directory):
                 or candidate["selected_candidate_id"] != level["candidate_id"]):
             raise ValueError("Worker report refers to a different candidate")
         gate = candidate["intersections"][level["candidate_id"]]
-        if (not report["intersections"]["original"]["complete"] or gate["sha256"] != level["sha256"]
+        if (report["intersections"]["original"]["complete"] is not True
+                or report["intersections"]["repaired"]["complete"] is not True or gate["sha256"] != level["sha256"]
                 or kind != "original_compatible" and report["intersections"]["repaired"]["status"] != "passed"
                 or any(gate[phase]["status"] != "passed" or gate[phase]["complete"] is not True
                        for phase in ("native", "decoded"))):
