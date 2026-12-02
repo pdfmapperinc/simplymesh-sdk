@@ -23,7 +23,7 @@ def read_levels(directory):
     report = json.loads((directory / "report.json").read_text(encoding="utf-8"))
     levels = manifest["lods"]
     if (not isinstance(levels, list) or not 1 <= len(levels) <= 4 or levels[0].get("lod") != 0
-            or manifest.get("schema_version") != "3.0" or report.get("schema_version") != "3.0"
+            or manifest.get("schema_version") != "4.0" or report.get("schema_version") != "4.0"
             or manifest.get("report") != "report.json" or manifest.get("status") not in {"success", "partial"}
             or report.get("status") != manifest["status"] or report.get("accepted_lods") != levels
             or report["quality"]["visual"] != "provider_required"):
@@ -50,6 +50,12 @@ def read_levels(directory):
         if (candidate is None or candidate["status"] != ("fallback" if fallback else "accepted")
                 or candidate["selected_candidate_id"] != level["candidate_id"]):
             raise ValueError("Worker report refers to a different candidate")
+        gate = candidate["intersections"][level["candidate_id"]]
+        if (not report["intersections"]["original"]["complete"] or gate["sha256"] != level["sha256"]
+                or kind != "original_compatible" and report["intersections"]["repaired"]["status"] != "passed"
+                or any(gate[phase]["status"] != "passed" or gate[phase]["complete"] is not True
+                       for phase in ("native", "decoded"))):
+            raise ValueError("Missing intersection verification for this GLB")
         checks = candidate["visual_attempts"][-2:]
         if (len(checks) != 2 or [v["check"]["phase"] for v in checks] != ["selection", "final"]
                 or any(v["triangles"] != count or v["bytes"] != level["bytes"] or v["check"]["status"] != "passed"

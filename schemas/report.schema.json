@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Asset Optimizer prototype report 3.0",
+  "title": "Asset Optimizer prototype report 4.0",
   "type": "object",
   "required": [
     "schema_version",
@@ -19,11 +19,12 @@
     "warnings",
     "errors",
     "performance",
-    "resource_accounting"
+    "resource_accounting",
+    "intersections"
   ],
   "properties": {
     "schema_version": {
-      "const": "3.0"
+      "const": "4.0"
     },
     "status": {
       "enum": [
@@ -223,6 +224,24 @@
           },
           "candidate_ids_finalized_before_visual": {
             "const": true
+          },
+          "intersections": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "native": {
+                  "$ref": "#/$defs/intersection_scan"
+                },
+                "decoded": {
+                  "$ref": "#/$defs/intersection_scan"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
           }
         },
         "if": {
@@ -272,6 +291,21 @@
       "required": [
         "peak_rss_bytes"
       ]
+    },
+    "intersections": {
+      "type": "object",
+      "required": [
+        "original",
+        "repaired"
+      ],
+      "properties": {
+        "original": {
+          "$ref": "#/$defs/intersection_scan"
+        },
+        "repaired": {
+          "$ref": "#/$defs/intersection_scan"
+        }
+      }
     }
   },
   "$defs": {
@@ -437,6 +471,121 @@
           }
         }
       ]
+    },
+    "intersection_scan": {
+      "type": "object",
+      "required": [
+        "potential_pairs",
+        "pair_tests",
+        "new_forbidden",
+        "unmatched_forbidden",
+        "new_uncertain",
+        "confirmed",
+        "allowed_contacts",
+        "remaining_source_forbidden",
+        "semantic_unknown",
+        "degenerate_faces",
+        "index_capacity_bytes",
+        "build_ms",
+        "broad_ms",
+        "narrow_ms",
+        "total_ms",
+        "complete",
+        "status",
+        "diagnostics_truncated",
+        "details",
+        "representatives",
+        "process_memory"
+      ],
+      "properties": {
+        "potential_pairs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pair_tests": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "new_forbidden": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unmatched_forbidden": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "new_uncertain": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "confirmed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "allowed_contacts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "remaining_source_forbidden": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "semantic_unknown": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "degenerate_faces": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "index_capacity_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "build_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "broad_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "narrow_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "total_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": [
+            "inventory",
+            "passed",
+            "rejected",
+            "incomplete"
+          ]
+        },
+        "diagnostics_truncated": {
+          "type": "boolean"
+        },
+        "details": {
+          "type": "array",
+          "maxItems": 48
+        },
+        "representatives": {
+          "type": "object"
+        },
+        "process_memory": {
+          "type": "object",
+          "required": [
+            "peak_rss_bytes"
+          ]
+        }
+      }
     }
   }
 }

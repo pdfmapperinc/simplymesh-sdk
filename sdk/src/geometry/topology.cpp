@@ -303,6 +303,13 @@ void infer_exact_seams(Primitive& primitive) {
         (void)key;
         if (pair.size() != 2 || place[pair[0].from] != place[pair[1].to] ||
             place[pair[0].to] != place[pair[1].from]) continue;
+        // Different vertex IDs on opposing edges need evidence of a render
+        // split. Two independent parts can have identical boundary positions.
+        const bool split = std::ranges::any_of(primitive.attributes, [&](const AttributeStream& stream) {
+            return !same_stream(stream, pair[0].from, pair[1].to) ||
+                   !same_stream(stream, pair[0].to, pair[1].from);
+        });
+        if (!split) continue;
         sets.join(pair[0].from, pair[1].to);
         sets.join(pair[0].to, pair[1].from);
     }

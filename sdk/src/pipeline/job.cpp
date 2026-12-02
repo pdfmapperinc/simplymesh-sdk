@@ -11,6 +11,7 @@
 #include "assetopt/glb.hpp"
 #include "assetopt/quality.hpp"
 #include "assetopt/repair.hpp"
+#include "assetopt/intersections.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -192,6 +193,13 @@ Json resources() {
     return {{"peak_rss_bytes", nullptr}, {"reason", "process peak RSS unavailable on this build"}};
 }
 
+IntersectionAnalysis measured_intersections(const SceneAsset& scene, const SceneAsset* ref,
+        const IntersectionAnalysis* baseline, const FaceOrigins* origins, const std::function<void()>& checkpoint) {
+    auto analysis = intersections(scene, ref, baseline, origins, checkpoint);
+    analysis.report["process_memory"] = resources();
+    return analysis;
+}
+
 Json bounds_json(const Bounds& bounds) {
     return {{"min", bounds.min}, {"max", bounds.max}, {"diagonal", bounds.diagonal()}};
 }
@@ -356,6 +364,7 @@ struct RepairJob {
     Json after = Json::array();
     Json actions = Json::array();
     Json mapping = Json::array();
+    FaceOrigins origins{};
     Json mask = Json::array();
     bool has_remaining_defects{};
     bool has_source_defects{};
@@ -370,6 +379,7 @@ bool has_fallback_defects(const MeshAnalysis& a) {
 RepairJob repair_scene(const SceneAsset& scene, const fs::path& cancel) {
     RepairJob result{scene};
     for (std::size_t i = 0; i < scene.meshes.size(); ++i) {
+        result.origins.emplace_back();
         const auto& source = scene.meshes[i].primitives;
         for (std::size_t j = 0; j < source.size(); ++j) {
             check_cancel(cancel);
@@ -380,6 +390,7 @@ RepairJob repair_scene(const SceneAsset& scene, const fs::path& cancel) {
             result.after.push_back(analysis_json(changed.reference, checked, i, j));
             result.has_source_defects |= has_fallback_defects(diagnosed);
             result.has_remaining_defects |= has_fallback_defects(checked);
+            result.origins.back().push_back(changed.face_sources);
             auto face_map = Json::array();
             for (const auto face : changed.face_sources) {
                 face_map.push_back(face == generated_face ? Json() : Json(face));
@@ -589,7 +600,10 @@ int optimize(const Arguments& args, Events& events) {
     const auto before = measure(asset.scene);
     const double input_ms = milliseconds(start);
     events.send("progress", {{"stage", "P02"}, {"job_fraction", 0.04}});
+    const auto source_intersections = measured_intersections(asset.scene, nullptr, nullptr, nullptr, checkpoint);
     auto repair = repair_scene(asset.scene, cancel);
+    const auto repaired_intersections = measured_intersections(repair.scene, &asset.scene, &source_intersections,
+                                                     &repair.origins, checkpoint);
     events.send("progress", {{"stage", "P03"}, {"job_fraction", 0.1}});
     const auto repaired = measure(repair.scene);
     if (world_bounds_delta(before.world_bounds, repaired.world_bounds) != 0.0) {
@@ -615,6 +629,12 @@ int optimize(const Arguments& args, Events& events) {
     std::size_t previous = repaired.geometry.triangles;
     bool all_targets_met = !repair.has_remaining_defects && visual.enabled();
     if (!visual.enabled()) warnings.push_back({{"code", "VISUAL_QA_UNVERIFIED"}});
+    if (!repaired_intersections.findings.empty()) {
+        all_targets_met = false;
+        warnings.push_back({{"code","REFERENCE_INTERSECTION_FINDINGS"}});
+    }
+    if (!source_intersections.complete || !repaired_intersections.passed)
+        warnings.push_back({{"code","INTERSECTION_REFERENCE_UNVERIFIED"}});
     if (repair.has_remaining_defects) warnings.push_back({{"code", "INPUT_TOPOLOGY_UNREPAIRED"}});
     for (unsigned id = 0; id < count; ++id) {
         check_cancel(cancel);
@@ -662,12 +682,37 @@ int optimize(const Arguments& args, Events& events) {
                 reason = "WORLD_BOUNDS_LIMIT";
                 return {};
             }
+            const bool original = kind == "original_compatible";
+            const auto& inventory = original ? source_intersections : repaired_intersections;
+            const auto& intersection_reference = original ? asset.scene : repair.scene;
+            auto& evidence = record["intersections"][candidate_id];
+            if (!inventory.complete || !repaired_intersections.complete || (!original && !repaired_intersections.passed)) {
+                reason = "INTERSECTION_REFERENCE_UNVERIFIED";
+                evidence = {{"status","reference_unverified"}};
+                return {};
+            }
+            const auto lineage = intersection_origins(intersection_reference, scene, true);
+            const auto native = measured_intersections(scene, &intersection_reference, &inventory, &lineage, checkpoint);
+            evidence["native"] = native.report;
+            if (!native.passed) {
+                reason = "INTERSECTION_NATIVE_REJECTED";
+                return {};
+            }
             const auto path = staging / (candidate_id + ".glb");
             if (copy_from) fs::copy_file(*copy_from, path);
             else write_glb(asset, scene, path, PositionEncoding::preserve_exact_u16);
             const auto decoded = read_glb(path);
             if (!equivalent_geometry(scene, decoded.scene) || !equivalent_payload(asset, decoded)) {
                 reason = "DECODE_ROUNDTRIP_MISMATCH";
+                fs::remove(path);
+                return {};
+            }
+            // equivalent_geometry above proves a bijection of corner topology,
+            // unchanged per-face corner order, attributes and instance transforms.
+            const auto decoded_scan = measured_intersections(decoded.scene, &intersection_reference, &inventory, &lineage, checkpoint);
+            evidence["decoded"] = decoded_scan.report;
+            if (!decoded_scan.passed) {
+                reason = "INTERSECTION_DECODED_REJECTED";
                 fs::remove(path);
                 return {};
             }
@@ -697,6 +742,7 @@ int optimize(const Arguments& args, Events& events) {
                 return {};
             }
             auto digest = sha256_file(path);
+            evidence["sha256"] = digest;
             if (!digests.insert(digest).second) {
                 fs::remove(path);
                 return {};
@@ -843,7 +889,7 @@ int optimize(const Arguments& args, Events& events) {
     auto errors = Json::array();
     if (failed) errors.push_back({{"code", "NO_VALID_LOD0"}, {"message", failure_message}});
     const Json report = {
-        {"schema_version", "3.0"},
+        {"schema_version", "4.0"},
         {"status", status},
         {"input",
          {{"file", utf8(input.filename())},
@@ -867,6 +913,7 @@ int optimize(const Arguments& args, Events& events) {
           {"hole_pixel_fraction", 0.0005}}},
         {"execution_environment", environment()},
         {"compute_plan", {{"simplification", backend.name()}, {"quality", "cpu/bidirectional_sampling"}}},
+        {"intersections", {{"original", source_intersections.report}, {"repaired", repaired_intersections.report}}},
         {"analysis", {{"original", std::move(repair.before)}, {"repaired", std::move(repair.after)}}},
         {"repair",
          {{"metrics", stats_json(repaired)},
@@ -896,7 +943,7 @@ int optimize(const Arguments& args, Events& events) {
           {"total_before_publish_ms", milliseconds(start)}}},
         {"resource_accounting", resources()},
         {"estimated_working_set_bytes", work_bytes}};
-    const Json manifest = {{"schema_version", "3.0"},
+    const Json manifest = {{"schema_version", "4.0"},
                            {"status", status},
                            {"report", "report.json"},
                            {"coordinate_frame", {{"up", "Y"}, {"handedness", "right"}, {"unit_scale_m", 1}}},
@@ -921,7 +968,7 @@ int optimize(const Arguments& args, Events& events) {
 
 int resolve_manifest(const fs::path& path) {
     const auto manifest = read_json(path);
-    if (manifest.at("schema_version") != "3.0" || manifest.at("report") != "report.json" ||
+    if (manifest.at("schema_version") != "4.0" || manifest.at("report") != "report.json" ||
         (manifest.at("status") != "success" && manifest.at("status") != "partial" &&
          manifest.at("status") != "failed")) {
         throw InputError("unsupported manifest contract");
@@ -965,6 +1012,13 @@ int resolve_manifest(const fs::path& path) {
         if (entry == candidates.end() || entry->at("status") != (fallback ? "fallback" : "accepted") ||
             entry->at("selected_candidate_id") != lod.at("candidate_id"))
             throw InputError("selected LOD missing or different in report");
+        const auto& scan = entry->at("intersections").at(candidate_id);
+        if (scan.at("sha256") != digest || !report.at("intersections").at("original").at("complete").get<bool>() ||
+            (kind != "original_compatible" && report.at("intersections").at("repaired").at("status") != "passed"))
+            throw InputError("missing intersection reference or file binding");
+        for (const auto phase : {"native", "decoded"})
+            if (scan.at(phase).at("status") != "passed" || scan.at(phase).at("complete") != true)
+                throw InputError("missing complete intersection evidence");
         if (verification == "sampled_visual") {
             const auto& attempts = entry->at("visual_attempts");
             if (attempts.size() < 2) throw InputError("missing selection or final validation");
@@ -1062,6 +1116,7 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
                   {"formats", {"glb"}},
                   {"glb_input_extensions", {"KHR_mesh_quantization", "KHR_texture_transform", "EXT_texture_webp"}},
                   {"max_lods", 4},
+                  {"intersection_qa","bounded_world_bvh_exact_signs"},
                   {"gpu_backends", Json::array()},
                   {"worker_events", "jsonl"},
                   {"visual_qa", "optional_job_channel_v1"}});
@@ -1086,6 +1141,26 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
                 transaction.publish(staged);
             }
             emit(result);
+        } else if (command == "intersections") {
+            args.allow({});
+            if (args.positional.empty() || args.positional.size()>2) throw InputError("intersections source.glb [candidate.glb]");
+            const auto source=read_glb(path_from_utf8(args.positional[0]));
+            const auto poll=[] { check_cancel({}); };
+            const auto base=measured_intersections(source.scene,nullptr,nullptr,nullptr,poll);
+            Json report={{"original",base.report}};
+            bool passed=base.complete;
+            if (args.positional.size()==2) {
+                const auto file=path_from_utf8(args.positional[1]);
+                const auto candidate=read_glb(file);
+                const auto lineage=intersection_origins(source.scene,candidate.scene,false);
+                const auto scan=measured_intersections(candidate.scene,&source.scene,&base,&lineage,poll);
+                report["candidate"]=scan.report;
+                report["sha256"]=sha256_file(file);
+                passed=scan.passed;
+            }
+            report["process_memory"]=resources();
+            emit(report);
+            return passed ? 0 : 4;
         } else if (command == "diagnose") {
             args.allow({"--out", "--strategy", "--ratio", "--lod"});
             if (args.positional.size() != 1 || args.get("--out").empty()) throw InputError("diagnose needs input and --out report.json");
@@ -1115,7 +1190,7 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
             if (args.positional.size() != 2) throw InputError("quality expects source and candidate GLB paths");
             compare_paths(args.positional[0], args.positional[1]);
         } else if (command == "--help") {
-            std::cout << "assetopt <version|capabilities|inspect|validate|roundtrip|optimize|quality|diagnose>\n";
+            std::cout << "assetopt <version|capabilities|inspect|validate|roundtrip|optimize|quality|intersections|diagnose>\n";
         } else {
             throw InputError("unknown command: " + command);
         }

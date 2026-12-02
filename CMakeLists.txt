@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(assetopt VERSION 0.4.0 LANGUAGES CXX)
+project(assetopt VERSION 0.5.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -27,11 +27,18 @@ endfunction()
 
 add_library(assetopt_core STATIC
   sdk/src/scene/scene.cpp
+  sdk/src/geometry/predicates.cpp
+  sdk/src/geometry/intersections.cpp
   sdk/src/geometry/topology.cpp
   sdk/src/repair/repair.cpp
   sdk/src/io/glb.cpp
   sdk/src/quality/quality.cpp
 )
+if(MSVC)
+  set_source_files_properties(sdk/src/geometry/predicates.cpp PROPERTIES COMPILE_OPTIONS "/fp:strict")
+else()
+  set_source_files_properties(sdk/src/geometry/predicates.cpp PROPERTIES COMPILE_OPTIONS "-fno-fast-math;-ffp-contract=off")
+endif()
 target_include_directories(assetopt_core PUBLIC sdk/include "${CMAKE_CURRENT_BINARY_DIR}/generated")
 target_include_directories(assetopt_core SYSTEM PRIVATE "${CGLTF_INCLUDE_DIR}")
 target_link_libraries(assetopt_core PUBLIC nlohmann_json::nlohmann_json)
@@ -68,6 +75,8 @@ if(BUILD_TESTING)
   target_link_libraries(assetopt_tests PRIVATE assetopt_backend_cpu)
   assetopt_warnings(assetopt_tests)
   add_test(NAME core COMMAND assetopt_tests)
+  add_test(NAME v5_intersections COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/intersections_test.py" "$<TARGET_FILE:assetopt_cli>")
   add_test(NAME v3_topology_visual_contract COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/v3_regression.py"
     "$<TARGET_FILE:assetopt_cli>" "$<TARGET_FILE:assetopt_worker>")

@@ -3,6 +3,8 @@
 #include "assetopt/repair.hpp"
 
 #include <iostream>
+#include <cfenv>
+#include "assetopt/intersections.hpp"
 
 namespace {
 
@@ -73,6 +75,31 @@ void test_verified_gap() {
     require(analyze(patched.reference).boundaries.size() == 1, "intentional outer opening was modified");
 }
 
+void test_intersection_budgets() {
+    using namespace assetopt;
+    Matrix identity{1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1};
+    SceneAsset scene{{Mesh{{square()}}},{{0,0,identity,identity}},1};
+    for (int i=0;i<3;++i) {
+        IntersectionLimits limits;
+        if (i==0) limits.faces=1;
+        if (i==1) limits.pairs=0;
+        if (i==2) limits.seconds=0;
+        auto r=intersections(scene,nullptr,nullptr,nullptr,{},limits);
+        require(!r.complete && !r.passed && r.report["status"]=="incomplete","budget did not fail closed");
+    }
+    int previous=std::fegetround();
+    std::fesetround(FE_DOWNWARD);
+    auto numeric=intersections(scene);
+    std::fesetround(previous);
+    require(!numeric.complete && numeric.report["numerically_ambiguous"]==true,"unsupported rounding hidden");
+    int checkpoints=0;
+    struct Cancel {};
+    try {
+        intersections(scene,nullptr,nullptr,nullptr,[&]{ if (++checkpoints==3) throw Cancel{}; });
+    } catch (const Cancel&) { return; }
+    throw std::runtime_error("spatial cancellation ignored");
+}
+
 void test_independent_checks() {
     const auto source = square();
     auto modified = source;
@@ -99,6 +126,7 @@ void test_independent_checks() {
 int main() {
     try {
         test_corner_seam();
+        test_intersection_budgets();
         test_independent_checks();
         test_conservative_repair();
         test_verified_gap();

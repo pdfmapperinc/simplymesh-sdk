@@ -101,7 +101,7 @@ def main(root,cli,worker):
     run([cli,"optimize",source,"--out",out,"--levels","1"],2)
     manifest=out/"manifest.json"
     data=json.loads(manifest.read_text())
-    assert data["schema_version"]=="3.0" and data["lods"][0]["verification"]=="geometry_only"
+    assert data["schema_version"]=="4.0" and data["lods"][0]["verification"]=="geometry_only"
     run([cli,"validate",manifest])
     data["schema_version"]="1.0"
     manifest.write_text(json.dumps(data))
@@ -115,7 +115,7 @@ def main(root,cli,worker):
     data["schema_version"]="2.0"
     manifest.write_text(json.dumps(data))
     run([cli,"validate",manifest],3)
-    data["schema_version"]="3.0"
+    data["schema_version"]="4.0"
     manifest.write_text(json.dumps(data))
     report=out/"report.json"
     data=json.loads(report.read_text())
