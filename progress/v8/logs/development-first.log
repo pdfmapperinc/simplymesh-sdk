@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/local/experiment.py", line 168, in <module>
+    if args.case: synthetic(args.case,args)
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/local/experiment.py", line 153, in synthetic
+    save(dest/"result.json",result)
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/mesh_io.py", line 59, in save
+    Path(path).write_text(json.dumps(data, indent=2, allow_nan=False)+"\n",encoding="utf-8")
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/__init__.py", line 234, in dumps
+    return cls(
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 201, in encode
+    chunks = list(chunks)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 325, in _iterencode_list
+    yield from chunks
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool_ is not JSON serializable
+Traceback (most recent call last):
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/local/experiment.py", line 171, in <module>
+    subprocess.run([sys.executable,__file__,*sys.argv[1:],"--case",name],check=True)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/georgii/Desktop/Projects/Simplygon SDK/.deps/research-py/bin/python', '/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/local/experiment.py', 'development', '--case', 'flat_fold']' returned non-zero exit status 1.
