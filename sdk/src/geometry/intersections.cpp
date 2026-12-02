@@ -1,6 +1,6 @@
 #include "assetopt/intersections.hpp"
-#include "predicates.hpp"
 #include "assetopt/replay_index.hpp"
+#include "predicates.hpp"
 
 #include <algorithm>
 #include <cfenv>
@@ -574,22 +574,26 @@ Cells cells(const Bounds &domain, const Bounds &box) {
     return c;
 }
 } // namespace
-bool invertible_instance(const Matrix& m) { return nonsingular(m); }
+bool invertible_instance(const Matrix &m) { return nonsingular(m); }
 
-LocalContact local_contact(const std::vector<Vec3>& positions, FaceVertices a, FaceVertices b, bool same_component) {
-    const auto make=[&](FaceVertices ids) {
+LocalContact local_contact(const std::vector<Vec3> &positions, FaceVertices a, FaceVertices b,
+                           bool same_component) {
+    const auto make = [&](FaceVertices ids) {
         Face face{};
-        face.vertices=ids;
-        face.invertible=true;
-        for(int k=0;k<3;++k) face.local[k]=local_point(positions.at(ids[k]));
-        face.local_axis=projection(face.local);
+        face.vertices = ids;
+        face.invertible = true;
+        for (int k = 0; k < 3; ++k)
+            face.local[k] = local_point(positions.at(ids[k]));
+        face.local_axis = projection(face.local);
         return face;
     };
-    const auto left=make(a),right=make(b);
-    if(left.local_axis<0 || right.local_axis<0) return LocalContact::degenerate;
-    const auto hit=classify(left,right);
-    if(hit==Hit::none || hit==Hit::edge || hit==Hit::vertex) return LocalContact::allowed;
-    return same_component?LocalContact::forbidden:LocalContact::uncertain;
+    const auto left = make(a), right = make(b);
+    if (left.local_axis < 0 || right.local_axis < 0)
+        return LocalContact::degenerate;
+    const auto hit = classify(left, right);
+    if (hit == Hit::none || hit == Hit::edge || hit == Hit::vertex)
+        return LocalContact::allowed;
+    return same_component ? LocalContact::forbidden : LocalContact::uncertain;
 }
 bool FindingCoverage::occupied(const Bounds &box) const {
     if (!overlaps(bounds, box))

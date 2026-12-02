@@ -80,11 +80,15 @@ def folded(path, n, gap):
 def controller(cli, root):
     file=root/"two_skin_shell.glb"
     folded(file,20,.00025)
+    if len(sys.argv)>2:
+        subprocess.run([sys.argv[2],file], check=True)
     digest=hashlib.sha256(file.read_bytes()).digest()
     out=root/"shell_result"
     p=subprocess.run([cli,"optimize",file,"--out",out,"--levels","1"],capture_output=True)
     assert p.returncode==2, p.stderr
     report=json.loads((out/"report.json").read_text())
+    thin=json.loads((out/"protection.json").read_text())["thin_pairs_repaired_original_axis_gap"]
+    assert len(thin)>=400 and all(0<row[5]<.001 for row in thin)
     candidates=report["lod_candidates"][0]["intersections"]
     assert candidates["LOD0-plan-0"]["native"]["new_forbidden"]>0
     selected,=report["accepted_lods"]
@@ -92,6 +96,11 @@ def controller(cli, root):
     assert candidates[selected["candidate_id"]]["decoded"]["status"]=="passed"
     assert hashlib.sha256(file.read_bytes()).digest()==digest
     gate=candidates[selected["candidate_id"]]
+    if "face_lineage" in gate:
+        gate["decoded_original"]["complete"]=False
+        (out/"report.json").write_text(json.dumps(report))
+        assert subprocess.run([cli,"validate",out/"manifest.json"],capture_output=True).returncode==3
+        gate["decoded_original"]["complete"]=True
     gate["decoded"]["complete"]=False
     (out/"report.json").write_text(json.dumps(report))
     validation=subprocess.run([cli,"validate",out/"manifest.json"],capture_output=True)

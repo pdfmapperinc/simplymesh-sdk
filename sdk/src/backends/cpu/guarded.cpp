@@ -129,6 +129,11 @@ Primitive replay_safe_collapses(const Primitive &reference, const Primitive &pro
     };
     if (!reference.attributes.empty() && !options)
         throw InputError("legacy replay requires position-only geometry");
+    if (options &&
+        ((!options->fixed_vertices.empty() && options->fixed_vertices.size() != reference.positions.size()) ||
+         (!options->provenance_vertices.empty() &&
+          options->provenance_vertices.size() != reference.positions.size())))
+        throw InputError("invalid replay vertex map");
     LocalMesh mesh{{}, std::vector<std::set<Index>>(reference.positions.size()), reference.positions};
     std::vector<Index> wedge(reference.positions.size(), unused);
     for (std::size_t i = 0; i < reference.corners.size(); i += 3) {

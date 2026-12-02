@@ -1,5 +1,6 @@
 #include "assetopt/replay_index.hpp"
 #include <algorithm>
+#include <cfenv>
 #include <numeric>
 
 namespace assetopt {
@@ -27,6 +28,8 @@ ReplayIndex::ReplayIndex(const Primitive &p, std::span<const Index> components, 
     : positions_(p.positions), stats_(stats), checkpoint_(std::move(check)), budget_(budget),
       start_(Clock::now()) {
     poll();
+    if (std::fegetround() != FE_TONEAREST)
+        throw ReplayLimit{"unsupported_rounding_mode"};
     const auto n = p.corners.size() / 3;
     if (n > budget_.faces || n > empty / 2)
         throw ReplayLimit{"face_memory_limit"};
@@ -121,6 +124,13 @@ LocalContact ReplayIndex::pair(FaceVertices a, Index ia, FaceVertices b, Index i
 }
 LocalContact ReplayIndex::assess(std::span<const FaceEdit> patch) {
     poll();
+    for (auto it = patch.begin(); it != patch.end(); ++it) {
+        if (it->slot >= slots_.size() || !slots_[it->slot].live ||
+            std::find_if(patch.begin(), it, [&](const FaceEdit &e) { return e.slot == it->slot; }) != it)
+            throw InputError("invalid or repeated replay face slot");
+        if (!it->removed && std::ranges::any_of(it->after, [&](Index v) { return v >= positions_.size(); }))
+            throw InputError("invalid replay vertex");
+    }
     for (std::size_t i = 0; i < patch.size(); ++i) {
         auto &a = patch[i];
         if (a.removed)

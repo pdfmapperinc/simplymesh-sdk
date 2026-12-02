@@ -1,5 +1,8 @@
 #include "assetopt/replay_index.hpp"
 #include "assetopt/intersections.hpp"
+#include "assetopt/backend.hpp"
+#include "assetopt/glb.hpp"
+#include "assetopt/topology.hpp"
 
 #include <algorithm>
 #include <iostream>
@@ -114,9 +117,37 @@ void run() {
     }
 }
 } // namespace
-int main() {
+// Fixed proposal budget for a paired experiment on the generated two-skin mesh.
+void shell(const char* path) {
+    const auto source=read_glb(path).scene;
+    const auto& p=source.meshes.at(0).primitives.at(0);
+    const auto topology=analyze(p);
+    const auto baseline=intersections(source);
+    check(baseline.complete && baseline.findings.empty());
+    for(bool guard:{false,true}) {
+        ReplayOptions options;
+        options.components=topology.face_component;
+        options.local_guard=guard;
+        SimplificationTuning tuning;
+        tuning.guarded_replay=true;
+        tuning.replay_options=&options;
+        const auto candidate=cpu_backend().simplify(p,1148,0.002f,tuning);
+        auto scene=source;
+        scene.meshes[0].primitives[0]=candidate.primitive;
+        FaceOrigins lineage{{candidate.face_origins}};
+        const auto full=intersections(scene,&source,&baseline,&lineage);
+        check(full.complete && candidate.guarded_collapses>0);
+        if(guard) check(full.passed && candidate.replay.intersections>0);
+        else check(!full.passed && candidate.replay.tests==0);
+        std::cout<<nlohmann::json{{"guard",guard},{"budget",1148},{"triangles",candidate.primitive.corners.size()/3},
+          {"accepted_moves",candidate.guarded_collapses},{"locally_blocked",candidate.replay.intersections},
+          {"new_forbidden",full.report.at("new_forbidden")},{"new_uncertain",full.report.at("new_uncertain")}}.dump()<<'\n';
+    }
+}
+int main(int argc, char** argv) {
     try {
-        run();
+        if(argc==2) shell(argv[1]);
+        else run();
     } catch (const std::exception &e) {
         std::cerr << e.what() << '\n';
         return 1;

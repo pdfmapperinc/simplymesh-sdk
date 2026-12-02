@@ -9,10 +9,10 @@
 #include "assetopt/backend.hpp"
 #include "assetopt/build_info.hpp"
 #include "assetopt/glb.hpp"
-#include "assetopt/quality.hpp"
-#include "assetopt/repair.hpp"
 #include "assetopt/intersections.hpp"
 #include "assetopt/protection.hpp"
+#include "assetopt/quality.hpp"
+#include "assetopt/repair.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -421,36 +421,64 @@ Json locks_json(const SimplificationLocks& locks) {
         {"attribute_or_topology_split", locks.render_splits}, {"adaptive_topology", locks.additional}};
 }
 
-Json replay_json(const ReplayCounters& r) {
-    return {{"proposed",r.proposed},{"accepted",r.accepted},{"reconsidered",r.reconsidered},{"obsolete",r.obsolete},
-        {"link",r.link},{"nonmanifold_edge_incidence",r.nonmanifold},{"valence_limit",r.valence},{"protection",r.protection},{"provenance",r.provenance},
-        {"inversion",r.inversion},{"degenerate",r.degenerate},{"plane",r.plane},{"intersection",r.intersections},
-        {"uncertain",r.uncertain},{"spatial_queries",r.queries},{"narrow_tests",r.tests},{"index_slot_updates",r.updates},
-        {"index_build_ms",r.build_ms},{"broad_query_ms",r.query_ms},{"narrow_ms",r.narrow_ms},{"refit_ms",r.update_ms},
-        {"replay_ms",r.total_ms},{"index_peak_array_bytes",r.index_bytes},{"stop_reason",r.stop}};
+Json replay_json(const ReplayCounters &r) {
+    return {{"proposed", r.proposed},
+            {"accepted", r.accepted},
+            {"reconsidered", r.reconsidered},
+            {"obsolete", r.obsolete},
+            {"link", r.link},
+            {"nonmanifold_edge_incidence", r.nonmanifold},
+            {"valence_limit", r.valence},
+            {"protection", r.protection},
+            {"provenance", r.provenance},
+            {"inversion", r.inversion},
+            {"degenerate", r.degenerate},
+            {"plane", r.plane},
+            {"intersection", r.intersections},
+            {"uncertain", r.uncertain},
+            {"spatial_queries", r.queries},
+            {"narrow_tests", r.tests},
+            {"index_slot_updates", r.updates},
+            {"index_build_ms", r.build_ms},
+            {"broad_query_ms", r.query_ms},
+            {"narrow_ms", r.narrow_ms},
+            {"refit_ms", r.update_ms},
+            {"replay_ms", r.total_ms},
+            {"index_peak_array_bytes", r.index_bytes},
+            {"stop_reason", r.stop}};
 }
 
-Json witness_patch(const SceneAsset& scene,const Json& representatives) {
-    Json examples=Json::array();
-    for(const auto& row:representatives) {
-        if(row.at("origin")=="inherited" || row.at("origin")=="source") continue;
-        Json faces=Json::array();
-        for(const auto& addr:row.at("id").get<FacePair>()) {
-            const auto& p=scene.meshes.at(addr[1]).primitives.at(addr[2]);
-            Json corners=Json::array();
-            for(int k=0;k<3;++k) {
-                const auto c=p.corners.at(3*addr[3]+k);
-                Json values=Json::object();
-                for(const auto& attr:p.attributes) values[attr.semantic]=attr.values[c.wedge];
-                corners.push_back({{"vertex",c.vertex},{"wedge",c.wedge},{"local_position",p.positions[c.vertex]},
-                                   {"attributes",std::move(values)}});
+Json witness_patch(const SceneAsset &scene, const Json &representatives) {
+    Json examples = Json::array();
+    for (const auto &row : representatives) {
+        if (row.at("origin") == "inherited" || row.at("origin") == "source")
+            continue;
+        Json faces = Json::array();
+        for (const auto &addr : row.at("id").get<FacePair>()) {
+            const auto &p = scene.meshes.at(addr[1]).primitives.at(addr[2]);
+            Json corners = Json::array();
+            for (int k = 0; k < 3; ++k) {
+                const auto c = p.corners.at(3 * addr[3] + k);
+                Json values = Json::object();
+                for (const auto &attr : p.attributes)
+                    values[attr.semantic] = attr.values[c.wedge];
+                corners.push_back({{"vertex", c.vertex},
+                                   {"wedge", c.wedge},
+                                   {"local_position", p.positions[c.vertex]},
+                                   {"attributes", std::move(values)}});
             }
-            const auto it=std::ranges::find(scene.instances,addr[0],&Instance::node);
-            faces.push_back({{"address",addr},{"material",p.material},{"world_matrix",it->world},{"corners",std::move(corners)}});
+            const auto it = std::ranges::find(scene.instances, addr[0], &Instance::node);
+            faces.push_back({{"address", addr},
+                             {"material", p.material},
+                             {"world_matrix", it->world},
+                             {"corners", std::move(corners)}});
         }
-        examples.push_back({{"type",row.at("type")},{"policy",row.at("policy")},{"origin",row.at("origin")},
-                            {"faces",std::move(faces)}});
-        if(examples.size()==3) break;
+        examples.push_back({{"type", row.at("type")},
+                            {"policy", row.at("policy")},
+                            {"origin", row.at("origin")},
+                            {"faces", std::move(faces)}});
+        if (examples.size() == 3)
+            break;
     }
     return examples;
 }
@@ -472,31 +500,35 @@ static_assert(!distinct_lod(100, 101) && !distinct_lod(100, 100) && !distinct_lo
 static_assert(distinct_lod(100, 95) && !distinct_lod(101, 96));
 
 struct TriedPlans {
+    std::map<std::pair<std::size_t,std::size_t>,unsigned> attempts;
     std::set<std::tuple<std::size_t, std::size_t, std::size_t, bool>> keys;
 };
 
-LevelCandidate build_level(const SceneAsset& source, const Level& settings, const SimplificationBackend& backend,
-                           TriedPlans& tried, const std::function<void()>& checkpoint, const ReplayOptions* replay, bool force_replay) {
+LevelCandidate build_level(const SceneAsset &source, const Level &settings, const SimplificationBackend &backend,
+                           TriedPlans &tried, const std::function<void()> &checkpoint, const ReplayOptions *replay,
+                           bool force_replay, const SceneAsset &reference) {
     LevelCandidate level;
     level.scene = source;
     for (std::size_t i = 0; i < source.meshes.size(); ++i) {
         for (std::size_t j = 0; j < source.meshes[i].primitives.size(); ++j) {
             const auto& primitive = source.meshes[i].primitives[j];
             const auto source_faces = primitive.corners.size() / 3;
-            const auto target = target_for(source_faces, settings.ratio);
+            const auto &authority = reference.meshes[i].primitives[j];
+            const auto target = target_for(authority.corners.size() / 3, settings.ratio);
             level.target += target;
             auto log = Json::array();
             const auto diagnosed = analyze(primitive);
             const auto partition = partition_faces(primitive, diagnosed.geometry);
             const auto frozen = partition.frozen.size() / 3;
             bool accepted = false;
-            std::string reason = "no_geometry_candidate";
+            std::string reason = target>=source_faces?"target_not_below_working_surface":"no_geometry_candidate";
             const auto try_plan = [&](std::size_t budget, bool guarded) {
-                if (partition.safe.corners.empty() || budget >= source_faces ||
+                if (partition.safe.corners.empty() || budget >= source_faces || tried.attempts[{i,j}]>=12 ||
                     !tried.keys.emplace(i, j, budget, guarded).second)
                     return false;
                 checkpoint();
                 const auto start = Clock::now();
+                ++tried.attempts[{i,j}];
                 const auto safe_target = budget > frozen ? budget - frozen : 1;
                 auto candidate =
                     backend.simplify(partition.safe, safe_target, static_cast<float>(settings.limits.maximum),
@@ -518,8 +550,8 @@ LevelCandidate build_level(const SceneAsset& source, const Level& settings, cons
                     locks["by_component"].push_back(
                         {{"component", id}, {"wedges", wedges.size()}, {"explicit_locked", locked}});
                 }
-                const auto qa_start=Clock::now();
-                auto quality = compare(primitive, candidate.primitive, settings.limits);
+                const auto qa_start = Clock::now();
+                auto quality = compare(authority, candidate.primitive, settings.limits);
                 const auto topology = analyze(candidate.primitive);
                 if (topology.bow_ties.size() > diagnosed.bow_ties.size())
                     quality.violations.emplace_back("disconnected_vertex_fans_added");
@@ -540,31 +572,34 @@ LevelCandidate build_level(const SceneAsset& source, const Level& settings, cons
                 }
                 accepted = count < source_faces && quality.violations.empty();
                 reason = accepted ? "passed_geometry" : count >= source_faces ? "no_reduction" : "geometry_rejected";
-                log.push_back({{"target_triangles", budget},
-                               {"triangles", count},
-                               {"status", accepted ? "accepted" : "rejected"},
-                               {"selection_reason", guarded ? "bounded_endpoint_replay"
-                                                            : "attribute_aware_proposal"},
-                               {"strategy", guarded ? "guarded_link_replay" : "attribute_default"},
-                               {"locks", std::move(locks)},
-                               {"guarded_collapses", candidate.guarded_collapses},
-                               {"replay",replay_json(candidate.replay)},{"geometry_qa_ms",milliseconds(qa_start)},
-                               {"new_nonmanifold_edges", new_edges},
-                               {"nonmanifold_edges", topology.geometry.nonmanifold_edges},
-                               {"bow_ties", topology.bow_ties.size()},
-                               {"meshoptimizer_estimate_over_diagonal", candidate.estimated_error},
-                               {"stop_reason", "not_exposed_by_meshoptimizer"},
-                               {"quality", metrics_json(quality, settings.limits)},
-                               {"duration_ms", milliseconds(start)}});
+                log.push_back(
+                    {{"target_triangles", budget},
+                     {"triangles", count},
+                     {"status", accepted ? "accepted" : "rejected"},
+                     {"selection_reason", guarded ? "bounded_endpoint_replay" : "attribute_aware_proposal"},
+                     {"strategy", guarded ? "guarded_link_replay" : "attribute_default"},
+                     {"locks", std::move(locks)},
+                     {"guarded_collapses", candidate.guarded_collapses},
+                     {"replay", replay_json(candidate.replay)},
+                     {"geometry_qa_ms", milliseconds(qa_start)},
+                     {"new_nonmanifold_edges", new_edges},
+                     {"nonmanifold_edges", topology.geometry.nonmanifold_edges},
+                     {"bow_ties", topology.bow_ties.size()},
+                     {"meshoptimizer_estimate_over_diagonal", candidate.estimated_error},
+                     {"stop_reason", "not_exposed_by_meshoptimizer"},
+                     {"quality", metrics_json(quality, settings.limits)},
+                     {"duration_ms", milliseconds(start)}});
                 if (accepted) {
-                    if(replay && guarded) level.origins=std::move(candidate.face_origins);
-                    level.scene.meshes[i].primitives[j]=std::move(candidate.primitive);
+                    if (replay && guarded)
+                        level.origins = std::move(candidate.face_origins);
+                    level.scene.meshes[i].primitives[j] = std::move(candidate.primitive);
                 }
                 return accepted;
             };
             // At most three plans in this pass. Only position-only surfaces can
             // replay the proposal without introducing a corner-attribute transfer.
-            if(force_replay) try_plan(target,true);
+            if (force_replay)
+                try_plan(target, true);
             else if (!try_plan(target, false) && !partition.safe.corners.empty()) {
                 if (primitive.attributes.empty() && !log.empty() && log.back()["status"] == "rejected")
                     try_plan(target, true);
@@ -585,13 +620,18 @@ LevelCandidate build_level(const SceneAsset& source, const Level& settings, cons
 
 int optimize(const Arguments& args, Events& events) {
     args.allow({"--out", "--levels", "--preset", "--ratio", "--events", "--cancel-file", "--visual-channel",
-                "--visual-timeout","--collapse-policy"});
+                "--visual-timeout", "--collapse-policy", "--lod-strategy"});
     if (args.positional.size() != 1 || args.get("--out").empty()) {
         throw InputError("usage: assetopt optimize input.glb --out new_directory [--levels 1|2|3|4] [--preset quality]");
     }
-    const auto policy=args.get("--collapse-policy","combined");
-    if(policy!="combined" && policy!="map-only" && policy!="guard-only" && policy!="halo")
+    const auto policy = args.get("--collapse-policy", "combined");
+    if (policy != "combined" && policy != "map-only" && policy != "guard-only" && policy != "halo")
         throw InputError("unknown collapse policy");
+    const auto lod_strategy = args.get("--lod-strategy", "independent");
+    if (lod_strategy != "independent" && lod_strategy != "staged")
+        throw InputError("unknown LOD strategy");
+    if (lod_strategy == "staged" && policy != "combined")
+        throw InputError("staged research requires combined protection");
     const auto requested_levels = args.get("--levels", "4");
     if (requested_levels.size() != 1 || requested_levels[0] < '1' || requested_levels[0] > '4') {
         throw InputError("--levels must be 1, 2, 3 or 4");
@@ -667,24 +707,40 @@ int optimize(const Arguments& args, Events& events) {
     std::optional<DefectProtection> protection;
     std::optional<MeshAnalysis> replay_topology;
     ReplayOptions replay;
-    const auto& repaired_scene=repair.scene;
-    if(repaired_intersections.passed && repaired_scene.instances.size()==1 && repaired_scene.meshes.size()==1 &&
-       repaired_scene.meshes.front().primitives.size()==1 && invertible_instance(repaired_scene.instances.front().world)) {
-        const auto& p=repaired_scene.meshes.front().primitives.front();
-        replay_topology=analyze(p);
-        const auto& g=replay_topology->geometry;
-        // A partial or singular surface must not be used as the obstacle index.
-        if(!g.nonmanifold_edges && !g.inconsistent_winding_edges && !g.degenerate_triangles) {
-            protection=protect_defects(p,*replay_topology,repaired_intersections,0,0,repair.origins[0][0],policy=="halo");
-            if(policy!="guard-only"){
-                replay.fixed_vertices=protection->locked;
-                replay.provenance_vertices=protection->provenance_vertices;
-            }
-            replay.components=replay_topology->face_component;
-            replay.local_guard=policy!="map-only";
-            replay.checkpoint=checkpoint;
-            write_json(package/"protection.json",protection->report);
+    bool replay_supported = false;
+    const auto &repaired_scene = repair.scene;
+    if (repaired_intersections.passed && repaired_scene.instances.size() == 1 &&
+        repaired_scene.meshes.size() == 1 && repaired_scene.meshes.front().primitives.size() == 1 &&
+        invertible_instance(repaired_scene.instances.front().world)) {
+        const auto &p = repaired_scene.meshes.front().primitives.front();
+        replay_topology = analyze(p);
+        const auto &g = replay_topology->geometry;
+        protection = protect_defects(p, *replay_topology, repaired_intersections, 0, 0, repair.origins[0][0],
+                                     policy == "halo");
+        // A partition with frozen triangles is only a subset of the obstacle surface.
+        // Splits require a corner attribute transfer which endpoint replay cannot prove.
+        std::vector<Index> first_wedge(p.positions.size(), no_origin);
+        bool split = false;
+        for (auto c : p.corners) {
+            auto &first = first_wedge[c.vertex];
+            if (first == no_origin)
+                first = c.wedge;
+            else if (first != c.wedge)
+                split = true;
         }
+        replay_supported =
+            !split && !g.nonmanifold_edges && !g.inconsistent_winding_edges && !g.degenerate_triangles;
+        if (replay_supported) {
+            if (policy != "guard-only") {
+                replay.fixed_vertices = protection->locked;
+                replay.provenance_vertices = protection->provenance_vertices;
+            }
+            replay.components = replay_topology->face_component;
+            replay.local_guard = policy != "map-only";
+            replay.checkpoint = checkpoint;
+        }
+        protection->report["replay_supported"] = replay_supported;
+        write_json(package / "protection.json", protection->report);
     }
     const double repair_ms = milliseconds(start) - input_ms;
     events.send("backend_selected", {{"stage", "P06"}, {"job_fraction", 0.18}, {"backend", backend.name()},
@@ -703,6 +759,12 @@ int optimize(const Arguments& args, Events& events) {
     if (!source_intersections.complete || !repaired_intersections.passed)
         warnings.push_back({{"code","INTERSECTION_REFERENCE_UNVERIFIED"}});
     if (repair.has_remaining_defects) warnings.push_back({{"code", "INPUT_TOPOLOGY_UNREPAIRED"}});
+    struct StageSeed {
+        std::vector<Corner> corners;
+        std::vector<Index> repaired_faces;
+        std::string digest;
+    };
+    std::optional<StageSeed> seed;
     for (unsigned id = 0; id < count; ++id) {
         check_cancel(cancel);
         const auto lod_start = Clock::now();
@@ -725,6 +787,22 @@ int optimize(const Arguments& args, Events& events) {
                        {"triangle_reduction_fraction", 0},
                        {"status", "skipped"},
                        {"visual_attempts", Json::array()}};
+        const bool staged = id == 1 && seed.has_value();
+        std::optional<SceneAsset> working;
+        auto working_replay = replay;
+        std::vector<Index> working_components;
+        if (staged) {
+            working = repair.scene;
+            auto &p = working->meshes.front().primitives.front();
+            p.corners = std::move(seed->corners);
+            working_components = analyze(p).face_component;
+            working_replay.components = working_components;
+            record["working_seed_sha256"] = seed->digest;
+        }
+        record["working_surface"] = staged ? "verified_LOD0" : "repaired";
+        record["quality_reference"] = "repaired";
+        if (id == 1 && lod_strategy == "staged" && !staged)
+            record["staged_skip_reason"] = "requires_visually_verified_guarded_LOD0_with_exact_lineage";
         TriedPlans tried;
         struct Prepared {
             std::string id, digest, kind;
@@ -732,6 +810,8 @@ int optimize(const Arguments& args, Events& events) {
             SceneStats stats;
             std::uintmax_t bytes;
             Json geometry;
+            std::optional<StageSeed> next_seed;
+            std::vector<Index> stable_origins;
         };
         std::vector<Prepared> prepared;
         std::set<std::string> digests;
@@ -739,9 +819,10 @@ int optimize(const Arguments& args, Events& events) {
         std::string reason = "NO_GEOMETRY_CANDIDATE";
         bool provider_error = false;
 
-        const auto prepare = [&](const SceneAsset& scene, const SceneAsset& reference,
-                                 const std::string& candidate_id, const std::string& kind,
-                                 std::optional<fs::path> copy_from = {}, const std::vector<Index>* exact_slots=nullptr) -> std::optional<Prepared> {
+        const auto prepare = [&](const SceneAsset &scene, const SceneAsset &reference,
+                                 const std::string &candidate_id, const std::string &kind,
+                                 std::optional<fs::path> copy_from = {},
+                                 const std::vector<Index> *exact_slots = nullptr) -> std::optional<Prepared> {
             checkpoint();
             const auto metrics = measure(scene);
             const auto delta = world_bounds_delta(before.world_bounds, metrics.world_bounds);
@@ -758,18 +839,23 @@ int optimize(const Arguments& args, Events& events) {
                 evidence = {{"status","reference_unverified"}};
                 return {};
             }
-            const bool stable_slots=exact_slots && policy!="guard-only" && policy!="map-only";
-            const auto lineage = stable_slots ? FaceOrigins{{*exact_slots}} : intersection_origins(intersection_reference, scene, true);
+            const bool stable_slots = exact_slots && policy != "guard-only" && policy != "map-only";
+            const auto lineage = stable_slots ? FaceOrigins{{*exact_slots}}
+                                              : intersection_origins(intersection_reference, scene, true);
+            if (exact_slots)
+                evidence["face_lineage"] = stable_slots ? "stable_repaired_slots" : "unique_geometry_v5";
             const auto native = measured_intersections(scene, &intersection_reference, &inventory, &lineage, checkpoint);
             evidence["native"] = native.report;
             if (!native.passed) {
-                evidence["local_examples"]=witness_patch(scene,native.report.at("representatives"));
+                evidence["local_examples"] = witness_patch(scene, native.report.at("representatives"));
                 reason = "INTERSECTION_NATIVE_REJECTED";
                 return {};
             }
             const auto path = staging / (candidate_id + ".glb");
-            if (copy_from) fs::copy_file(*copy_from, path);
-            else write_glb(asset, scene, path, PositionEncoding::preserve_exact_u16);
+            if (copy_from)
+                fs::copy_file(*copy_from, path);
+            else
+                write_glb(asset, scene, path, PositionEncoding::preserve_exact_u16);
             const auto decoded = read_glb(path);
             if (!equivalent_geometry(scene, decoded.scene) || !equivalent_payload(asset, decoded)) {
                 reason = "DECODE_ROUNDTRIP_MISMATCH";
@@ -785,15 +871,20 @@ int optimize(const Arguments& args, Events& events) {
                 fs::remove(path);
                 return {};
             }
-            if(exact_slots) {
-                auto original_lineage=lineage;
-                for(auto& f:original_lineage[0][0]) if(f!=no_origin) f=repair.origins[0][0].at(f);
-                const auto original_scan=measured_intersections(decoded.scene,&asset.scene,&source_intersections,&original_lineage,checkpoint);
-                evidence["decoded_original"]=original_scan.report;
-                if(!original_scan.passed) {
-                    reason="INTERSECTION_ORIGINAL_REJECTED";
-                    evidence["local_examples"]=witness_patch(decoded.scene,original_scan.report.at("representatives"));
-                    fs::remove(path);return {};
+            if (exact_slots) {
+                auto original_lineage = lineage;
+                for (auto &f : original_lineage[0][0])
+                    if (f != no_origin)
+                        f = repair.origins[0][0].at(f);
+                const auto original_scan = measured_intersections(
+                    decoded.scene, &asset.scene, &source_intersections, &original_lineage, checkpoint);
+                evidence["decoded_original"] = original_scan.report;
+                if (!original_scan.passed) {
+                    reason = "INTERSECTION_ORIGINAL_REJECTED";
+                    evidence["local_examples"] =
+                        witness_patch(decoded.scene, original_scan.report.at("representatives"));
+                    fs::remove(path);
+                    return {};
                 }
             }
             auto geometry = Json::array();
@@ -827,8 +918,8 @@ int optimize(const Arguments& args, Events& events) {
                 fs::remove(path);
                 return {};
             }
-            return Prepared{candidate_id, std::move(digest), kind, path, metrics, fs::file_size(path),
-                            std::move(geometry)};
+            return Prepared{candidate_id,        std::move(digest),   kind, path, metrics,
+                            fs::file_size(path), std::move(geometry), {}, {}};
         };
 
         // Plan all ratios and freeze their order before opening any final view.
@@ -839,26 +930,43 @@ int optimize(const Arguments& args, Events& events) {
         const auto native_started = Clock::now();
         for (std::size_t pass = 0; pass < (id == 1 ? ratios.size() : ratios.size() - 1); ++pass) {
             settings.ratio = ratios[pass];
-            const bool proactive=protection && !repaired_intersections.findings.empty();
-            const auto attempt=[&](bool force,const std::string& name) {
-                auto candidate=build_level(repair.scene,settings,backend,tried,checkpoint,protection?&replay:nullptr,force);
-                for(auto& primitive:candidate.primitives) {
-                    primitive["pass"]=pass;primitive["candidate_id"]=name;
+            const bool proactive = staged || (replay_supported && !repaired_intersections.findings.empty());
+            const auto attempt = [&](bool force, const std::string &name) {
+                auto candidate =
+                    build_level(staged ? *working : repair.scene, settings, backend, tried, checkpoint,
+                                replay_supported ? &working_replay : nullptr, force, repair.scene);
+                if (staged) {
+                    for (auto &f : candidate.origins)
+                        if (f != no_origin)
+                            f = seed->repaired_faces.at(f);
+                }
+                for (auto &primitive : candidate.primitives) {
+                    primitive["pass"] = pass;
+                    primitive["candidate_id"] = name;
                     record["primitives"].push_back(std::move(primitive));
                 }
-                const auto triangles=measure(candidate.scene).geometry.triangles;
-                if(triangles>=previous || (id && !distinct_lod(previous,triangles))) {
-                    if(triangles<repaired.geometry.triangles) reason=triangles>=previous?"COST_NOT_LOWER":"BELOW_DISTINCT_REDUCTION";
+                const auto triangles = measure(candidate.scene).geometry.triangles;
+                if (triangles >= previous || (id && !distinct_lod(previous, triangles))) {
+                    if (triangles < repaired.geometry.triangles)
+                        reason = triangles >= previous ? "COST_NOT_LOWER" : "BELOW_DISTINCT_REDUCTION";
                     return false;
                 }
-                auto entry=prepare(candidate.scene,repair.scene,name,"optimized",{},
-                                   candidate.origins.empty()?nullptr:&candidate.origins);
-                if(entry) prepared.push_back(std::move(*entry));
-                return !entry && reason=="INTERSECTION_NATIVE_REJECTED";
+                auto entry = prepare(candidate.scene, repair.scene, name, "optimized", {},
+                                     candidate.origins.empty() ? nullptr : &candidate.origins);
+                if (entry) {
+                    if (policy == "combined" || policy == "halo") entry->stable_origins = candidate.origins;
+                    if (id == 0 && count > 1 && visual.enabled() && lod_strategy == "staged" &&
+                        !candidate.origins.empty())
+                        entry->next_seed = StageSeed{std::move(candidate.scene.meshes[0].primitives[0].corners),
+                                                     std::move(candidate.origins), entry->digest};
+                    prepared.push_back(std::move(*entry));
+                    return false;
+                }
+                return !entry && reason == "INTERSECTION_NATIVE_REJECTED";
             };
-            const auto name=label+"-plan-"+std::to_string(pass);
-            if(attempt(proactive,name) && !proactive && protection) attempt(true,name+"-guard");
-
+            const auto name = label + "-plan-" + std::to_string(pass);
+            if (attempt(proactive, name) && !proactive && replay_supported)
+                attempt(true, name + "-guard");
         }
         std::ranges::sort(prepared, [](const Prepared& a, const Prepared& b) {
             return std::tie(a.stats.geometry.triangles, a.stats.geometry.render_vertices, a.bytes, a.id) <
@@ -955,6 +1063,20 @@ int optimize(const Arguments& args, Events& events) {
             }
             validation.push_back({{"lod", id}, {"candidate_id", item.id}, {"sha256", item.digest},
                 {"geometry_and_corner_streams", "matched"}, {"decoder", "cgltf"}});
+            if (!item.stable_origins.empty()) {
+                auto rows = Json::array();
+                for (auto f : item.stable_origins) {
+                    if (f == no_origin) rows.push_back(nullptr);
+                    else {
+                        const auto original = repair.origins.at(0).at(0).at(f);
+                        rows.push_back({f, original == no_origin ? Json(nullptr) : Json(original)});
+                    }
+                }
+                record["decoded_face_lineage"] = {{"sha256", item.digest}, {"mesh", 0}, {"primitive", 0},
+                    {"columns", {"repaired_face", "original_face"}}, {"faces", std::move(rows)}};
+            }
+            if (id == 0 && selected->next_seed)
+                seed = std::move(selected->next_seed);
             previous = triangles;
         } else {
             all_targets_met = false;
@@ -999,9 +1121,12 @@ int optimize(const Arguments& args, Events& events) {
           {"hole_pixel_floor", 4},
           {"hole_pixel_fraction", 0.0005}}},
         {"execution_environment", environment()},
-        {"collapse_policy",policy},{"protection_map",protection?Json("protection.json"):Json(nullptr)},
+        {"lod_strategy", lod_strategy},
+        {"collapse_policy", policy},
+        {"protection_map", protection ? Json("protection.json") : Json(nullptr)},
         {"compute_plan", {{"simplification", backend.name()}, {"quality", "cpu/bidirectional_sampling"}}},
-        {"intersections", {{"original", source_intersections.report}, {"repaired", repaired_intersections.report}}},
+        {"intersections",
+         {{"original", source_intersections.report}, {"repaired", repaired_intersections.report}}},
         {"analysis", {{"original", std::move(repair.before)}, {"repaired", std::move(repair.after)}}},
         {"repair",
          {{"metrics", stats_json(repaired)},
@@ -1015,9 +1140,8 @@ int optimize(const Arguments& args, Events& events) {
           {"normal", "sampled shading normals, or geometric normals when absent"},
           {"visual", visual.enabled() ? "provider_required" : "unverified"},
           {"visual_reason",
-           visual.enabled()
-               ? "six selection views and two final validation views required for every published LOD"
-               : "standalone geometry-only verification"}}},
+           visual.enabled() ? "six selection views and two final validation views required for every published LOD"
+                            : "standalone geometry-only verification"}}},
         {"lod_candidates", std::move(candidates)},
         {"accepted_lods", accepted_lods},
         {"export_validation", std::move(validation)},
@@ -1108,6 +1232,23 @@ int resolve_manifest(const fs::path& path) {
         for (const auto phase : {"native", "decoded"})
             if (scan.at(phase).at("status") != "passed" || scan.at(phase).at("complete") != true)
                 throw InputError("missing complete intersection evidence");
+        if (scan.contains("face_lineage") || scan.contains("decoded_original") ||
+            entry->value("working_surface", std::string{}) == "verified_LOD0") {
+            const auto &original_gate = scan.at("decoded_original");
+            if (original_gate.at("status") != "passed" || original_gate.at("complete") != true)
+                throw InputError("original intersection verification incomplete");
+        }
+        if (entry->value("working_surface", std::string{}) == "verified_LOD0" &&
+            (id != 1 || previous_id != 0 || lods.front().at("sha256") != entry->at("working_seed_sha256") ||
+             lods.front().at("fallback") != false || lods.front().at("verification") != "sampled_visual" ||
+             verification != "sampled_visual" || entry->at("quality_reference") != "repaired"))
+            throw InputError("staged working seed does not match verified LOD0");
+        if (entry->contains("decoded_face_lineage")) {
+            const auto& map = entry->at("decoded_face_lineage");
+            if (map.at("sha256") != digest || !map.at("faces").is_array() ||
+                map.at("faces").size() != lod.at("triangles").get<std::size_t>())
+                throw InputError("decoded face lineage differs from selected file");
+        }
         if (verification == "sampled_visual") {
             const auto& attempts = entry->at("visual_attempts");
             if (attempts.size() < 2) throw InputError("missing selection or final validation");
@@ -1205,7 +1346,9 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
                   {"formats", {"glb"}},
                   {"glb_input_extensions", {"KHR_mesh_quantization", "KHR_texture_transform", "EXT_texture_webp"}},
                   {"max_lods", 4},
-                  {"intersection_qa","bounded_world_bvh_exact_signs"},
+                  {"intersection_qa", "bounded_world_bvh_exact_signs"},
+                  {"local_collapse_guard", "refit_bvh_single_primitive_one_wedge_per_vertex"},
+                  {"lod_generation", {"independent_default", "staged_lod1_research"}},
                   {"gpu_backends", Json::array()},
                   {"worker_events", "jsonl"},
                   {"visual_qa", "optional_job_channel_v1"}});

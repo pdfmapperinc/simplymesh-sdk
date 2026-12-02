@@ -4,6 +4,68 @@
 #include <numeric>
 
 namespace assetopt {
+namespace {
+// Diagnostic subset of thin surfaces: exactly matching triangular projections
+// on a coordinate plane and opposite winding, with ordered nearby layers.
+// Ambiguous stacks are skipped. Proximity is never used for inheritance.
+nlohmann::json thin_pairs(const Primitive &p, const std::vector<Index> &sources, double clearance) {
+    using Projection = std::array<std::array<float, 2>, 3>;
+    struct Layer {
+        Index face;
+        std::array<float, 3> height;
+        bool positive;
+    };
+    struct Stack {
+        std::array<Layer, 2> layers{};
+        unsigned count{};
+    };
+    auto pairs = nlohmann::json::array();
+    for (int axis = 0; axis < 3; ++axis) {
+        std::map<Projection, Stack> stacks;
+        for (Index f = 0; f < sources.size(); ++f) {
+            std::array<Vec3, 3> projected;
+            for (int k = 0; k < 3; ++k) {
+                const auto &v = p.positions[p.corners[3 * f + k].vertex];
+                projected[k] = {v[(axis + 1) % 3], v[(axis + 2) % 3], v[axis]};
+            }
+            const auto &a = projected[0];
+            const auto &b = projected[1];
+            const auto &c = projected[2];
+            const double signed_area =
+                (double(b[0]) - a[0]) * (double(c[1]) - a[1]) - (double(b[1]) - a[1]) * (double(c[0]) - a[0]);
+            if (signed_area == 0)
+                continue;
+            std::ranges::sort(projected);
+            Projection key;
+            Layer layer{f, {}, signed_area > 0};
+            for (int k = 0; k < 3; ++k) {
+                key[k] = {projected[k][0], projected[k][1]};
+                layer.height[k] = projected[k][2];
+            }
+            auto &stack = stacks[key];
+            if (stack.count < 2)
+                stack.layers[stack.count] = layer;
+            ++stack.count;
+        }
+        for (const auto &item : stacks) {
+            auto &stack = item.second;
+            const auto &[a, b] = stack.layers;
+            if (stack.count != 2 || a.positive == b.positive)
+                continue;
+            std::array<double, 3> gap;
+            for (int k = 0; k < 3; ++k)
+                gap[k] = double(b.height[k]) - a.height[k];
+            if (std::ranges::min(gap) <= 0 && std::ranges::max(gap) >= 0)
+                continue;
+            const auto separation = std::max(std::abs(std::ranges::min(gap)), std::abs(std::ranges::max(gap)));
+            if (separation <= clearance)
+                pairs.push_back({a.face, b.face, sources[a.face], sources[b.face], axis, separation});
+        }
+    }
+    return pairs;
+}
+} // namespace
+
 DefectProtection protect_defects(const Primitive &p, const MeshAnalysis &topology,
                                  const IntersectionAnalysis &inventory, std::size_t mesh, std::size_t prim,
                                  const std::vector<Index> &sources, bool halo) {
@@ -142,8 +204,10 @@ DefectProtection protect_defects(const Primitive &p, const MeshAnalysis &topolog
           {"fan", 32},
           {"other_topology", 64}}},
         {"material_boundary_policy", "primitive isolation and locked boundaries"},
-        {"thin_surface_policy",
-         "clearance not inferred from contact; nonlocal triangle tests on supported replay"},
+        {"thin_surface_policy", "opposing unique matching projected triangles; checked locally for new contacts"},
+        {"thin_axis_clearance_limit", 0.001 * topology.geometry.bounds.diagonal()},
+        {"thin_pairs_repaired_original_axis_gap",
+         thin_pairs(p, sources, 0.001 * topology.geometry.bounds.diagonal())},
         {"build_ms", std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - start).count()}};
     return out;
 }

@@ -78,11 +78,11 @@ if(BUILD_TESTING)
   assetopt_warnings(assetopt_tests)
   add_test(NAME core COMMAND assetopt_tests)
   add_executable(assetopt_replay_tests tests/replay_index.cpp)
-  target_link_libraries(assetopt_replay_tests PRIVATE assetopt_core)
+  target_link_libraries(assetopt_replay_tests PRIVATE assetopt_backend_cpu)
   assetopt_warnings(assetopt_replay_tests)
   add_test(NAME v6_replay_index COMMAND assetopt_replay_tests)
   add_test(NAME v5_intersections COMMAND "${Python3_EXECUTABLE}"
-    "${CMAKE_CURRENT_SOURCE_DIR}/tests/intersections_test.py" "$<TARGET_FILE:assetopt_cli>")
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/intersections_test.py" "$<TARGET_FILE:assetopt_cli>" "$<TARGET_FILE:assetopt_replay_tests>")
   add_test(NAME v3_topology_visual_contract COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/v3_regression.py"
     "$<TARGET_FILE:assetopt_cli>" "$<TARGET_FILE:assetopt_worker>")

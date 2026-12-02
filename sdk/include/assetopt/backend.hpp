@@ -1,7 +1,7 @@
 #pragma once
 
-#include "assetopt/scene.hpp"
 #include "assetopt/replay_index.hpp"
+#include "assetopt/scene.hpp"
 
 #include <span>
 #include <string_view>
@@ -29,7 +29,7 @@ struct SimplificationTuning {
     SimplifierTrace* trace{};
     bool guarded_replay{};
     bool permissive_with_protected_seams{}; // Diagnostic comparison only.
-    const ReplayOptions* replay_options{};
+    const ReplayOptions *replay_options{};
 };
 
 struct SimplificationLocks {
