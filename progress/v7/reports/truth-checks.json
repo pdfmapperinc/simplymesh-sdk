@@ -1,0 +1,1202 @@
+{
+  "development/sphere_face": {
+    "sha256": "7c21d8a265fd116bd3c56b022f894336e20bc5d8cd8b0fabef1a88e1a6a1848a",
+    "topology": {
+      "triangles": 320,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.421375
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.408208
+    }
+  },
+  "development/sphere_patch": {
+    "sha256": "7c21d8a265fd116bd3c56b022f894336e20bc5d8cd8b0fabef1a88e1a6a1848a",
+    "topology": {
+      "triangles": 320,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.434209
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.397292
+    }
+  },
+  "development/cube_face": {
+    "sha256": "2afaf17f08da59b82d087b4189afdd3be27cc31037d68b2959b18fa270d9aea0",
+    "topology": {
+      "triangles": 432,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.742625
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.59425
+    }
+  },
+  "development/cube_corner": {
+    "sha256": "2afaf17f08da59b82d087b4189afdd3be27cc31037d68b2959b18fa270d9aea0",
+    "topology": {
+      "triangles": 432,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.7895
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.635625
+    }
+  },
+  "development/cylinder": {
+    "sha256": "73a00ad576aa15cec51fcac4628fca3240067b1e797f6d8ae0f14eeea2ed729a",
+    "topology": {
+      "triangles": 240,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 3.571209
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 3.622542
+    }
+  },
+  "development/mug": {
+    "sha256": "e8121f8194f82c6f9f90d453d75b8783c82151da61c2bdced6e1df10c033b952",
+    "topology": {
+      "triangles": 740,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 2.819041
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 2.718958
+    }
+  },
+  "development/bowl": {
+    "sha256": "8ccb947006bb92293054f577e70edca58202e1d7360d6021ba7764aa3c2b0c59",
+    "topology": {
+      "triangles": 384,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.97975
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.953417
+    }
+  },
+  "development/thin_shell": {
+    "sha256": "1fdad77b4f43554cae609cf7eb23bae46f74d3c14343944c8d4a8ed875c3dc44",
+    "topology": {
+      "triangles": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.020458
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.019708
+    }
+  },
+  "development/open_plane": {
+    "sha256": "97875acdb8ab96eefa082e7413b16a6634d26246bcbb16a32aab6268f588f646",
+    "topology": {
+      "triangles": 2,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.004125
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.003458
+    }
+  },
+  "development/near_parts": {
+    "sha256": "69faef926e576b6cd9b6a37e040fc7d7e5470bc689b2117514c9ed8842e312f9",
+    "topology": {
+      "triangles": 24,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 2,
+      "vertex_components": 2
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.035
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.03375
+    }
+  },
+  "development/fold": {
+    "sha256": "97875acdb8ab96eefa082e7413b16a6634d26246bcbb16a32aab6268f588f646",
+    "topology": {
+      "triangles": 2,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.003875
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 1,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.01425
+    }
+  },
+  "development/duplicates": {
+    "sha256": "97875acdb8ab96eefa082e7413b16a6634d26246bcbb16a32aab6268f588f646",
+    "topology": {
+      "triangles": 2,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.006
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 1,
+      "semantic_unknown": 3,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.028458
+    }
+  },
+  "development/nonmanifold": {
+    "sha256": "97875acdb8ab96eefa082e7413b16a6634d26246bcbb16a32aab6268f588f646",
+    "topology": {
+      "triangles": 2,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.004042
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.008625
+    }
+  },
+  "development/channel": {
+    "sha256": "df8190f086f944b070accb799e08fca160dfa12939fe38a1f19f34d835132599",
+    "topology": {
+      "triangles": 240,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 2.208959
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 2.222875
+    }
+  },
+  "development/sphere_aperture": {
+    "sha256": "b752d7a649a26f7b264746e7b6fed4797805cffc5a871a1b2741d5f515ef43d7",
+    "topology": {
+      "triangles": 319,
+      "boundary_edges": 3,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.429042
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.435167
+    }
+  },
+  "validation/sphere_face": {
+    "sha256": "c7ddba2799ae6cc2a229fb1710da1553682476710340eb1da24741c1bf2e5efd",
+    "topology": {
+      "triangles": 1280,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.688334
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.855125
+    }
+  },
+  "validation/sphere_patch": {
+    "sha256": "c7ddba2799ae6cc2a229fb1710da1553682476710340eb1da24741c1bf2e5efd",
+    "topology": {
+      "triangles": 1280,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.63275
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.65725
+    }
+  },
+  "validation/cube_face": {
+    "sha256": "81e161b261a98bc97cb36ed83ea9017f33a575af6b34a3a52cf613cdb7ef254e",
+    "topology": {
+      "triangles": 588,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.517083
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.483292
+    }
+  },
+  "validation/cube_corner": {
+    "sha256": "81e161b261a98bc97cb36ed83ea9017f33a575af6b34a3a52cf613cdb7ef254e",
+    "topology": {
+      "triangles": 588,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.480666
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.446959
+    }
+  },
+  "validation/cylinder": {
+    "sha256": "9a6659cff2e619274bbb09084bc03c4fd59119675f40b6b42883a093f9cf8938",
+    "topology": {
+      "triangles": 320,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 4.752833
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 3.990584
+    }
+  },
+  "validation/mug": {
+    "sha256": "9faedc012d4d11c8f85d5dea0233b54255180b005e029ce76fc2c4f8f37f86b5",
+    "topology": {
+      "triangles": 1000,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 2.646375
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 2.65375
+    }
+  },
+  "validation/bowl": {
+    "sha256": "e96172a986dc25d1d2a3a7da6f67d56ce45e938b5ca148f6ce3b59dfe17dbe54",
+    "topology": {
+      "triangles": 512,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.979208
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.982584
+    }
+  },
+  "validation/thin_shell": {
+    "sha256": "698bc513ddfcdab30dd45ac840bb40cee63e28fae0dd4cff2dcc4f69c4ba3181",
+    "topology": {
+      "triangles": 12,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.019583
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.020041
+    }
+  },
+  "validation/open_plane": {
+    "sha256": "3db61a6cacc73c3f0e85ce6014914f254acc69fbc68746a860fd6fe763147915",
+    "topology": {
+      "triangles": 2,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.003667
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.004125
+    }
+  },
+  "validation/near_parts": {
+    "sha256": "a459aeb3f04d95deea8389494370c905884ffd688e9480ad1e484361da44459f",
+    "topology": {
+      "triangles": 24,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 2,
+      "vertex_components": 2
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.037042
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.03425
+    }
+  },
+  "validation/fold": {
+    "sha256": "3db61a6cacc73c3f0e85ce6014914f254acc69fbc68746a860fd6fe763147915",
+    "topology": {
+      "triangles": 2,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.00375
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 1,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.015
+    }
+  },
+  "validation/duplicates": {
+    "sha256": "3db61a6cacc73c3f0e85ce6014914f254acc69fbc68746a860fd6fe763147915",
+    "topology": {
+      "triangles": 2,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.003958
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 1,
+      "semantic_unknown": 3,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.023
+    }
+  },
+  "validation/nonmanifold": {
+    "sha256": "3db61a6cacc73c3f0e85ce6014914f254acc69fbc68746a860fd6fe763147915",
+    "topology": {
+      "triangles": 2,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.003834
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 0.004833
+    }
+  },
+  "validation/channel": {
+    "sha256": "668d3e70b2d5777cba0c26b82a5617437a3494dc18dce5cb32d344e0219d41f4",
+    "topology": {
+      "triangles": 320,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 2.777834
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 2.7615
+    }
+  },
+  "validation/sphere_aperture": {
+    "sha256": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+    "topology": {
+      "triangles": 1279,
+      "boundary_edges": 3,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.638958
+    },
+    "damaged_inventory": {
+      "complete": true,
+      "status": "inventory",
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "remaining_source_forbidden": 0,
+      "stop_reason": "complete",
+      "total_ms": 1.587459
+    }
+  }
+}

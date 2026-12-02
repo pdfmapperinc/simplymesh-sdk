@@ -16,3 +16,7 @@
 `vcpkg.json` фиксирует baseline `9eec002df1cd109f8f104cd966a763daf9751489` и версии cgltf 1.15, meshoptimizer 1.3 и nlohmann-json 3.12.0#2. Хостовые порты сборки разрешаются из того же baseline. `otool -L` для worker показывает системные `libc++` и `libSystem`. Проверка локальной подписи через `codesign --verify` прошла. Пакет предназначен для локальной разработки. Подпись для распространения, notarization, чистая машина Windows и минимальная macOS остаются открытыми.
 
 В 0.6.0 проверены Release, Debug и ASan/UBSan, включая новый тест BVH и сравнение на двуслойной поверхности. ZIP устанавливался в изолированные профили Blender 4.5.17 и 5.2.0. Проверены отдельный worker, Cycles CPU, модальный импорт и отмена. Windows, чистая macOS 14 и GPU — NOT_TESTED. [Отчёт v6](../progress/v6/progress-v6.md)
+
+### Исследование P04, отчёт v7
+
+CGAL 6.2.1, отдельный C++ probe, анализ Python и аудит на исходном ядре исполнены на macOS 15.6.1 ARM64. На этом же Mac прошли Release, Debug, ASan/UBSan и регрессии Blender 4.5.17 / 5.2.0 с прежним ZIP 0.6.0. Windows x64 для SDK и исследования — NOT_TESTED. [Измерения и журналы](../progress/v7/progress-v7.md)

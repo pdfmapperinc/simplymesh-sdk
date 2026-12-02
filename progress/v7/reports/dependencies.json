@@ -1,0 +1,87 @@
+{
+  "numpy": {
+    "version": "1.26.4",
+    "licenses": [
+      "numpy-1.26.4.dist-info/LICENSE.txt",
+      "numpy/core/include/numpy/random/LICENSE.txt",
+      "numpy/ma/LICENSE",
+      "numpy/random/LICENSE.md"
+    ],
+    "dylibs": [
+      "numpy/.dylibs/libgcc_s.1.1.dylib",
+      "numpy/.dylibs/libgfortran.5.dylib",
+      "numpy/.dylibs/libopenblas64_.0.dylib",
+      "numpy/.dylibs/libquadmath.0.dylib"
+    ]
+  },
+  "scipy": {
+    "version": "1.13.1",
+    "licenses": [
+      "scipy-1.13.1.dist-info/LICENSE.txt",
+      "scipy/_lib/_uarray/LICENSE",
+      "scipy/fft/_pocketfft/LICENSE.md"
+    ],
+    "dylibs": [
+      "scipy/.dylibs/libgcc_s.1.1.dylib",
+      "scipy/.dylibs/libgfortran.5.dylib",
+      "scipy/.dylibs/libopenblas.0.dylib",
+      "scipy/.dylibs/libquadmath.0.dylib"
+    ]
+  },
+  "trimesh": {
+    "version": "4.6.13",
+    "licenses": [
+      "trimesh-4.6.13.dist-info/licenses/LICENSE.md"
+    ],
+    "dylibs": []
+  },
+  "rtree": {
+    "version": "1.3.0",
+    "licenses": [
+      "Rtree-1.3.0.dist-info/LICENSE.txt"
+    ],
+    "dylibs": [
+      "rtree/lib/libspatialindex.dylib",
+      "rtree/lib/libspatialindex_c.dylib"
+    ]
+  },
+  "Pillow": {
+    "version": "11.3.0",
+    "licenses": [
+      "pillow-11.3.0.dist-info/licenses/LICENSE"
+    ],
+    "dylibs": [
+      "PIL/.dylibs/libXau.6.dylib",
+      "PIL/.dylibs/libavif.16.3.0.dylib",
+      "PIL/.dylibs/libbrotlicommon.1.1.0.dylib",
+      "PIL/.dylibs/libbrotlidec.1.1.0.dylib",
+      "PIL/.dylibs/libfreetype.6.dylib",
+      "PIL/.dylibs/libharfbuzz.0.dylib",
+      "PIL/.dylibs/libjpeg.62.4.0.dylib",
+      "PIL/.dylibs/liblcms2.2.dylib",
+      "PIL/.dylibs/liblzma.5.dylib",
+      "PIL/.dylibs/libopenjp2.2.5.3.dylib",
+      "PIL/.dylibs/libpng16.16.dylib",
+      "PIL/.dylibs/libsharpyuv.0.dylib",
+      "PIL/.dylibs/libtiff.6.dylib",
+      "PIL/.dylibs/libwebp.7.dylib",
+      "PIL/.dylibs/libwebpdemux.2.dylib",
+      "PIL/.dylibs/libwebpmux.3.dylib",
+      "PIL/.dylibs/libxcb.1.1.0.dylib",
+      "PIL/.dylibs/libz.1.3.1.zlib-ng.dylib"
+    ]
+  },
+  "CGAL": {
+    "version": "6.2.1",
+    "release_sha256": "b6be77c60765a8456335de991eeaf6ffec55256984e4a9ecc6a97c37bbfe85bf",
+    "headers": {
+      "alpha_wrap_3.h": "// SPDX-License-Identifier: GPL-3.0-or-later OR LicenseRef-Commercial",
+      "Polygon_mesh_processing/triangulate_hole.h": "// SPDX-License-Identifier: GPL-3.0-or-later OR LicenseRef-Commercial",
+      "Polygon_mesh_processing/fair.h": "// SPDX-License-Identifier: GPL-3.0-or-later OR LicenseRef-Commercial",
+      "Polygon_mesh_processing/refine.h": "// SPDX-License-Identifier: GPL-3.0-or-later OR LicenseRef-Commercial",
+      "Polygon_mesh_processing/remesh.h": "// SPDX-License-Identifier: GPL-3.0-or-later OR LicenseRef-Commercial",
+      "Surface_mesh.h": "// SPDX-License-Identifier: GPL-3.0-or-later OR LicenseRef-Commercial"
+    }
+  },
+  "probe_linkage": "out/v7/reconstruction_probe:\n\t/opt/homebrew/opt/gmp/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)\n\t/opt/homebrew/opt/mpfr/lib/libmpfr.6.dylib (compatibility version 9.0.0, current version 9.2.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2000.67.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)\n"
+}

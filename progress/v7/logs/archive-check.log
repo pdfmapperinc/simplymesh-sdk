@@ -1,0 +1,6 @@
+python3 tools/check_progress.py progress/v7
+OK: v7
+git apply --reverse --check progress/v7/code-review/implementation.patch
+OK
+Archive validation on clean copy of versioned directories v1 through v7 and progress/README.md (owner ZIP files excluded)
+OK: v1, v2, v3, v4, v5, v6, v7

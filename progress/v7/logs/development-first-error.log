@@ -1,0 +1,56 @@
+Traceback (most recent call last):
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py", line 40, in <module>
+    run_case(a.corpus/a.split/name,a.output/a.split/name/method,method,a.probe.resolve(),a.cli.resolve())
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py", line 22, in run_case
+    qa=evaluate(src,directory/"oracle/truth.glb",json.loads((directory/"oracle/labels.json").read_text()),
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/evaluate.py", line 88, in evaluate
+    expected,got=segment(truth,p),segment(m,p)
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/evaluate.py", line 74, in segment
+    hits=np.sort((pts-a)@u)
+ValueError: operands could not be broadcast together with shapes (0,) (3,)
+Traceback (most recent call last):
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py", line 40, in <module>
+    run_case(a.corpus/a.split/name,a.output/a.split/name/method,method,a.probe.resolve(),a.cli.resolve())
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py", line 22, in run_case
+    qa=evaluate(src,directory/"oracle/truth.glb",json.loads((directory/"oracle/labels.json").read_text()),
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/evaluate.py", line 88, in evaluate
+    expected,got=segment(truth,p),segment(m,p)
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/evaluate.py", line 74, in segment
+    hits=np.sort((pts-a)@u)
+ValueError: operands could not be broadcast together with shapes (0,) (3,)
+Traceback (most recent call last):
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py", line 40, in <module>
+    run_case(a.corpus/a.split/name,a.output/a.split/name/method,method,a.probe.resolve(),a.cli.resolve())
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py", line 22, in run_case
+    qa=evaluate(src,directory/"oracle/truth.glb",json.loads((directory/"oracle/labels.json").read_text()),
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/evaluate.py", line 88, in evaluate
+    expected,got=segment(truth,p),segment(m,p)
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/evaluate.py", line 74, in segment
+    hits=np.sort((pts-a)@u)
+ValueError: operands could not be broadcast together with shapes (0,) (3,)
+Traceback (most recent call last):
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py", line 40, in <module>
+    run_case(a.corpus/a.split/name,a.output/a.split/name/method,method,a.probe.resolve(),a.cli.resolve())
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py", line 22, in run_case
+    qa=evaluate(src,directory/"oracle/truth.glb",json.loads((directory/"oracle/labels.json").read_text()),
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/evaluate.py", line 88, in evaluate
+    expected,got=segment(truth,p),segment(m,p)
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/evaluate.py", line 74, in segment
+    hits=np.sort((pts-a)@u)
+ValueError: operands could not be broadcast together with shapes (0,) (3,)
+Traceback (most recent call last):
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py", line 47, in <module>
+    list(ex.map(dispatch,[(name,method) for name in CASES for method in ["patch",*WRAPS]]))
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 608, in result_iterator
+    yield fs.pop().result()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 438, in result
+    return self.__get_result()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 390, in __get_result
+    raise self._exception
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/thread.py", line 52, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py", line 44, in dispatch
+    subprocess.run([sys.executable,__file__,*sys.argv[1:],"--one",*pair],check=True,timeout=210,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/georgii/Desktop/Projects/Simplygon SDK/.deps/research-py/bin/python', '/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/run_corpus.py', 'out/v7/corpus', 'out/v7/experiments', '--split', 'development', '--probe', 'out/v7/reconstruction_probe', '--cli', 'build/mac-arm64-cpu-release/assetopt', '--one', 'mug', 'patch']' returned non-zero exit status 1.

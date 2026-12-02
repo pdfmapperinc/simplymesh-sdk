@@ -1,0 +1,1039 @@
+diff --git a/research/reconstruction/README.md b/research/reconstruction/README.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..755f273b64c19699ad34a3653b27c7c842592f32
+--- /dev/null
++++ b/research/reconstruction/README.md
+@@ -0,0 +1,31 @@
++# Лаборатория P04
++
++Исследовательский стенд работает отдельно от SDK 0.6.0. CLI и расширение Blender собираются из корня прежними командами. Лаборатория принимает только один позиционный треугольный примитив; для реального эксперимента используется сохраняющий размещение snapshot Scoop v6. Обработка текстур, UV и нескольких инстансов в адаптере отсутствует.
++
++## Воспроизведение на macOS ARM64
++
++Команды выполняются из корня репозитория. Настройте `VCPKG_ROOT` по основному README и соберите нативный Release SDK. Для Python использовалась 3.9.6. CGAL должен быть доступен только для локальной исследовательской сборки. Проверенный релиз — 6.2.1, Boost 1.92.0 (заголовки), GMP 6.3.0, MPFR 4.2.2. Архив CGAL и точные зависимости описаны в отчёте v7. Для запуска на Windows требуется отдельная нативная проверка.
++
++```sh
++mkdir -p out/v7
++python3 -m venv .deps/research-py
++.deps/research-py/bin/python -m pip install -r research/reconstruction/requirements.txt
++c++ -std=c++20 -O2 -DNDEBUG -fno-fast-math -ffp-contract=off \
++  -I.deps/reconstruction-v7/CGAL-6.2.1/include -I.deps/reconstruction-v7/boost/1.92.0_1/include \
++  -I/opt/homebrew/opt/gmp/include -I/opt/homebrew/opt/mpfr/include \
++  research/reconstruction/probe.cpp -L/opt/homebrew/opt/gmp/lib -lgmp \
++  -L/opt/homebrew/opt/mpfr/lib -lmpfr -o out/v7/reconstruction_probe
++c++ -std=c++20 -O2 -Isdk/include -Ibuild/mac-arm64-cpu-release/vcpkg_installed/arm64-osx/include \
++  research/reconstruction/audit.cpp build/mac-arm64-cpu-release/libassetopt_core.a -o out/v7/lineage_audit
++py=.deps/research-py/bin/python
++cli=build/mac-arm64-cpu-release/assetopt
++probe=out/v7/reconstruction_probe
++"$py" research/reconstruction/corpus.py out/v7/corpus
++for split in development validation; do
++  "$py" research/reconstruction/run_corpus.py out/v7/corpus out/v7/experiments --split "$split" --probe "$probe" --cli "$cli"
++done
++```
++
++Итог каждой комбинации находится в `evaluation.json`. Для отдельного случая добавьте `--one mug patch`. Вход генератора кандидата — только `input.glb`, параметры метода и, для Scoop, существующая карта v6. `oracle/` содержит ground truth и разметку только для оценщика. Параметр feature включается отдельно для дополнительного эксперимента. При настоящем использовании CGAL правовой режим поставки нужно согласовать до интеграции с SDK. В архиве исследования и расширении отсутствуют библиотеки и бинарники CGAL.
++
++Для повторения Scoop используйте `source_repaired.glb` и `mapping.json` одного и того же проверенного задания v6. Полная последовательность экспериментов и установки прежнего расширения указана в отчёте. [Отчёт v7](../../progress/v7/progress-v7.md)
+diff --git a/research/reconstruction/audit.cpp b/research/reconstruction/audit.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..473075ae7a0add99c1f9cb88fa72192cbc391994
+--- /dev/null
++++ b/research/reconstruction/audit.cpp
+@@ -0,0 +1,46 @@
++// Independent research driver of the unmodified SDK 0.6.0 intersection gate.
++#include "assetopt/glb.hpp"
++#include "assetopt/protection.hpp"
++#include "assetopt/intersections.hpp"
++#include <fstream>
++#include <iostream>
++#include <numeric>
++
++using namespace assetopt;
++int main(int argc,char** argv) {
++    try {
++        if(argc!=6) throw InputError("original repaired mapping candidate prefix|generated");
++        auto original=read_glb(argv[1]).scene, repaired=read_glb(argv[2]).scene, candidate=read_glb(argv[4]).scene;
++        const auto& faces=candidate.meshes.at(0).primitives.at(0).corners;
++        std::vector<Index> current(faces.size()/3,no_origin);
++        std::vector<Index> source;
++        std::ifstream file(argv[3]);
++        const auto map=nlohmann::json::parse(file).at("primitives").at(0).at("repaired_face_to_source_face");
++        for(const auto& f:map) source.push_back(f.is_null()?no_origin:f.get<Index>());
++        if(std::string(argv[5])=="prefix"){
++            auto unchanged=candidate;
++            const auto count=repaired.meshes.at(0).primitives.at(0).corners.size();
++            if(count>faces.size()) throw InputError("missing claimed prefix");
++            unchanged.meshes.at(0).primitives.at(0).corners.resize(count);
++            if(!equivalent_geometry(repaired,unchanged)) throw InputError("exact prefix not verified");
++            std::iota(current.begin(),current.begin()+count/3,0u);
++        } else if(std::string(argv[5])!="generated") throw InputError("unknown origin policy");
++        FaceOrigins links{{current}},repair_links{{source}};
++        auto base=intersections(original);
++        auto ref=intersections(repaired,&original,&base,&repair_links);
++        auto a=intersections(candidate,&repaired,&ref,&links);
++        for(auto& f:links[0][0]) if(f!=no_origin) f=source.at(f);
++        auto b=intersections(candidate,&original,&base,&links);
++        nlohmann::json report={{"baseline_ok",base.complete && ref.complete && ref.passed},{"vs_repaired",a.report},
++                                {"vs_original",b.report},{"repaired_vs_original",ref.report}};
++        if (a.complete) {
++            const auto& p=candidate.meshes[0].primitives[0];
++            const auto map=protect_defects(p,analyze(p),a,0,0,current,false).report;
++            for (const char* k:{"protected_faces","protected_vertices","fully_locked_faces","protected_area_fraction",
++                                "eligible_edges_before_link_and_cost","upper_bound_removed_faces"})
++                report["candidate_protection"][k]=map.at(k);
++        }
++        std::cout<<report.dump()<<'\n';
++        return base.complete && ref.passed && a.passed && b.passed ? 0 : 4;
++    } catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
++}
+diff --git a/research/reconstruction/corpus.py b/research/reconstruction/corpus.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..02ea04ae1ab328b95a79ab86e8ed642614d529c1
+--- /dev/null
++++ b/research/reconstruction/corpus.py
+@@ -0,0 +1,143 @@
++"""Manufacture damaged inputs and evaluator-only truth in separate directories."""
++import argparse
++from pathlib import Path
++import numpy as np
++import trimesh as tm
++from mesh_io import mesh, write, save
++
++
++def voxel_surface(cells):
++    verts, ids, faces = [], {}, []
++    for cell in sorted(cells):
++        for axis in range(3):
++            for sign in (-1,1):
++                neighbor=list(cell)
++                neighbor[axis]+=sign
++                if tuple(neighbor) in cells:
++                    continue
++                quad=[]
++                for u,v in [(0,0),(1,0),(1,1),(0,1)]:
++                    pt=list(cell)
++                    pt[axis]+=int(sign>0)
++                    pt[(axis+1)%3]+=u
++                    pt[(axis+2)%3]+=v
++                    pt=tuple(pt)
++                    if pt not in ids:
++                        ids[pt]=len(verts)
++                        verts.append(pt)
++                    quad.append(ids[pt])
++                if sign<0:
++                    quad.reverse()
++                a,b,c,d=quad
++                faces.extend([(a,b,c),(a,c,d)])
++    return mesh(verts,faces)
++
++
++def generate(kind, validation):
++    n=6+int(validation)
++    sphere=tm.creation.icosphere(subdivisions=2+int(validation))
++    defect="none"
++    probes=[]
++    changed=[]
++    faces=None
++    if kind.startswith("sphere"):
++        gt=sphere
++        centers=gt.triangles_center
++        axis=np.array([.6,.2,.77]) if validation else np.array([0.,0.,1.])
++        h=centers@axis
++        changed=[int(h.argmax())] if kind in ("sphere_face","sphere_aperture") else list(np.flatnonzero(h>.89))
++        if kind=="sphere_aperture":
++            # Deliberately identical observation, opposite ground-truth intent.
++            direction=centers[changed[0]]
++            probes=[("authored_aperture",direction*1.4,direction*.6)]
++            gt=mesh(gt.vertices,np.delete(gt.faces,changed,axis=0))
++            changed=[]
++    elif kind in ("cube_face","cube_corner"):
++        gt=voxel_surface({(i,j,k) for i in range(n) for j in range(n) for k in range(n)})
++        c=gt.triangles_center
++        mask=(c[:,2]==n)&(np.abs(c[:,0]-n/2)<1)&(np.abs(c[:,1]-n/2)<1)
++        if kind=="cube_corner":
++            mask=(c.min(axis=1)>n-1)
++        changed=list(np.flatnonzero(mask))
++    elif kind in ("cylinder","bowl","channel"):
++        profile={"cylinder":[(0,0),(1,0),(1,.35),(1,.7),(1,1.05),(1,1.4),(0,1.4)],
++                 "bowl":[(0,0),(.6,0),(.72,.32),(.88,.65),(1,1),(.9,1),(.78,.65),(.62,.32),(.52,.12),(0,.12)],
++                 "channel":[(.13,0),(1,0),(1,.4),(1,.8),(.13,.8),(.13,0)]}[kind]
++        gt=tm.creation.revolve(profile,sections=24+8*int(validation))
++        c=gt.triangles_center
++        if kind=="channel":
++            probes=[("channel",(0,0,-.4),(0,0,1.4))]
++        else:
++            mask=(np.abs(np.arctan2(c[:,1],c[:,0])-.24*validation)<.36)&(c[:,2]>.36)&(c[:,2]<.69)
++            if kind=="bowl":
++                mask &= (np.linalg.norm(c[:,:2],axis=1)>.72+(c[:,2]-.32)*.43)
++                probes=[("cavity",(0,0,1.4),(0,0,.22)),("wall_bottom",(0,0,.22),(0,0,-.2))]
++            changed=list(np.flatnonzero(mask))
++    elif kind=="mug":
++        cells={(x,y,z) for x in range(n) for y in range(n) for z in range(n+1)
++               if x in (0,n-1) or y in (0,n-1) or z==0}
++        cells.update((x,n//2,z) for x in range(n,n+3) for z in range(1,n)
++                     if z in (1,n-1) or x==n+2)
++        gt=voxel_surface(cells)
++        c=gt.triangles_center
++        changed=list(np.flatnonzero((c[:,1]==0)&(np.abs(c[:,0]-2.5)<.6)&(np.abs(c[:,2]-3.5)<.6)))
++        probes=[("handle",(n+1,-1,3),(n+1,n+2,3)),("cavity",(2,2,n+2),(2,2,2)),("solid_outer_handle",(n+2.4,-1,3.2),(n+2.4,n+2,3.2))]
++    elif kind in ("thin_shell","near_parts"):
++        thick=.024 if validation else .036
++        if kind=="thin_shell":
++            gt=tm.creation.box((2,1,thick))
++            probes=[("two_skins",(.23,.17,-.3),(.23,.17,.3))]
++        else:
++            gap=.06 if validation else .09
++            left=tm.creation.box((1,1,1));right=left.copy()
++            right.apply_translation([1+gap,0,0])
++            gt=tm.util.concatenate([left,right])
++            probes=[("gap",(.5+gap/2,-.9,.1),(.5+gap/2,.9,.1))]
++    elif kind in ("open_plane","fold","duplicates","nonmanifold"):
++        gt=mesh([(0,0,0),(1,0,0),(0,1,0),(1,1,0)],[(0,1,2),(1,3,2)])
++        probes=[("single_sheet",(.2,.3,-1),(.2,.3,1))]
++        if kind=="fold":
++            defect="move the free corner across the shared diagonal"
++            changed=[1];bad=gt.copy();bad.vertices[3]=(.21,.39,0)
++        elif kind=="duplicates":
++            defect="add one coincident triangle and one partly overlapping triangle"
++            changed=[0];bad=mesh([*gt.vertices,(.8,-.2,0),(.8,.6,0),(.2,.2,0)],
++                                  [*gt.faces,gt.faces[0],(4,5,6)])
++        elif kind=="nonmanifold":
++            defect="attach a third sheet to the interior diagonal"
++            changed=[0,1];bad=mesh([*gt.vertices,(.5,.5,.65)],[*gt.faces,(2,1,4)])
++    else:
++        raise ValueError(kind)
++    if defect=="none":
++        if changed:
++            defect="remove listed ground-truth faces"
++        bad=mesh(gt.vertices,np.delete(gt.faces,changed,axis=0))
++    # Independent variation in tessellation/damage where applicable and a common
++    # change of coordinate frame for validation, including the negative controls.
++    scale=1.7 if validation else 1.
++    shift=np.array([.31,-.42,.17]) if validation else np.zeros(3)
++    for m in (gt,bad):
++        m.vertices=np.asarray(m.vertices)*scale+shift
++        m.remove_unreferenced_vertices()
++    probes=[dict(name=name,start=(np.array(a)*scale+shift).tolist(),end=(np.array(b)*scale+shift).tolist())
++            for name,a,b in probes]
++    return gt,bad,dict(defect=defect,repair_gt_faces=list(map(int,changed)),
++                       intact_gt_faces=sorted(set(range(len(gt.faces)))-set(changed)),segments=probes,
++                       expected_components=len(gt.split(only_watertight=False, repair=False)),
++                       expected_euler=int(gt.euler_number),expected_closed=bool(gt.is_watertight),
++                       acceptable="preserve authored openings and intact surface; recover GT in annotated region")
++
++
++CASES="sphere_face sphere_patch cube_face cube_corner cylinder mug bowl thin_shell open_plane near_parts fold duplicates nonmanifold channel sphere_aperture".split()
++if __name__=="__main__":
++    parser=argparse.ArgumentParser()
++    parser.add_argument("out",type=Path)
++    args=parser.parse_args()
++    for split in ("development","validation"):
++        for name in CASES:
++            gt,bad,labels=generate(name,split=="validation")
++            dest=args.out/split/name
++            truth=dest/"oracle";truth.mkdir(parents=True,exist_ok=True)
++            write(truth/"truth.glb",gt)
++            write(dest/"input.glb",bad)
++            save(truth/"labels.json",labels)
+diff --git a/research/reconstruction/correspondence.py b/research/reconstruction/correspondence.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..73fc23f33ea11f8d30909c4f0e66d218e3eb86f8
+--- /dev/null
++++ b/research/reconstruction/correspondence.py
+@@ -0,0 +1,30 @@
++"""Bounded spatial hints for generated faces. Never used by the intersection gate."""
++import numpy as np
++import trimesh
++
++
++def spatial_hints(source, candidate, lineage, confidence, limit=24):
++    prefix=lineage["exact_source_face_prefix"]
++    if prefix:
++        if not np.array_equal(source.triangles[:prefix],candidate.triangles[:prefix]):
++            raise ValueError("claimed unchanged faces differ")
++    faces=np.arange(prefix,len(candidate.faces))
++    examples=[]
++    group_by_face={face:key for key,ids in confidence["groups"].items() for face in ids}
++    if len(faces):
++        ids=faces[np.linspace(0,len(faces)-1,min(len(faces),limit),dtype=int)]
++        queries=candidate.triangles_center[ids]
++        points,dist,near=trimesh.proximity.closest_point(source,queries)
++        bary=trimesh.triangles.points_to_barycentric(source.triangles[near],points)
++        for i,f in enumerate(ids):
++            angle=float(candidate.face_normals[f]@source.face_normals[near[i]])
++            group=group_by_face[int(near[i])]
++            close=dist[i]<=.003*source.scale and angle>=.95 and group=="apparently_reliable"
++            regions=lineage["new_face_regions"]
++            examples.append(dict(candidate_face=int(f),exact_source_face=None,repair_region=regions[int(f)-prefix]
++                                 if isinstance(regions,list) else regions,nearest_source_triangle=int(near[i]),
++                                 barycentric=bary[i].tolist(),distance_over_diagonal=float(dist[i]/source.scale),
++                                 normal_cosine=angle,source_class=group,
++                                 correspondence="spatial_hint" if close else "unreliable"))
++    return dict(exact_unchanged_prefix=prefix,generated_faces=len(faces),
++                replaced_source_faces=len(source.faces)-prefix,examples=examples)
+diff --git a/research/reconstruction/evaluate.py b/research/reconstruction/evaluate.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..19e4c9adcb4d942932c4e51cfcb16c504e9e6eaa
+--- /dev/null
++++ b/research/reconstruction/evaluate.py
+@@ -0,0 +1,118 @@
++"""Evaluator-only metrics. Candidate generation completes before oracle files are opened."""
++import json
++import subprocess
++import numpy as np
++import trimesh
++from PIL import Image, ImageDraw
++from mesh_io import read
++
++
++LIMITS = dict(intact_p95=.003, intact_sample_max=.012, patch_p95=.015, reverse_p95=.012,
++              normals_p95_deg=15, min_iou=.985, volume_relative=.04, probe_depth=.004)
++
++
++def native(cli, command, *paths):
++    p=subprocess.run([cli,command,*paths],capture_output=True,text=True,timeout=100)
++    if p.returncode not in (0,4):
++        raise RuntimeError(p.stderr or p.stdout[:200])
++    return json.loads(p.stdout)
++
++
++def scan(cli,*paths):
++    r=native(cli,"intersections",*paths)["candidate" if len(paths)==2 else "original"]
++    return {k:r[k] for k in ("complete","status","confirmed","semantic_unknown","numerically_ambiguous",
++            "new_forbidden","unmatched_forbidden","new_uncertain","remaining_source_forbidden","stop_reason","total_ms")}
++
++
++def topology(cli,path):
++    a=native(cli,"inspect",path)["analysis"][0]
++    return {k:a[k] for k in ("triangles","boundary_edges","nonmanifold_edges","winding_conflicts","bow_tie_vertices",
++                              "coincident_faces","degenerate_faces","edge_components","vertex_components")}
++
++
++def samples(m,ids,n):
++    if not len(ids):return None
++    rng=np.random.default_rng(735713)
++    area=m.area_faces[ids]
++    idx=rng.choice(ids,n,replace=True,p=area/area.sum())
++    uv=rng.random((n,2));uv[uv.sum(axis=1)>1]=1-uv[uv.sum(axis=1)>1]
++    bary=np.column_stack([1-uv.sum(axis=1),uv])
++    return np.einsum("ijk,ij->ik",m.triangles[idx],bary),m.face_normals[idx]
++
++
++def distances(source,target,ids,diagonal,n=640):
++    selection=samples(source,ids,n)
++    if selection is None:return None
++    pts,normals=selection
++    results=[trimesh.proximity.closest_point(target,pts[i:i+32]) for i in range(0,len(pts),32)]
++    q,d,faces=[np.concatenate(items) for items in zip(*results)]
++    angles=np.degrees(np.arccos(np.clip(np.sum(normals*target.face_normals[faces],axis=1),-1.,1.)))
++    bary=trimesh.triangles.points_to_barycentric(target.triangles[faces[:1]],q[:1])[0]
++    return dict(p95=float(np.quantile(d,.95)/diagonal),sample_max=float(d.max()/diagonal),
++                normal_p95=float(np.quantile(angles,.95)),samples=n,
++                example_correspondence=dict(query=pts[0].tolist(),nearest_point=q[0].tolist(),near_face=int(faces[0]),
++                                           barycentric=bary.tolist(),distance=float(d[0]),exact_origin=False))
++
++
++def mask(m,truth,axis,res=144):
++    w=np.asarray(axis,float);w/=np.linalg.norm(w)
++    up=np.eye(3)[np.argmin(np.abs(w))];u=np.cross(w,up);u/=np.linalg.norm(u);v=np.cross(w,u)
++    basis=np.array([u,v]).T
++    limits=truth.vertices@basis
++    mid=(limits.min(0)+limits.max(0))*.5
++    pts=((m.vertices@basis-mid)*(res*.82/truth.scale)+res*.5).round().astype(int)
++    im=Image.new("1",(res,res));draw=ImageDraw.Draw(im)
++    for f in m.faces:
++        draw.polygon(tuple(pts[f].ravel().tolist()),fill=1)
++    return np.asarray(im)
++
++
++def segment(m,probe):
++    a,b=np.asarray(probe["start"]),np.asarray(probe["end"]);d=b-a
++    length=np.linalg.norm(d);u=d/length
++    pts,_,_=m.ray.intersects_location([a],[u])
++    hits=np.sort((np.asarray(pts).reshape(-1,3)-a)@u)
++    return (hits[(hits>1e-7*length)&(hits<length)]/length).round(7).tolist()
++
++
++def evaluate(src,truth_path,labels,out,cli):
++    truth,bad,m=[read(p) for p in (truth_path,src,out)]
++    diag=truth.scale;old=topology(cli,src);new=topology(cli,out)
++    inventory=scan(cli,src,out)
++    intact=distances(truth,m,labels["intact_gt_faces"],diag)
++    patch=distances(truth,m,labels["repair_gt_faces"],diag)
++    before=distances(truth,bad,labels["repair_gt_faces"],diag)
++    reverse=distances(m,truth,np.arange(len(m.faces)),diag)
++    probes=[]
++    for p in labels["segments"]:
++        expected,got=segment(truth,p),segment(m,p)
++        depths=np.linalg.norm(np.array(p["end"])-p["start"])/diag
++        ok=len(got)==len(expected) and all(abs(a-b)*depths<=LIMITS["probe_depth"] for a,b in zip(expected,got))
++        probes.append(dict(name=p["name"],expected=expected,actual=got,passed=bool(ok)))
++    ious=[]
++    for view in [(1,0,0),(0,1,0),(0,0,1),(1,2,3),(-2,3,1)]:
++        a,b=mask(m,truth,view),mask(truth,truth,view)
++        ious.append(float(np.count_nonzero(a&b)/max(1,np.count_nonzero(a|b))))
++    volume=(abs(m.volume/truth.volume-1) if truth.is_volume and m.is_volume else None)
++    flags=[]
++    def gate(condition,reason):
++        if not condition:flags.append(reason)
++    gate(inventory["complete"] and inventory["status"]=="passed" and not inventory["confirmed"]
++         and not inventory["semantic_unknown"],"intersection_or_residual")
++    gate(new["edge_components"]==labels["expected_components"] and m.euler_number==labels["expected_euler"]
++         and m.is_watertight==labels["expected_closed"],"topology")
++    gate(not any(new[k] for k in ("nonmanifold_edges","bow_tie_vertices","degenerate_faces","winding_conflicts","coincident_faces")),"surface_invalid")
++    if intact:
++        gate(intact["p95"]<=LIMITS["intact_p95"] and intact["sample_max"]<=LIMITS["intact_sample_max"]
++             and intact["normal_p95"]<=LIMITS["normals_p95_deg"],"reliable_surface")
++    if patch:gate(patch["p95"]<=LIMITS["patch_p95"] and patch["normal_p95"]<=LIMITS["normals_p95_deg"],"repair_region")
++    gate(reverse["p95"]<=LIMITS["reverse_p95"] and reverse["normal_p95"]<=LIMITS["normals_p95_deg"],"candidate_to_truth")
++    gate(all(p["passed"] for p in probes),"semantic_probe")
++    gate(min(ious)>=LIMITS["min_iou"],"silhouette")
++    if labels["expected_closed"]:gate(volume is not None and volume<=LIMITS["volume_relative"],"volume")
++    if labels["defect"]!="none":
++        improved=(old["triangles"]!=new["triangles"] or not np.array_equal(m.vertices,bad.vertices))
++        gate(improved,"damage_unresolved")
++    return dict(verdict="rejected" if flags else "passed",violations=flags,old=old,new=new,
++                intersection=inventory,intact=intact,patch=patch,damaged_patch=before,reverse=reverse,
++                silhouette_iou=ious,probes=probes,euler=int(m.euler_number),volume_error=volume)
+diff --git a/research/reconstruction/figures.py b/research/reconstruction/figures.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..24699991ce1c6df3be7da7b8d5ff1cf9d71db4c8
+--- /dev/null
++++ b/research/reconstruction/figures.py
+@@ -0,0 +1,95 @@
++"""Raster review plates. Colors and projection are fixed across a row."""
++import argparse
++import json
++from pathlib import Path
++import numpy as np
++from PIL import Image,ImageDraw,ImageFont
++from mesh_io import read
++
++WHITE="#ffffff"; INK="#193041"
++GREY=np.array([156.,190.,202.])
++VIEWS={"channel":(.10,.03,1),"mug":(.13,-1,.24),"bowl":(.33,-.64,1),
++       "near_parts":(.08,-1,.18),"thin_shell":(.18,-1,.20)}
++
++
++def frame(reference,view,size):
++    w=np.array(view,float);w/=np.linalg.norm(w)
++    up=np.array([0.,0.,1.]) if abs(w[2])<.94 else np.array([0.,1.,0.])
++    u=np.cross(up,w);u/=np.linalg.norm(u)
++    v=np.cross(w,u)
++    basis=np.array([u,-v]).T
++    pts=reference.vertices@basis
++    center=(pts.min(0)+pts.max(0))*.5;scale=min(size)*.85/max(np.ptp(pts,axis=0))
++    return basis,w,center,scale
++
++
++def render(model,ref,view,size,colors=None,wire=False):
++    basis,w,center,scale=frame(ref,view,size)
++    pts=((model.vertices@basis-center)*scale+np.array(size)*.5).round().astype(int)
++    order=np.argsort(model.triangles_center@w)
++    im=Image.new("RGB",size,WHITE)
++    d=ImageDraw.Draw(im)
++    normals=model.face_normals
++    projected=pts[model.faces]
++    for i in order:
++        col=colors[i] if colors is not None else GREY
++        rgb=tuple((np.asarray(col)*(.62+.38*abs(normals[i]@w))).astype(int))
++        d.polygon(tuple(projected[i].ravel().tolist()),fill=rgb,outline="#4e6874" if wire else None)
++    return im
++
++
++def overlay(a,b):
++    ma=(np.array(a)!=255).any(-1);mb=(np.array(b)!=255).any(-1)
++    pixels=np.full((*ma.shape,3),255,dtype=np.uint8)
++    pixels[ma&mb]=[203,213,217];pixels[ma&~mb]=[210,71,66];pixels[mb&~ma]=[26,137,84]
++    return Image.fromarray(pixels)
++
++
++def main(work,archive):
++    panels=[("sphere_face","sphere_patch","cube_face","cube_corner","cylinder"),
++            ("mug","bowl","channel","near_parts","thin_shell"),
++            ("open_plane","fold","duplicates","nonmanifold","sphere_aperture")]
++    font=ImageFont.load_default(size=16)
++    for j,names in enumerate(panels):
++        size=(190,155)
++        sheet=Image.new("RGB",(7*size[0],56+len(names)*(size[1]+30)),WHITE)
++        draw=ImageDraw.Draw(sheet)
++        draw.text((6,4),"Validation / silhouettes: red = missing, green = added, grey = common",font=font,fill=INK)
++        for col,label in enumerate(["Ground truth","Input / open edges","Patch / new faces","Local wireframe","Local vs truth","Tight wrap","Wrap vs truth"]):
++            draw.text((col*size[0]+6,30),label,font=font,fill=INK)
++        for row,case in enumerate(names):
++            d=work/"corpus/validation"/case;e=work/"experiments/validation"/case
++            gt,bad=read(d/"oracle/truth.glb"),read(d/"input.glb")
++            patch,wrap=read(e/"patch/candidate.glb"),read(e/"tight/candidate.glb")
++            view=VIEWS.get(case,(1.,-.62,.76))
++            imgs=[render(m,gt,view,size) for m in [gt,bad,patch,wrap]]
++            # Highlight every open input edge, including authored boundaries.
++            basis,_,center,scale=frame(gt,view,size)
++            pts=((bad.vertices@basis-center)*scale+np.array(size)*.5).round().astype(int)
++            edge,count=np.unique(bad.edges_sorted,axis=0,return_counts=True)
++            lines=ImageDraw.Draw(imgs[1])
++            for a,b in edge[count==1]:
++                lines.line([tuple(pts[a]),tuple(pts[b])],fill="#d94735",width=2)
++            colors=np.tile(GREY,(len(patch.faces),1))
++            colors[len(bad.faces):]=[66,197,117]
++            imgs[2]=render(patch,gt,view,size,colors)
++            panels_row=[*imgs[:3],render(patch,gt,view,size,wire=True),overlay(imgs[0],imgs[2]),
++                        imgs[3],overlay(imgs[0],imgs[3])]
++            y=56+row*(size[1]+30);draw.text((6,y),case,font=font,fill=INK)
++            for col,im in enumerate(panels_row):sheet.paste(im,(col*size[0],y+24))
++        sheet.save(archive/"comparisons"/f"validation-{j+1}.png")
++    m=read(work/"regress/staged/source_repaired.glb")
++    confidence=json.loads((archive/"reports/scoop-confidence.json").read_text())
++    colors=np.tile(GREY,(len(m.faces),1))
++    palette={"confirmed_defect":[242,80,65],"ambiguous":[244,181,63],"protected_feature":[65,128,205]}
++    for label,rgb in palette.items():colors[confidence["groups"][label]]=rgb
++    sheet=Image.new("RGB",(1100,375),WHITE)
++    for j,view in enumerate([(.31,.72,1),(-.31,-.72,-1)]):
++        sheet.paste(render(m,m,view,(550,327),colors),(j*550,40))
++    ImageDraw.Draw(sheet).text((10,9),"Scoop / red: confirmed defect     ochre: ambiguous     blue: feature     grey: no observed warning",font=font,fill=INK)
++    sheet.save(archive/"comparisons/scoop-confidence.png")
++
++
++if __name__=="__main__":
++    p=argparse.ArgumentParser();p.add_argument("work",type=Path);p.add_argument("archive",type=Path)
++    args=p.parse_args();main(args.work,args.archive)
+diff --git a/research/reconstruction/mesh_io.py b/research/reconstruction/mesh_io.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..5552bc2d37f4fc30f662880604c3ae870ad3af1a
+--- /dev/null
++++ b/research/reconstruction/mesh_io.py
+@@ -0,0 +1,59 @@
++"""Position-only research meshes. Keep real single-node mesh placement during roundtrip."""
++import json
++import sys
++from pathlib import Path
++
++import numpy as np
++import trimesh
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "tests"))
++from fixture import decode_glb, encode_glb
++
++
++def mesh(vertices, faces):
++    return trimesh.Trimesh(vertices=np.asarray(vertices, dtype=np.float32),
++                           faces=np.asarray(faces, dtype=np.int64), process=False)
++
++
++def read(path):
++    doc, binary = decode_glb(Path(path))
++    primitive, = doc["meshes"][0]["primitives"]
++    if len(doc["meshes"]) != 1 or set(primitive["attributes"]) != {"POSITION"}:
++        raise ValueError("research adapter requires one position-only primitive")
++
++    def accessor(index, columns):
++        a = doc["accessors"][index]
++        view = doc["bufferViews"][a["bufferView"]]
++        dtype = np.dtype({5121:"u1",5123:"<u2",5125:"<u4",5126:"<f4"}[a["componentType"]])
++        if a.get("normalized") or "sparse" in a:
++            raise ValueError("unsupported research accessor")
++        return np.ndarray((a["count"],columns), dtype=dtype, buffer=binary,
++                          offset=view.get("byteOffset",0)+a.get("byteOffset",0),
++                          strides=(view.get("byteStride",columns*dtype.itemsize),dtype.itemsize)).copy()
++
++    return mesh(accessor(primitive["attributes"]["POSITION"],3), accessor(primitive["indices"],1).reshape(-1,3))
++
++
++def write(path, model, template=None):
++    vs = np.asarray(model.vertices, dtype="<f4")
++    ix = np.asarray(model.faces, dtype="<u4")
++    binary = vs.tobytes()+ix.tobytes()
++    doc = dict(asset={"version":"2.0"}, scene=0, scenes=[{"nodes":[0]}], nodes=[{"mesh":0}])
++    if template is not None:
++        source,_ = decode_glb(Path(template))
++        for k in ("scene","scenes","nodes"):
++            if k in source:
++                doc[k] = source[k]
++    doc.update(meshes=[{"primitives":[{"attributes":{"POSITION":0},"indices":1}]}],
++               buffers=[{"byteLength":len(binary)}],
++               bufferViews=[{"buffer":0,"byteLength":vs.nbytes,"target":34962},
++                            {"buffer":0,"byteOffset":vs.nbytes,"byteLength":ix.nbytes,"target":34963}],
++               accessors=[{"bufferView":0,"type":"VEC3","componentType":5126,"count":len(vs),
++                           "min":vs.min(0).tolist(),"max":vs.max(0).tolist()},
++                          {"bufferView":1,"type":"SCALAR","componentType":5125,"count":ix.size}])
++    Path(path).write_bytes(encode_glb(doc,binary))
++
++
++def save(path, data):
++    Path(path).write_text(json.dumps(data, indent=2, allow_nan=False)+"\n",encoding="utf-8")
+diff --git a/research/reconstruction/probe.cpp b/research/reconstruction/probe.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..4291361805d16c8b89a3243d87aeebe1187b8182
+--- /dev/null
++++ b/research/reconstruction/probe.cpp
+@@ -0,0 +1,57 @@
++// Standalone research executable. The production SDK does not link CGAL.
++#include <CGAL/Exact_predicates_inexact_constructions_kernel.h>
++#include <CGAL/Polygon_mesh_processing/triangulate_hole.h>
++#include <CGAL/Surface_mesh.h>
++#include <CGAL/alpha_wrap_3.h>
++#include <fstream>
++#include <iomanip>
++#include <iostream>
++
++using Kernel = CGAL::Exact_predicates_inexact_constructions_kernel;
++using Point = Kernel::Point_3;
++using Face = std::array<std::size_t, 3>;
++
++int main(int argc, char** argv) {
++    try {
++        if (argc != 4 && argc != 6) throw std::runtime_error("patch|wrap input output [alpha offset]");
++        std::ifstream input(argv[2]);
++        input.exceptions(std::ios::badbit | std::ios::failbit);
++        std::size_t nv, nf;
++        input >> nv >> nf;
++        if (nv < 3 || nv > 100000 || nf > 200000) throw std::runtime_error("research input limit");
++        std::vector<Point> points;
++        for (std::size_t i=0; i<nv; ++i) {
++            double x,y,z;
++            input >> x >> y >> z;
++            if (!std::isfinite(x) || !std::isfinite(y) || !std::isfinite(z)) throw std::runtime_error("invalid point");
++            points.emplace_back(x,y,z);
++        }
++        std::ofstream output(argv[3]);
++        output.exceptions(std::ios::badbit | std::ios::failbit);
++        output << std::setprecision(17);
++        if (std::string(argv[1])=="patch" && argc==4 && nf==0 && nv<=32) {
++            std::vector<CGAL::Triple<int,int,int>> triangles;
++            CGAL::Polygon_mesh_processing::triangulate_hole_polyline(points, std::back_inserter(triangles),
++                CGAL::parameters::use_2d_constrained_delaunay_triangulation(true));
++            if (triangles.size()!=nv-2) throw std::runtime_error("no complete disk triangulation");
++            for (const auto& t:triangles) output << t.first << ' ' << t.second << ' ' << t.third << '\n';
++        } else if (std::string(argv[1])=="wrap" && argc==6 && nf>0) {
++            std::vector<Face> soup(nf);
++            for (auto& f:soup) for(auto& v:f) {
++                input >> v;
++                if(v>=nv) throw std::runtime_error("invalid face");
++            }
++            double alpha=std::stod(argv[4]), offset=std::stod(argv[5]);
++            if(!(alpha>0 && offset>0)) throw std::runtime_error("invalid length");
++            CGAL::Surface_mesh<Point> mesh;
++            CGAL::alpha_wrap_3(points, soup, alpha, offset, mesh);
++            if(mesh.is_empty()) throw std::runtime_error("empty wrap");
++            output << mesh.number_of_vertices() << ' ' << mesh.number_of_faces() << '\n';
++            for(auto v:mesh.vertices()) output << mesh.point(v) << '\n';
++            for(auto f:mesh.faces()) {
++                for(auto v:CGAL::vertices_around_face(mesh.halfedge(f),mesh)) output << v.idx() << ' ';
++                output << '\n';
++            }
++        } else throw std::runtime_error("unsupported experiment");
++    } catch (const std::exception& e) {std::cerr << e.what() << '\n'; return 1;}
++}
+diff --git a/research/reconstruction/reconstruct.py b/research/reconstruction/reconstruct.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4138fabf863444b86f9580c433e2773d83d0e4c8
+--- /dev/null
++++ b/research/reconstruction/reconstruct.py
+@@ -0,0 +1,143 @@
++"""Generate research candidates from a damaged position-only GLB. No oracle input."""
++import argparse
++from collections import defaultdict
++import json
++from pathlib import Path
++import subprocess
++import tempfile
++import time
++
++import numpy as np
++from mesh_io import read, write, save, mesh
++
++
++WRAPS = {"coarse":(.09,.008),"fine":(.035,.008),"tight":(.035,.002)}
++
++
++def classify(m, inventory=None):
++    edges=defaultdict(list)
++    for i,(a,b,c) in enumerate(m.faces):
++        for u,v in ((a,b),(b,c),(c,a)):
++            edges[tuple(sorted((u,v)))].append((i,int(u),int(v)))
++    incident=defaultdict(list)
++    reasons=[set() for _ in m.faces]
++    for uses in edges.values():
++        if len(uses)==1:
++            f,u,v=uses[0]
++            incident[u].append((v,f));incident[v].append((u,f))
++            reasons[f].add("open_boundary")
++        elif len(uses)>2:
++            for f,_,_ in uses:
++                reasons[f].add("nonmanifold")
++        else:
++            (a,u,v),(b,x,y)=uses
++            if u==x:
++                reasons[a].add("winding");reasons[b].add("winding")
++            if m.face_normals[a]@m.face_normals[b]<.65:
++                reasons[a].add("feature");reasons[b].add("feature")
++    if inventory:
++        for f,_,bits in inventory["repaired_original_face_reason"]:
++            if bits&1:reasons[f].add("forbidden")
++            if bits&2:reasons[f].add("uncertain")
++        for a,b,*_ in inventory.get("thin_pairs_repaired_original_axis_gap",[]):
++            reasons[a].add("thin");reasons[b].add("thin")
++    loops=[]
++    pending=set(incident)
++    from scipy.sparse.csgraph import connected_components
++    from scipy.sparse import coo_matrix
++    adj=m.face_adjacency
++    _,comps=connected_components(coo_matrix((np.ones(len(adj)),(adj[:,0],adj[:,1])),shape=(len(m.faces),)*2),directed=False)
++    scales={c:float(np.linalg.norm(np.ptp(m.vertices[m.faces[comps==c]].reshape(-1,3),axis=0))) for c in np.unique(comps)}
++    while pending:
++        seed=min(pending)
++        stack=[seed];group=set()
++        while stack:
++            v=stack.pop()
++            if v in group:continue
++            group.add(v);stack.extend(n for n,_ in incident[v] if n not in group)
++        pending-=group
++        row=dict(region=int(seed),vertices=sorted(map(int,group)),eligible=False,reason="branched_or_large")
++        loops.append(row)
++        if len(group)>32 or any(len(incident[v])!=2 for v in group):continue
++        # Follow the opposite orientation of the existing boundary halfedge.
++        order=[seed];support=[]
++        while len(order)<=len(group):
++            v=order[-1]
++            options=[(n,f) for n,f in incident[v] if edges[tuple(sorted((n,v)))][0][1]==n]
++            if len(options)!=1:break
++            n,f=options[0];support.append(f)
++            if n==seed:break
++            if n in order:break
++            order.append(n)
++        if len(order)!=len(group) or len(support)!=len(order):continue
++        row.update(vertices=order,support=support)
++        pts=m.vertices[order];center=pts.mean(0)
++        _,_,vt=np.linalg.svd(pts-center,full_matrices=False)
++        diameter=np.linalg.norm(np.ptp(pts,axis=0))
++        align=float(np.min(np.abs(m.face_normals[support]@vt[-1])))
++        rel=diameter/max(1e-30,scales[comps[support[0]]])
++        bend=float(np.max(np.abs((pts-center)@vt[-1]))/max(diameter,1e-30))
++        row.update(relative_span=rel,min_normal_alignment=align,relative_nonplanarity=bend)
++        obstruct=any(reasons[f]&{"forbidden","uncertain","thin","nonmanifold","winding"} for f in support)
++        row["eligible"]=bool(rel<=.60 and align>=.54 and bend<=.15 and not obstruct)
++        row["reason"]="disk_hypothesis" if row["eligible"] else "intent_or_feature_ambiguous"
++    return loops,reasons
++
++
++def generate(src, dest, method, probe, inventory=None):
++    start=time.monotonic()
++    m=read(src);dest.mkdir(parents=True,exist_ok=True)
++    loops,reasons=classify(m,inventory)
++    groups={"apparently_reliable":[],"confirmed_defect":[],"ambiguous":[],"protected_feature":[]}
++    for i,r in enumerate(reasons):
++        key=("confirmed_defect" if r&{"nonmanifold","winding","forbidden"} else "ambiguous" if r&{"uncertain","open_boundary"}
++             else "protected_feature" if r else "apparently_reliable")
++        groups[key].append(i)
++    # Freeze evidence before generating a candidate, including all hypotheses that may be edited.
++    save(dest/"classification.json",dict(groups=groups,loops=loops,labels="diagnostic classes, not probabilities"))
++    parameters=WRAPS.get(method)
++    if method=="feature":
++        parameters=(float(np.clip(1.5*np.median(m.edges_unique_length)/m.scale,.006,.035)),.0005)
++    added=[]
++    with tempfile.TemporaryDirectory() as td:
++        inp=Path(td)/"input.txt";out=Path(td)/"output.txt"
++        if method=="patch":
++            for region in loops:
++                if not region["eligible"]:continue
++                idx=region["vertices"]
++                np.savetxt(inp,m.vertices[idx],header=f"{len(idx)} 0",comments="")
++                cp=subprocess.run([probe,"patch",inp,out],capture_output=True,timeout=15)
++                if cp.returncode:
++                    region["triangulation"]="declined";continue
++                faces=np.asarray(idx)[np.loadtxt(out,ndmin=2,dtype=int)]
++                added.extend((int(region["region"]),f.tolist()) for f in faces)
++            result=mesh(m.vertices,[*m.faces,*[f for _,f in added]])
++            lineage=dict(exact_source_face_prefix=len(m.faces),new_face_regions=[r for r,_ in added],
++                         new_face_source_id=None)
++        else:
++            alpha,offset=parameters
++            with inp.open("w") as fp:
++                print(len(m.vertices),len(m.faces),file=fp)
++                np.savetxt(fp,m.vertices);np.savetxt(fp,m.faces,fmt="%d")
++            subprocess.run([probe,"wrap",inp,out,str(alpha*m.scale),str(offset*m.scale)],check=True,timeout=90)
++            with out.open() as fp:
++                nv,nf=map(int,fp.readline().split())
++                vertices=np.loadtxt(fp,max_rows=nv,ndmin=2)
++                faces=np.loadtxt(fp,dtype=int,ndmin=2)
++            if len(faces)!=nf:raise ValueError("incomplete wrap")
++            result=mesh(vertices,faces)
++            lineage=dict(exact_source_face_prefix=0,new_face_regions="whole_object_wrap",new_face_source_id=None)
++    write(dest/"candidate.glb",result,src)
++    save(dest/"candidate.json",dict(method=method,normalized_parameters=parameters,lineage=lineage,
++                                     seconds=time.monotonic()-start,triangles=len(result.faces),
++                                     proposals=[r for r in loops if r["eligible"]]))
++    return result
++
++
++if __name__=="__main__":
++    p=argparse.ArgumentParser()
++    p.add_argument("input",type=Path);p.add_argument("destination",type=Path)
++    p.add_argument("method",choices=["patch",*WRAPS,"feature"]);p.add_argument("--probe",type=Path,required=True)
++    p.add_argument("--inventory",type=Path)
++    a=p.parse_args()
++    generate(a.input,a.destination,a.method,a.probe.resolve(),json.loads(a.inventory.read_text()) if a.inventory else None)
+diff --git a/research/reconstruction/requirements.txt b/research/reconstruction/requirements.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..94f40f839324809fc60620f452c2acb52c9e4159
+--- /dev/null
++++ b/research/reconstruction/requirements.txt
+@@ -0,0 +1,5 @@
++numpy==1.26.4
++scipy==1.13.1
++trimesh==4.6.13
++rtree==1.3.0
++Pillow==11.3.0
+diff --git a/research/reconstruction/run_corpus.py b/research/reconstruction/run_corpus.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ab331b5b6af807148c6363e25e2b61c221b01ba6
+--- /dev/null
++++ b/research/reconstruction/run_corpus.py
+@@ -0,0 +1,51 @@
++"""Isolated child per case and method for peak RSS and runtime measurement."""
++import argparse
++import json
++import os
++from pathlib import Path
++try:
++    import resource
++except ImportError:
++    resource = None  # RSS unavailable on this host
++import subprocess
++import sys
++import time
++from corpus import CASES
++from reconstruct import generate, WRAPS
++from evaluate import evaluate, LIMITS
++from mesh_io import save
++
++
++def run_case(directory, out, method, probe, cli):
++    src=directory/"input.glb"
++    start=time.monotonic()
++    generate(src,out,method,probe)
++    child_peak=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss if resource else None
++    elapsed=time.monotonic()-start
++    qa=evaluate(src,directory/"oracle/truth.glb",json.loads((directory/"oracle/labels.json").read_text()),
++                out/"candidate.glb",cli)
++    scale=1 if sys.platform=="darwin" else 1024
++    qa.update(method=method,generation_seconds=elapsed,total_seconds=time.monotonic()-start,
++              parent_peak_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*scale if resource else None,
++              native_generation_peak_bytes=child_peak*scale if child_peak is not None else None)
++    save(out/"evaluation.json",qa)
++
++
++if __name__=="__main__":
++    p=argparse.ArgumentParser()
++    p.add_argument("corpus",type=Path);p.add_argument("output",type=Path)
++    p.add_argument("--split",choices=["development","validation"],required=True)
++    p.add_argument("--probe",type=Path,required=True);p.add_argument("--cli",type=Path,required=True)
++    p.add_argument("--one",nargs=2)
++    a=p.parse_args()
++    if a.one:
++        name,method=a.one
++        run_case(a.corpus/a.split/name,a.output/a.split/name/method,method,a.probe.resolve(),a.cli.resolve())
++    else:
++        from concurrent.futures import ThreadPoolExecutor
++        def dispatch(pair):
++            subprocess.run([sys.executable,__file__,*sys.argv[1:],"--one",*pair],check=True,timeout=210,
++                           env=dict(os.environ,OPENBLAS_NUM_THREADS="1",VECLIB_MAXIMUM_THREADS="1"))
++        with ThreadPoolExecutor(max_workers=3) as ex:
++            list(ex.map(dispatch,[(name,method) for name in CASES for method in ["patch",*WRAPS]]))
++        print(a.split,len(CASES)*(len(WRAPS)+1),"cases evaluated",flush=True)
+diff --git a/research/reconstruction/summarize.py b/research/reconstruction/summarize.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4a7af5a576c54304cfd825a7fe61a5ceb09fa4c7
+--- /dev/null
++++ b/research/reconstruction/summarize.py
+@@ -0,0 +1,97 @@
++"""Collect blind evaluation, reproducible synthetic data and real-mesh evidence."""
++import argparse
++import hashlib
++import json
++from pathlib import Path
++import re
++import numpy as np
++from mesh_io import read,save
++from evaluate import distances,topology,scan,LIMITS
++from correspondence import spatial_hints
++from corpus import CASES
++
++
++def load(path):
++    return json.loads(path.read_text())
++
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def collect(corpus, experiments, archive):
++    rows=[];fixtures={};mapped={}
++    for split in ("development","validation"):
++        for case in CASES:
++            d=corpus/split/case
++            key=split+"/"+case
++            fixtures[key]=dict(labels=load(d/"oracle/labels.json"))
++            for label,file in [("ground_truth",d/"oracle/truth.glb"),("damaged",d/"input.glb")]:
++                m=read(file)
++                fixtures[key][label]=dict(sha256=sha(file),vertices=m.vertices.tolist(),faces=m.faces.tolist())
++            for p in sorted((experiments/key).glob("*/evaluation.json")):
++                r=load(p);r.update(case=case,split=split,glb_bytes=(p.parent/"candidate.glb").stat().st_size)
++                rows.append(r)
++                mapped[key+"/"+r["method"]]=spatial_hints(read(d/"input.glb"),read(p.parent/"candidate.glb"),
++                    load(p.parent/"candidate.json")["lineage"],load(p.parent/"classification.json"),limit=3)
++    (archive/"reports/synthetic-meshes.json").write_text(json.dumps(fixtures,separators=(",",":"))+"\n")
++    save(archive/"benchmarks/synthetic.json",dict(limits=LIMITS,evaluations=rows))
++    save(archive/"reports/spatial-correspondence.json",mapped)
++
++
++def real(root,reference,cli,archive):
++    src=reference/"source_repaired.glb";m=read(src)
++    before=load(reference/"report.json")
++    all_rows={}
++    for kind in ("original","repaired"):
++        f=reference/("source_"+kind+".glb")
++        all_rows[kind]=dict(topology=topology(cli,f),bytes=f.stat().st_size,sha256=sha(f),inventory=scan(cli,f))
++    conf=load(root/"scoop/patch/classification.json")
++    save(archive/"reports/scoop-confidence.json",conf)
++    summary={}
++    for index,kind in enumerate(("patch","coarse","fine","tight","feature")):
++        folder=root/"scoop"/kind; out=folder/"candidate.glb"
++        data=load(folder/"candidate.json");candidate=read(out)
++        comparison=load((root/("scoop-feature-visual" if kind=="feature" else "scoop-visual"))/"visual_report.json")
++        vis=comparison["comparisons"][f"candidate-{0 if kind=='feature' else index}-candidate"]
++        scans=load(folder/"intersections.json")
++        for phase in ("vs_original","vs_repaired","repaired_vs_original"):
++            scans[phase].pop("details",None)
++        rss=re.search(r"(\d+)\s+maximum resident set size",(archive/"logs"/("scoop-"+kind+".log")).read_text())
++        regions={key:distances(m,candidate,ids,m.scale,n=512) for key,ids in conf["groups"].items()}
++        row=dict(method=kind,generation=data,topology=topology(cli,out),quality=load(folder/"quality.json"),
++                 intervals_by_source_class=regions,intersections=scans,visual=vis,sha256=sha(out),
++                 glb_bytes=out.stat().st_size,process_peak_rss_bytes=int(rss[1]),
++                 source_correspondence=spatial_hints(m,candidate,data["lineage"],conf),
++                 reference_qualified=False)
++        ref_counts=all_rows["repaired"]["inventory"]
++        final=scans["vs_repaired"]
++        reasons=[]
++        if not scans["baseline_ok"] or any(not scans[k]["complete"] or scans[k]["status"]!="passed" for k in ("vs_original","vs_repaired")):
++            reasons.append("incomplete_or_new_contact")
++        if row["topology"]["edge_components"]!=all_rows["repaired"]["topology"]["edge_components"]:
++            reasons.append("components_changed_without_authorized_merge")
++        if final["confirmed"]>=ref_counts["confirmed"] and final["semantic_unknown"]>=ref_counts["semantic_unknown"] and not data["lineage"]["new_face_regions"]:
++            reasons.append("no_measured_repair")
++        for key in ("apparently_reliable","protected_feature"):
++            reg=regions[key]
++            if reg and (reg["p95"]>LIMITS["intact_p95"] or reg["sample_max"]>LIMITS["intact_sample_max"] or reg["normal_p95"]>LIMITS["normals_p95_deg"]):
++                reasons.append("changed_"+key)
++        if not vis["passed_sampled_views"]:
++            reasons.append("cycles_veto")
++        row["rejection_reasons"]=reasons
++        row["reference_qualified"]=not reasons
++        if not reasons:
++            raise RuntimeError("candidate requires real-asset semantic review and trial simplification")
++        summary[kind]=row
++    save(archive/"benchmarks/scoop.json",dict(inputs=all_rows,variants=summary,
++         strategy_a=dict(accepted_lods=before["accepted_lods"],performance=before["performance"],
++                         resources=before["resource_accounting"]),strategy_b_lods=[]))
++
++
++if __name__=="__main__":
++    p=argparse.ArgumentParser();p.add_argument("work",type=Path);p.add_argument("archive",type=Path)
++    p.add_argument("--reference",type=Path,required=True);p.add_argument("--cli",type=Path,required=True)
++    a=p.parse_args()
++    collect(a.work/"corpus",a.work/"experiments",a.archive)
++    real(a.work,a.reference,a.cli.resolve(),a.archive)
+diff --git a/research/reconstruction/verify.py b/research/reconstruction/verify.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..e4c2e2cb90e2be26028bbf97b6e720ad6b261682
+--- /dev/null
++++ b/research/reconstruction/verify.py
+@@ -0,0 +1,86 @@
++"""Regression assertions for the archived reconstruction experiment and v6 release."""
++import argparse
++import json
++from pathlib import Path
++import numpy as np
++from corpus import CASES
++from reconstruct import WRAPS
++from mesh_io import read, save
++from evaluate import scan, topology
++from summarize import sha
++
++
++def verify(work,archive,cli):
++    rows=json.loads((archive/"benchmarks/synthetic.json").read_text())["evaluations"]
++    scores={(r["split"],r["case"],r["method"]):r for r in rows}
++    gt_checks={}
++    gain_audit=[]
++    for split in ("development","validation"):
++        d=work/"corpus"/split
++        assert sha(d/"sphere_face/input.glb")==sha(d/"sphere_aperture/input.glb")
++        assert sha(d/"sphere_face/oracle/truth.glb")!=sha(d/"sphere_aperture/oracle/truth.glb")
++        for name in CASES:
++            truth=d/name/"oracle/truth.glb"
++            labels=json.loads((d/name/"oracle/labels.json").read_text())
++            m=read(truth);inside=set(labels["repair_gt_faces"]);outside=set(labels["intact_gt_faces"])
++            assert not inside&outside and inside|outside==set(range(len(m.faces)))
++            inv=scan(cli,truth);t=topology(cli,truth)
++            assert inv["complete"] and not any(inv[k] for k in ("confirmed","semantic_unknown","numerically_ambiguous"))
++            assert not any(t[k] for k in ("winding_conflicts","nonmanifold_edges","bow_tie_vertices","degenerate_faces","coincident_faces"))
++            gt_checks[split+"/"+name]=dict(sha256=sha(truth),topology=t,inventory=inv)
++            input_path=d/name/"input.glb"
++            old_inventory=scan(cli,input_path)
++            old_topology=topology(cli,input_path)
++            gt_checks[split+"/"+name]["damaged_inventory"]=old_inventory
++            source=read(input_path)
++            dest=work/"experiments"/split/name/"patch"
++            candidate=read(dest/"candidate.glb")
++            assert np.array_equal(candidate.triangles[:len(source.faces)],source.triangles)
++            assert json.loads((dest/"candidate.json").read_text())["lineage"]["new_face_source_id"] is None
++            for method in ["patch",*WRAPS]:
++                r=scores[split,name,method]
++                if labels["defect"]!="none":
++                    gains=[]
++                    if r["patch"]["p95"]+1e-7<r["damaged_patch"]["p95"]:
++                        gains.append("improved_truth_region_p95")
++                    for k in ("boundary_edges","nonmanifold_edges","coincident_faces","bow_tie_vertices"):
++                        if abs(r["new"][k]-t[k])<abs(old_topology[k]-t[k]):gains.append("reduced_"+k+"_discrepancy")
++                    for k in ("confirmed","semantic_unknown"):
++                        if r["intersection"][k]<old_inventory[k]:gains.append("reduced_"+k)
++                    gain_audit.append(dict(split=split,case=name,method=method,verdict=r["verdict"],gains=gains))
++                    if r["verdict"]=="passed":assert gains,(split,name,method)
++                assert r["intersection"]["complete"] and bool(r["violations"])==(r["verdict"]=="rejected")
++        assert scores[split,"sphere_face","patch"]["verdict"]=="passed"
++        assert "semantic_probe" in scores[split,"sphere_aperture","patch"]["violations"]
++        assert scores[split,"mug","patch"]["verdict"]=="passed"
++        assert scores[split,"near_parts","tight"]["new"]["edge_components"]==1
++        assert "topology" in scores[split,"open_plane","tight"]["violations"]
++    save(archive/"reports/truth-checks.json",gt_checks)
++    save(archive/"reports/defect-gain-audit.json",gain_audit)
++    baseline=json.loads((archive/"reports/baseline-sha.json").read_text())
++    proof={}
++    for s,levels in [("independent",1),("staged",2),("webp/result",1)]:
++        path=work/"regress"/s
++        report=json.loads((path/"report.json").read_text())
++        assert len(report["accepted_lods"])==levels
++        for lod in report["accepted_lods"]:
++            name=lod["file"];digest=sha(path/name)
++            baseline_sha=baseline["webp-output"] if s.startswith("webp") else next(iter(baseline[name].values()))
++            assert digest==lod["sha256"]==baseline_sha and not lod["fallback"]
++            assert lod["verification"]=="sampled_visual"
++            proof[s+"/"+name]=digest
++    for key,path in [("scoop",next(Path("Test AI glb models/Low level/Scoop").glob("*.glb"))),
++                     ("fish",next(Path("Test AI glb models/Medium level/fish-drying rack").glob("*.glb"))),
++                     ("webp",work/"regress/webp/webp.glb"),("shell",Path("out/v6/release/shell.glb"))]:
++        proof[key]=sha(path)
++        assert proof[key]==baseline[key]["current_sha256"]
++    proof["extension"]=sha(Path("out/dist/assetopt-0.6.0-macos_arm64.zip"))
++    assert proof["extension"]==baseline["extension"]
++    save(archive/"reports/regression-sha.json",proof)
++    print("30 ground truths verified; 120 fixed comparisons; exact patch prefixes, ambiguity pair, protected feature controls and v6 SHA checks passed")
++
++
++if __name__=="__main__":
++    p=argparse.ArgumentParser();p.add_argument("work",type=Path);p.add_argument("archive",type=Path)
++    p.add_argument("--cli",type=Path,required=True)
++    a=p.parse_args();verify(a.work,a.archive,a.cli.resolve())

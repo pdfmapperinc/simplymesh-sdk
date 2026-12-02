@@ -1,0 +1,5466 @@
+{
+  "development/sphere_face/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 354,
+    "replaced_source_faces": 319,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 293,
+        "barycentric": [
+          0.33561632449497586,
+          0.33057002272807,
+          0.33381365277695413
+        ],
+        "distance_over_diagonal": 0.007890616563901812,
+        "normal_cosine": 0.9999997063033609,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 176,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 131,
+        "barycentric": [
+          0.4460284164928843,
+          0.11027077795832217,
+          0.4437008055487935
+        ],
+        "distance_over_diagonal": 0.007833106056892516,
+        "normal_cosine": 0.9999367483621462,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 353,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 316,
+        "barycentric": [
+          0.3209840216624093,
+          0.30425891773711905,
+          0.3747570606004716
+        ],
+        "distance_over_diagonal": 0.007224152296968574,
+        "normal_cosine": 0.999875364184577,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/sphere_face/feature": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 3766,
+    "replaced_source_faces": 319,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 26,
+        "barycentric": [
+          0.2131026954897296,
+          0.2106174569020062,
+          0.5762798476082642
+        ],
+        "distance_over_diagonal": 0.0005000027260701343,
+        "normal_cosine": 0.9999999999998709,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 1882,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 282,
+        "barycentric": [
+          0.04529948606491065,
+          0.8954104831175991,
+          0.05929003081749027
+        ],
+        "distance_over_diagonal": 0.0004926219900281197,
+        "normal_cosine": 0.9999987260262484,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 3765,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 23,
+        "barycentric": [
+          0.283976350036267,
+          0.3374970767247921,
+          0.3785265732389409
+        ],
+        "distance_over_diagonal": 0.0004978561549967788,
+        "normal_cosine": 0.9999999946526784,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      }
+    ]
+  },
+  "development/sphere_face/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1296,
+    "replaced_source_faces": 319,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 305,
+        "barycentric": [
+          0.21375415687762644,
+          0.7302021832352438,
+          0.05604365988712979
+        ],
+        "distance_over_diagonal": 0.007158829035220383,
+        "normal_cosine": 0.9972757695846439,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 647,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 176,
+        "barycentric": [
+          0.0668813683579372,
+          0.927442377968344,
+          0.0056762536737188524
+        ],
+        "distance_over_diagonal": 0.0037082819773092872,
+        "normal_cosine": 0.9951608740454349,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1295,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 229,
+        "barycentric": [
+          0.41989000351019534,
+          0.37989790679588364,
+          0.20021208969392099
+        ],
+        "distance_over_diagonal": 0.007832801584674174,
+        "normal_cosine": 0.9998299047469675,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/sphere_face/patch": {
+    "exact_unchanged_prefix": 319,
+    "generated_faces": 1,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 319,
+        "exact_source_face": null,
+        "repair_region": 18,
+        "nearest_source_triangle": 109,
+        "barycentric": [
+          0.49085416595453635,
+          0.0,
+          0.5091458340454637
+        ],
+        "distance_over_diagonal": 0.022415194696595236,
+        "normal_cosine": 0.9870143428634474,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/sphere_face/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1984,
+    "replaced_source_faces": 319,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 318,
+        "barycentric": [
+          0.1628536916220532,
+          0.16485154329665985,
+          0.6722947650812869
+        ],
+        "distance_over_diagonal": 0.001962028731127304,
+        "normal_cosine": 0.9999983669300753,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 991,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 270,
+        "barycentric": [
+          0.8583384581154453,
+          0.002996230929842205,
+          0.13866531095471246
+        ],
+        "distance_over_diagonal": 0.0007299880186716716,
+        "normal_cosine": 0.9924846979310528,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 1983,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 115,
+        "barycentric": [
+          0.7230798384716003,
+          0.20104232284626578,
+          0.07587783868213392
+        ],
+        "distance_over_diagonal": 0.0019902870685753722,
+        "normal_cosine": 0.9999994076022292,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      }
+    ]
+  },
+  "development/sphere_patch/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 354,
+    "replaced_source_faces": 304,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 172,
+        "barycentric": [
+          0.3926625655949217,
+          0.35923430004510953,
+          0.24810313435996884
+        ],
+        "distance_over_diagonal": 0.006480107471343413,
+        "normal_cosine": 0.9981472900100581,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 176,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 164,
+        "barycentric": [
+          0.21048373330073067,
+          0.21907241606599862,
+          0.5704438506332707
+        ],
+        "distance_over_diagonal": 0.006094159029741342,
+        "normal_cosine": 0.9964484994938284,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 353,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 265,
+        "barycentric": [
+          0.09187499662818593,
+          0.42394132100782317,
+          0.48418368236399095
+        ],
+        "distance_over_diagonal": 0.006839504532849773,
+        "normal_cosine": 0.9986583159492922,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/sphere_patch/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2680,
+    "replaced_source_faces": 304,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 110,
+        "barycentric": [
+          0.27881004344814125,
+          0.3273610758988644,
+          0.39382888065299443
+        ],
+        "distance_over_diagonal": 0.007980363629761235,
+        "normal_cosine": 0.999998697158989,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1339,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 37,
+        "barycentric": [
+          0.39826878219916717,
+          0.26979041979185125,
+          0.3319407980089816
+        ],
+        "distance_over_diagonal": 0.008584215979835719,
+        "normal_cosine": -0.9993954350538399,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2679,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 39,
+        "barycentric": [
+          0.44695218182391455,
+          0.5240760422707091,
+          0.02897177590537631
+        ],
+        "distance_over_diagonal": 0.008850972201428702,
+        "normal_cosine": -0.9967626197194871,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/sphere_patch/patch": {
+    "exact_unchanged_prefix": 304,
+    "generated_faces": 10,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 304,
+        "exact_source_face": null,
+        "repair_region": 4,
+        "nearest_source_triangle": 101,
+        "barycentric": [
+          0.2238632624247534,
+          0.0,
+          0.7761367375752466
+        ],
+        "distance_over_diagonal": 0.02517285643875843,
+        "normal_cosine": 0.9572876455953956,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 308,
+        "exact_source_face": null,
+        "repair_region": 4,
+        "nearest_source_triangle": 239,
+        "barycentric": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "distance_over_diagonal": 0.05995539504206413,
+        "normal_cosine": 0.8868711836060413,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 313,
+        "exact_source_face": null,
+        "repair_region": 4,
+        "nearest_source_triangle": 232,
+        "barycentric": [
+          0.7761367375752468,
+          4.0823158316958733e-17,
+          0.22386326242475313
+        ],
+        "distance_over_diagonal": 0.02517285643875843,
+        "normal_cosine": 0.9572876455953956,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/sphere_patch/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 7726,
+    "replaced_source_faces": 304,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 300,
+        "barycentric": [
+          0.6225773398950909,
+          0.03214105171129926,
+          0.34528160839360994
+        ],
+        "distance_over_diagonal": 0.001766323973766775,
+        "normal_cosine": 0.9992321306932639,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 3862,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 223,
+        "barycentric": [
+          0.2956221866712266,
+          0.4014713553361477,
+          0.30290645799262567
+        ],
+        "distance_over_diagonal": 0.0020000005519110573,
+        "normal_cosine": -0.9999999999998179,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 7725,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 239,
+        "barycentric": [
+          0.04287577580413254,
+          0.4597240911785577,
+          0.49740013301730973
+        ],
+        "distance_over_diagonal": 0.002509904351696867,
+        "normal_cosine": -0.9970077734392753,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cube_face/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1278,
+    "replaced_source_faces": 424,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 400,
+        "barycentric": [
+          0.3351570765177412,
+          0.19266843795776367,
+          0.47217448552449515
+        ],
+        "distance_over_diagonal": 0.0078978053222373,
+        "normal_cosine": 0.9999836430197514,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 638,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 296,
+        "barycentric": [
+          0.24348314603169774,
+          0.7071580886840816,
+          0.049358765284220674
+        ],
+        "distance_over_diagonal": 0.008000002609434764,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1277,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 46,
+        "barycentric": [
+          0.5704026346405346,
+          0.05479064335425676,
+          0.37480672200520854
+        ],
+        "distance_over_diagonal": 0.006739875172356907,
+        "normal_cosine": 0.9977676843562149,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cube_face/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 5180,
+    "replaced_source_faces": 424,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 266,
+        "barycentric": [
+          0.5197990735371905,
+          0.15713834762573242,
+          0.3230625788370771
+        ],
+        "distance_over_diagonal": 0.007999999741704955,
+        "normal_cosine": -1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2589,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 389,
+        "barycentric": [
+          0.3005561828613281,
+          0.14399139086405466,
+          0.5554524262746172
+        ],
+        "distance_over_diagonal": 0.008000002609434764,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 5179,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 186,
+        "barycentric": [
+          0.21102444330851267,
+          0.31337344646453835,
+          0.475602110226949
+        ],
+        "distance_over_diagonal": 0.008000002609434764,
+        "normal_cosine": -1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cube_face/patch": {
+    "exact_unchanged_prefix": 424,
+    "generated_faces": 6,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 424,
+        "exact_source_face": null,
+        "repair_region": 83,
+        "nearest_source_triangle": 187,
+        "barycentric": [
+          0.0,
+          0.3333333333333335,
+          0.6666666666666665
+        ],
+        "distance_over_diagonal": 0.03207501495497922,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 426,
+        "exact_source_face": null,
+        "repair_region": 83,
+        "nearest_source_triangle": 146,
+        "barycentric": [
+          0.0,
+          0.3333333333333335,
+          0.6666666666666665
+        ],
+        "distance_over_diagonal": 0.03207501495497922,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 429,
+        "exact_source_face": null,
+        "repair_region": 83,
+        "nearest_source_triangle": 279,
+        "barycentric": [
+          0.6666666666666665,
+          0.0,
+          0.3333333333333335
+        ],
+        "distance_over_diagonal": 0.03207501495497922,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cube_face/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 13770,
+    "replaced_source_faces": 424,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 104,
+        "barycentric": [
+          0.17043828964233398,
+          0.10353275140126561,
+          0.7260289589564004
+        ],
+        "distance_over_diagonal": 0.0019999777105202204,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 6884,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 80,
+        "barycentric": [
+          0.3106196721394854,
+          0.3055130243301394,
+          0.38386730353037524
+        ],
+        "distance_over_diagonal": 0.0019999999354262388,
+        "normal_cosine": -1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 13769,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 406,
+        "barycentric": [
+          0.12456893920898438,
+          0.08721256256103516,
+          0.7882184982299805
+        ],
+        "distance_over_diagonal": 0.0018023873030516935,
+        "normal_cosine": 0.9999014889976424,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cube_corner/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 562,
+    "replaced_source_faces": 426,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 328,
+        "barycentric": [
+          0.40219084421793605,
+          0.5908964474995932,
+          0.006912708282470703
+        ],
+        "distance_over_diagonal": 0.005739726441159954,
+        "normal_cosine": 0.9771016978824021,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 280,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 185,
+        "barycentric": [
+          0.5518221457799275,
+          0.02600351969401027,
+          0.42217433452606223
+        ],
+        "distance_over_diagonal": 0.007999999741704955,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 561,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 123,
+        "barycentric": [
+          0.3262594876190026,
+          0.6628482143084209,
+          0.010892298072576523
+        ],
+        "distance_over_diagonal": 0.007693473120965714,
+        "normal_cosine": 0.9998542406726416,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cube_corner/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 5194,
+    "replaced_source_faces": 426,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 311,
+        "barycentric": [
+          0.14764579137166312,
+          0.6953439712524414,
+          0.15701023737589548
+        ],
+        "distance_over_diagonal": 0.0076177609913952605,
+        "normal_cosine": 0.9991219715751982,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2596,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 212,
+        "barycentric": [
+          0.13169256846110144,
+          0.40784804026285704,
+          0.4604593912760415
+        ],
+        "distance_over_diagonal": 0.006900614415360648,
+        "normal_cosine": 0.9960895285414891,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 5193,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 310,
+        "barycentric": [
+          0.0,
+          0.3585085868835449,
+          0.6414914131164551
+        ],
+        "distance_over_diagonal": 0.004864437141826861,
+        "normal_cosine": -0.33907110783956534,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cube_corner/patch": {
+    "exact_unchanged_prefix": 426,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "development/cube_corner/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 13914,
+    "replaced_source_faces": 426,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 161,
+        "barycentric": [
+          0.6740515629450481,
+          0.14676872889200832,
+          0.1791797081629436
+        ],
+        "distance_over_diagonal": 0.0019999777105202204,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 6956,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 207,
+        "barycentric": [
+          0.3286403020222983,
+          0.37527743975321437,
+          0.2960822582244873
+        ],
+        "distance_over_diagonal": 0.0019999777105202204,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 13913,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 410,
+        "barycentric": [
+          0.0352794329325361,
+          0.4420220851898191,
+          0.5226984818776448
+        ],
+        "distance_over_diagonal": 0.0018448908824584065,
+        "normal_cosine": 0.9992563772140876,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cylinder/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 412,
+    "replaced_source_faces": 234,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 176,
+        "barycentric": [
+          0.07279519777595375,
+          0.7302411441323768,
+          0.1969636580916694
+        ],
+        "distance_over_diagonal": 0.0054278411085235175,
+        "normal_cosine": 0.9973453927461576,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 205,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 206,
+        "barycentric": [
+          0.2729682210403805,
+          0.6573214961295478,
+          0.0697102828300717
+        ],
+        "distance_over_diagonal": 0.0039884540485469865,
+        "normal_cosine": 0.9967807618788258,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 411,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 53,
+        "barycentric": [
+          0.6714110277755899,
+          0.24006618954562794,
+          0.08852278267878207
+        ],
+        "distance_over_diagonal": 0.007925663331761545,
+        "normal_cosine": 0.9999999945012343,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cylinder/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 3958,
+    "replaced_source_faces": 234,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 87,
+        "barycentric": [
+          0.2652067841695638,
+          0.345510011845952,
+          0.38928320398448424
+        ],
+        "distance_over_diagonal": 0.007999999935440982,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1978,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 19,
+        "barycentric": [
+          0.1206081524591801,
+          0.14995306985638943,
+          0.7294387776844304
+        ],
+        "distance_over_diagonal": 0.007503377735109806,
+        "normal_cosine": 0.999144011858851,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 3957,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 8,
+        "barycentric": [
+          0.5958034348649399,
+          0.28960113728262077,
+          0.11459542785243924
+        ],
+        "distance_over_diagonal": 0.007999999935440982,
+        "normal_cosine": -1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cylinder/patch": {
+    "exact_unchanged_prefix": 234,
+    "generated_faces": 6,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 234,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 228,
+        "barycentric": [
+          0.33333333333333315,
+          0.0,
+          0.6666666666666669
+        ],
+        "distance_over_diagonal": 0.03696724744159977,
+        "normal_cosine": 1.0000000000000002,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 236,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 220,
+        "barycentric": [
+          -1.1102230246251565e-16,
+          0.4524852528104629,
+          0.5475147471895372
+        ],
+        "distance_over_diagonal": 0.022101831486133806,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 239,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 11,
+        "barycentric": [
+          0.4524852528104629,
+          0.5475147471895371,
+          0.0
+        ],
+        "distance_over_diagonal": 0.02210183148613382,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/cylinder/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 10632,
+    "replaced_source_faces": 234,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 121,
+        "barycentric": [
+          0.5664425271471091,
+          0.04106714681898671,
+          0.3924903260339042
+        ],
+        "distance_over_diagonal": 0.0020000016891929787,
+        "normal_cosine": 0.999999999999747,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 5315,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 3,
+        "barycentric": [
+          0.3138883133782844,
+          0.48765970455420055,
+          0.19845198206751505
+        ],
+        "distance_over_diagonal": 0.0020000037755816625,
+        "normal_cosine": -0.9999999999999412,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 10631,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 125,
+        "barycentric": [
+          0.6274207246573016,
+          0.06213312634060751,
+          0.31044614900209094
+        ],
+        "distance_over_diagonal": 0.001533448132319829,
+        "normal_cosine": 0.9511983103636821,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/mug/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 514,
+    "replaced_source_faces": 738,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 716,
+        "barycentric": [
+          0.28376690546671535,
+          0.33771363894144724,
+          0.3785194555918374
+        ],
+        "distance_over_diagonal": 0.005499647527692845,
+        "normal_cosine": 0.9987063516499336,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 256,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 552,
+        "barycentric": [
+          0.1204458077748618,
+          0.7889812390009561,
+          0.09057295322418213
+        ],
+        "distance_over_diagonal": 0.026354760004229504,
+        "normal_cosine": 0.8739973527840853,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 513,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 445,
+        "barycentric": [
+          0.038028399149576675,
+          0.1648575464884443,
+          0.797114054361979
+        ],
+        "distance_over_diagonal": 0.0080000001923177,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/mug/feature": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 49496,
+    "replaced_source_faces": 738,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 410,
+        "barycentric": [
+          0.08443512519200647,
+          0.4656550288200376,
+          0.4499098459879559
+        ],
+        "distance_over_diagonal": 0.0005000000120198563,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 24747,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 303,
+        "barycentric": [
+          0.3356142044067383,
+          0.5223749478658042,
+          0.14201084772745753
+        ],
+        "distance_over_diagonal": 0.012310661211837512,
+        "normal_cosine": 0.6807894745777407,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 49495,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 59,
+        "barycentric": [
+          0.44809945424397757,
+          0.31795414288838697,
+          0.23394640286763546
+        ],
+        "distance_over_diagonal": 0.013423945065623569,
+        "normal_cosine": 0.6850806664208088,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/mug/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 5606,
+    "replaced_source_faces": 738,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 108,
+        "barycentric": [
+          0.10030754407246922,
+          0.736668030420939,
+          0.1630244255065918
+        ],
+        "distance_over_diagonal": 0.0080000001923177,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2802,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 27,
+        "barycentric": [
+          0.5981512069702148,
+          0.23590556159615517,
+          0.16594323143363
+        ],
+        "distance_over_diagonal": 0.00795967075454295,
+        "normal_cosine": 0.9999931211288143,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 5605,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 598,
+        "barycentric": [
+          0.5121293067932129,
+          0.23157787322998047,
+          0.25629281997680664
+        ],
+        "distance_over_diagonal": 0.007879608275550598,
+        "normal_cosine": 0.9999165618445702,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/mug/patch": {
+    "exact_unchanged_prefix": 738,
+    "generated_faces": 2,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 738,
+        "exact_source_face": null,
+        "repair_region": 118,
+        "nearest_source_triangle": 196,
+        "barycentric": [
+          0.3333333333333335,
+          0.6666666666666665,
+          0.0
+        ],
+        "distance_over_diagonal": 0.025871684190211106,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 739,
+        "exact_source_face": null,
+        "repair_region": 118,
+        "nearest_source_triangle": 347,
+        "barycentric": [
+          0.0,
+          0.3333333333333335,
+          0.6666666666666665
+        ],
+        "distance_over_diagonal": 0.025871684190211106,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/mug/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 14590,
+    "replaced_source_faces": 738,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 196,
+        "barycentric": [
+          0.24026409784952785,
+          0.6929791768391929,
+          0.0667567253112793
+        ],
+        "distance_over_diagonal": 0.001331689178723986,
+        "normal_cosine": -0.9880861161942192,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 7294,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 371,
+        "barycentric": [
+          0.3689155578613281,
+          0.2414100170135498,
+          0.38967442512512207
+        ],
+        "distance_over_diagonal": 0.002000001782911039,
+        "normal_cosine": -1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 14589,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 171,
+        "barycentric": [
+          0.042078892389933564,
+          0.3885002136230469,
+          0.5694208939870196
+        ],
+        "distance_over_diagonal": 0.002000000048079425,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      }
+    ]
+  },
+  "development/bowl/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 350,
+    "replaced_source_faces": 378,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 321,
+        "barycentric": [
+          0.5274901335085291,
+          0.4298794600465789,
+          0.04263040644489193
+        ],
+        "distance_over_diagonal": 0.005653053816869649,
+        "normal_cosine": 0.9975114817083521,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 174,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 266,
+        "barycentric": [
+          0.3422756309303624,
+          0.24623356459470655,
+          0.411490804474931
+        ],
+        "distance_over_diagonal": 0.025235653643723436,
+        "normal_cosine": 0.928083423032632,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 349,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 275,
+        "barycentric": [
+          0.31257213251088245,
+          0.04919098620403959,
+          0.6382368812850779
+        ],
+        "distance_over_diagonal": 0.0037742197554102683,
+        "normal_cosine": 0.9442452896729735,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/bowl/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1750,
+    "replaced_source_faces": 378,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 19,
+        "barycentric": [
+          0.6238290440240246,
+          0.32106241394207297,
+          0.05510854203390242
+        ],
+        "distance_over_diagonal": 0.008000000933098205,
+        "normal_cosine": 0.9999999999999468,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 874,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 184,
+        "barycentric": [
+          0.5831674160823248,
+          0.17555215767555699,
+          0.2412804262421182
+        ],
+        "distance_over_diagonal": 0.009354391337636445,
+        "normal_cosine": 0.9955460568642389,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1749,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 374,
+        "barycentric": [
+          0.44583403788770287,
+          0.5207152949952982,
+          0.033450667116998886
+        ],
+        "distance_over_diagonal": 0.007999994920784891,
+        "normal_cosine": -0.9999999999998362,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/bowl/patch": {
+    "exact_unchanged_prefix": 378,
+    "generated_faces": 6,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 378,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 373,
+        "barycentric": [
+          0.19502438498823726,
+          0.2556217590507847,
+          0.549353855960978
+        ],
+        "distance_over_diagonal": 0.029785537134821866,
+        "normal_cosine": -0.9999999999999345,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 380,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 373,
+        "barycentric": [
+          0.15228933256829683,
+          0.6316901693345042,
+          0.216020498097199
+        ],
+        "distance_over_diagonal": 0.029785543363063122,
+        "normal_cosine": -0.9999999999999999,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 383,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 17,
+        "barycentric": [
+          0.4069745427927963,
+          0.5930254572072038,
+          -1.2259364462035235e-16
+        ],
+        "distance_over_diagonal": 0.018140768861198236,
+        "normal_cosine": 0.999999999999963,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/bowl/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2354,
+    "replaced_source_faces": 378,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 374,
+        "barycentric": [
+          0.11136933229121221,
+          0.5165654061020748,
+          0.372065261606713
+        ],
+        "distance_over_diagonal": 0.0019040600543906736,
+        "normal_cosine": -0.9999102913491228,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1176,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 328,
+        "barycentric": [
+          0.33703403605964655,
+          0.5962053232814888,
+          0.0667606406588647
+        ],
+        "distance_over_diagonal": 0.002198168334098275,
+        "normal_cosine": 0.999697757599616,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 2353,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 191,
+        "barycentric": [
+          0.39543653984768135,
+          0.1432802973628311,
+          0.46128316278948756
+        ],
+        "distance_over_diagonal": 0.0019998230913371193,
+        "normal_cosine": 0.9999999999089584,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      }
+    ]
+  },
+  "development/thin_shell/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 348,
+    "replaced_source_faces": 12,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 3,
+        "barycentric": [
+          0.21847217281659437,
+          0.3431594669818879,
+          0.4383683602015178
+        ],
+        "distance_over_diagonal": 0.008000000489943086,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 173,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 6,
+        "barycentric": [
+          0.2984035176535447,
+          0.26765546699364984,
+          0.43394101535280544
+        ],
+        "distance_over_diagonal": 0.008000000489943086,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 347,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 3,
+        "barycentric": [
+          0.8174732724825542,
+          0.05100958546002704,
+          0.13151714205741877
+        ],
+        "distance_over_diagonal": 0.007941658050218505,
+        "normal_cosine": 0.999997288910704,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/thin_shell/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1152,
+    "replaced_source_faces": 12,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.022295027971177994,
+          0.0,
+          0.977704972028822
+        ],
+        "distance_over_diagonal": 0.005210544295402561,
+        "normal_cosine": 0.9662323491157314,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 575,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 6,
+        "barycentric": [
+          0.7153734813133874,
+          0.24544235567251843,
+          0.03918416301409405
+        ],
+        "distance_over_diagonal": 0.008000000489943086,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1151,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 3,
+        "barycentric": [
+          0.08133594195048022,
+          0.037958234548568726,
+          0.8807058235009511
+        ],
+        "distance_over_diagonal": 0.008000000489943086,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/thin_shell/patch": {
+    "exact_unchanged_prefix": 12,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "development/thin_shell/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1382,
+    "replaced_source_faces": 12,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 6,
+        "barycentric": [
+          0.48783548114200426,
+          0.4143032884846131,
+          0.09786123037338257
+        ],
+        "distance_over_diagonal": 0.0020000001224857716,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 690,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 8,
+        "barycentric": [
+          0.43206009517113364,
+          0.06898508469263714,
+          0.49895482013622916
+        ],
+        "distance_over_diagonal": 0.001972694859002864,
+        "normal_cosine": 0.9999986603296309,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1381,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 6,
+        "barycentric": [
+          0.33475032262504106,
+          0.5192216156671444,
+          0.14602806170781452
+        ],
+        "distance_over_diagonal": 0.0020000001224857716,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/open_plane/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 530,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.7791274935007095,
+          0.0,
+          0.22087250649929047
+        ],
+        "distance_over_diagonal": 0.0041080080188546485,
+        "normal_cosine": 0.3201062617651888,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 264,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.1569486757119496,
+          0.4789820810159048,
+          0.3640692432721456
+        ],
+        "distance_over_diagonal": 0.008000000000063089,
+        "normal_cosine": -1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 529,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.5495061282999814,
+          0.0339011843316257,
+          0.41659268736839294
+        ],
+        "distance_over_diagonal": 0.007775353565747812,
+        "normal_cosine": 0.9998109813235391,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/open_plane/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1602,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.40338667606314027,
+          0.08079034710923831,
+          0.5158229768276215
+        ],
+        "distance_over_diagonal": 0.008000000000063089,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 800,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.574686050415039,
+          0.028603990872701157,
+          0.3967099587122599
+        ],
+        "distance_over_diagonal": 0.008000000000063089,
+        "normal_cosine": -1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1601,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.11573119958241773,
+          0.8317328492800395,
+          0.052535951137542725
+        ],
+        "distance_over_diagonal": 0.008000000000063089,
+        "normal_cosine": -0.9999999999999999,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/open_plane/patch": {
+    "exact_unchanged_prefix": 2,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "development/open_plane/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 4284,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.9473728007675769,
+          0.022417774016503245,
+          0.03020942521591981
+        ],
+        "distance_over_diagonal": 0.001982437935076889,
+        "normal_cosine": 0.9999976539545627,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2141,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.27406106392542506,
+          0.24038490653038025,
+          0.4855540295441947
+        ],
+        "distance_over_diagonal": 0.002000000000015772,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 4283,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.580424412789095,
+          0.018683051365466476,
+          0.40089253584543866
+        ],
+        "distance_over_diagonal": 0.0019988032051299317,
+        "normal_cosine": 0.9999999833586153,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/near_parts/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 456,
+    "replaced_source_faces": 24,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 19,
+        "barycentric": [
+          0.7539580809269191,
+          0.2453230671888749,
+          0.0007188518842061176
+        ],
+        "distance_over_diagonal": 0.006686536575240224,
+        "normal_cosine": 0.9699902798688599,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 227,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 17,
+        "barycentric": [
+          0.6257586896852438,
+          0.034059641715309515,
+          0.34018166859944665
+        ],
+        "distance_over_diagonal": 0.00745213116799941,
+        "normal_cosine": 0.9997324306212763,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 455,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 12,
+        "barycentric": [
+          0.8461187432209651,
+          0.0,
+          0.15388125677903491
+        ],
+        "distance_over_diagonal": 0.017218430124329744,
+        "normal_cosine": 0.009168775370154661,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/near_parts/feature": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 4128,
+    "replaced_source_faces": 24,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.03393254677454638,
+          0.247482677300771,
+          0.7185847759246826
+        ],
+        "distance_over_diagonal": 0.0004959201173253256,
+        "normal_cosine": 0.9999998869824148,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2063,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 17,
+        "barycentric": [
+          0.39276061609365603,
+          0.5258296812079543,
+          0.08140970269838971
+        ],
+        "distance_over_diagonal": 0.0005000063328090979,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 4127,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 2,
+        "barycentric": [
+          0.2348166356484095,
+          0.222011814514796,
+          0.5431715498367945
+        ],
+        "distance_over_diagonal": 0.0005000063328090979,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/near_parts/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2128,
+    "replaced_source_faces": 24,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 13,
+        "barycentric": [
+          0.11994075060243892,
+          0.2350423137346905,
+          0.6450169356628705
+        ],
+        "distance_over_diagonal": 0.008000006845974843,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1063,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 3,
+        "barycentric": [
+          0.5204845828314622,
+          0.05032433072725934,
+          0.42919108644127846
+        ],
+        "distance_over_diagonal": 0.00731068827557942,
+        "normal_cosine": 0.9988442949053579,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2127,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 15,
+        "barycentric": [
+          0.18516783912976592,
+          0.4577915991668939,
+          0.35704056170334014
+        ],
+        "distance_over_diagonal": 0.008000006845974843,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/near_parts/patch": {
+    "exact_unchanged_prefix": 24,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "development/near_parts/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2764,
+    "replaced_source_faces": 24,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.13342245543996506,
+          0.37806667884190875,
+          0.48851086571812624
+        ],
+        "distance_over_diagonal": 0.0020000017114937107,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1381,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 20,
+        "barycentric": [
+          0.4357084121579683,
+          0.253833661476771,
+          0.3104579263652607
+        ],
+        "distance_over_diagonal": 0.0020000017114937107,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2763,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 22,
+        "barycentric": [
+          0.08639197548230493,
+          0.13834059238433827,
+          0.7752674321333568
+        ],
+        "distance_over_diagonal": 0.00199997809175103,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/fold/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 294,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.1864007314046224,
+          0.6110413670539856,
+          0.202557901541392
+        ],
+        "distance_over_diagonal": 0.008000000000063089,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 146,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.7303961738944054,
+          0.1569083109498024,
+          0.11269551515579224
+        ],
+        "distance_over_diagonal": 0.008000000000063089,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 293,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.06300933907429382,
+          0.7856306234995524,
+          0.1513600374261538
+        ],
+        "distance_over_diagonal": 0.005333333333375392,
+        "normal_cosine": 0.9882783537523464,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/fold/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 884,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.332115143281854,
+          0.6378800834330872,
+          0.030004773285058822
+        ],
+        "distance_over_diagonal": 0.008000000000063089,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 441,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.7368475173910459,
+          0.18481147289276126,
+          0.07834100971619289
+        ],
+        "distance_over_diagonal": 0.008000000000063089,
+        "normal_cosine": -1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 883,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.4888151685396831,
+          0.37633030613263446,
+          0.1348545253276825
+        ],
+        "distance_over_diagonal": 0.008000000000063089,
+        "normal_cosine": -1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/fold/patch": {
+    "exact_unchanged_prefix": 2,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "development/fold/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2264,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.3671402434508006,
+          0.14989960193634033,
+          0.48296015461285907
+        ],
+        "distance_over_diagonal": 0.002000000000015772,
+        "normal_cosine": -1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1131,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.31909692784150445,
+          0.10038693249225616,
+          0.5805161396662394
+        ],
+        "distance_over_diagonal": 0.002000000000015772,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2263,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.08222367366154981,
+          0.4523530205090841,
+          0.4654233058293661
+        ],
+        "distance_over_diagonal": 0.002000000000015772,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/duplicates/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 432,
+    "replaced_source_faces": 4,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.5459762811660767,
+          0.10069109996159875,
+          0.35333261887232464
+        ],
+        "distance_over_diagonal": 0.0080000001238274,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 215,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.4405411084493001,
+          0.16817971070607507,
+          0.3912791808446248
+        ],
+        "distance_over_diagonal": 0.0080000001238274,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 431,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.028633972009022957,
+          0.7347972790400188,
+          0.23656874895095825
+        ],
+        "distance_over_diagonal": 0.005333333415884927,
+        "normal_cosine": 0.9831497734263491,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/duplicates/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1326,
+    "replaced_source_faces": 4,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.9375425639251868,
+          0.006423447281122194,
+          0.05603398879369103
+        ],
+        "distance_over_diagonal": 0.0080000001238274,
+        "normal_cosine": -1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 662,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 3,
+        "barycentric": [
+          0.8964166800140709,
+          0.10358331998592907,
+          1.5058362048227045e-17
+        ],
+        "distance_over_diagonal": 0.00298756181358206,
+        "normal_cosine": 0.22019423380841086,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1325,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.09217613438765226,
+          0.7960139314333596,
+          0.1118099341789881
+        ],
+        "distance_over_diagonal": 0.0080000001238274,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/duplicates/patch": {
+    "exact_unchanged_prefix": 4,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "development/duplicates/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 3678,
+    "replaced_source_faces": 4,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.3007733970880508,
+          0.22396712998549145,
+          0.4752594729264577
+        ],
+        "distance_over_diagonal": 0.00200000003095685,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1838,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.006398121515909794,
+          0.6755240162213644,
+          0.31807786226272583
+        ],
+        "distance_over_diagonal": 0.00200000003095685,
+        "normal_cosine": -1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 3677,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.4216034412384033,
+          0.46897176901499416,
+          0.10942478974660252
+        ],
+        "distance_over_diagonal": 0.00200000003095685,
+        "normal_cosine": -1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/nonmanifold/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 564,
+    "replaced_source_faces": 3,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.4630428751309713,
+          0.5369571248690287,
+          0.0
+        ],
+        "distance_over_diagonal": 0.0035004352251442224,
+        "normal_cosine": -0.21102143662366804,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 281,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.4756236672401428,
+          0.0,
+          0.5243763327598572
+        ],
+        "distance_over_diagonal": 0.004032505844975743,
+        "normal_cosine": 0.22598901654547557,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 563,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.2996496657530467,
+          0.33304598927497864,
+          0.3673043449719747
+        ],
+        "distance_over_diagonal": 0.008000000235435175,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/nonmanifold/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1820,
+    "replaced_source_faces": 3,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.4006767670313517,
+          0.5993232329686483,
+          0.0
+        ],
+        "distance_over_diagonal": 0.005570901740566806,
+        "normal_cosine": 0.5210884926269617,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 909,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.39636675020058953,
+          0.4676582713921864,
+          0.13597497840722406
+        ],
+        "distance_over_diagonal": 0.008000000235435175,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1819,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 2,
+        "barycentric": [
+          0.06697255900873317,
+          0.5541881375647942,
+          0.3788393034264726
+        ],
+        "distance_over_diagonal": 0.008000005041611568,
+        "normal_cosine": 0.9999999999995852,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/nonmanifold/patch": {
+    "exact_unchanged_prefix": 3,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "development/nonmanifold/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 4852,
+    "replaced_source_faces": 3,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.0,
+          0.6670813759167991,
+          0.33291862408320094
+        ],
+        "distance_over_diagonal": 0.0006995507250672154,
+        "normal_cosine": 0.22154096906493254,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2425,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.47986783583958936,
+          0.48096237579981493,
+          0.0391697883605957
+        ],
+        "distance_over_diagonal": 0.0020000000588587937,
+        "normal_cosine": -1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 4851,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 2,
+        "barycentric": [
+          0.014548438275331976,
+          0.682527281328514,
+          0.302924280396154
+        ],
+        "distance_over_diagonal": 0.0019999493589152703,
+        "normal_cosine": 0.999999999957867,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/channel/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 346,
+    "replaced_source_faces": 240,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 204,
+        "barycentric": [
+          0.31946381183888484,
+          0.016425294118527257,
+          0.6641108940425879
+        ],
+        "distance_over_diagonal": 0.005990838359252481,
+        "normal_cosine": 0.991887637632812,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 172,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 143,
+        "barycentric": [
+          0.2568495440191247,
+          0.4668999517922609,
+          0.27625050418861435
+        ],
+        "distance_over_diagonal": 0.00583273462817271,
+        "normal_cosine": 0.9975137886286212,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 345,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 66,
+        "barycentric": [
+          0.2335193956814866,
+          0.17037529355852785,
+          0.5961053107599855
+        ],
+        "distance_over_diagonal": 0.008000001255643591,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/channel/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1722,
+    "replaced_source_faces": 240,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 214,
+        "barycentric": [
+          0.2704752139227959,
+          0.2773859367612456,
+          0.45213884931595844
+        ],
+        "distance_over_diagonal": 0.00794659291469712,
+        "normal_cosine": 0.9999863938948435,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 860,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 151,
+        "barycentric": [
+          0.7793571124313985,
+          0.07705222668165652,
+          0.14359066088694492
+        ],
+        "distance_over_diagonal": 0.007867868691733846,
+        "normal_cosine": 0.9999503719990958,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1721,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 113,
+        "barycentric": [
+          0.21975332977384418,
+          0.5607893234373732,
+          0.21945734678878262
+        ],
+        "distance_over_diagonal": 0.00799999194760661,
+        "normal_cosine": 0.9999999999998666,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/channel/patch": {
+    "exact_unchanged_prefix": 240,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "development/channel/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2392,
+    "replaced_source_faces": 240,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 171,
+        "barycentric": [
+          0.4675730287410041,
+          0.2778406918116713,
+          0.25458627944732454
+        ],
+        "distance_over_diagonal": 0.001999999997068524,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1195,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 41,
+        "barycentric": [
+          0.1597557308292163,
+          0.48100289073176644,
+          0.3592413784390172
+        ],
+        "distance_over_diagonal": 0.001999999997068524,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2391,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 146,
+        "barycentric": [
+          0.6301393614707749,
+          0.30230999128138786,
+          0.06755064724783738
+        ],
+        "distance_over_diagonal": 0.0017288880111657322,
+        "normal_cosine": 0.9996760415562733,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/sphere_aperture/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 354,
+    "replaced_source_faces": 319,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 293,
+        "barycentric": [
+          0.33561632449497586,
+          0.33057002272807,
+          0.33381365277695413
+        ],
+        "distance_over_diagonal": 0.007890616563901812,
+        "normal_cosine": 0.9999997063033609,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 176,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 131,
+        "barycentric": [
+          0.4460284164928843,
+          0.11027077795832217,
+          0.4437008055487935
+        ],
+        "distance_over_diagonal": 0.007833106056892516,
+        "normal_cosine": 0.9999367483621462,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 353,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 316,
+        "barycentric": [
+          0.3209840216624093,
+          0.30425891773711905,
+          0.3747570606004716
+        ],
+        "distance_over_diagonal": 0.007224152296968574,
+        "normal_cosine": 0.999875364184577,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/sphere_aperture/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1296,
+    "replaced_source_faces": 319,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 305,
+        "barycentric": [
+          0.21375415687762644,
+          0.7302021832352438,
+          0.05604365988712979
+        ],
+        "distance_over_diagonal": 0.007158829035220383,
+        "normal_cosine": 0.9972757695846439,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 647,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 176,
+        "barycentric": [
+          0.0668813683579372,
+          0.927442377968344,
+          0.0056762536737188524
+        ],
+        "distance_over_diagonal": 0.0037082819773092872,
+        "normal_cosine": 0.9951608740454349,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1295,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 229,
+        "barycentric": [
+          0.41989000351019534,
+          0.37989790679588364,
+          0.20021208969392099
+        ],
+        "distance_over_diagonal": 0.007832801584674174,
+        "normal_cosine": 0.9998299047469675,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/sphere_aperture/patch": {
+    "exact_unchanged_prefix": 319,
+    "generated_faces": 1,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 319,
+        "exact_source_face": null,
+        "repair_region": 18,
+        "nearest_source_triangle": 109,
+        "barycentric": [
+          0.49085416595453635,
+          0.0,
+          0.5091458340454637
+        ],
+        "distance_over_diagonal": 0.022415194696595236,
+        "normal_cosine": 0.9870143428634474,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "development/sphere_aperture/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1984,
+    "replaced_source_faces": 319,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 318,
+        "barycentric": [
+          0.1628536916220532,
+          0.16485154329665985,
+          0.6722947650812869
+        ],
+        "distance_over_diagonal": 0.001962028731127304,
+        "normal_cosine": 0.9999983669300753,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 991,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 270,
+        "barycentric": [
+          0.8583384581154453,
+          0.002996230929842205,
+          0.13866531095471246
+        ],
+        "distance_over_diagonal": 0.0007299880186716716,
+        "normal_cosine": 0.9924846979310528,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 1983,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 115,
+        "barycentric": [
+          0.7230798384716003,
+          0.20104232284626578,
+          0.07587783868213392
+        ],
+        "distance_over_diagonal": 0.0019902870685753722,
+        "normal_cosine": 0.9999994076022292,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      }
+    ]
+  },
+  "validation/sphere_face/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 310,
+    "replaced_source_faces": 1279,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1067,
+        "barycentric": [
+          0.1057791825197576,
+          0.22497785773086543,
+          0.669242959749377
+        ],
+        "distance_over_diagonal": 0.005209125564872368,
+        "normal_cosine": 0.9992780379209381,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 154,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 799,
+        "barycentric": [
+          0.6065978551255651,
+          0.30601595736627923,
+          0.08738618750815569
+        ],
+        "distance_over_diagonal": 0.0041329254542426365,
+        "normal_cosine": 0.9972317966388936,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 309,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 23,
+        "barycentric": [
+          0.7566172060153363,
+          0.16148840523827704,
+          0.0818943887463867
+        ],
+        "distance_over_diagonal": 0.0018884758257369475,
+        "normal_cosine": 0.9919479427570468,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      }
+    ]
+  },
+  "validation/sphere_face/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1298,
+    "replaced_source_faces": 1279,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 509,
+        "barycentric": [
+          0.43488256835554984,
+          0.4916342488572999,
+          0.07348318278715027
+        ],
+        "distance_over_diagonal": 0.007396552822150932,
+        "normal_cosine": 0.9993018207334867,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 648,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1204,
+        "barycentric": [
+          0.5531123668616035,
+          0.1093206873193019,
+          0.33756694581909463
+        ],
+        "distance_over_diagonal": 0.007210379366711514,
+        "normal_cosine": 0.9990511927519873,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1297,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 491,
+        "barycentric": [
+          0.38792587282833024,
+          0.45904403201770505,
+          0.15303009515396473
+        ],
+        "distance_over_diagonal": 0.0076876187039825565,
+        "normal_cosine": 0.9997678077779644,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/sphere_face/patch": {
+    "exact_unchanged_prefix": 1279,
+    "generated_faces": 1,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 1279,
+        "exact_source_face": null,
+        "repair_region": 407,
+        "nearest_source_triangle": 985,
+        "barycentric": [
+          0.5090539234163687,
+          6.912441092763546e-16,
+          0.49094607658363065
+        ],
+        "distance_over_diagonal": 0.01133734399894375,
+        "normal_cosine": 0.9979422399118113,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/sphere_face/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1526,
+    "replaced_source_faces": 1279,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1192,
+        "barycentric": [
+          0.33458370260244996,
+          0.0024216772922921134,
+          0.6629946201052579
+        ],
+        "distance_over_diagonal": 0.0007897845758601357,
+        "normal_cosine": 0.9973592793792919,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 762,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 278,
+        "barycentric": [
+          0.3345936389335656,
+          0.16782280640440736,
+          0.49758355466202703
+        ],
+        "distance_over_diagonal": 0.0010665251673500746,
+        "normal_cosine": 0.9988412885869559,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 1525,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 481,
+        "barycentric": [
+          0.26692761671694964,
+          0.3081357252665164,
+          0.4249366580165339
+        ],
+        "distance_over_diagonal": 0.0013525655449953323,
+        "normal_cosine": 0.9992034912050584,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      }
+    ]
+  },
+  "validation/sphere_patch/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 790,
+    "replaced_source_faces": 1214,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 708,
+        "barycentric": [
+          0.24511412822425277,
+          0.3739659691741504,
+          0.38091990260159686
+        ],
+        "distance_over_diagonal": 0.014458216669746997,
+        "normal_cosine": -0.9999750753460928,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 394,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 664,
+        "barycentric": [
+          0.3723896701935633,
+          0.4930942743263793,
+          0.1345160554800574
+        ],
+        "distance_over_diagonal": 0.01184744335960839,
+        "normal_cosine": -0.9997248871762472,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 789,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1204,
+        "barycentric": [
+          0.36792196590674864,
+          0.1541745439995763,
+          0.47790349009367505
+        ],
+        "distance_over_diagonal": 0.005853392465893273,
+        "normal_cosine": 0.9981943368836766,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/sphere_patch/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2714,
+    "replaced_source_faces": 1214,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 282,
+        "barycentric": [
+          0.4804924396173441,
+          0.06387866982346997,
+          0.4556288905591859
+        ],
+        "distance_over_diagonal": 0.007575356295095023,
+        "normal_cosine": 0.9993547151588609,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1356,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 417,
+        "barycentric": [
+          0.13915699619541033,
+          0.17525048585202185,
+          0.6855925179525678
+        ],
+        "distance_over_diagonal": 0.008850657806544817,
+        "normal_cosine": -0.9990413350041171,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2713,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1035,
+        "barycentric": [
+          0.02133589859299745,
+          0.1809025797881949,
+          0.7977615216188076
+        ],
+        "distance_over_diagonal": 0.006642505483151218,
+        "normal_cosine": 0.9967448448001349,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/sphere_patch/patch": {
+    "exact_unchanged_prefix": 1214,
+    "generated_faces": 28,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 1214,
+        "exact_source_face": null,
+        "repair_region": 9,
+        "nearest_source_triangle": 633,
+        "barycentric": [
+          0.5000000299525096,
+          0.4999999700474901,
+          3.8320629635928696e-16
+        ],
+        "distance_over_diagonal": 0.010778602800827623,
+        "normal_cosine": 0.9985084479697991,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1227,
+        "exact_source_face": null,
+        "repair_region": 9,
+        "nearest_source_triangle": 957,
+        "barycentric": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "distance_over_diagonal": 0.015896065930184774,
+        "normal_cosine": 0.9698797845268178,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1241,
+        "exact_source_face": null,
+        "repair_region": 9,
+        "nearest_source_triangle": 1153,
+        "barycentric": [
+          0.5000000561049673,
+          -2.299239756181295e-16,
+          0.49999994389503294
+        ],
+        "distance_over_diagonal": 0.010778599143480153,
+        "normal_cosine": 0.9985084948343519,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/sphere_patch/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 7868,
+    "replaced_source_faces": 1214,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 340,
+        "barycentric": [
+          0.24671435544238696,
+          0.16514200944335305,
+          0.5881436351142599
+        ],
+        "distance_over_diagonal": 0.002482430713737607,
+        "normal_cosine": -0.9992514173506726,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 3933,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 168,
+        "barycentric": [
+          0.42596718224674096,
+          0.4428145441298725,
+          0.1312182736233865
+        ],
+        "distance_over_diagonal": 0.0017860516077259129,
+        "normal_cosine": 0.9995860831931753,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 7867,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 871,
+        "barycentric": [
+          0.2535128961566996,
+          0.6447682804855134,
+          0.10171882335778705
+        ],
+        "distance_over_diagonal": 0.0025462377126812797,
+        "normal_cosine": -0.9993824939966145,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/cube_face/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 544,
+    "replaced_source_faces": 580,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 327,
+        "barycentric": [
+          0.15164167058654732,
+          0.26464831816290213,
+          0.5837100112505506
+        ],
+        "distance_over_diagonal": 0.0079999990163498,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 271,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 548,
+        "barycentric": [
+          0.12899961235939617,
+          0.8538079129034701,
+          0.01719247473713369
+        ],
+        "distance_over_diagonal": 0.00518194063908297,
+        "normal_cosine": 0.9866391180013432,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 543,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 445,
+        "barycentric": [
+          0.4989282852929322,
+          0.2936427104315302,
+          0.20742900427553754
+        ],
+        "distance_over_diagonal": 0.007211448972038168,
+        "normal_cosine": 0.9998315957066416,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/cube_face/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 5276,
+    "replaced_source_faces": 580,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 481,
+        "barycentric": [
+          0.4225277610982157,
+          0.342685513517213,
+          0.2347867253845713
+        ],
+        "distance_over_diagonal": 0.008000000462264019,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2637,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 301,
+        "barycentric": [
+          0.19097536023181358,
+          0.685237507406168,
+          0.12378713236201846
+        ],
+        "distance_over_diagonal": 0.00799999973930691,
+        "normal_cosine": -1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 5275,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 479,
+        "barycentric": [
+          0.005347168344292316,
+          0.9627577048011147,
+          0.03189512685459302
+        ],
+        "distance_over_diagonal": 0.0032190420497988643,
+        "normal_cosine": 0.9782661413485989,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/cube_face/patch": {
+    "exact_unchanged_prefix": 580,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "validation/cube_face/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 13722,
+    "replaced_source_faces": 580,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 542,
+        "barycentric": [
+          0.005319446337769207,
+          0.8534097694033935,
+          0.14127078425883727
+        ],
+        "distance_over_diagonal": 0.00199998854825225,
+        "normal_cosine": -1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 6860,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 258,
+        "barycentric": [
+          0.5704461532046176,
+          0.18166590840200245,
+          0.24788793839337994
+        ],
+        "distance_over_diagonal": 0.00199998854825225,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 13721,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 144,
+        "barycentric": [
+          0.20328524009314594,
+          0.6205264021024224,
+          0.17618835780443168
+        ],
+        "distance_over_diagonal": 0.0018692923619621105,
+        "normal_cosine": 0.9999339622665135,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/cube_corner/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 534,
+    "replaced_source_faces": 582,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 436,
+        "barycentric": [
+          0.19829501089226675,
+          0.7183517875572459,
+          0.08335320155048732
+        ],
+        "distance_over_diagonal": 0.00746553803189631,
+        "normal_cosine": 0.9979611907800681,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 266,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 150,
+        "barycentric": [
+          0.2917693970365407,
+          0.3067042846083407,
+          0.40152631835511854
+        ],
+        "distance_over_diagonal": 0.00723055817436155,
+        "normal_cosine": 0.9993409773776512,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 533,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 334,
+        "barycentric": [
+          0.21936830476143493,
+          0.4734331476656046,
+          0.30719854757296045
+        ],
+        "distance_over_diagonal": 0.0079999990163498,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/cube_corner/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 5206,
+    "replaced_source_faces": 582,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 524,
+        "barycentric": [
+          0.5370466984445951,
+          0.31203727980517826,
+          0.15091602175022664
+        ],
+        "distance_over_diagonal": 0.008000000462264019,
+        "normal_cosine": -1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2602,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 536,
+        "barycentric": [
+          0.07189975872037091,
+          0.2514342982835542,
+          0.6766659429960749
+        ],
+        "distance_over_diagonal": 0.006082124418587758,
+        "normal_cosine": 0.9905730699928242,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 5205,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 117,
+        "barycentric": [
+          0.2991467231840307,
+          0.21046051815936342,
+          0.4903927586566059
+        ],
+        "distance_over_diagonal": 0.00799999973930691,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/cube_corner/patch": {
+    "exact_unchanged_prefix": 582,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "validation/cube_corner/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 13576,
+    "replaced_source_faces": 582,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 62,
+        "barycentric": [
+          0.19343986063637741,
+          0.6858803078760229,
+          0.12067983148759964
+        ],
+        "distance_over_diagonal": 0.0020000001155660047,
+        "normal_cosine": -1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 6787,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 568,
+        "barycentric": [
+          0.6271670670462477,
+          0.2437482378761899,
+          0.12908469507756237
+        ],
+        "distance_over_diagonal": 0.00199998854825225,
+        "normal_cosine": -1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 13575,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 453,
+        "barycentric": [
+          0.3345133648550686,
+          0.41385800972553843,
+          0.25162862541939296
+        ],
+        "distance_over_diagonal": 0.00199998854825225,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/cylinder/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 404,
+    "replaced_source_faces": 313,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 244,
+        "barycentric": [
+          0.8719507486931424,
+          0.12153253806768097,
+          0.0065167132391766485
+        ],
+        "distance_over_diagonal": 0.005873605067346582,
+        "normal_cosine": 0.9949736279708387,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 201,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 78,
+        "barycentric": [
+          0.32456572544120554,
+          0.04290846343173396,
+          0.6325258111270605
+        ],
+        "distance_over_diagonal": 0.007906534650322955,
+        "normal_cosine": 0.9999947346936097,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 403,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 20,
+        "barycentric": [
+          0.011253058353185186,
+          0.6581919200398728,
+          0.330555021606942
+        ],
+        "distance_over_diagonal": 0.0037569128915323513,
+        "normal_cosine": 0.9940498715378339,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/cylinder/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 3968,
+    "replaced_source_faces": 313,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 301,
+        "barycentric": [
+          0.5216638558619291,
+          0.10089310513880374,
+          0.3774430389992671
+        ],
+        "distance_over_diagonal": 0.007807291466827732,
+        "normal_cosine": 0.9998170797248761,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1983,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 302,
+        "barycentric": [
+          0.4362103311872865,
+          0.21365856564451194,
+          0.35013110316820156
+        ],
+        "distance_over_diagonal": 0.019694493013002613,
+        "normal_cosine": -0.5886628713425429,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 3967,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 207,
+        "barycentric": [
+          0.6491217530097072,
+          0.2669798215813114,
+          0.0838984254089814
+        ],
+        "distance_over_diagonal": 0.007524875511127615,
+        "normal_cosine": 0.9990976501751436,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/cylinder/patch": {
+    "exact_unchanged_prefix": 313,
+    "generated_faces": 7,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 313,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 307,
+        "barycentric": [
+          3.3306690738754696e-16,
+          0.4129322754054319,
+          0.5870677245945678
+        ],
+        "distance_over_diagonal": 0.01806472800193095,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 316,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 10,
+        "barycentric": [
+          0.6666666666666666,
+          0.0,
+          0.33333333333333337
+        ],
+        "distance_over_diagonal": 0.03696725060477236,
+        "normal_cosine": 0.9999999999999998,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 319,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 27,
+        "barycentric": [
+          0.33333333333333326,
+          0.0,
+          0.6666666666666667
+        ],
+        "distance_over_diagonal": 0.020705282864193347,
+        "normal_cosine": 0.9807852223181939,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/cylinder/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 10642,
+    "replaced_source_faces": 313,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 35,
+        "barycentric": [
+          0.3254326867748953,
+          0.5826431993564885,
+          0.09192411386861628
+        ],
+        "distance_over_diagonal": 0.0019854976427747108,
+        "normal_cosine": 0.999999715962806,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 5320,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 101,
+        "barycentric": [
+          0.21621924855718133,
+          0.2344442028648015,
+          0.5493365485780172
+        ],
+        "distance_over_diagonal": 0.0020000013709496603,
+        "normal_cosine": 0.9999999999998735,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 10641,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 27,
+        "barycentric": [
+          0.28921668046153465,
+          0.30261353666765733,
+          0.408169782870808
+        ],
+        "distance_over_diagonal": 0.0020000027229911664,
+        "normal_cosine": 0.9999999999999898,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/mug/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 516,
+    "replaced_source_faces": 998,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 851,
+        "barycentric": [
+          0.5035644984037173,
+          0.4711441493850572,
+          0.02529135221122542
+        ],
+        "distance_over_diagonal": 0.005949611402021681,
+        "normal_cosine": 0.9963563184598022,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 257,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 5,
+        "barycentric": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "distance_over_diagonal": 0.0034975132520631206,
+        "normal_cosine": 0.8743769145817123,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 515,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 953,
+        "barycentric": [
+          0.3350213370627614,
+          0.0,
+          0.6649786629372386
+        ],
+        "distance_over_diagonal": 0.005959973372886142,
+        "normal_cosine": 0.9543580755131204,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/mug/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2894,
+    "replaced_source_faces": 998,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 960,
+        "barycentric": [
+          0.1643169350932172,
+          0.6084983081374365,
+          0.22718475676934624
+        ],
+        "distance_over_diagonal": 0.005958589940377359,
+        "normal_cosine": 0.9873532864022762,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1446,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 601,
+        "barycentric": [
+          0.24376554045197096,
+          0.16308536259093864,
+          0.5931490969570904
+        ],
+        "distance_over_diagonal": 0.008000000046050944,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2893,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 30,
+        "barycentric": [
+          0.02543954935054027,
+          0.05014041527002854,
+          0.9244200353794312
+        ],
+        "distance_over_diagonal": 0.008000000046050944,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/mug/patch": {
+    "exact_unchanged_prefix": 998,
+    "generated_faces": 2,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 998,
+        "exact_source_face": null,
+        "repair_region": 150,
+        "nearest_source_triangle": 345,
+        "barycentric": [
+          0.33333333333333326,
+          0.0,
+          0.6666666666666667
+        ],
+        "distance_over_diagonal": 0.02283962141456246,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 999,
+        "exact_source_face": null,
+        "repair_region": 150,
+        "nearest_source_triangle": 429,
+        "barycentric": [
+          0.0,
+          0.33333333333333326,
+          0.6666666666666667
+        ],
+        "distance_over_diagonal": 0.02283962141456246,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/mug/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 4058,
+    "replaced_source_faces": 998,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 506,
+        "barycentric": [
+          0.3377963413880468,
+          0.02794425870066233,
+          0.6342593999112909
+        ],
+        "distance_over_diagonal": 0.002000000011512736,
+        "normal_cosine": 1.0,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 2028,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 962,
+        "barycentric": [
+          0.5886134749221764,
+          0.15594165185387793,
+          0.2554448732239457
+        ],
+        "distance_over_diagonal": 0.0018675319740172377,
+        "normal_cosine": 0.9998902300224126,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 4057,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 107,
+        "barycentric": [
+          0.7077765676089062,
+          0.09232952963368235,
+          0.1998939027574115
+        ],
+        "distance_over_diagonal": 0.001419068715235242,
+        "normal_cosine": 0.9966420575668881,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/bowl/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 366,
+    "replaced_source_faces": 505,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 492,
+        "barycentric": [
+          0.04548549293675075,
+          0.3136552273727261,
+          0.6408592796905231
+        ],
+        "distance_over_diagonal": 0.005526652512733856,
+        "normal_cosine": 0.9939883585967559,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 182,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 185,
+        "barycentric": [
+          0.5466448585844701,
+          0.21625528924175239,
+          0.23709985217377744
+        ],
+        "distance_over_diagonal": 0.03319247752318292,
+        "normal_cosine": 0.7474132949447414,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 365,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 22,
+        "barycentric": [
+          0.6894397142568949,
+          0.06286666219814738,
+          0.24769362354495778
+        ],
+        "distance_over_diagonal": 0.013283840075942849,
+        "normal_cosine": 0.9946743249496103,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/bowl/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1696,
+    "replaced_source_faces": 505,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 282,
+        "barycentric": [
+          0.06360689793115004,
+          0.1315525419242399,
+          0.80484056014461
+        ],
+        "distance_over_diagonal": 0.00800000119209292,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 847,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 449,
+        "barycentric": [
+          0.025623524223155815,
+          0.928572118439446,
+          0.045804357337398204
+        ],
+        "distance_over_diagonal": 0.0045427778390981525,
+        "normal_cosine": 0.9579486065802764,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1695,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 106,
+        "barycentric": [
+          0.02840573137790403,
+          0.5987385531764741,
+          0.3728557154456219
+        ],
+        "distance_over_diagonal": 0.00800000119209292,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/bowl/patch": {
+    "exact_unchanged_prefix": 505,
+    "generated_faces": 7,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 505,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 493,
+        "barycentric": [
+          3.3306690738754696e-16,
+          0.3901049609271706,
+          0.609895039072829
+        ],
+        "distance_over_diagonal": 0.017621536983145752,
+        "normal_cosine": 0.9999999999998461,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 508,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 23,
+        "barycentric": [
+          0.46062669330075423,
+          0.3240719911103117,
+          0.21530131558893406
+        ],
+        "distance_over_diagonal": 0.02987670307741782,
+        "normal_cosine": -0.9999999999996879,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 511,
+        "exact_source_face": null,
+        "repair_region": 2,
+        "nearest_source_triangle": 45,
+        "barycentric": [
+          0.6721525154095727,
+          2.378231293328665e-16,
+          0.3278474845904271
+        ],
+        "distance_over_diagonal": 0.01566839470410295,
+        "normal_cosine": 0.9844139965648262,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/bowl/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2290,
+    "replaced_source_faces": 505,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 13,
+        "barycentric": [
+          0.8148640815504679,
+          0.06680293676844347,
+          0.11833298168108859
+        ],
+        "distance_over_diagonal": 0.00490583441314892,
+        "normal_cosine": 0.9673203001587367,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1144,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.49890393040540304,
+          0.2948318675328385,
+          0.2062642020617584
+        ],
+        "distance_over_diagonal": 0.0019999988371250423,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2289,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 410,
+        "barycentric": [
+          0.09247298569090479,
+          0.21015922421249897,
+          0.6973677900965962
+        ],
+        "distance_over_diagonal": 0.0019999988371250423,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/thin_shell/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 386,
+    "replaced_source_faces": 12,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 7,
+        "barycentric": [
+          0.2903631291461677,
+          0.7096368708538323,
+          0.0
+        ],
+        "distance_over_diagonal": 0.004910021251012245,
+        "normal_cosine": 0.8831313340786677,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 192,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.7069896065044141,
+          0.24767881573745076,
+          0.04533157775813512
+        ],
+        "distance_over_diagonal": 0.0034275979109564024,
+        "normal_cosine": 0.9982008906202597,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 385,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 4,
+        "barycentric": [
+          0.0807207737153941,
+          0.12645937152791992,
+          0.792819854756686
+        ],
+        "distance_over_diagonal": 0.007963260132056654,
+        "normal_cosine": 0.99999965253922,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/thin_shell/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1144,
+    "replaced_source_faces": 12,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 6,
+        "barycentric": [
+          0.028347210317363036,
+          0.7445624457181372,
+          0.22709034396449973
+        ],
+        "distance_over_diagonal": 0.007999998879891553,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 571,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 3,
+        "barycentric": [
+          0.19561510597220882,
+          0.34019295729978155,
+          0.4641919367280097
+        ],
+        "distance_over_diagonal": 0.00800000083977923,
+        "normal_cosine": 0.9999999999999998,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1143,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 8,
+        "barycentric": [
+          0.16599112776930924,
+          0.3113488325604101,
+          0.5226600396702806
+        ],
+        "distance_over_diagonal": 0.00800000083977923,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/thin_shell/patch": {
+    "exact_unchanged_prefix": 12,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "validation/thin_shell/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1544,
+    "replaced_source_faces": 12,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 6,
+        "barycentric": [
+          0.3583119630227742,
+          0.3547674325501271,
+          0.2869206044270987
+        ],
+        "distance_over_diagonal": 0.0019999987400290487,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 771,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 8,
+        "barycentric": [
+          0.4590838734186202,
+          0.00794289164409607,
+          0.5329732349372837
+        ],
+        "distance_over_diagonal": 0.0019085347018350514,
+        "normal_cosine": 0.9997493704166156,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1543,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 7,
+        "barycentric": [
+          0.007620880429722421,
+          0.481810983654174,
+          0.5105681359161036
+        ],
+        "distance_over_diagonal": 0.001483274353514791,
+        "normal_cosine": 0.997118500270765,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/open_plane/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 568,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.6978405007306856,
+          0.30215949926931435,
+          0.0
+        ],
+        "distance_over_diagonal": 0.004083826930353445,
+        "normal_cosine": 0.06638885838901677,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 283,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.03550938813613708,
+          0.6711279107387947,
+          0.2933627011250682
+        ],
+        "distance_over_diagonal": 0.007999998809195654,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 567,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.21380603356285333,
+          0.0584415072911499,
+          0.7277524591459967
+        ],
+        "distance_over_diagonal": 0.007968064306856853,
+        "normal_cosine": 0.999998416713518,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/open_plane/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1592,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.004205844084798641,
+          0.9111543442733601,
+          0.0846398116418413
+        ],
+        "distance_over_diagonal": 0.006297204121829777,
+        "normal_cosine": 0.9793235129110753,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 795,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.12906535315790846,
+          0.10189940961601247,
+          0.769035237226079
+        ],
+        "distance_over_diagonal": 0.007999998809195654,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1591,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.20383021911036092,
+          0.6661674449719067,
+          0.13000233591773236
+        ],
+        "distance_over_diagonal": 0.007999998809195654,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/open_plane/patch": {
+    "exact_unchanged_prefix": 2,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "validation/open_plane/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 4294,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.6332698481621772,
+          0.21169598344514864,
+          0.1550341683926741
+        ],
+        "distance_over_diagonal": 0.0019999981527824,
+        "normal_cosine": -0.9999999999999999,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2146,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.41061334392480026,
+          0.5544041106822734,
+          0.03498254539292637
+        ],
+        "distance_over_diagonal": 0.0019999981527824,
+        "normal_cosine": -1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 4293,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.8685086407042624,
+          0.1314913592957377,
+          0.0
+        ],
+        "distance_over_diagonal": 0.0010410754138469468,
+        "normal_cosine": -0.3815520878978599,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/near_parts/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 450,
+    "replaced_source_faces": 24,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 20,
+        "barycentric": [
+          0.7221798127657097,
+          0.21680433564715054,
+          0.06101585158713977
+        ],
+        "distance_over_diagonal": 0.0061842811394091,
+        "normal_cosine": 0.996521402499285,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 224,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 8,
+        "barycentric": [
+          0.3255510119285141,
+          0.5208923455843201,
+          0.1535566424871658
+        ],
+        "distance_over_diagonal": 0.007999674452306777,
+        "normal_cosine": 0.9999999998935688,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 449,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.5501708704478896,
+          0.22898982421316222,
+          0.22083930533894816
+        ],
+        "distance_over_diagonal": 0.00800001121571534,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/near_parts/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2100,
+    "replaced_source_faces": 24,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 16,
+        "barycentric": [
+          0.3140916691875927,
+          0.14194409649744616,
+          0.5439642343149612
+        ],
+        "distance_over_diagonal": 0.00800001121571534,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1049,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 18,
+        "barycentric": [
+          0.5576819795772577,
+          0.08292953231472262,
+          0.3593884881080196
+        ],
+        "distance_over_diagonal": 0.00800001121571534,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2099,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 19,
+        "barycentric": [
+          0.3708608880028113,
+          0.5934147289721756,
+          0.03572438302501309
+        ],
+        "distance_over_diagonal": 0.006346727388614264,
+        "normal_cosine": 0.9866075151715591,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/near_parts/patch": {
+    "exact_unchanged_prefix": 24,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "validation/near_parts/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2818,
+    "replaced_source_faces": 24,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 6,
+        "barycentric": [
+          0.25866718742427075,
+          0.2272158409605949,
+          0.5141169716151344
+        ],
+        "distance_over_diagonal": 0.0020000098198331797,
+        "normal_cosine": 0.9999999999999998,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1408,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 8,
+        "barycentric": [
+          0.003007702988790717,
+          0.003137956669316268,
+          0.993854340341893
+        ],
+        "distance_over_diagonal": 0.0009403276275576403,
+        "normal_cosine": 0.9910853616494673,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2817,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 22,
+        "barycentric": [
+          0.03949773105568333,
+          0.1239997274080893,
+          0.8365025415362274
+        ],
+        "distance_over_diagonal": 0.0019998507926679903,
+        "normal_cosine": 0.999999999762086,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/fold/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 306,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.45150962154983726,
+          0.48707409573821986,
+          0.06141628271194296
+        ],
+        "distance_over_diagonal": 0.007999998809195654,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 152,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.27172246297014896,
+          0.5399826615930724,
+          0.18829487543677864
+        ],
+        "distance_over_diagonal": 0.007999998809195654,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 305,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.06300935775351935,
+          0.7856306079717054,
+          0.1513600342747753
+        ],
+        "distance_over_diagonal": 0.005333332539463774,
+        "normal_cosine": 0.9882783551451741,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/fold/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 864,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.03511397568540375,
+          0.11679583986690822,
+          0.848090184447688
+        ],
+        "distance_over_diagonal": 0.007982357047180318,
+        "normal_cosine": 0.9999983544551776,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 431,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.09542979680326158,
+          0.0,
+          0.9045702031967384
+        ],
+        "distance_over_diagonal": 0.004218132017193815,
+        "normal_cosine": 0.1392004305271673,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 863,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.87196216781847,
+          0.0,
+          0.12803783218153
+        ],
+        "distance_over_diagonal": 0.003738242795262049,
+        "normal_cosine": 0.24316144286926647,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/fold/patch": {
+    "exact_unchanged_prefix": 2,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "validation/fold/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2308,
+    "replaced_source_faces": 2,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.17380487280972198,
+          0.692809369233141,
+          0.13338575795713706
+        ],
+        "distance_over_diagonal": 0.0019999981527824,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1153,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.5378112965188908,
+          0.25220635969358984,
+          0.20998234378751932
+        ],
+        "distance_over_diagonal": 0.0019999981527824,
+        "normal_cosine": 1.0,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2307,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.05505550180034646,
+          0.9449444981996535,
+          0.0
+        ],
+        "distance_over_diagonal": 0.0012579296184654283,
+        "normal_cosine": 0.22739779907912386,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/duplicates/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 430,
+    "replaced_source_faces": 4,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.36050457093508953,
+          0.3425490178960142,
+          0.29694641116889625
+        ],
+        "distance_over_diagonal": 0.008000002386201396,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 214,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.4423296456367165,
+          0.40811071495059004,
+          0.14955963941269348
+        ],
+        "distance_over_diagonal": 0.008000002386201396,
+        "normal_cosine": -1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 429,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.35835515436906606,
+          0.5521508680989988,
+          0.0894939775319351
+        ],
+        "distance_over_diagonal": 0.008000002386201396,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/duplicates/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1322,
+    "replaced_source_faces": 4,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 3,
+        "barycentric": [
+          0.881937473212355,
+          0.10907017359533151,
+          0.008992353192313432
+        ],
+        "distance_over_diagonal": 0.006585778447150295,
+        "normal_cosine": -0.9943934584563827,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 660,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.2121031687004501,
+          0.009142974864396745,
+          0.7787538564351532
+        ],
+        "distance_over_diagonal": 0.008000002386201396,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1321,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1,
+        "barycentric": [
+          0.03469530359039252,
+          0.701349218321391,
+          0.2639554780882165
+        ],
+        "distance_over_diagonal": 0.008000002386201396,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/duplicates/patch": {
+    "exact_unchanged_prefix": 4,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "validation/duplicates/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 3686,
+    "replaced_source_faces": 4,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.21235890323862222,
+          0.7458329136172901,
+          0.04180818314408769
+        ],
+        "distance_over_diagonal": 0.001999999193684016,
+        "normal_cosine": -1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1842,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.08496584384072858,
+          0.2844909379376449,
+          0.6305432182216265
+        ],
+        "distance_over_diagonal": 0.001999999193684016,
+        "normal_cosine": -1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 3685,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.9381722300505544,
+          0.059009007792910004,
+          0.002818762156535614
+        ],
+        "distance_over_diagonal": 0.0018780377356509826,
+        "normal_cosine": 0.9997551103226168,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/nonmanifold/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 552,
+    "replaced_source_faces": 3,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.4630428935713129,
+          0.5369571064286871,
+          0.0
+        ],
+        "distance_over_diagonal": 0.0035004364559148527,
+        "normal_cosine": -0.21102110686597886,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 275,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 2,
+        "barycentric": [
+          0.4978775447325926,
+          -1.8877266857425355e-16,
+          0.5021224552674076
+        ],
+        "distance_over_diagonal": 0.003656788271379419,
+        "normal_cosine": -0.033220523517725434,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 551,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 2,
+        "barycentric": [
+          5.551115123125783e-17,
+          0.5393093563218085,
+          0.4606906436781914
+        ],
+        "distance_over_diagonal": 0.0029324932991433568,
+        "normal_cosine": 0.14893003186495865,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/nonmanifold/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1836,
+    "replaced_source_faces": 3,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.2759313323874514,
+          0.44594516085137453,
+          0.27812350676117414
+        ],
+        "distance_over_diagonal": 0.008000000637610591,
+        "normal_cosine": -1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 917,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.302884647310122,
+          0.15604766085602018,
+          0.5410676918338578
+        ],
+        "distance_over_diagonal": 0.008000000637610591,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1835,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.15792783035077793,
+          0.8077359840524149,
+          0.03433618559680721
+        ],
+        "distance_over_diagonal": 0.007923120460148146,
+        "normal_cosine": 0.9999776978614334,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/nonmanifold/patch": {
+    "exact_unchanged_prefix": 3,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "validation/nonmanifold/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 4812,
+    "replaced_source_faces": 3,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.24021202450259543,
+          0.6680194466816639,
+          0.09176852881574064
+        ],
+        "distance_over_diagonal": 0.00200000156732698,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2405,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 0,
+        "barycentric": [
+          0.6418465737915534,
+          0.19977494922180927,
+          0.15837847698663732
+        ],
+        "distance_over_diagonal": 0.00200000156732698,
+        "normal_cosine": 1.0,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 4811,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 2,
+        "barycentric": [
+          0.005965158003541915,
+          0.7147583737602617,
+          0.27927646823619634
+        ],
+        "distance_over_diagonal": 0.001933019439774564,
+        "normal_cosine": -0.9999848985104156,
+        "source_class": "confirmed_defect",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/channel/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 362,
+    "replaced_source_faces": 320,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 275,
+        "barycentric": [
+          0.2537596769781184,
+          0.0009304168895267819,
+          0.7453099061323548
+        ],
+        "distance_over_diagonal": 0.004086903668156225,
+        "normal_cosine": 0.8768007136715192,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 180,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 121,
+        "barycentric": [
+          0.3405986660694733,
+          0.12201485563785948,
+          0.5373864782926672
+        ],
+        "distance_over_diagonal": 0.005209718760498517,
+        "normal_cosine": 0.9921386446769639,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 361,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 116,
+        "barycentric": [
+          0.399902961495478,
+          0.5305414843144063,
+          0.06955555419011573
+        ],
+        "distance_over_diagonal": 0.004221678470934602,
+        "normal_cosine": 0.9962109875120285,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/channel/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1746,
+    "replaced_source_faces": 320,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 15,
+        "barycentric": [
+          0.13931148266688143,
+          0.03549398434232597,
+          0.8251945329907926
+        ],
+        "distance_over_diagonal": 0.005263645957350043,
+        "normal_cosine": 0.990336704944449,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 872,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 151,
+        "barycentric": [
+          0.46980491855436635,
+          0.16500106896985986,
+          0.36519401247577377
+        ],
+        "distance_over_diagonal": 0.008000000266701703,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1745,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 14,
+        "barycentric": [
+          0.5219867587322602,
+          0.04694429440768058,
+          0.43106894686005925
+        ],
+        "distance_over_diagonal": 0.006686237205066719,
+        "normal_cosine": 0.9943917589617892,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/channel/patch": {
+    "exact_unchanged_prefix": 320,
+    "generated_faces": 0,
+    "replaced_source_faces": 0,
+    "examples": []
+  },
+  "validation/channel/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 2468,
+    "replaced_source_faces": 320,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 6,
+        "barycentric": [
+          0.5882675454773121,
+          0.1755784680089206,
+          0.23615398651376734
+        ],
+        "distance_over_diagonal": 0.001999998575652452,
+        "normal_cosine": 0.9999999999999999,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1233,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 191,
+        "barycentric": [
+          0.0629036434713291,
+          0.6393654775726662,
+          0.29773087895600475
+        ],
+        "distance_over_diagonal": 0.001999998575652452,
+        "normal_cosine": 1.0,
+        "source_class": "protected_feature",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 2467,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 64,
+        "barycentric": [
+          0.024712270482495136,
+          0.38437465699658663,
+          0.5909130725209182
+        ],
+        "distance_over_diagonal": 0.0018726883848663738,
+        "normal_cosine": 0.9999710160901254,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      }
+    ]
+  },
+  "validation/sphere_aperture/coarse": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 310,
+    "replaced_source_faces": 1279,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1067,
+        "barycentric": [
+          0.1057791825197576,
+          0.22497785773086543,
+          0.669242959749377
+        ],
+        "distance_over_diagonal": 0.005209125564872368,
+        "normal_cosine": 0.9992780379209381,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 154,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 799,
+        "barycentric": [
+          0.6065978551255651,
+          0.30601595736627923,
+          0.08738618750815569
+        ],
+        "distance_over_diagonal": 0.0041329254542426365,
+        "normal_cosine": 0.9972317966388936,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 309,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 23,
+        "barycentric": [
+          0.7566172060153363,
+          0.16148840523827704,
+          0.0818943887463867
+        ],
+        "distance_over_diagonal": 0.0018884758257369475,
+        "normal_cosine": 0.9919479427570468,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      }
+    ]
+  },
+  "validation/sphere_aperture/fine": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1298,
+    "replaced_source_faces": 1279,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 509,
+        "barycentric": [
+          0.43488256835554984,
+          0.4916342488572999,
+          0.07348318278715027
+        ],
+        "distance_over_diagonal": 0.007396552822150932,
+        "normal_cosine": 0.9993018207334867,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 648,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1204,
+        "barycentric": [
+          0.5531123668616035,
+          0.1093206873193019,
+          0.33756694581909463
+        ],
+        "distance_over_diagonal": 0.007210379366711514,
+        "normal_cosine": 0.9990511927519873,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      },
+      {
+        "candidate_face": 1297,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 491,
+        "barycentric": [
+          0.38792587282833024,
+          0.45904403201770505,
+          0.15303009515396473
+        ],
+        "distance_over_diagonal": 0.0076876187039825565,
+        "normal_cosine": 0.9997678077779644,
+        "source_class": "apparently_reliable",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/sphere_aperture/patch": {
+    "exact_unchanged_prefix": 1279,
+    "generated_faces": 1,
+    "replaced_source_faces": 0,
+    "examples": [
+      {
+        "candidate_face": 1279,
+        "exact_source_face": null,
+        "repair_region": 407,
+        "nearest_source_triangle": 985,
+        "barycentric": [
+          0.5090539234163687,
+          6.912441092763546e-16,
+          0.49094607658363065
+        ],
+        "distance_over_diagonal": 0.01133734399894375,
+        "normal_cosine": 0.9979422399118113,
+        "source_class": "ambiguous",
+        "correspondence": "unreliable"
+      }
+    ]
+  },
+  "validation/sphere_aperture/tight": {
+    "exact_unchanged_prefix": 0,
+    "generated_faces": 1526,
+    "replaced_source_faces": 1279,
+    "examples": [
+      {
+        "candidate_face": 0,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 1192,
+        "barycentric": [
+          0.33458370260244996,
+          0.0024216772922921134,
+          0.6629946201052579
+        ],
+        "distance_over_diagonal": 0.0007897845758601357,
+        "normal_cosine": 0.9973592793792919,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 762,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 278,
+        "barycentric": [
+          0.3345936389335656,
+          0.16782280640440736,
+          0.49758355466202703
+        ],
+        "distance_over_diagonal": 0.0010665251673500746,
+        "normal_cosine": 0.9988412885869559,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      },
+      {
+        "candidate_face": 1525,
+        "exact_source_face": null,
+        "repair_region": "whole_object_wrap",
+        "nearest_source_triangle": 481,
+        "barycentric": [
+          0.26692761671694964,
+          0.3081357252665164,
+          0.4249366580165339
+        ],
+        "distance_over_diagonal": 0.0013525655449953323,
+        "normal_cosine": 0.9992034912050584,
+        "source_class": "apparently_reliable",
+        "correspondence": "spatial_hint"
+      }
+    ]
+  }
+}

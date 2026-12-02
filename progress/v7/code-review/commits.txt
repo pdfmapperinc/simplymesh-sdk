@@ -1,0 +1,15 @@
+ad54c6375db1873f68342603140a4b86fd1e8ed1 Freeze blind reconstruction fixtures, CGAL probes and ground-truth checks
+551e65805eb3e01a6d24a92efeb93b40f262a682 Measure reconstruction against withheld geometry, semantic probes and the original Scoop
+A	research/reconstruction/README.md
+A	research/reconstruction/audit.cpp
+A	research/reconstruction/corpus.py
+A	research/reconstruction/correspondence.py
+A	research/reconstruction/evaluate.py
+A	research/reconstruction/figures.py
+A	research/reconstruction/mesh_io.py
+A	research/reconstruction/probe.cpp
+A	research/reconstruction/reconstruct.py
+A	research/reconstruction/requirements.txt
+A	research/reconstruction/run_corpus.py
+A	research/reconstruction/summarize.py
+A	research/reconstruction/verify.py

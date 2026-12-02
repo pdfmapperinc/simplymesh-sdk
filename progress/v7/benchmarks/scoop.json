@@ -1,0 +1,4903 @@
+{
+  "inputs": {
+    "original": {
+      "topology": {
+        "triangles": 31756,
+        "boundary_edges": 472,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0,
+        "bow_tie_vertices": 176,
+        "coincident_faces": 3,
+        "degenerate_faces": 2,
+        "edge_components": 11,
+        "vertex_components": 4
+      },
+      "bytes": 318180,
+      "sha256": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+      "inventory": {
+        "complete": true,
+        "status": "inventory",
+        "confirmed": 3764,
+        "semantic_unknown": 4478,
+        "numerically_ambiguous": false,
+        "new_forbidden": 0,
+        "unmatched_forbidden": 0,
+        "new_uncertain": 0,
+        "remaining_source_forbidden": 0,
+        "stop_reason": "complete",
+        "total_ms": 79.921375
+      }
+    },
+    "repaired": {
+      "topology": {
+        "triangles": 31754,
+        "boundary_edges": 478,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0,
+        "bow_tie_vertices": 0,
+        "coincident_faces": 3,
+        "degenerate_faces": 0,
+        "edge_components": 11,
+        "vertex_components": 11
+      },
+      "bytes": 383608,
+      "sha256": "a511bb93e42e422902517f8f27c8381b8f7d1f910f73a49916492e4943689ee4",
+      "inventory": {
+        "complete": true,
+        "status": "inventory",
+        "confirmed": 5307,
+        "semantic_unknown": 4933,
+        "numerically_ambiguous": false,
+        "new_forbidden": 0,
+        "unmatched_forbidden": 0,
+        "new_uncertain": 0,
+        "remaining_source_forbidden": 0,
+        "stop_reason": "complete",
+        "total_ms": 79.54675
+      }
+    }
+  },
+  "variants": {
+    "patch": {
+      "method": "patch",
+      "generation": {
+        "method": "patch",
+        "normalized_parameters": null,
+        "lineage": {
+          "exact_source_face_prefix": 31754,
+          "new_face_regions": [],
+          "new_face_source_id": null
+        },
+        "seconds": 0.6678294580000002,
+        "triangles": 31754,
+        "proposals": []
+      },
+      "topology": {
+        "triangles": 31754,
+        "boundary_edges": 478,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0,
+        "bow_tie_vertices": 0,
+        "coincident_faces": 3,
+        "degenerate_faces": 0,
+        "edge_components": 11,
+        "vertex_components": 11
+      },
+      "quality": {
+        "input": {
+          "boundary_edges": 478,
+          "components": 11,
+          "degenerate_triangles": 0,
+          "degenerate_uv_triangles": 0,
+          "embedded_image_bytes": 0,
+          "inconsistent_winding_edges": 0,
+          "instances": 1,
+          "materials": 0,
+          "mesh_count": 1,
+          "nonmanifold_edges": 0,
+          "primitive_count": 1,
+          "render_vertices": 16029,
+          "textures": 0,
+          "topology_vertices": 16029,
+          "triangles": 31754,
+          "world_bounds_m": {
+            "diagonal": 1.0996351725904676,
+            "max": [
+              0.474853541887569,
+              0.2233788488629216,
+              0.16379822084854823
+            ],
+            "min": [
+              -0.474853515625,
+              -0.223388671875,
+              -0.164306640625
+            ]
+          }
+        },
+        "output": {
+          "boundary_edges": 478,
+          "components": 11,
+          "degenerate_triangles": 0,
+          "degenerate_uv_triangles": 0,
+          "embedded_image_bytes": 0,
+          "inconsistent_winding_edges": 0,
+          "instances": 1,
+          "materials": 0,
+          "mesh_count": 1,
+          "nonmanifold_edges": 0,
+          "primitive_count": 1,
+          "render_vertices": 16029,
+          "textures": 0,
+          "topology_vertices": 16029,
+          "triangles": 31754,
+          "world_bounds_m": {
+            "diagonal": 1.0996351725904676,
+            "max": [
+              0.474853541887569,
+              0.2233788488629216,
+              0.16379822084854823
+            ],
+            "min": [
+              -0.474853515625,
+              -0.223388671875,
+              -0.164306640625
+            ]
+          }
+        },
+        "primitives": [
+          {
+            "mesh": 0,
+            "primitive": 0,
+            "quality": {
+              "directional_p95_over_diagonal": [
+                9.589098518893401e-17,
+                9.589098518893401e-17
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 0.0,
+              "rms_over_diagonal": 3.588990176241546e-17,
+              "sampled_max_over_diagonal": 1.9913258645228072e-16,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 9.589098518893401e-17,
+              "surface_p99_over_diagonal": 1.0985692452304485e-16,
+              "uv_p95": null,
+              "violations": []
+            }
+          }
+        ],
+        "same_payload": false,
+        "same_pivots": true,
+        "world_bounds_delta_over_diagonal": 0.0
+      },
+      "intervals_by_source_class": {
+        "apparently_reliable": {
+          "p95": 5.360469032797049e-17,
+          "sample_max": 1.0985692452304485e-16,
+          "normal_p95": 1.2074182697257333e-06,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              6829.360332782153,
+              3515.952149318028,
+              3264.9274339893173
+            ],
+            "nearest_point": [
+              6829.360332782152,
+              3515.952149318028,
+              3264.9274339893173
+            ],
+            "near_face": 7801,
+            "barycentric": [
+              0.36347527650119626,
+              0.45678930316792743,
+              0.1797354203308763
+            ],
+            "distance": 9.094947017729282e-13,
+            "exact_origin": false
+          }
+        },
+        "confirmed_defect": {
+          "p95": 9.884216511962839e-17,
+          "sample_max": 2.4092311858388306e-16,
+          "normal_p95": 1.2074182697257333e-06,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              15503.739686023728,
+              4375.642765310269,
+              1899.756458924159
+            ],
+            "nearest_point": [
+              15503.739686023728,
+              4375.642765310269,
+              1899.7564589241583
+            ],
+            "near_face": 9469,
+            "barycentric": [
+              0.36347527650118217,
+              0.4567893031679468,
+              0.17973542033087095
+            ],
+            "distance": 6.821210263296962e-13,
+            "exact_origin": false
+          }
+        },
+        "ambiguous": {
+          "p95": 5.360469032797049e-17,
+          "sample_max": 1.0985692452304485e-16,
+          "normal_p95": 1.2074182697257333e-06,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              11886.012042172135,
+              5535.080217474337,
+              2480.0422731621684
+            ],
+            "nearest_point": [
+              11886.012042172135,
+              5535.080217474337,
+              2480.0422731621684
+            ],
+            "near_face": 5860,
+            "barycentric": [
+              0.36347527650119726,
+              0.4567893031679325,
+              0.1797354203308703
+            ],
+            "distance": 0.0,
+            "exact_origin": false
+          }
+        },
+        "protected_feature": {
+          "p95": 9.622679526005857e-17,
+          "sample_max": 5.487612450570083e-16,
+          "normal_p95": 1.2074182697257333e-06,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              15500.53631439025,
+              3799.7218963218843,
+              2153.9320240279912
+            ],
+            "nearest_point": [
+              15500.53631439025,
+              3799.7218963218843,
+              2153.932024027991
+            ],
+            "near_face": 9501,
+            "barycentric": [
+              0.36347527650120115,
+              0.4567893031679292,
+              0.17973542033086962
+            ],
+            "distance": 4.547473508864641e-13,
+            "exact_origin": false
+          }
+        }
+      },
+      "intersections": {
+        "baseline_ok": true,
+        "candidate_protection": {
+          "eligible_edges_before_link_and_cost": 32521,
+          "fully_locked_faces": 8788,
+          "protected_area_fraction": 0.18026703690527726,
+          "protected_faces": 7421,
+          "protected_vertices": 6414,
+          "upper_bound_removed_faces": 22966
+        },
+        "repaired_vs_original": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 193481,
+          "broad_ms": 28.35001899994913,
+          "build_ms": 7.619,
+          "complete": true,
+          "confirmed": 5307,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": true,
+          "index_capacity_bytes": 15135184,
+          "inherited_findings": 10240,
+          "inherited_semantic": 4933,
+          "inherited_split_simplex": 1998,
+          "narrow_ms": 30.226939000050876,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 314255,
+          "potential_pairs": 314255,
+          "prepare_ms": 13.493375,
+          "remaining_source_forbidden": 3764,
+          "representatives": {
+            "inherited/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  1669
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21465
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.4382170717290137,
+                  -0.19944745141765452,
+                  -0.020253534483344993
+                ],
+                [
+                  -0.42650732225592947,
+                  -0.19017240233006305,
+                  -0.018282586552231805
+                ]
+              ]
+            },
+            "inherited/semantic_unknown": {
+              "component_ids": [
+                0,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  180
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  2674
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.42749279622148606,
+                  -0.16089802864735248,
+                  -0.07984572487112018
+                ],
+                [
+                  -0.42262339545050054,
+                  -0.14965203162864782,
+                  -0.07399085013457807
+                ]
+              ]
+            },
+            "inherited_split_simplex/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2149
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21267
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.460187344255246,
+                  -0.16136178110173205,
+                  -0.02761560469662072
+                ],
+                [
+                  -0.44946306874771835,
+                  -0.14918827917426825,
+                  -0.02465918279995094
+                ]
+              ]
+            },
+            "inherited_split_simplex/semantic_unknown": {
+              "component_ids": [
+                1602,
+                0
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2477
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  31744
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.3801320768179721,
+                  -0.19846197745209793,
+                  -0.0270938831854437
+                ],
+                [
+                  -0.3747409545358096,
+                  -0.19654899857778219,
+                  -0.020775255994522013
+                ]
+              ]
+            }
+          },
+          "semantic_unknown": 4933,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 79.689333,
+          "triangles_indexed": 31754,
+          "types": {
+            "boundary_contact": 66,
+            "coincident_triangles": 3,
+            "coplanar_overlap": 14,
+            "disjoint": 110534,
+            "point_contact": 2174,
+            "proper_intersection": 7983,
+            "shared_edge": 47371,
+            "shared_vertex": 146110
+          },
+          "unmatched_forbidden": 0
+        },
+        "vs_original": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 193481,
+          "broad_ms": 28.686356999949382,
+          "build_ms": 7.83975,
+          "complete": true,
+          "confirmed": 5307,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": true,
+          "index_capacity_bytes": 15135184,
+          "inherited_findings": 10240,
+          "inherited_semantic": 4933,
+          "inherited_split_simplex": 1998,
+          "narrow_ms": 30.098893000050616,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 314255,
+          "potential_pairs": 314255,
+          "prepare_ms": 13.476542,
+          "remaining_source_forbidden": 3764,
+          "representatives": {
+            "inherited/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  1669
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21465
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.4382170717290137,
+                  -0.19944745141765452,
+                  -0.020253534483344993
+                ],
+                [
+                  -0.42650732225592947,
+                  -0.19017240233006305,
+                  -0.018282586552231805
+                ]
+              ]
+            },
+            "inherited/semantic_unknown": {
+              "component_ids": [
+                0,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  180
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  2674
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.42749279622148606,
+                  -0.16089802864735248,
+                  -0.07984572487112018
+                ],
+                [
+                  -0.42262339545050054,
+                  -0.14965203162864782,
+                  -0.07399085013457807
+                ]
+              ]
+            },
+            "inherited_split_simplex/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2149
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21267
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.460187344255246,
+                  -0.16136178110173205,
+                  -0.02761560469662072
+                ],
+                [
+                  -0.44946306874771835,
+                  -0.14918827917426825,
+                  -0.02465918279995094
+                ]
+              ]
+            },
+            "inherited_split_simplex/semantic_unknown": {
+              "component_ids": [
+                1602,
+                0
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2477
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  31744
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.3801320768179721,
+                  -0.19846197745209793,
+                  -0.0270938831854437
+                ],
+                [
+                  -0.3747409545358096,
+                  -0.19654899857778219,
+                  -0.020775255994522013
+                ]
+              ]
+            }
+          },
+          "semantic_unknown": 4933,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 80.101542,
+          "triangles_indexed": 31754,
+          "types": {
+            "boundary_contact": 66,
+            "coincident_triangles": 3,
+            "coplanar_overlap": 14,
+            "disjoint": 110534,
+            "point_contact": 2174,
+            "proper_intersection": 7983,
+            "shared_edge": 47371,
+            "shared_vertex": 146110
+          },
+          "unmatched_forbidden": 0
+        },
+        "vs_repaired": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 193481,
+          "broad_ms": 28.330769999949204,
+          "build_ms": 7.723417,
+          "complete": true,
+          "confirmed": 5307,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": true,
+          "index_capacity_bytes": 15135184,
+          "inherited_findings": 10240,
+          "inherited_semantic": 4933,
+          "inherited_split_simplex": 0,
+          "narrow_ms": 30.100438000050808,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 314255,
+          "potential_pairs": 314255,
+          "prepare_ms": 13.859292,
+          "remaining_source_forbidden": 5307,
+          "representatives": {
+            "inherited/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  1669
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21465
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.4382170717290137,
+                  -0.19944745141765452,
+                  -0.020253534483344993
+                ],
+                [
+                  -0.42650732225592947,
+                  -0.19017240233006305,
+                  -0.018282586552231805
+                ]
+              ]
+            },
+            "inherited/semantic_unknown": {
+              "component_ids": [
+                0,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  180
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  2674
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.42749279622148606,
+                  -0.16089802864735248,
+                  -0.07984572487112018
+                ],
+                [
+                  -0.42262339545050054,
+                  -0.14965203162864782,
+                  -0.07399085013457807
+                ]
+              ]
+            }
+          },
+          "semantic_unknown": 4933,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 80.013917,
+          "triangles_indexed": 31754,
+          "types": {
+            "boundary_contact": 66,
+            "coincident_triangles": 3,
+            "coplanar_overlap": 14,
+            "disjoint": 110534,
+            "point_contact": 2174,
+            "proper_intersection": 7983,
+            "shared_edge": 47371,
+            "shared_vertex": 146110
+          },
+          "unmatched_forbidden": 0
+        }
+      },
+      "visual": {
+        "iou_limit": 0.995,
+        "worst_iou": 1.0,
+        "worst_holdout_iou": 1.0,
+        "worst_masked_rgb_mae_linear": 0.0,
+        "new_enclosed_background_pixels": 0,
+        "views": [
+          {
+            "iou": 1.0,
+            "reference_pixels": 3900,
+            "lost_pixels": 0,
+            "gained_pixels": 0,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0,
+            "view": "front",
+            "holdout": false
+          },
+          {
+            "iou": 1.0,
+            "reference_pixels": 3895,
+            "lost_pixels": 0,
+            "gained_pixels": 0,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0,
+            "view": "rear",
+            "holdout": false
+          },
+          {
+            "iou": 1.0,
+            "reference_pixels": 3172,
+            "lost_pixels": 0,
+            "gained_pixels": 0,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0,
+            "view": "left",
+            "holdout": false
+          },
+          {
+            "iou": 1.0,
+            "reference_pixels": 3167,
+            "lost_pixels": 0,
+            "gained_pixels": 0,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0,
+            "view": "right",
+            "holdout": false
+          },
+          {
+            "iou": 1.0,
+            "reference_pixels": 5371,
+            "lost_pixels": 0,
+            "gained_pixels": 0,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0,
+            "view": "above",
+            "holdout": false
+          },
+          {
+            "iou": 1.0,
+            "reference_pixels": 5376,
+            "lost_pixels": 0,
+            "gained_pixels": 0,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0,
+            "view": "below",
+            "holdout": false
+          },
+          {
+            "iou": 1.0,
+            "reference_pixels": 4503,
+            "lost_pixels": 0,
+            "gained_pixels": 0,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0,
+            "view": "diagonal",
+            "holdout": true
+          },
+          {
+            "iou": 1.0,
+            "reference_pixels": 3678,
+            "lost_pixels": 0,
+            "gained_pixels": 0,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0,
+            "view": "lower-diagonal",
+            "holdout": true
+          }
+        ],
+        "passed_sampled_views": true
+      },
+      "sha256": "bd4e546e26c070b7f25552a0b2fcf95c2a887757d10ea2a6deb1d765f4723cb6",
+      "glb_bytes": 574088,
+      "process_peak_rss_bytes": 121765888,
+      "source_correspondence": {
+        "exact_unchanged_prefix": 31754,
+        "generated_faces": 0,
+        "replaced_source_faces": 0,
+        "examples": []
+      },
+      "reference_qualified": false,
+      "rejection_reasons": [
+        "no_measured_repair"
+      ]
+    },
+    "coarse": {
+      "method": "coarse",
+      "generation": {
+        "method": "coarse",
+        "normalized_parameters": [
+          0.09,
+          0.008
+        ],
+        "lineage": {
+          "exact_source_face_prefix": 0,
+          "new_face_regions": "whole_object_wrap",
+          "new_face_source_id": null
+        },
+        "seconds": 0.8793349579999999,
+        "triangles": 266,
+        "proposals": []
+      },
+      "topology": {
+        "triangles": 266,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0,
+        "bow_tie_vertices": 0,
+        "coincident_faces": 0,
+        "degenerate_faces": 0,
+        "edge_components": 1,
+        "vertex_components": 1
+      },
+      "quality": {
+        "input": {
+          "boundary_edges": 478,
+          "components": 11,
+          "degenerate_triangles": 0,
+          "degenerate_uv_triangles": 0,
+          "embedded_image_bytes": 0,
+          "inconsistent_winding_edges": 0,
+          "instances": 1,
+          "materials": 0,
+          "mesh_count": 1,
+          "nonmanifold_edges": 0,
+          "primitive_count": 1,
+          "render_vertices": 16029,
+          "textures": 0,
+          "topology_vertices": 16029,
+          "triangles": 31754,
+          "world_bounds_m": {
+            "diagonal": 1.0996351725904676,
+            "max": [
+              0.474853541887569,
+              0.2233788488629216,
+              0.16379822084854823
+            ],
+            "min": [
+              -0.474853515625,
+              -0.223388671875,
+              -0.164306640625
+            ]
+          }
+        },
+        "output": {
+          "boundary_edges": 0,
+          "components": 1,
+          "degenerate_triangles": 0,
+          "degenerate_uv_triangles": 0,
+          "embedded_image_bytes": 0,
+          "inconsistent_winding_edges": 0,
+          "instances": 1,
+          "materials": 0,
+          "mesh_count": 1,
+          "nonmanifold_edges": 0,
+          "primitive_count": 1,
+          "render_vertices": 135,
+          "textures": 0,
+          "topology_vertices": 135,
+          "triangles": 266,
+          "world_bounds_m": {
+            "diagonal": 1.1207695690716115,
+            "max": [
+              0.48178276892870286,
+              0.23112558679195772,
+              0.17163689407859906
+            ],
+            "min": [
+              -0.480481169013524,
+              -0.2301061034617623,
+              -0.17105519599437038
+            ]
+          }
+        },
+        "primitives": [
+          {
+            "mesh": 0,
+            "primitive": 0,
+            "quality": {
+              "directional_p95_over_diagonal": [
+                0.027817416548117462,
+                0.034382787331047
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.007128430797266025,
+              "normal_p95_degrees": 154.57530381103803,
+              "rms_over_diagonal": 0.016342411762206906,
+              "sampled_max_over_diagonal": 0.07670018679735148,
+              "samples": 5918,
+              "surface_p95_over_diagonal": 0.03144679943336234,
+              "surface_p99_over_diagonal": 0.04626941384443204,
+              "uv_p95": null,
+              "violations": [
+                "component_count_changed",
+                "boundary_edges_changed",
+                "bounds_changed",
+                "surface_p95_budget_exceeded",
+                "sampled_max_budget_exceeded",
+                "normal_p95_budget_exceeded"
+              ]
+            }
+          }
+        ],
+        "same_payload": false,
+        "same_pivots": true,
+        "world_bounds_delta_over_diagonal": 0.007128430797266025
+      },
+      "intervals_by_source_class": {
+        "apparently_reliable": {
+          "p95": 0.028622855275838435,
+          "sample_max": 0.04767079031814643,
+          "normal_p95": 169.0362749999322,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              6829.360332782153,
+              3515.952149318028,
+              3264.9274339893173
+            ],
+            "nearest_point": [
+              6761.520981538822,
+              3659.9088365055377,
+              3279.4962703286183
+            ],
+            "near_face": 104,
+            "barycentric": [
+              0.10133168022013879,
+              0.8107481313502571,
+              0.08792018842960407
+            ],
+            "distance": 159.80599599326638,
+            "exact_origin": false
+          }
+        },
+        "confirmed_defect": {
+          "p95": 0.026657640370077007,
+          "sample_max": 0.03772446834025709,
+          "normal_p95": 156.76591191528274,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              15503.739686023728,
+              4375.642765310269,
+              1899.756458924159
+            ],
+            "nearest_point": [
+              15381.10280108812,
+              4239.16907676817,
+              1722.1177203730779
+            ],
+            "near_face": 51,
+            "barycentric": [
+              7.771561172376096e-16,
+              0.4102970502140084,
+              0.5897029497859908
+            ],
+            "distance": 255.38283937064887,
+            "exact_origin": false
+          }
+        },
+        "ambiguous": {
+          "p95": 0.024081932020837065,
+          "sample_max": 0.03185230719659911,
+          "normal_p95": 143.7542911849567,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              11886.012042172135,
+              5535.080217474337,
+              2480.0422731621684
+            ],
+            "nearest_point": [
+              11946.088102372318,
+              5321.593325325868,
+              2349.7840530879453
+            ],
+            "near_face": 57,
+            "barycentric": [
+              0.5886017615870613,
+              0.40011636284177254,
+              0.011281875571166089
+            ],
+            "distance": 257.20223565376057,
+            "exact_origin": false
+          }
+        },
+        "protected_feature": {
+          "p95": 0.027473663728640307,
+          "sample_max": 0.03663859261211089,
+          "normal_p95": 157.39703176410612,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              15500.53631439025,
+              3799.7218963218843,
+              2153.9320240279912
+            ],
+            "nearest_point": [
+              15379.9971490564,
+              3826.3585308876022,
+              2221.2790920826824
+            ],
+            "near_face": 194,
+            "barycentric": [
+              0.01202072591069353,
+              0.8077216153488658,
+              0.1802576587404407
+            ],
+            "distance": 140.62300045132045,
+            "exact_origin": false
+          }
+        }
+      },
+      "intersections": {
+        "baseline_ok": true,
+        "candidate_protection": {
+          "eligible_edges_before_link_and_cost": 399,
+          "fully_locked_faces": 0,
+          "protected_area_fraction": 0.0,
+          "protected_faces": 0,
+          "protected_vertices": 0,
+          "upper_bound_removed_faces": 266
+        },
+        "repaired_vs_original": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 193481,
+          "broad_ms": 29.52976999994806,
+          "build_ms": 8.512583,
+          "complete": true,
+          "confirmed": 5307,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": true,
+          "index_capacity_bytes": 15135184,
+          "inherited_findings": 10240,
+          "inherited_semantic": 4933,
+          "inherited_split_simplex": 1998,
+          "narrow_ms": 30.532397000051937,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 314255,
+          "potential_pairs": 314255,
+          "prepare_ms": 13.522625,
+          "remaining_source_forbidden": 3764,
+          "representatives": {
+            "inherited/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  1669
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21465
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.4382170717290137,
+                  -0.19944745141765452,
+                  -0.020253534483344993
+                ],
+                [
+                  -0.42650732225592947,
+                  -0.19017240233006305,
+                  -0.018282586552231805
+                ]
+              ]
+            },
+            "inherited/semantic_unknown": {
+              "component_ids": [
+                0,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  180
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  2674
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.42749279622148606,
+                  -0.16089802864735248,
+                  -0.07984572487112018
+                ],
+                [
+                  -0.42262339545050054,
+                  -0.14965203162864782,
+                  -0.07399085013457807
+                ]
+              ]
+            },
+            "inherited_split_simplex/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2149
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21267
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.460187344255246,
+                  -0.16136178110173205,
+                  -0.02761560469662072
+                ],
+                [
+                  -0.44946306874771835,
+                  -0.14918827917426825,
+                  -0.02465918279995094
+                ]
+              ]
+            },
+            "inherited_split_simplex/semantic_unknown": {
+              "component_ids": [
+                1602,
+                0
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2477
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  31744
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.3801320768179721,
+                  -0.19846197745209793,
+                  -0.0270938831854437
+                ],
+                [
+                  -0.3747409545358096,
+                  -0.19654899857778219,
+                  -0.020775255994522013
+                ]
+              ]
+            }
+          },
+          "semantic_unknown": 4933,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 82.097375,
+          "triangles_indexed": 31754,
+          "types": {
+            "boundary_contact": 66,
+            "coincident_triangles": 3,
+            "coplanar_overlap": 14,
+            "disjoint": 110534,
+            "point_contact": 2174,
+            "proper_intersection": 7983,
+            "shared_edge": 47371,
+            "shared_vertex": 146110
+          },
+          "unmatched_forbidden": 0
+        },
+        "vs_original": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 1616,
+          "broad_ms": 0.10136499999999989,
+          "build_ms": 0.03125,
+          "complete": true,
+          "confirmed": 0,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": false,
+          "index_capacity_bytes": 131536,
+          "inherited_findings": 0,
+          "inherited_semantic": 0,
+          "inherited_split_simplex": 0,
+          "narrow_ms": 0.09405100000000009,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 1847,
+          "potential_pairs": 1847,
+          "prepare_ms": 0.133417,
+          "remaining_source_forbidden": 0,
+          "representatives": {},
+          "semantic_unknown": 0,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 0.360083,
+          "triangles_indexed": 266,
+          "types": {
+            "disjoint": 231,
+            "shared_edge": 399,
+            "shared_vertex": 1217
+          },
+          "unmatched_forbidden": 0
+        },
+        "vs_repaired": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 1616,
+          "broad_ms": 0.11115499999999995,
+          "build_ms": 0.035542,
+          "complete": true,
+          "confirmed": 0,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": false,
+          "index_capacity_bytes": 131536,
+          "inherited_findings": 0,
+          "inherited_semantic": 0,
+          "inherited_split_simplex": 0,
+          "narrow_ms": 0.09884500000000007,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 1847,
+          "potential_pairs": 1847,
+          "prepare_ms": 0.161291,
+          "remaining_source_forbidden": 0,
+          "representatives": {},
+          "semantic_unknown": 0,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 0.406833,
+          "triangles_indexed": 266,
+          "types": {
+            "disjoint": 231,
+            "shared_edge": 399,
+            "shared_vertex": 1217
+          },
+          "unmatched_forbidden": 0
+        }
+      },
+      "visual": {
+        "iou_limit": 0.995,
+        "worst_iou": 0.7226345083487941,
+        "worst_holdout_iou": 0.7673824130879345,
+        "worst_masked_rgb_mae_linear": 0.13122743368148804,
+        "new_enclosed_background_pixels": 0,
+        "views": [
+          {
+            "iou": 0.723293768545994,
+            "reference_pixels": 3900,
+            "lost_pixels": 0,
+            "gained_pixels": 1492,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.07255852222442627,
+            "view": "front",
+            "holdout": false
+          },
+          {
+            "iou": 0.7226345083487941,
+            "reference_pixels": 3895,
+            "lost_pixels": 0,
+            "gained_pixels": 1495,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.07302803546190262,
+            "view": "rear",
+            "holdout": false
+          },
+          {
+            "iou": 0.8420493761614016,
+            "reference_pixels": 3172,
+            "lost_pixels": 0,
+            "gained_pixels": 595,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.06810258328914642,
+            "view": "left",
+            "holdout": false
+          },
+          {
+            "iou": 0.8391626921038686,
+            "reference_pixels": 3167,
+            "lost_pixels": 0,
+            "gained_pixels": 607,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.13122743368148804,
+            "view": "right",
+            "holdout": false
+          },
+          {
+            "iou": 0.8355631611698817,
+            "reference_pixels": 5371,
+            "lost_pixels": 0,
+            "gained_pixels": 1057,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.005239295307546854,
+            "view": "above",
+            "holdout": false
+          },
+          {
+            "iou": 0.8368617683686177,
+            "reference_pixels": 5376,
+            "lost_pixels": 0,
+            "gained_pixels": 1048,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.10484087467193604,
+            "view": "below",
+            "holdout": false
+          },
+          {
+            "iou": 0.7673824130879345,
+            "reference_pixels": 4503,
+            "lost_pixels": 0,
+            "gained_pixels": 1365,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.04644718021154404,
+            "view": "diagonal",
+            "holdout": true
+          },
+          {
+            "iou": 0.7697781498534952,
+            "reference_pixels": 3678,
+            "lost_pixels": 0,
+            "gained_pixels": 1100,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.10573306679725647,
+            "view": "lower-diagonal",
+            "holdout": true
+          }
+        ],
+        "passed_sampled_views": false
+      },
+      "sha256": "74945d2bad03866e50073528c32e77b8eabad850baf193f3c421bdf1bd33c3c8",
+      "glb_bytes": 5564,
+      "process_peak_rss_bytes": 126713856,
+      "source_correspondence": {
+        "exact_unchanged_prefix": 0,
+        "generated_faces": 266,
+        "replaced_source_faces": 31754,
+        "examples": [
+          {
+            "candidate_face": 0,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 19494,
+            "barycentric": [
+              0.7383563709588904,
+              0.13600835389439767,
+              0.12563527514671194
+            ],
+            "distance_over_diagonal": 0.0038919731570911894,
+            "normal_cosine": 0.9808369763239074,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 11,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 25723,
+            "barycentric": [
+              0.42193543238187237,
+              0.5780645676181252,
+              2.44390009481022e-15
+            ],
+            "distance_over_diagonal": 0.009368835380990929,
+            "normal_cosine": 0.7345753156575252,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 23,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 19342,
+            "barycentric": [
+              0.7409809401700908,
+              -4.997944135874161e-16,
+              0.2590190598299097
+            ],
+            "distance_over_diagonal": 0.0058466123210441185,
+            "normal_cosine": 0.567816611455112,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 34,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 28936,
+            "barycentric": [
+              0.4417395593966304,
+              0.23796690511938615,
+              0.3202935354839835
+            ],
+            "distance_over_diagonal": 0.006060549146823797,
+            "normal_cosine": 0.9988791770699204,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 46,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 29289,
+            "barycentric": [
+              -5.551115123125783e-16,
+              0.32384964509448505,
+              0.6761503549055156
+            ],
+            "distance_over_diagonal": 0.025794286466871815,
+            "normal_cosine": 0.8053198995416838,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 57,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 5880,
+            "barycentric": [
+              4.440892098500626e-16,
+              0.503325640577392,
+              0.4966743594226075
+            ],
+            "distance_over_diagonal": 0.015371218814669137,
+            "normal_cosine": 0.9970595496890357,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 69,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 20677,
+            "barycentric": [
+              0.46290099361096193,
+              0.5370990063890441,
+              -5.974686421941638e-15
+            ],
+            "distance_over_diagonal": 0.013927419910306257,
+            "normal_cosine": 0.9720658879460174,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 80,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 3345,
+            "barycentric": [
+              1.9984014443252818e-15,
+              0.05386205027856308,
+              0.946137949721435
+            ],
+            "distance_over_diagonal": 0.010473417281024305,
+            "normal_cosine": 0.9839193299161844,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 92,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 15191,
+            "barycentric": [
+              0.0786419440292474,
+              0.2169625688867611,
+              0.7043954870839915
+            ],
+            "distance_over_diagonal": 0.004430939060845526,
+            "normal_cosine": 0.996943816157557,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 103,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 4795,
+            "barycentric": [
+              0.013122322470515646,
+              0.9250422688450514,
+              0.06183540868443299
+            ],
+            "distance_over_diagonal": 0.011794187335900194,
+            "normal_cosine": 0.9813381990492936,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 115,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 15175,
+            "barycentric": [
+              0.2735929962107629,
+              0.4013317728156066,
+              0.3250752309736305
+            ],
+            "distance_over_diagonal": 0.0037630766889493327,
+            "normal_cosine": 0.9461171981668386,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 126,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 15106,
+            "barycentric": [
+              0.3420995051644462,
+              0.5392148145181145,
+              0.11868568031743933
+            ],
+            "distance_over_diagonal": 0.005179308204453972,
+            "normal_cosine": 0.9922041624004282,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 138,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 2684,
+            "barycentric": [
+              0.2454398334469431,
+              0.07179713249543847,
+              0.6827630340576184
+            ],
+            "distance_over_diagonal": 0.005817459265936642,
+            "normal_cosine": 0.9931228132782787,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 149,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 29107,
+            "barycentric": [
+              0.3695422887339055,
+              0.630457711266095,
+              -4.233820032360246e-16
+            ],
+            "distance_over_diagonal": 0.031755275017069665,
+            "normal_cosine": 0.9705669043825123,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 161,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 13693,
+            "barycentric": [
+              0.44056474428922776,
+              -2.8993536681476605e-15,
+              0.5594352557107751
+            ],
+            "distance_over_diagonal": 0.024920430497102703,
+            "normal_cosine": 0.901847880418974,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 172,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 5898,
+            "barycentric": [
+              -1.1102230246251565e-16,
+              0.01380995455214993,
+              0.9861900454478502
+            ],
+            "distance_over_diagonal": 0.008453731938912272,
+            "normal_cosine": 0.1512812568959836,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 184,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 15197,
+            "barycentric": [
+              0.11641392119150573,
+              0.12205172327920243,
+              0.7615343555292918
+            ],
+            "distance_over_diagonal": 0.0027750658335366236,
+            "normal_cosine": 0.989339795372634,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 195,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 24009,
+            "barycentric": [
+              0.21530694360042224,
+              0.024269189843462435,
+              0.7604238665561154
+            ],
+            "distance_over_diagonal": 0.004250699172435325,
+            "normal_cosine": 0.998380084678783,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 207,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 18570,
+            "barycentric": [
+              0.3138441430611684,
+              0.4586408766066695,
+              0.22751498033216205
+            ],
+            "distance_over_diagonal": 0.004156613495497847,
+            "normal_cosine": 0.9665794346302121,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 218,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 14105,
+            "barycentric": [
+              0.11643897689728244,
+              0.20480534024141978,
+              0.6787556828612977
+            ],
+            "distance_over_diagonal": 0.006318518147208988,
+            "normal_cosine": 0.9928766892329842,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 230,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 21508,
+            "barycentric": [
+              0.03800183676142321,
+              0.2752148020127261,
+              0.6867833612258507
+            ],
+            "distance_over_diagonal": 0.004125122961153297,
+            "normal_cosine": 0.9451040849644414,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 241,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 29879,
+            "barycentric": [
+              0.2261750052879194,
+              0.3659832308261099,
+              0.40784176388597065
+            ],
+            "distance_over_diagonal": 0.0060827265293793556,
+            "normal_cosine": 0.9982466718305729,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 253,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 6186,
+            "barycentric": [
+              0.41989814493542876,
+              0.5801018550645721,
+              -8.804233214499818e-16
+            ],
+            "distance_over_diagonal": 0.011259186929814483,
+            "normal_cosine": 0.9711640603185787,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 265,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 26854,
+            "barycentric": [
+              -1.1102230246251565e-16,
+              0.6847595408620852,
+              0.3152404591379149
+            ],
+            "distance_over_diagonal": 0.03164270610790945,
+            "normal_cosine": 0.9589388771675427,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          }
+        ]
+      },
+      "reference_qualified": false,
+      "rejection_reasons": [
+        "components_changed_without_authorized_merge",
+        "changed_apparently_reliable",
+        "changed_protected_feature",
+        "cycles_veto"
+      ]
+    },
+    "fine": {
+      "method": "fine",
+      "generation": {
+        "method": "fine",
+        "normalized_parameters": [
+          0.035,
+          0.008
+        ],
+        "lineage": {
+          "exact_source_face_prefix": 0,
+          "new_face_regions": "whole_object_wrap",
+          "new_face_source_id": null
+        },
+        "seconds": 0.785389125,
+        "triangles": 660,
+        "proposals": []
+      },
+      "topology": {
+        "triangles": 660,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0,
+        "bow_tie_vertices": 0,
+        "coincident_faces": 0,
+        "degenerate_faces": 0,
+        "edge_components": 1,
+        "vertex_components": 1
+      },
+      "quality": {
+        "input": {
+          "boundary_edges": 478,
+          "components": 11,
+          "degenerate_triangles": 0,
+          "degenerate_uv_triangles": 0,
+          "embedded_image_bytes": 0,
+          "inconsistent_winding_edges": 0,
+          "instances": 1,
+          "materials": 0,
+          "mesh_count": 1,
+          "nonmanifold_edges": 0,
+          "primitive_count": 1,
+          "render_vertices": 16029,
+          "textures": 0,
+          "topology_vertices": 16029,
+          "triangles": 31754,
+          "world_bounds_m": {
+            "diagonal": 1.0996351725904676,
+            "max": [
+              0.474853541887569,
+              0.2233788488629216,
+              0.16379822084854823
+            ],
+            "min": [
+              -0.474853515625,
+              -0.223388671875,
+              -0.164306640625
+            ]
+          }
+        },
+        "output": {
+          "boundary_edges": 0,
+          "components": 1,
+          "degenerate_triangles": 0,
+          "degenerate_uv_triangles": 0,
+          "embedded_image_bytes": 0,
+          "inconsistent_winding_edges": 0,
+          "instances": 1,
+          "materials": 0,
+          "mesh_count": 1,
+          "nonmanifold_edges": 0,
+          "primitive_count": 1,
+          "render_vertices": 330,
+          "textures": 0,
+          "topology_vertices": 330,
+          "triangles": 660,
+          "world_bounds_m": {
+            "diagonal": 1.123113493206341,
+            "max": [
+              0.48166637793185174,
+              0.2304186360289826,
+              0.1721047224822847
+            ],
+            "min": [
+              -0.4825114220954943,
+              -0.23140812247905868,
+              -0.1720771098135701
+            ]
+          }
+        },
+        "primitives": [
+          {
+            "mesh": 0,
+            "primitive": 0,
+            "quality": {
+              "directional_p95_over_diagonal": [
+                0.01919207452844482,
+                0.01297145608887456
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.007553870447930851,
+              "normal_p95_degrees": 96.24814568761528,
+              "rms_over_diagonal": 0.009725215444725597,
+              "sampled_max_over_diagonal": 0.036581882507404996,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.017128960698810043,
+              "surface_p99_over_diagonal": 0.02302858918911877,
+              "uv_p95": null,
+              "violations": [
+                "component_count_changed",
+                "boundary_edges_changed",
+                "bounds_changed",
+                "surface_p95_budget_exceeded",
+                "sampled_max_budget_exceeded",
+                "normal_p95_budget_exceeded"
+              ]
+            }
+          }
+        ],
+        "same_payload": false,
+        "same_pivots": true,
+        "world_bounds_delta_over_diagonal": 0.00755387044793085
+      },
+      "intervals_by_source_class": {
+        "apparently_reliable": {
+          "p95": 0.01792375428900377,
+          "sample_max": 0.03331829907576158,
+          "normal_p95": 97.63600806778689,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              6829.360332782153,
+              3515.952149318028,
+              3264.9274339893173
+            ],
+            "nearest_point": [
+              6748.962381463031,
+              3653.6878885724927,
+              3273.4016074187907
+            ],
+            "near_face": 395,
+            "barycentric": [
+              0.20645037333437388,
+              0.16778543212049976,
+              0.6257641945451263
+            ],
+            "distance": 159.70840948302782,
+            "exact_origin": false
+          }
+        },
+        "confirmed_defect": {
+          "p95": 0.01955670252721777,
+          "sample_max": 0.03618016018274707,
+          "normal_p95": 139.2875097824389,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              15503.739686023728,
+              4375.642765310269,
+              1899.756458924159
+            ],
+            "nearest_point": [
+              15399.630830019833,
+              4376.549916700729,
+              2045.0450629411448
+            ],
+            "near_face": 579,
+            "barycentric": [
+              0.3874714537419345,
+              0.612528546258066,
+              -4.3259167864851826e-16
+            ],
+            "distance": 178.7407487935795,
+            "exact_origin": false
+          }
+        },
+        "ambiguous": {
+          "p95": 0.020548939986800782,
+          "sample_max": 0.023229326324933814,
+          "normal_p95": 136.77778572620008,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              11886.012042172135,
+              5535.080217474337,
+              2480.0422731621684
+            ],
+            "nearest_point": [
+              11919.057539555111,
+              5379.424081120239,
+              2397.1884072598414
+            ],
+            "near_face": 101,
+            "barycentric": [
+              0.03005101064038307,
+              0.5973380392733062,
+              0.37261095008631073
+            ],
+            "distance": 179.40345809636602,
+            "exact_origin": false
+          }
+        },
+        "protected_feature": {
+          "p95": 0.02000169467093928,
+          "sample_max": 0.035704222590176866,
+          "normal_p95": 137.1087155785351,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              15500.53631439025,
+              3799.7218963218843,
+              2153.9320240279912
+            ],
+            "nearest_point": [
+              15521.812033325581,
+              3827.772499587211,
+              2251.179510003854
+            ],
+            "near_face": 112,
+            "barycentric": [
+              0.16125311803642517,
+              0.7458057379694073,
+              0.09294114399416754
+            ],
+            "distance": 103.42420455768341,
+            "exact_origin": false
+          }
+        }
+      },
+      "intersections": {
+        "baseline_ok": true,
+        "candidate_protection": {
+          "eligible_edges_before_link_and_cost": 990,
+          "fully_locked_faces": 0,
+          "protected_area_fraction": 0.0,
+          "protected_faces": 0,
+          "protected_vertices": 0,
+          "upper_bound_removed_faces": 660
+        },
+        "repaired_vs_original": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 193481,
+          "broad_ms": 28.275476999949664,
+          "build_ms": 8.232708,
+          "complete": true,
+          "confirmed": 5307,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": true,
+          "index_capacity_bytes": 15135184,
+          "inherited_findings": 10240,
+          "inherited_semantic": 4933,
+          "inherited_split_simplex": 1998,
+          "narrow_ms": 30.207607000050327,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 314255,
+          "potential_pairs": 314255,
+          "prepare_ms": 13.516833,
+          "remaining_source_forbidden": 3764,
+          "representatives": {
+            "inherited/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  1669
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21465
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.4382170717290137,
+                  -0.19944745141765452,
+                  -0.020253534483344993
+                ],
+                [
+                  -0.42650732225592947,
+                  -0.19017240233006305,
+                  -0.018282586552231805
+                ]
+              ]
+            },
+            "inherited/semantic_unknown": {
+              "component_ids": [
+                0,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  180
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  2674
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.42749279622148606,
+                  -0.16089802864735248,
+                  -0.07984572487112018
+                ],
+                [
+                  -0.42262339545050054,
+                  -0.14965203162864782,
+                  -0.07399085013457807
+                ]
+              ]
+            },
+            "inherited_split_simplex/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2149
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21267
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.460187344255246,
+                  -0.16136178110173205,
+                  -0.02761560469662072
+                ],
+                [
+                  -0.44946306874771835,
+                  -0.14918827917426825,
+                  -0.02465918279995094
+                ]
+              ]
+            },
+            "inherited_split_simplex/semantic_unknown": {
+              "component_ids": [
+                1602,
+                0
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2477
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  31744
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.3801320768179721,
+                  -0.19846197745209793,
+                  -0.0270938831854437
+                ],
+                [
+                  -0.3747409545358096,
+                  -0.19654899857778219,
+                  -0.020775255994522013
+                ]
+              ]
+            }
+          },
+          "semantic_unknown": 4933,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 80.232625,
+          "triangles_indexed": 31754,
+          "types": {
+            "boundary_contact": 66,
+            "coincident_triangles": 3,
+            "coplanar_overlap": 14,
+            "disjoint": 110534,
+            "point_contact": 2174,
+            "proper_intersection": 7983,
+            "shared_edge": 47371,
+            "shared_vertex": 146110
+          },
+          "unmatched_forbidden": 0
+        },
+        "vs_original": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 4096,
+          "broad_ms": 0.24979200000000543,
+          "build_ms": 0.104208,
+          "complete": true,
+          "confirmed": 0,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": false,
+          "index_capacity_bytes": 321440,
+          "inherited_findings": 0,
+          "inherited_semantic": 0,
+          "inherited_split_simplex": 0,
+          "narrow_ms": 0.23249999999999463,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 4352,
+          "potential_pairs": 4352,
+          "prepare_ms": 0.294542,
+          "remaining_source_forbidden": 0,
+          "representatives": {},
+          "semantic_unknown": 0,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 0.881042,
+          "triangles_indexed": 660,
+          "types": {
+            "disjoint": 256,
+            "shared_edge": 990,
+            "shared_vertex": 3106
+          },
+          "unmatched_forbidden": 0
+        },
+        "vs_repaired": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 4096,
+          "broad_ms": 0.2701920000000052,
+          "build_ms": 0.109,
+          "complete": true,
+          "confirmed": 0,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": false,
+          "index_capacity_bytes": 321440,
+          "inherited_findings": 0,
+          "inherited_semantic": 0,
+          "inherited_split_simplex": 0,
+          "narrow_ms": 0.23780799999999483,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 4352,
+          "potential_pairs": 4352,
+          "prepare_ms": 0.315708,
+          "remaining_source_forbidden": 0,
+          "representatives": {},
+          "semantic_unknown": 0,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 0.932708,
+          "triangles_indexed": 660,
+          "types": {
+            "disjoint": 256,
+            "shared_edge": 990,
+            "shared_vertex": 3106
+          },
+          "unmatched_forbidden": 0
+        }
+      },
+      "visual": {
+        "iou_limit": 0.995,
+        "worst_iou": 0.8009459181575159,
+        "worst_holdout_iou": 0.8268884892086331,
+        "worst_masked_rgb_mae_linear": 0.10000013560056686,
+        "new_enclosed_background_pixels": 0,
+        "views": [
+          {
+            "iou": 0.8032955715756952,
+            "reference_pixels": 3900,
+            "lost_pixels": 0,
+            "gained_pixels": 955,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.058398693799972534,
+            "view": "front",
+            "holdout": false
+          },
+          {
+            "iou": 0.8009459181575159,
+            "reference_pixels": 3895,
+            "lost_pixels": 0,
+            "gained_pixels": 968,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.06950630992650986,
+            "view": "rear",
+            "holdout": false
+          },
+          {
+            "iou": 0.8481283422459893,
+            "reference_pixels": 3172,
+            "lost_pixels": 0,
+            "gained_pixels": 568,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.05966759845614433,
+            "view": "left",
+            "holdout": false
+          },
+          {
+            "iou": 0.8474712336098474,
+            "reference_pixels": 3167,
+            "lost_pixels": 0,
+            "gained_pixels": 570,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.10000013560056686,
+            "view": "right",
+            "holdout": false
+          },
+          {
+            "iou": 0.8636436726161763,
+            "reference_pixels": 5371,
+            "lost_pixels": 0,
+            "gained_pixels": 848,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.004853502381592989,
+            "view": "above",
+            "holdout": false
+          },
+          {
+            "iou": 0.8637532133676092,
+            "reference_pixels": 5376,
+            "lost_pixels": 0,
+            "gained_pixels": 848,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.09157917648553848,
+            "view": "below",
+            "holdout": false
+          },
+          {
+            "iou": 0.832655325443787,
+            "reference_pixels": 4503,
+            "lost_pixels": 0,
+            "gained_pixels": 905,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.035370297729969025,
+            "view": "diagonal",
+            "holdout": true
+          },
+          {
+            "iou": 0.8268884892086331,
+            "reference_pixels": 3678,
+            "lost_pixels": 0,
+            "gained_pixels": 770,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.08430387824773788,
+            "view": "lower-diagonal",
+            "holdout": true
+          }
+        ],
+        "passed_sampled_views": false
+      },
+      "sha256": "4f1d97d0fe51f0059f5b896bb070046d4cf3bec336d7eca99a91c1cfa403b330",
+      "glb_bytes": 12636,
+      "process_peak_rss_bytes": 122142720,
+      "source_correspondence": {
+        "exact_unchanged_prefix": 0,
+        "generated_faces": 660,
+        "replaced_source_faces": 31754,
+        "examples": [
+          {
+            "candidate_face": 0,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 26045,
+            "barycentric": [
+              6.8833827526759706e-15,
+              0.14081929446731778,
+              0.8591807055326753
+            ],
+            "distance_over_diagonal": 0.012264213874333267,
+            "normal_cosine": 0.9918856440486935,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 28,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 10127,
+            "barycentric": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "distance_over_diagonal": 0.006726797773495637,
+            "normal_cosine": 0.9405291650932324,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 57,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 11169,
+            "barycentric": [
+              0.39575018342315293,
+              0.32453742811000136,
+              0.27971238846684576
+            ],
+            "distance_over_diagonal": 0.016029148857946603,
+            "normal_cosine": 0.5293804688454925,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 85,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 7841,
+            "barycentric": [
+              0.2888304162519465,
+              0.07562293945104313,
+              0.6355466442970104
+            ],
+            "distance_over_diagonal": 0.009461450843859782,
+            "normal_cosine": 0.9163962254637114,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 114,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 20555,
+            "barycentric": [
+              0.726880780263526,
+              0.20529442298717526,
+              0.06782479674929875
+            ],
+            "distance_over_diagonal": 0.014759760696923925,
+            "normal_cosine": 0.7622534155922125,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 143,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 30216,
+            "barycentric": [
+              0.0016387058064235554,
+              0.9983612941935791,
+              -2.662786431373843e-15
+            ],
+            "distance_over_diagonal": 0.005355748568113292,
+            "normal_cosine": 0.9777385793982573,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 171,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 14020,
+            "barycentric": [
+              0.7411086873970986,
+              0.20699745000047642,
+              0.051893862602425046
+            ],
+            "distance_over_diagonal": 0.0028481708106227245,
+            "normal_cosine": 0.9490842389135621,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 200,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 30229,
+            "barycentric": [
+              0.18008036669823613,
+              0.3816646624599931,
+              0.4382549708417708
+            ],
+            "distance_over_diagonal": 0.0067943941271189365,
+            "normal_cosine": 0.9890393077109939,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 229,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 31155,
+            "barycentric": [
+              0.716626215916061,
+              0.0,
+              0.283373784083939
+            ],
+            "distance_over_diagonal": 0.004735621693930708,
+            "normal_cosine": 0.9947874160496064,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 257,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 20703,
+            "barycentric": [
+              0.410236388848918,
+              0.0,
+              0.589763611151082
+            ],
+            "distance_over_diagonal": 0.004795371550955754,
+            "normal_cosine": 0.9438236323270899,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 286,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 10763,
+            "barycentric": [
+              1.7763568394002505e-15,
+              0.42067275727471765,
+              0.5793272427252806
+            ],
+            "distance_over_diagonal": 0.0036062346171076153,
+            "normal_cosine": 0.8293039415063885,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 315,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 7336,
+            "barycentric": [
+              0.39731230156484343,
+              0.142175789992907,
+              0.46051190844224954
+            ],
+            "distance_over_diagonal": 0.008369174864422577,
+            "normal_cosine": 0.9952395162747213,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 343,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 26151,
+            "barycentric": [
+              0.4513896590536458,
+              0.5486103409463553,
+              -1.0841053737657536e-15
+            ],
+            "distance_over_diagonal": 0.004313314712165778,
+            "normal_cosine": 0.9499942060896469,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 372,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 8526,
+            "barycentric": [
+              0.7537225018875063,
+              0.0,
+              0.24627749811249366
+            ],
+            "distance_over_diagonal": 0.00928980056925059,
+            "normal_cosine": 0.9381361133427427,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 401,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 13995,
+            "barycentric": [
+              0.39774701109888644,
+              0.08236484119451214,
+              0.5198881477066014
+            ],
+            "distance_over_diagonal": 0.006091459888545501,
+            "normal_cosine": 0.9949185166944269,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 429,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 21486,
+            "barycentric": [
+              0.40358452703478465,
+              0.2809196251575426,
+              0.3154958478076728
+            ],
+            "distance_over_diagonal": 0.007827270655089771,
+            "normal_cosine": 0.999382558093222,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 458,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 25811,
+            "barycentric": [
+              0.7285522528961514,
+              0.12987836703265795,
+              0.14156938007119055
+            ],
+            "distance_over_diagonal": 0.002564811053636331,
+            "normal_cosine": 0.8333943908801921,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 487,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 3575,
+            "barycentric": [
+              0.3927842192511144,
+              0.41902626157199724,
+              0.18818951917688834
+            ],
+            "distance_over_diagonal": 0.005567857548035646,
+            "normal_cosine": 0.964016986011928,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 515,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 26102,
+            "barycentric": [
+              0.4053758495911552,
+              0.11133825830633207,
+              0.48328589210251277
+            ],
+            "distance_over_diagonal": 0.0064577226667831425,
+            "normal_cosine": 0.9511514414823008,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 544,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 2957,
+            "barycentric": [
+              -9.992007221626409e-16,
+              0.4257738724996087,
+              0.5742261275003923
+            ],
+            "distance_over_diagonal": 0.005446870772163174,
+            "normal_cosine": 0.9626786178276635,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 573,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 23542,
+            "barycentric": [
+              0.2845184610146655,
+              0.6644452259120749,
+              0.051036313073259613
+            ],
+            "distance_over_diagonal": 0.0038202373935949524,
+            "normal_cosine": 0.9866475371463752,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 601,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 20109,
+            "barycentric": [
+              0.3610015578695925,
+              0.5295853360870151,
+              0.10941310604339245
+            ],
+            "distance_over_diagonal": 0.011577562092008392,
+            "normal_cosine": 0.9521179741229565,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 630,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 31681,
+            "barycentric": [
+              0.043714833009174336,
+              0.6218643512212292,
+              0.3344208157695965
+            ],
+            "distance_over_diagonal": 0.004221345102813581,
+            "normal_cosine": 0.9140408562831955,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 659,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 31135,
+            "barycentric": [
+              0.46112761869510516,
+              0.14455718936757855,
+              0.3943151919373163
+            ],
+            "distance_over_diagonal": 0.006083250354838118,
+            "normal_cosine": 0.9429905032349098,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          }
+        ]
+      },
+      "reference_qualified": false,
+      "rejection_reasons": [
+        "components_changed_without_authorized_merge",
+        "changed_apparently_reliable",
+        "changed_protected_feature",
+        "cycles_veto"
+      ]
+    },
+    "tight": {
+      "method": "tight",
+      "generation": {
+        "method": "tight",
+        "normalized_parameters": [
+          0.035,
+          0.002
+        ],
+        "lineage": {
+          "exact_source_face_prefix": 0,
+          "new_face_regions": "whole_object_wrap",
+          "new_face_source_id": null
+        },
+        "seconds": 0.9435567079999999,
+        "triangles": 1222,
+        "proposals": []
+      },
+      "topology": {
+        "triangles": 1222,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0,
+        "bow_tie_vertices": 0,
+        "coincident_faces": 0,
+        "degenerate_faces": 0,
+        "edge_components": 1,
+        "vertex_components": 1
+      },
+      "quality": {
+        "input": {
+          "boundary_edges": 478,
+          "components": 11,
+          "degenerate_triangles": 0,
+          "degenerate_uv_triangles": 0,
+          "embedded_image_bytes": 0,
+          "inconsistent_winding_edges": 0,
+          "instances": 1,
+          "materials": 0,
+          "mesh_count": 1,
+          "nonmanifold_edges": 0,
+          "primitive_count": 1,
+          "render_vertices": 16029,
+          "textures": 0,
+          "topology_vertices": 16029,
+          "triangles": 31754,
+          "world_bounds_m": {
+            "diagonal": 1.0996351725904676,
+            "max": [
+              0.474853541887569,
+              0.2233788488629216,
+              0.16379822084854823
+            ],
+            "min": [
+              -0.474853515625,
+              -0.223388671875,
+              -0.164306640625
+            ]
+          }
+        },
+        "output": {
+          "boundary_edges": 0,
+          "components": 1,
+          "degenerate_triangles": 0,
+          "degenerate_uv_triangles": 0,
+          "embedded_image_bytes": 0,
+          "inconsistent_winding_edges": 0,
+          "instances": 1,
+          "materials": 0,
+          "mesh_count": 1,
+          "nonmanifold_edges": 0,
+          "primitive_count": 1,
+          "render_vertices": 611,
+          "textures": 0,
+          "topology_vertices": 611,
+          "triangles": 1222,
+          "world_bounds_m": {
+            "diagonal": 1.1058136914354246,
+            "max": [
+              0.47658559390102084,
+              0.2255532262916926,
+              0.16598929834739273
+            ],
+            "min": [
+              -0.4770527268894357,
+              -0.22558761357659907,
+              -0.16547686265389494
+            ]
+          }
+        },
+        "primitives": [
+          {
+            "mesh": 0,
+            "primitive": 0,
+            "quality": {
+              "directional_p95_over_diagonal": [
+                0.014801974451665664,
+                0.008129516519054391
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.001999946272412195,
+              "normal_p95_degrees": 94.5697856945096,
+              "rms_over_diagonal": 0.005811458111282626,
+              "sampled_max_over_diagonal": 0.032486915289200904,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.012797667985847812,
+              "surface_p99_over_diagonal": 0.018766640519698053,
+              "uv_p95": null,
+              "violations": [
+                "component_count_changed",
+                "boundary_edges_changed",
+                "surface_p95_budget_exceeded",
+                "sampled_max_budget_exceeded",
+                "normal_p95_budget_exceeded"
+              ]
+            }
+          }
+        ],
+        "same_payload": false,
+        "same_pivots": true,
+        "world_bounds_delta_over_diagonal": 0.0019999462724122202
+      },
+      "intervals_by_source_class": {
+        "apparently_reliable": {
+          "p95": 0.013600215278430606,
+          "sample_max": 0.029623854097915733,
+          "normal_p95": 90.99762404664655,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              6829.360332782153,
+              3515.952149318028,
+              3264.9274339893173
+            ],
+            "nearest_point": [
+              6807.879859191558,
+              3555.9951514654877,
+              3270.303501308972
+            ],
+            "near_face": 663,
+            "barycentric": [
+              0.11997064549802944,
+              0.620378790139864,
+              0.2596505643621066
+            ],
+            "distance": 45.75756622115224,
+            "exact_origin": false
+          }
+        },
+        "confirmed_defect": {
+          "p95": 0.014958361376760461,
+          "sample_max": 0.03150568221235017,
+          "normal_p95": 142.88960587893592,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              15503.739686023728,
+              4375.642765310269,
+              1899.756458924159
+            ],
+            "nearest_point": [
+              15419.207722072939,
+              4386.571068186661,
+              1934.958875599966
+            ],
+            "near_face": 824,
+            "barycentric": [
+              0.34953940752426066,
+              0.23637366928685005,
+              0.41408692318888923
+            ],
+            "distance": 92.21871216273168,
+            "exact_origin": false
+          }
+        },
+        "ambiguous": {
+          "p95": 0.016053369972642423,
+          "sample_max": 0.02353244478004123,
+          "normal_p95": 140.2806810667639,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              11886.012042172135,
+              5535.080217474337,
+              2480.0422731621684
+            ],
+            "nearest_point": [
+              11895.945701053131,
+              5399.79580772829,
+              2395.74606904468
+            ],
+            "near_face": 1082,
+            "barycentric": [
+              0.054938855837109446,
+              0.5182409233316154,
+              0.42682022083127513
+            ],
+            "distance": 159.70722941594556,
+            "exact_origin": false
+          }
+        },
+        "protected_feature": {
+          "p95": 0.01607160584489012,
+          "sample_max": 0.02854731359548967,
+          "normal_p95": 146.1366034037128,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              15500.53631439025,
+              3799.7218963218843,
+              2153.9320240279912
+            ],
+            "nearest_point": [
+              15502.007643919467,
+              3803.3592751368305,
+              2183.349728258286
+            ],
+            "near_face": 192,
+            "barycentric": [
+              0.05152732199373633,
+              0.1951469547633113,
+              0.7533257232429523
+            ],
+            "distance": 29.67821856864184,
+            "exact_origin": false
+          }
+        }
+      },
+      "intersections": {
+        "baseline_ok": true,
+        "candidate_protection": {
+          "eligible_edges_before_link_and_cost": 1833,
+          "fully_locked_faces": 0,
+          "protected_area_fraction": 0.0,
+          "protected_faces": 0,
+          "protected_vertices": 0,
+          "upper_bound_removed_faces": 1222
+        },
+        "repaired_vs_original": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 193481,
+          "broad_ms": 27.72051499995046,
+          "build_ms": 7.63525,
+          "complete": true,
+          "confirmed": 5307,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": true,
+          "index_capacity_bytes": 15135184,
+          "inherited_findings": 10240,
+          "inherited_semantic": 4933,
+          "inherited_split_simplex": 1998,
+          "narrow_ms": 29.575693000049547,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 314255,
+          "potential_pairs": 314255,
+          "prepare_ms": 13.612083,
+          "remaining_source_forbidden": 3764,
+          "representatives": {
+            "inherited/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  1669
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21465
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.4382170717290137,
+                  -0.19944745141765452,
+                  -0.020253534483344993
+                ],
+                [
+                  -0.42650732225592947,
+                  -0.19017240233006305,
+                  -0.018282586552231805
+                ]
+              ]
+            },
+            "inherited/semantic_unknown": {
+              "component_ids": [
+                0,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  180
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  2674
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.42749279622148606,
+                  -0.16089802864735248,
+                  -0.07984572487112018
+                ],
+                [
+                  -0.42262339545050054,
+                  -0.14965203162864782,
+                  -0.07399085013457807
+                ]
+              ]
+            },
+            "inherited_split_simplex/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2149
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21267
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.460187344255246,
+                  -0.16136178110173205,
+                  -0.02761560469662072
+                ],
+                [
+                  -0.44946306874771835,
+                  -0.14918827917426825,
+                  -0.02465918279995094
+                ]
+              ]
+            },
+            "inherited_split_simplex/semantic_unknown": {
+              "component_ids": [
+                1602,
+                0
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2477
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  31744
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.3801320768179721,
+                  -0.19846197745209793,
+                  -0.0270938831854437
+                ],
+                [
+                  -0.3747409545358096,
+                  -0.19654899857778219,
+                  -0.020775255994522013
+                ]
+              ]
+            }
+          },
+          "semantic_unknown": 4933,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 78.543541,
+          "triangles_indexed": 31754,
+          "types": {
+            "boundary_contact": 66,
+            "coincident_triangles": 3,
+            "coplanar_overlap": 14,
+            "disjoint": 110534,
+            "point_contact": 2174,
+            "proper_intersection": 7983,
+            "shared_edge": 47371,
+            "shared_vertex": 146110
+          },
+          "unmatched_forbidden": 0
+        },
+        "vs_original": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 7635,
+          "broad_ms": 0.48383500000003,
+          "build_ms": 0.214,
+          "complete": true,
+          "confirmed": 0,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": false,
+          "index_capacity_bytes": 598192,
+          "inherited_findings": 0,
+          "inherited_semantic": 0,
+          "inherited_split_simplex": 0,
+          "narrow_ms": 0.45916499999997007,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 8367,
+          "potential_pairs": 8367,
+          "prepare_ms": 0.557458,
+          "remaining_source_forbidden": 0,
+          "representatives": {},
+          "semantic_unknown": 0,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 1.714458,
+          "triangles_indexed": 1222,
+          "types": {
+            "disjoint": 732,
+            "shared_edge": 1833,
+            "shared_vertex": 5802
+          },
+          "unmatched_forbidden": 0
+        },
+        "vs_repaired": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 7635,
+          "broad_ms": 0.4988430000000263,
+          "build_ms": 0.222958,
+          "complete": true,
+          "confirmed": 0,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": false,
+          "index_capacity_bytes": 598192,
+          "inherited_findings": 0,
+          "inherited_semantic": 0,
+          "inherited_split_simplex": 0,
+          "narrow_ms": 0.4572399999999737,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 8367,
+          "potential_pairs": 8367,
+          "prepare_ms": 0.642917,
+          "remaining_source_forbidden": 0,
+          "representatives": {},
+          "semantic_unknown": 0,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 1.821958,
+          "triangles_indexed": 1222,
+          "types": {
+            "disjoint": 732,
+            "shared_edge": 1833,
+            "shared_vertex": 5802
+          },
+          "unmatched_forbidden": 0
+        }
+      },
+      "visual": {
+        "iou_limit": 0.995,
+        "worst_iou": 0.9197299324831207,
+        "worst_holdout_iou": 0.9197299324831207,
+        "worst_masked_rgb_mae_linear": 0.07582376897335052,
+        "new_enclosed_background_pixels": 0,
+        "views": [
+          {
+            "iou": 0.9230769230769231,
+            "reference_pixels": 3900,
+            "lost_pixels": 0,
+            "gained_pixels": 325,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0448545478284359,
+            "view": "front",
+            "holdout": false
+          },
+          {
+            "iou": 0.9214572983203217,
+            "reference_pixels": 3895,
+            "lost_pixels": 0,
+            "gained_pixels": 332,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.05298735201358795,
+            "view": "rear",
+            "holdout": false
+          },
+          {
+            "iou": 0.9505543901708121,
+            "reference_pixels": 3172,
+            "lost_pixels": 0,
+            "gained_pixels": 165,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.04698016494512558,
+            "view": "left",
+            "holdout": false
+          },
+          {
+            "iou": 0.9501950195019502,
+            "reference_pixels": 3167,
+            "lost_pixels": 0,
+            "gained_pixels": 166,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.07582376897335052,
+            "view": "right",
+            "holdout": false
+          },
+          {
+            "iou": 0.9447669305189094,
+            "reference_pixels": 5371,
+            "lost_pixels": 0,
+            "gained_pixels": 314,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0042157480493187904,
+            "view": "above",
+            "holdout": false
+          },
+          {
+            "iou": 0.9456464379947229,
+            "reference_pixels": 5376,
+            "lost_pixels": 0,
+            "gained_pixels": 309,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0675848200917244,
+            "view": "below",
+            "holdout": false
+          },
+          {
+            "iou": 0.9303719008264463,
+            "reference_pixels": 4503,
+            "lost_pixels": 0,
+            "gained_pixels": 337,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.025408077985048294,
+            "view": "diagonal",
+            "holdout": true
+          },
+          {
+            "iou": 0.9197299324831207,
+            "reference_pixels": 3678,
+            "lost_pixels": 0,
+            "gained_pixels": 321,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.06682240962982178,
+            "view": "lower-diagonal",
+            "holdout": true
+          }
+        ],
+        "passed_sampled_views": false
+      },
+      "sha256": "05f620509654ea2423e1f2993e19e177bf98e2bda6f0b7df5705635d0628b0e1",
+      "glb_bytes": 22748,
+      "process_peak_rss_bytes": 122503168,
+      "source_correspondence": {
+        "exact_unchanged_prefix": 0,
+        "generated_faces": 1222,
+        "replaced_source_faces": 31754,
+        "examples": [
+          {
+            "candidate_face": 0,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 10744,
+            "barycentric": [
+              0.2815984592236754,
+              0.7184015407763235,
+              1.1443597067286587e-15
+            ],
+            "distance_over_diagonal": 0.002298410416892914,
+            "normal_cosine": 0.8942297214809113,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 53,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 2627,
+            "barycentric": [
+              0.30407915235021343,
+              0.5003008943154077,
+              0.19561995333437884
+            ],
+            "distance_over_diagonal": 0.001851270757967492,
+            "normal_cosine": 0.9991913788548393,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 106,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 1308,
+            "barycentric": [
+              0.09124571092282507,
+              0.3552312483083498,
+              0.5535230407688252
+            ],
+            "distance_over_diagonal": 0.0016391459986082905,
+            "normal_cosine": 0.9985654449477757,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 159,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 26114,
+            "barycentric": [
+              0.5420620420636254,
+              0.28638901669113886,
+              0.1715489412452357
+            ],
+            "distance_over_diagonal": 0.0017461734173114213,
+            "normal_cosine": 0.995599273787527,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 212,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 26172,
+            "barycentric": [
+              0.27430299671915637,
+              -2.6867753438102883e-16,
+              0.7256970032808439
+            ],
+            "distance_over_diagonal": 0.003638443164648598,
+            "normal_cosine": 0.8756198512367789,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 265,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 15107,
+            "barycentric": [
+              0.3225846986083105,
+              0.4843877833141528,
+              0.19302751807753674
+            ],
+            "distance_over_diagonal": 0.0022555640105564965,
+            "normal_cosine": 0.9932427011194257,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 318,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 22948,
+            "barycentric": [
+              1.2212453270876722e-15,
+              0.43179280109738355,
+              0.5682071989026153
+            ],
+            "distance_over_diagonal": 0.0017152956369100168,
+            "normal_cosine": 0.639203599188235,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 371,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 14240,
+            "barycentric": [
+              0.7881911522933118,
+              0.018503927275783236,
+              0.19330492043090497
+            ],
+            "distance_over_diagonal": 0.006660777730184126,
+            "normal_cosine": 0.9912544799228975,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 424,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 14013,
+            "barycentric": [
+              0.5935070682318865,
+              0.40649293176811324,
+              2.870927280859022e-16
+            ],
+            "distance_over_diagonal": 0.0014025772828673284,
+            "normal_cosine": 0.9997221645553598,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 477,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 22807,
+            "barycentric": [
+              0.5220480657217657,
+              0.09493576024987355,
+              0.38301617402836086
+            ],
+            "distance_over_diagonal": 0.004175161729220803,
+            "normal_cosine": 0.9942294400858122,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 530,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 15153,
+            "barycentric": [
+              0.859317229957181,
+              0.09880987670379517,
+              0.041872893339023845
+            ],
+            "distance_over_diagonal": 0.0010234849726851545,
+            "normal_cosine": 0.9965524996839908,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 583,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 7098,
+            "barycentric": [
+              0.3121653912348855,
+              0.08732985185541889,
+              0.6005047569096956
+            ],
+            "distance_over_diagonal": 0.0009524348096533666,
+            "normal_cosine": 0.9916975167645767,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 637,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 6163,
+            "barycentric": [
+              0.19710318944583405,
+              0.21906069224880226,
+              0.5838361183053636
+            ],
+            "distance_over_diagonal": 0.00600088350398887,
+            "normal_cosine": 0.9820245016752425,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 690,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 20708,
+            "barycentric": [
+              0.13261981277527268,
+              0.1070323471983887,
+              0.7603478400263386
+            ],
+            "distance_over_diagonal": 0.001605156275520322,
+            "normal_cosine": 0.9967672301653646,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 743,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 6030,
+            "barycentric": [
+              0.6349233014277595,
+              0.15044243305637442,
+              0.21463426551586604
+            ],
+            "distance_over_diagonal": 0.001304660608610161,
+            "normal_cosine": 0.9743189514168459,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 796,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 23775,
+            "barycentric": [
+              0.5733341750652031,
+              0.19782971776696825,
+              0.22883610716782865
+            ],
+            "distance_over_diagonal": 0.001285578691476215,
+            "normal_cosine": 0.9938593666338015,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 849,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 17202,
+            "barycentric": [
+              0.7760132335867517,
+              0.19232966974517812,
+              0.031657096668070185
+            ],
+            "distance_over_diagonal": 0.004450320584066265,
+            "normal_cosine": 0.7655018115896449,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 902,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 23998,
+            "barycentric": [
+              0.6057208231419162,
+              0.1937863872477198,
+              0.20049278961036393
+            ],
+            "distance_over_diagonal": 0.001176698876929282,
+            "normal_cosine": 0.9961909570135986,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 955,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 24526,
+            "barycentric": [
+              -1.8318679906315083e-15,
+              0.7318867177767335,
+              0.2681132822232683
+            ],
+            "distance_over_diagonal": 0.00938464095494603,
+            "normal_cosine": 0.7064432336763599,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 1008,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 19048,
+            "barycentric": [
+              0.0,
+              0.6855263710499457,
+              0.31447362895005426
+            ],
+            "distance_over_diagonal": 0.005581311256588475,
+            "normal_cosine": 0.9295887327243966,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 1061,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 19344,
+            "barycentric": [
+              0.516642040737809,
+              0.20239180142397095,
+              0.28096615783822015
+            ],
+            "distance_over_diagonal": 0.002553659484581234,
+            "normal_cosine": 0.9826132120581456,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 1114,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 20538,
+            "barycentric": [
+              0.30998039980330017,
+              0.2438347639422558,
+              0.44618483625444405
+            ],
+            "distance_over_diagonal": 0.0016503920968551802,
+            "normal_cosine": 0.9977314116016613,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 1167,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 8052,
+            "barycentric": [
+              0.5797066450966013,
+              0.3282946508008196,
+              0.09199870410257915
+            ],
+            "distance_over_diagonal": 0.0009554768069121,
+            "normal_cosine": 0.9805626667791915,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 1221,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 6518,
+            "barycentric": [
+              0.7227339428264775,
+              0.1243770501261792,
+              0.15288900704734332
+            ],
+            "distance_over_diagonal": 0.006506777560691458,
+            "normal_cosine": 0.831061147846936,
+            "source_class": "apparently_reliable",
+            "correspondence": "unreliable"
+          }
+        ]
+      },
+      "reference_qualified": false,
+      "rejection_reasons": [
+        "components_changed_without_authorized_merge",
+        "changed_apparently_reliable",
+        "changed_protected_feature",
+        "cycles_veto"
+      ]
+    },
+    "feature": {
+      "method": "feature",
+      "generation": {
+        "method": "feature",
+        "normalized_parameters": [
+          0.009020783748097758,
+          0.0005
+        ],
+        "lineage": {
+          "exact_source_face_prefix": 0,
+          "new_face_regions": "whole_object_wrap",
+          "new_face_source_id": null
+        },
+        "seconds": 1.8345276250000002,
+        "triangles": 13612,
+        "proposals": []
+      },
+      "topology": {
+        "triangles": 13612,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0,
+        "bow_tie_vertices": 0,
+        "coincident_faces": 0,
+        "degenerate_faces": 0,
+        "edge_components": 1,
+        "vertex_components": 1
+      },
+      "quality": {
+        "input": {
+          "boundary_edges": 478,
+          "components": 11,
+          "degenerate_triangles": 0,
+          "degenerate_uv_triangles": 0,
+          "embedded_image_bytes": 0,
+          "inconsistent_winding_edges": 0,
+          "instances": 1,
+          "materials": 0,
+          "mesh_count": 1,
+          "nonmanifold_edges": 0,
+          "primitive_count": 1,
+          "render_vertices": 16029,
+          "textures": 0,
+          "topology_vertices": 16029,
+          "triangles": 31754,
+          "world_bounds_m": {
+            "diagonal": 1.0996351725904676,
+            "max": [
+              0.474853541887569,
+              0.2233788488629216,
+              0.16379822084854823
+            ],
+            "min": [
+              -0.474853515625,
+              -0.223388671875,
+              -0.164306640625
+            ]
+          }
+        },
+        "output": {
+          "boundary_edges": 0,
+          "components": 1,
+          "degenerate_triangles": 0,
+          "degenerate_uv_triangles": 0,
+          "embedded_image_bytes": 0,
+          "inconsistent_winding_edges": 0,
+          "instances": 1,
+          "materials": 0,
+          "mesh_count": 1,
+          "nonmanifold_edges": 0,
+          "primitive_count": 1,
+          "render_vertices": 6806,
+          "textures": 0,
+          "topology_vertices": 6806,
+          "triangles": 13612,
+          "world_bounds_m": {
+            "diagonal": 1.1013584579623044,
+            "max": [
+              0.4754025496149339,
+              0.22392788489548998,
+              0.16434669077704633
+            ],
+            "min": [
+              -0.47540333320183026,
+              -0.2239384484866822,
+              -0.16485594218470215
+            ]
+          }
+        },
+        "primitives": [
+          {
+            "mesh": 0,
+            "primitive": 0,
+            "quality": {
+              "directional_p95_over_diagonal": [
+                0.012012376889942963,
+                0.0019459614014642713
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0004999999913926378,
+              "normal_p95_degrees": 91.82731375920572,
+              "rms_over_diagonal": 0.0035630581433597507,
+              "sampled_max_over_diagonal": 0.02597416064109599,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.009345336560146224,
+              "surface_p99_over_diagonal": 0.01474812777741126,
+              "uv_p95": null,
+              "violations": [
+                "component_count_changed",
+                "boundary_edges_changed",
+                "surface_p95_budget_exceeded",
+                "sampled_max_budget_exceeded",
+                "normal_p95_budget_exceeded"
+              ]
+            }
+          }
+        ],
+        "same_payload": false,
+        "same_pivots": true,
+        "world_bounds_delta_over_diagonal": 0.000499999991392622
+      },
+      "intervals_by_source_class": {
+        "apparently_reliable": {
+          "p95": 0.010550422989907325,
+          "sample_max": 0.023513117380925135,
+          "normal_p95": 95.06634757105768,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              6829.360332782153,
+              3515.952149318028,
+              3264.9274339893173
+            ],
+            "nearest_point": [
+              6824.837120761449,
+              3523.3455415467038,
+              3265.480107392637
+            ],
+            "near_face": 10863,
+            "barycentric": [
+              0.2577775783868781,
+              0.3612961513318135,
+              0.38092627028130843
+            ],
+            "distance": 8.684880167395317,
+            "exact_origin": false
+          }
+        },
+        "confirmed_defect": {
+          "p95": 0.011828544055959206,
+          "sample_max": 0.022739424530593137,
+          "normal_p95": 147.20990829054588,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              15503.739686023728,
+              4375.642765310269,
+              1899.756458924159
+            ],
+            "nearest_point": [
+              15430.053531465672,
+              4365.6950299124765,
+              1890.6219440059506
+            ],
+            "near_face": 2965,
+            "barycentric": [
+              0.5735090671747738,
+              0.15072006824438516,
+              0.27577086458084105
+            ],
+            "distance": 74.91359139628254,
+            "exact_origin": false
+          }
+        },
+        "ambiguous": {
+          "p95": 0.013751554996822814,
+          "sample_max": 0.01696080843860956,
+          "normal_p95": 136.83931525064696,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              11886.012042172135,
+              5535.080217474337,
+              2480.0422731621684
+            ],
+            "nearest_point": [
+              11855.552174489854,
+              5421.406712921608,
+              2448.956566355323
+            ],
+            "near_face": 7368,
+            "barycentric": [
+              0.3001998342403993,
+              0.5854180127881856,
+              0.11438215297141509
+            ],
+            "distance": 121.72013121995215,
+            "exact_origin": false
+          }
+        },
+        "protected_feature": {
+          "p95": 0.012644673997834094,
+          "sample_max": 0.024119308100336332,
+          "normal_p95": 132.56426630445557,
+          "samples": 512,
+          "example_correspondence": {
+            "query": [
+              15500.53631439025,
+              3799.7218963218843,
+              2153.9320240279912
+            ],
+            "nearest_point": [
+              15499.628557382099,
+              3800.9483646324793,
+              2158.550079547785
+            ],
+            "near_face": 3324,
+            "barycentric": [
+              0.2078377738637455,
+              0.5599097749635262,
+              0.23225245117272827
+            ],
+            "distance": 4.863608134568514,
+            "exact_origin": false
+          }
+        }
+      },
+      "intersections": {
+        "baseline_ok": true,
+        "candidate_protection": {
+          "eligible_edges_before_link_and_cost": 20418,
+          "fully_locked_faces": 0,
+          "protected_area_fraction": 0.0,
+          "protected_faces": 0,
+          "protected_vertices": 0,
+          "upper_bound_removed_faces": 13612
+        },
+        "repaired_vs_original": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 193481,
+          "broad_ms": 28.02307999994918,
+          "build_ms": 7.676,
+          "complete": true,
+          "confirmed": 5307,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": true,
+          "index_capacity_bytes": 15135184,
+          "inherited_findings": 10240,
+          "inherited_semantic": 4933,
+          "inherited_split_simplex": 1998,
+          "narrow_ms": 30.226461000050815,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 314255,
+          "potential_pairs": 314255,
+          "prepare_ms": 13.523667,
+          "remaining_source_forbidden": 3764,
+          "representatives": {
+            "inherited/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  1669
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21465
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.4382170717290137,
+                  -0.19944745141765452,
+                  -0.020253534483344993
+                ],
+                [
+                  -0.42650732225592947,
+                  -0.19017240233006305,
+                  -0.018282586552231805
+                ]
+              ]
+            },
+            "inherited/semantic_unknown": {
+              "component_ids": [
+                0,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  180
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  2674
+                ]
+              ],
+              "origin": "inherited",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "proper_intersection",
+              "world_overlap_aabb": [
+                [
+                  -0.42749279622148606,
+                  -0.16089802864735248,
+                  -0.07984572487112018
+                ],
+                [
+                  -0.42262339545050054,
+                  -0.14965203162864782,
+                  -0.07399085013457807
+                ]
+              ]
+            },
+            "inherited_split_simplex/forbidden": {
+              "component_ids": [
+                1602,
+                1602
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2149
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  21267
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "forbidden",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.460187344255246,
+                  -0.16136178110173205,
+                  -0.02761560469662072
+                ],
+                [
+                  -0.44946306874771835,
+                  -0.14918827917426825,
+                  -0.02465918279995094
+                ]
+              ]
+            },
+            "inherited_split_simplex/semantic_unknown": {
+              "component_ids": [
+                1602,
+                0
+              ],
+              "confidence": "exact_geometry",
+              "id": [
+                [
+                  0,
+                  0,
+                  0,
+                  2477
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  31744
+                ]
+              ],
+              "origin": "inherited_split_simplex",
+              "policy": "semantic_unknown",
+              "reason": "same_faces_and_geometry",
+              "resolution": "unresolved",
+              "type": "point_contact",
+              "world_overlap_aabb": [
+                [
+                  -0.3801320768179721,
+                  -0.19846197745209793,
+                  -0.0270938831854437
+                ],
+                [
+                  -0.3747409545358096,
+                  -0.19654899857778219,
+                  -0.020775255994522013
+                ]
+              ]
+            }
+          },
+          "semantic_unknown": 4933,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 79.449208,
+          "triangles_indexed": 31754,
+          "types": {
+            "boundary_contact": 66,
+            "coincident_triangles": 3,
+            "coplanar_overlap": 14,
+            "disjoint": 110534,
+            "point_contact": 2174,
+            "proper_intersection": 7983,
+            "shared_edge": 47371,
+            "shared_vertex": 146110
+          },
+          "unmatched_forbidden": 0
+        },
+        "vs_original": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 85811,
+          "broad_ms": 5.392564999998335,
+          "build_ms": 3.486875,
+          "complete": true,
+          "confirmed": 0,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": false,
+          "index_capacity_bytes": 6534752,
+          "inherited_findings": 0,
+          "inherited_semantic": 0,
+          "inherited_split_simplex": 0,
+          "narrow_ms": 5.295227000001665,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 87860,
+          "potential_pairs": 87860,
+          "prepare_ms": 6.867458,
+          "remaining_source_forbidden": 0,
+          "representatives": {},
+          "semantic_unknown": 0,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 21.042125,
+          "triangles_indexed": 13612,
+          "types": {
+            "disjoint": 2049,
+            "shared_edge": 20418,
+            "shared_vertex": 65393
+          },
+          "unmatched_forbidden": 0
+        },
+        "vs_repaired": {
+          "address_fields": [
+            "node_part",
+            "mesh",
+            "primitive",
+            "face"
+          ],
+          "allowed_contacts": 85811,
+          "broad_ms": 5.465482999998482,
+          "build_ms": 3.391542,
+          "complete": true,
+          "confirmed": 0,
+          "degenerate_faces": 0,
+          "diagnostics_truncated": false,
+          "index_capacity_bytes": 6534752,
+          "inherited_findings": 0,
+          "inherited_semantic": 0,
+          "inherited_split_simplex": 0,
+          "narrow_ms": 5.37022500000152,
+          "new_forbidden": 0,
+          "new_uncertain": 0,
+          "numerically_ambiguous": false,
+          "pair_tests": 87860,
+          "potential_pairs": 87860,
+          "prepare_ms": 7.189833,
+          "remaining_source_forbidden": 0,
+          "representatives": {},
+          "semantic_unknown": 0,
+          "status": "passed",
+          "stop_reason": "complete",
+          "total_ms": 21.417083,
+          "triangles_indexed": 13612,
+          "types": {
+            "disjoint": 2049,
+            "shared_edge": 20418,
+            "shared_vertex": 65393
+          },
+          "unmatched_forbidden": 0
+        }
+      },
+      "visual": {
+        "iou_limit": 0.995,
+        "worst_iou": 0.9766800401203611,
+        "worst_holdout_iou": 0.9815852682145717,
+        "worst_masked_rgb_mae_linear": 0.04792405292391777,
+        "new_enclosed_background_pixels": 0,
+        "views": [
+          {
+            "iou": 0.9781790820165538,
+            "reference_pixels": 3900,
+            "lost_pixels": 0,
+            "gained_pixels": 87,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.025072775781154633,
+            "view": "front",
+            "holdout": false
+          },
+          {
+            "iou": 0.9766800401203611,
+            "reference_pixels": 3895,
+            "lost_pixels": 0,
+            "gained_pixels": 93,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.037965916097164154,
+            "view": "rear",
+            "holdout": false
+          },
+          {
+            "iou": 0.9866251944012442,
+            "reference_pixels": 3172,
+            "lost_pixels": 0,
+            "gained_pixels": 43,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.034668322652578354,
+            "view": "left",
+            "holdout": false
+          },
+          {
+            "iou": 0.9844575691638172,
+            "reference_pixels": 3167,
+            "lost_pixels": 0,
+            "gained_pixels": 50,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.04160328209400177,
+            "view": "right",
+            "holdout": false
+          },
+          {
+            "iou": 0.9855045871559633,
+            "reference_pixels": 5371,
+            "lost_pixels": 0,
+            "gained_pixels": 79,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0039631580002605915,
+            "view": "above",
+            "holdout": false
+          },
+          {
+            "iou": 0.9885987495402722,
+            "reference_pixels": 5376,
+            "lost_pixels": 0,
+            "gained_pixels": 62,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.0394112728536129,
+            "view": "below",
+            "holdout": false
+          },
+          {
+            "iou": 0.9825441850316387,
+            "reference_pixels": 4503,
+            "lost_pixels": 0,
+            "gained_pixels": 80,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.015417048707604408,
+            "view": "diagonal",
+            "holdout": true
+          },
+          {
+            "iou": 0.9815852682145717,
+            "reference_pixels": 3678,
+            "lost_pixels": 0,
+            "gained_pixels": 69,
+            "new_enclosed_background_pixels": 0,
+            "masked_rgb_mae_linear": 0.04792405292391777,
+            "view": "lower-diagonal",
+            "holdout": true
+          }
+        ],
+        "passed_sampled_views": false
+      },
+      "sha256": "b8cf1daf60982d256ab2ff1cdfa8a2a661945936b96960471edecfc308e4911f",
+      "glb_bytes": 245776,
+      "process_peak_rss_bytes": 117948416,
+      "source_correspondence": {
+        "exact_unchanged_prefix": 0,
+        "generated_faces": 13612,
+        "replaced_source_faces": 31754,
+        "examples": [
+          {
+            "candidate_face": 0,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 10016,
+            "barycentric": [
+              0.5899686974575977,
+              0.009719075512102479,
+              0.4003122270302998
+            ],
+            "distance_over_diagonal": 0.0005325599272853181,
+            "normal_cosine": 0.9985554259871908,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 591,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 4596,
+            "barycentric": [
+              0.3287448979507506,
+              0.3917978028281901,
+              0.2794572992210593
+            ],
+            "distance_over_diagonal": 0.0005579670819756251,
+            "normal_cosine": 0.9980719453090771,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 1183,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 26138,
+            "barycentric": [
+              0.752984814721524,
+              0.15088883040304474,
+              0.09612635487543135
+            ],
+            "distance_over_diagonal": 0.0006081816819092894,
+            "normal_cosine": 0.9990163648622736,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 1775,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 22715,
+            "barycentric": [
+              0.27939298523005773,
+              0.5612595438376548,
+              0.1593474709322875
+            ],
+            "distance_over_diagonal": 0.0006448752390323403,
+            "normal_cosine": 0.9996905148761995,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 2367,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 9093,
+            "barycentric": [
+              0.25247678087635805,
+              0.25351357169950184,
+              0.4940096474241401
+            ],
+            "distance_over_diagonal": 0.00048227661021764645,
+            "normal_cosine": 0.9971586685726492,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 2958,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 20647,
+            "barycentric": [
+              0.4078290190239903,
+              0.5023273507077358,
+              0.08984363026827386
+            ],
+            "distance_over_diagonal": 0.00034902053029963067,
+            "normal_cosine": 0.9997637983607952,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 3550,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 29310,
+            "barycentric": [
+              0.9759657239427972,
+              1.2643538287245178e-14,
+              0.02403427605719016
+            ],
+            "distance_over_diagonal": 0.0013058917342910847,
+            "normal_cosine": 0.8538125136792428,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 4142,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 5970,
+            "barycentric": [
+              0.279680014980223,
+              0.6096915012910873,
+              0.11062848372868975
+            ],
+            "distance_over_diagonal": 0.001193580454426242,
+            "normal_cosine": 0.9993849304193131,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 4734,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 20412,
+            "barycentric": [
+              0.2791913175094735,
+              0.3488174964207483,
+              0.37199118606977827
+            ],
+            "distance_over_diagonal": 0.0003831787736012754,
+            "normal_cosine": 0.9969815335760447,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 5326,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 22724,
+            "barycentric": [
+              0.15080009373512315,
+              0.6619780618473639,
+              0.187221844417513
+            ],
+            "distance_over_diagonal": 0.0005501116085158452,
+            "normal_cosine": 0.9990942523465117,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 5917,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 15102,
+            "barycentric": [
+              0.4283668285244858,
+              0.46070962842010105,
+              0.11092354305541306
+            ],
+            "distance_over_diagonal": 0.00038722074720048765,
+            "normal_cosine": 0.9991978737965429,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 6509,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 1128,
+            "barycentric": [
+              0.2725869173723128,
+              0.08299630662238554,
+              0.6444167760053017
+            ],
+            "distance_over_diagonal": 0.0005384526903315424,
+            "normal_cosine": 0.9982987827085135,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 7101,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 14403,
+            "barycentric": [
+              0.6793936623064243,
+              0.017350621279066957,
+              0.30325571641450877
+            ],
+            "distance_over_diagonal": 0.0013901775755894125,
+            "normal_cosine": 0.9613772962872981,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 7693,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 3314,
+            "barycentric": [
+              0.46732881496937895,
+              0.02737086451182525,
+              0.5053003205187958
+            ],
+            "distance_over_diagonal": 0.0005933605197084346,
+            "normal_cosine": 0.9997873415498738,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 8284,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 3565,
+            "barycentric": [
+              0.8339763342425935,
+              0.025568725002228846,
+              0.1404549407551776
+            ],
+            "distance_over_diagonal": 0.0005940841695048281,
+            "normal_cosine": 0.9998064001590813,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 8876,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 26649,
+            "barycentric": [
+              -5.551115123125783e-17,
+              0.5937426709010085,
+              0.40625732909899154
+            ],
+            "distance_over_diagonal": 0.001004015318050546,
+            "normal_cosine": 0.8803868727233873,
+            "source_class": "protected_feature",
+            "correspondence": "unreliable"
+          },
+          {
+            "candidate_face": 9468,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 29793,
+            "barycentric": [
+              0.16294825453215567,
+              0.3285886002796861,
+              0.5084631451881583
+            ],
+            "distance_over_diagonal": 0.0004940612260216782,
+            "normal_cosine": 0.9999984357178878,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 10060,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 4534,
+            "barycentric": [
+              0.5188027136012214,
+              0.30318917595640504,
+              0.17800811044237352
+            ],
+            "distance_over_diagonal": 0.0005036236052440513,
+            "normal_cosine": 0.9999980830888711,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 10652,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 15205,
+            "barycentric": [
+              0.3868658362858475,
+              0.5312865989532876,
+              0.08184756476086498
+            ],
+            "distance_over_diagonal": 0.00043683897307799757,
+            "normal_cosine": 0.9997994933726091,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 11243,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 3817,
+            "barycentric": [
+              0.20624053081384197,
+              0.22405944784646184,
+              0.5697000213396962
+            ],
+            "distance_over_diagonal": 0.00109351558805796,
+            "normal_cosine": 0.9894074710261869,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 11835,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 26808,
+            "barycentric": [
+              0.14966930734847478,
+              0.417528825443911,
+              0.4328018672076142
+            ],
+            "distance_over_diagonal": 0.0011502653821295558,
+            "normal_cosine": 0.9802586085601264,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 12427,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 14573,
+            "barycentric": [
+              0.20484269703786506,
+              0.05926259032294543,
+              0.7358947126391895
+            ],
+            "distance_over_diagonal": 0.0006333076059281446,
+            "normal_cosine": 0.998657084454503,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 13019,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 26136,
+            "barycentric": [
+              0.21365080220279975,
+              0.5327596300786901,
+              0.25358956771851016
+            ],
+            "distance_over_diagonal": 0.0004920195880529465,
+            "normal_cosine": 0.9999978040217316,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          },
+          {
+            "candidate_face": 13611,
+            "exact_source_face": null,
+            "repair_region": "whole_object_wrap",
+            "nearest_source_triangle": 15431,
+            "barycentric": [
+              0.18124430833946636,
+              0.29181763955157985,
+              0.5269380521089537
+            ],
+            "distance_over_diagonal": 0.0008868963547394571,
+            "normal_cosine": 0.9983549990947348,
+            "source_class": "apparently_reliable",
+            "correspondence": "spatial_hint"
+          }
+        ]
+      },
+      "reference_qualified": false,
+      "rejection_reasons": [
+        "components_changed_without_authorized_merge",
+        "changed_apparently_reliable",
+        "changed_protected_feature",
+        "cycles_veto"
+      ]
+    }
+  },
+  "strategy_a": {
+    "accepted_lods": [
+      {
+        "bytes": 236596,
+        "candidate_id": "LOD0-plan-0",
+        "fallback": false,
+        "file": "LOD0.glb",
+        "kind": "optimized",
+        "lod": 0,
+        "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+        "target_met": false,
+        "triangle_reduction_fraction": 0.2614309106940421,
+        "triangles": 23454,
+        "verification": "sampled_visual"
+      },
+      {
+        "bytes": 209596,
+        "candidate_id": "LOD1-plan-0",
+        "fallback": false,
+        "file": "LOD1.glb",
+        "kind": "optimized",
+        "lod": 1,
+        "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d",
+        "target_met": false,
+        "triangle_reduction_fraction": 0.34645421337699966,
+        "triangles": 20754,
+        "verification": "sampled_visual"
+      }
+    ],
+    "performance": {
+      "analyze_and_repair_ms": 463.936083,
+      "input_ms": 11.989792,
+      "native_ms": 3277.144085,
+      "total_before_publish_ms": 9100.978084,
+      "visual_wait_ms": 5823.833874
+    },
+    "resources": {
+      "method": "getrusage/RUSAGE_SELF; process peak RSS",
+      "peak_rss_bytes": 152961024
+    }
+  },
+  "strategy_b_lods": []
+}

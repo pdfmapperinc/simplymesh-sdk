@@ -1,0 +1,36 @@
+[
+  {
+    "scale": 1.0,
+    "alpha_over_D": 0.035,
+    "offset_over_D": 0.002,
+    "topology": {
+      "triangles": 2764,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "diagonal_ratio": 1.0065069171824677
+  },
+  {
+    "scale": 8.0,
+    "alpha_over_D": 0.035,
+    "offset_over_D": 0.002,
+    "topology": {
+      "triangles": 2764,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "winding_conflicts": 0,
+      "bow_tie_vertices": 0,
+      "coincident_faces": 0,
+      "degenerate_faces": 0,
+      "edge_components": 1,
+      "vertex_components": 1
+    },
+    "diagonal_ratio": 1.0065069171824677
+  }
+]

@@ -1,0 +1,784 @@
+[
+  {
+    "split": "development",
+    "case": "sphere_face",
+    "method": "patch",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "sphere_face",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "sphere_face",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "sphere_face",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "sphere_patch",
+    "method": "patch",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "sphere_patch",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "sphere_patch",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "sphere_patch",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cube_face",
+    "method": "patch",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cube_face",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cube_face",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cube_face",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cube_corner",
+    "method": "patch",
+    "verdict": "rejected",
+    "gains": []
+  },
+  {
+    "split": "development",
+    "case": "cube_corner",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cube_corner",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cube_corner",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cylinder",
+    "method": "patch",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cylinder",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cylinder",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "cylinder",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "mug",
+    "method": "patch",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "mug",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "mug",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "mug",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "bowl",
+    "method": "patch",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "bowl",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "bowl",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "bowl",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "fold",
+    "method": "patch",
+    "verdict": "rejected",
+    "gains": []
+  },
+  {
+    "split": "development",
+    "case": "fold",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_confirmed"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "fold",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_confirmed"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "fold",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_confirmed"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "duplicates",
+    "method": "patch",
+    "verdict": "rejected",
+    "gains": []
+  },
+  {
+    "split": "development",
+    "case": "duplicates",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy",
+      "reduced_coincident_faces_discrepancy",
+      "reduced_confirmed",
+      "reduced_semantic_unknown"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "duplicates",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy",
+      "reduced_coincident_faces_discrepancy",
+      "reduced_confirmed",
+      "reduced_semantic_unknown"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "duplicates",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy",
+      "reduced_coincident_faces_discrepancy",
+      "reduced_confirmed",
+      "reduced_semantic_unknown"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "nonmanifold",
+    "method": "patch",
+    "verdict": "rejected",
+    "gains": []
+  },
+  {
+    "split": "development",
+    "case": "nonmanifold",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "nonmanifold",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "development",
+    "case": "nonmanifold",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "sphere_face",
+    "method": "patch",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "sphere_face",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "sphere_face",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "sphere_face",
+    "method": "tight",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "sphere_patch",
+    "method": "patch",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "sphere_patch",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "sphere_patch",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "sphere_patch",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "cube_face",
+    "method": "patch",
+    "verdict": "rejected",
+    "gains": []
+  },
+  {
+    "split": "validation",
+    "case": "cube_face",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy",
+      "reduced_bow_tie_vertices_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "cube_face",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy",
+      "reduced_bow_tie_vertices_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "cube_face",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy",
+      "reduced_bow_tie_vertices_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "cube_corner",
+    "method": "patch",
+    "verdict": "rejected",
+    "gains": []
+  },
+  {
+    "split": "validation",
+    "case": "cube_corner",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "cube_corner",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "cube_corner",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "cylinder",
+    "method": "patch",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "cylinder",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "cylinder",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "cylinder",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "mug",
+    "method": "patch",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "mug",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "mug",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "mug",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "bowl",
+    "method": "patch",
+    "verdict": "passed",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "bowl",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "bowl",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "bowl",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_boundary_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "fold",
+    "method": "patch",
+    "verdict": "rejected",
+    "gains": []
+  },
+  {
+    "split": "validation",
+    "case": "fold",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_confirmed"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "fold",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_confirmed"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "fold",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "improved_truth_region_p95",
+      "reduced_confirmed"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "duplicates",
+    "method": "patch",
+    "verdict": "rejected",
+    "gains": []
+  },
+  {
+    "split": "validation",
+    "case": "duplicates",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy",
+      "reduced_coincident_faces_discrepancy",
+      "reduced_confirmed",
+      "reduced_semantic_unknown"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "duplicates",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy",
+      "reduced_coincident_faces_discrepancy",
+      "reduced_confirmed",
+      "reduced_semantic_unknown"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "duplicates",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy",
+      "reduced_coincident_faces_discrepancy",
+      "reduced_confirmed",
+      "reduced_semantic_unknown"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "nonmanifold",
+    "method": "patch",
+    "verdict": "rejected",
+    "gains": []
+  },
+  {
+    "split": "validation",
+    "case": "nonmanifold",
+    "method": "coarse",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "nonmanifold",
+    "method": "fine",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy"
+    ]
+  },
+  {
+    "split": "validation",
+    "case": "nonmanifold",
+    "method": "tight",
+    "verdict": "rejected",
+    "gains": [
+      "reduced_nonmanifold_edges_discrepancy"
+    ]
+  }
+]
