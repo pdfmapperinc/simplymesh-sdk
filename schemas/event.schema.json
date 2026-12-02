@@ -10,7 +10,7 @@
     "event": {"enum": ["started", "backend_selected", "progress", "finished"]},
     "job_fraction": {"type": "number", "minimum": 0, "maximum": 1},
     "lod": {"type": "integer", "minimum": 0, "maximum": 3},
-    "stage": {"enum": ["P00", "P06", "P14"]},
+    "stage": {"enum": ["P00", "P02", "P03", "P06", "P14"]},
     "status": {"enum": ["success", "partial", "failed", "cancelled"]},
     "manifest": {"type": "string"},
     "code": {"type": "string"},

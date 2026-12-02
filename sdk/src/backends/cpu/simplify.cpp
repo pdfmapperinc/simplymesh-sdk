@@ -21,10 +21,10 @@ public:
     std::string_view name() const override { return "cpu/meshoptimizer"; }
 
     Simplification simplify(const Primitive& input, std::size_t target_triangles,
-                            float relative_error) const override {
+                            float relative_error, const SimplificationTuning& tuning) const override {
         const auto stats = measure(input);
         const double diagonal = stats.bounds.diagonal();
-        Simplification result{input, 0.0f};
+        Simplification result{input, 0.0f, {}};
         if (target_triangles >= stats.triangles || diagonal == 0.0 || stats.degenerate_triangles ||
             stats.nonmanifold_edges || stats.inconsistent_winding_edges) return result;
 
@@ -46,12 +46,17 @@ public:
             }
         }
 
-        std::vector<bool> protected_vertices(input.positions.size());
-        for (const auto vertex : extremes) protected_vertices[vertex] = true;
+        std::vector<bool> border(input.positions.size());
+        std::vector<bool> extrema(input.positions.size());
+        std::vector<bool> additional(input.positions.size());
+        for (const auto vertex : extremes) extrema[vertex] = true;
+        for (const auto vertex : tuning.additional_locks) {
+            if (vertex >= input.positions.size()) throw InputError("invalid simplifier lock index");
+            additional[vertex] = true;
+        }
         for (const auto& [edge, use] : edge_incidence(input)) {
             if (use.count == 1) {
-                protected_vertices[edge.first] = true;
-                protected_vertices[edge.second] = true;
+                border[edge.first] = border[edge.second] = true;
             }
         }
         std::vector<unsigned char> locks(input.wedge_count);
@@ -64,7 +69,14 @@ public:
                 positions[i][axis] = static_cast<float>((double(source[axis]) -
                     (stats.bounds.min[axis] + stats.bounds.max[axis]) * 0.5) / diagonal);
             }
-            if (protected_vertices[vertex] || wedge_counts[vertex] > 1) locks[i] = meshopt_SimplifyVertex_Lock;
+            const bool render_split = wedge_counts[vertex] > 1;
+            const bool locked = border[vertex] || extrema[vertex] || additional[vertex] || render_split;
+            result.locks.boundary += border[vertex];
+            result.locks.extrema += extrema[vertex];
+            result.locks.additional += additional[vertex];
+            result.locks.render_splits += render_split;
+            result.locks.total += locked;
+            if (locked) locks[i] = meshopt_SimplifyVertex_Lock;
         }
 
         std::vector<float> weights;
@@ -83,13 +95,16 @@ public:
             }
         }
         std::vector<Index> simplified(indices.size());
+        unsigned options = meshopt_SimplifyLockBorder | meshopt_SimplifyErrorAbsolute;
+        if (tuning.preserve_folds) options |= meshopt_SimplifyPreserveFolds;
+        if (tuning.regularize_light) options |= meshopt_SimplifyRegularizeLight;
         const auto count = meshopt_simplifyWithAttributes(simplified.data(), indices.data(), indices.size(),
             positions.front().data(), positions.size(), sizeof(Vec3),
             attributes.empty() ? nullptr : attributes.data(), weights.size() * sizeof(float),
             weights.empty() ? nullptr : weights.data(), weights.size(), locks.data(),
             std::max(std::size_t{1}, target_triangles) * 3, relative_error,
-            meshopt_SimplifyLockBorder | meshopt_SimplifyErrorAbsolute, &result.estimated_error);
-        if (!count) return {input, 0.0f};
+            options, &result.estimated_error);
+        if (!count) return result;
         result.primitive.corners.clear();
         result.primitive.corners.reserve(count);
         for (std::size_t i = 0; i < count; ++i) {

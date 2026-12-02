@@ -1,4 +1,5 @@
 """Generate openly reproducible static GLB fixtures with no external assets."""
+import base64
 import json
 import math
 import struct
@@ -44,7 +45,7 @@ def checker_png():
 
 
 def grid(path, size=64, curvature=0.0, seam=False, two_materials=False,
-         node_scale=(1.25, 0.75, 1.5), quantized=False, defective=False):
+         node_scale=(1.25, 0.75, 1.5), quantized=False, defective=False, flipped=False, hole=False):
     """A UV grid, optionally curved and split by a seam or material boundary."""
     binary = bytearray()
     document = {
@@ -137,6 +138,11 @@ def grid(path, size=64, curvature=0.0, seam=False, two_materials=False,
             "NORMAL": accessor(normals, "3f", "VEC3", 5126, 34962),
             "TEXCOORD_0": accessor(uvs, "2f", "VEC2", 5126, 34962),
         }
+        if flipped:
+            a, b, c = triangles[len(triangles) // 2]
+            triangles[len(triangles) // 2] = (a, c, b)
+        if hole:
+            del triangles[(size // 2 * size + size // 2) * 2]
         if defective:
             triangles = [*triangles, (0, 1, 2)]
         indices = [(i,) for tri in triangles for i in tri]
@@ -147,6 +153,26 @@ def grid(path, size=64, curvature=0.0, seam=False, two_materials=False,
     document["images"].append({"name": "Checker", "bufferView": view(checker_png()), "mimeType": "image/png"})
     document["buffers"] = [{"byteLength": len(binary)}]
     Path(path).write_bytes(encode_glb(document, binary))
+
+
+def add_webp_transform(path, destination):
+    """Replace the final PNG with a lossless WebP of the generated checker."""
+    data = base64.b64decode("UklGRjgAAABXRUJQVlA4TCwAAAAvP8APAA9wH6dLZf8Gcf5jCYratoHKn3QA9NieEf0nG6Ao7N5A7hXuff9vAA==")
+    document, binary = decode_glb(path)
+    image = document["images"][0]
+    image["mimeType"] = "image/webp"
+    view = document["bufferViews"][image["bufferView"]]
+    binary = binary[:view["byteOffset"]] + data
+    view["byteLength"] = len(data)
+    document["buffers"][0]["byteLength"] = len(binary)
+    document["textures"][0].pop("source")
+    document["textures"][0]["extensions"] = {"EXT_texture_webp": {"source": 0}}
+    document["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]["extensions"] = {
+        "KHR_texture_transform": {"offset": [0.13, 0.17], "rotation": 0.35, "scale": [1.3, 0.8], "texCoord": 0}
+    }
+    for field in ("extensionsUsed", "extensionsRequired"):
+        document[field] = [*document.get(field, []), "EXT_texture_webp", "KHR_texture_transform"]
+    Path(destination).write_bytes(encode_glb(document, binary))
 
 
 if __name__ == "__main__":

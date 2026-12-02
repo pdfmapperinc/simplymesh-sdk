@@ -54,12 +54,19 @@ bool equivalent(const Primitive& a, const Primitive& b) {
         a.corners.size() != b.corners.size()) return false;
     for (std::size_t i = 0; i < a.attributes.size(); ++i) {
         if (a.attributes[i].semantic != b.attributes[i].semantic ||
-            a.attributes[i].width != b.attributes[i].width) return false;
+            a.attributes[i].width != b.attributes[i].width ||
+            a.attributes[i].uv_error_scale != b.attributes[i].uv_error_scale) return false;
     }
+    const auto absent = std::numeric_limits<Index>::max();
+    std::vector<Index> forward(a.positions.size(), absent), reverse(b.positions.size(), absent);
     for (std::size_t i = 0; i < a.corners.size(); ++i) {
         const auto ca = a.corners[i];
         const auto cb = b.corners[i];
-        if (a.positions[ca.vertex] != b.positions[cb.vertex]) return false;
+        if (a.positions[ca.vertex] != b.positions[cb.vertex] ||
+            (forward[ca.vertex] != absent && forward[ca.vertex] != cb.vertex) ||
+            (reverse[cb.vertex] != absent && reverse[cb.vertex] != ca.vertex)) return false;
+        forward[ca.vertex] = cb.vertex;
+        reverse[cb.vertex] = ca.vertex;
         for (std::size_t j = 0; j < a.attributes.size(); ++j) {
             if (a.attributes[j].values[ca.wedge] != b.attributes[j].values[cb.wedge]) return false;
         }

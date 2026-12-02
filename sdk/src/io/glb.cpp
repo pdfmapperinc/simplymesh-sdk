@@ -1,4 +1,5 @@
 #include "assetopt/glb.hpp"
+#include "assetopt/topology.hpp"
 
 #define CGLTF_IMPLEMENTATION
 #include <cgltf.h>
@@ -19,6 +20,8 @@ using Json = nlohmann::json;
 using Bytes = std::vector<std::byte>;
 using BytesView = std::span<const std::byte>;
 constexpr std::string_view quantization = "KHR_mesh_quantization";
+constexpr std::string_view texture_transform = "KHR_texture_transform";
+constexpr std::string_view texture_webp = "EXT_texture_webp";
 constexpr std::uint32_t glb_magic = 0x46546c67;
 constexpr std::uint32_t json_chunk = 0x4e4f534a;
 constexpr std::uint32_t bin_chunk = 0x004e4942;
@@ -146,15 +149,20 @@ Json read_document(BytesView bytes) {
         document.contains("animations") || document.contains("skins")) {
         throw InputError("expected static glTF 2.0 content");
     }
-    for (const auto* key : {"extensionsUsed", "extensionsRequired"}) {
-        const auto extensions = document.value(key, Json::array());
-        if (!extensions.is_array()) throw InputError("invalid GLB extension list");
-        for (const auto& extension : extensions) {
-            if (extension != quantization) throw InputError("unsupported GLB extension: " + extension.dump());
+    const auto used = document.value("extensionsUsed", Json::array());
+    const auto required = document.value("extensionsRequired", Json::array());
+    if (!used.is_array() || !required.is_array()) throw InputError("invalid GLB extension list");
+    for (const auto& extension : used) {
+        if (extension != quantization && extension != texture_transform && extension != texture_webp) {
+            throw InputError("unsupported GLB extension: " + extension.dump());
         }
     }
-    if (document.value("extensionsUsed", Json::array()) != document.value("extensionsRequired", Json::array())) {
-        throw InputError("KHR_mesh_quantization must be declared in both extension lists");
+    for (const auto& extension : required) {
+        if (std::ranges::find(used, extension) == used.end()) throw InputError("undeclared required GLB extension");
+    }
+    if (std::find(used.begin(), used.end(), Json(quantization)) != used.end() &&
+        std::find(required.begin(), required.end(), Json(quantization)) == required.end()) {
+        throw InputError("KHR_mesh_quantization must be declared as required");
     }
     const auto& buffers = document.at("buffers");
     if (!buffers.is_array() || buffers.size() != 1 || buffers[0].contains("uri")) {
@@ -165,14 +173,6 @@ Json read_document(BytesView bytes) {
     check_binary_layout(document, declared);
     return document;
 }
-
-struct PositionHash {
-    std::size_t operator()(const Vec3& p) const {
-        std::size_t hash = 0;
-        for (const float x : p) hash = hash * 16777619u ^ std::hash<float>{}(x);
-        return hash;
-    }
-};
 
 bool is_float(const cgltf_accessor& a) {
     return a.component_type == cgltf_component_type_r_32f && !a.normalized;
@@ -219,16 +219,29 @@ unsigned supported_width(const cgltf_attribute& a, bool quantized) {
     throw InputError(std::string("unsupported attribute layout: ") + a.name);
 }
 
-void check_material_uv(const cgltf_material& material, const Primitive& primitive) {
+void check_material_uv(const cgltf_material& material, Primitive& primitive) {
     const auto& pbr = material.pbr_metallic_roughness;
     const cgltf_texture_view* views[] = {
         &pbr.base_color_texture, &pbr.metallic_roughness_texture,
         &material.normal_texture, &material.occlusion_texture, &material.emissive_texture,
     };
     for (const auto* view : views) {
-        if (view->texture && (!view->texture->image ||
-            !primitive.attribute("TEXCOORD_" + std::to_string(view->texcoord)))) {
+        if (!view->texture) continue;
+        const auto& transform = view->transform;
+        const auto texcoord = view->has_transform && transform.has_texcoord ? transform.texcoord : view->texcoord;
+        const auto stream = std::ranges::find(primitive.attributes,
+            "TEXCOORD_" + std::to_string(texcoord), &AttributeStream::semantic);
+        if ((!view->texture->image && !view->texture->webp_image) || stream == primitive.attributes.end()) {
             throw InputError("material texture has no usable image or UV stream");
+        }
+        if (view->has_transform) {
+            if (!std::isfinite(transform.scale[0]) || !std::isfinite(transform.scale[1]) ||
+                !std::isfinite(transform.offset[0]) || !std::isfinite(transform.offset[1]) ||
+                !std::isfinite(transform.rotation)) throw InputError("non-finite texture transform");
+            // Rotation preserves the Euclidean norm. The largest axis scale
+            // bounds the post-transform error of any delta in this stream.
+            const double scale = std::max(std::abs(transform.scale[0]), std::abs(transform.scale[1]));
+            stream->uv_error_scale = std::max(stream->uv_error_scale, scale);
         }
     }
 }
@@ -251,18 +264,13 @@ Primitive read_primitive(const cgltf_data& data, const cgltf_primitive& from, bo
     if (cgltf_accessor_unpack_floats(positions, values.data(), values.size()) != values.size()) {
         throw InputError("could not decode POSITION");
     }
-    std::unordered_map<Vec3, Index, PositionHash> geometry;
-    geometry.reserve(count);
-    std::vector<Index> wedge_vertex;
-    wedge_vertex.reserve(count);
+    result.positions.reserve(count);
     for (std::size_t i = 0; i < count; ++i) {
         const Vec3 p{values[3 * i], values[3 * i + 1], values[3 * i + 2]};
         if (!std::ranges::all_of(p, [](float x) { return std::isfinite(x); })) {
             throw InputError("non-finite POSITION");
         }
-        const auto [it, inserted] = geometry.try_emplace(p, static_cast<Index>(result.positions.size()));
-        if (inserted) result.positions.push_back(p);
-        wedge_vertex.push_back(it->second);
+        result.positions.push_back(p);
     }
     for (std::size_t i = 0; i < from.attributes_count; ++i) {
         const auto& a = from.attributes[i];
@@ -306,12 +314,29 @@ Primitive read_primitive(const cgltf_data& data, const cgltf_primitive& from, bo
     for (std::size_t i = 0; i < index_count; ++i) {
         const auto index = indices ? cgltf_accessor_read_index(indices, i) : i;
         if (index >= count) throw InputError("triangle index out of range");
-        result.corners.push_back({wedge_vertex[index], static_cast<Index>(index)});
+        result.corners.push_back({static_cast<Index>(index), static_cast<Index>(index)});
     }
+    infer_exact_seams(result);
     return result;
 }
 
 bool image_signature(BytesView bytes, std::string_view mime) {
+    if (mime == "image/webp") {
+        if (bytes.size() < 20 || bytes.size() % 2 ||
+            std::memcmp(bytes.data(), "RIFF", 4) != 0 || std::memcmp(bytes.data() + 8, "WEBP", 4) != 0 ||
+            std::size_t(read_u32(bytes, 4)) + 8 != bytes.size()) return false;
+        bool bitstream = false;
+        for (std::size_t offset = 12; offset < bytes.size();) {
+            if (bytes.size() - offset < 8) return false;
+            const auto chunk_size = read_u32(bytes, offset + 4);
+            if (chunk_size > bytes.size() - offset - 8) return false;
+            bitstream |= std::memcmp(bytes.data() + offset, "VP8 ", 4) == 0 ||
+                         std::memcmp(bytes.data() + offset, "VP8L", 4) == 0;
+            offset += 8 + std::size_t(chunk_size) + (chunk_size % 2);
+            if (offset > bytes.size()) return false;
+        }
+        return bitstream;
+    }
     if (mime == "image/jpeg") {
         return bytes.size() >= 4 && bytes[0] == std::byte{0xff} && bytes[1] == std::byte{0xd8} &&
             bytes[bytes.size() - 2] == std::byte{0xff} && bytes.back() == std::byte{0xd9};
@@ -325,8 +350,13 @@ bool image_signature(BytesView bytes, std::string_view mime) {
 }
 
 void remove_geometry_extensions(Json& document) {
-    document.erase("extensionsUsed");
-    document.erase("extensionsRequired");
+    for (const auto* key : {"extensionsUsed", "extensionsRequired"}) {
+        if (!document.contains(key)) continue;
+        auto& extensions = document.at(key);
+        const auto found = std::find(extensions.begin(), extensions.end(), Json(quantization));
+        if (found != extensions.end()) extensions.erase(found);
+        if (extensions.empty()) document.erase(key);
+    }
 }
 
 Json payload_document(Json document) {
@@ -435,16 +465,32 @@ GlbAsset read_glb(const std::filesystem::path& path) {
     }
     asset.scene.material_count = data->materials_count;
     asset.scene.texture_count = data->textures_count;
+    const auto used = asset.document.value("extensionsUsed", Json::array());
+    const auto required = asset.document.value("extensionsRequired", Json::array());
+    const bool webp_declared = std::find(used.begin(), used.end(), Json(texture_webp)) != used.end();
+    const bool webp_required = std::find(required.begin(), required.end(), Json(texture_webp)) != required.end();
+    for (std::size_t i = 0; i < data->textures_count; ++i) {
+        const auto& texture = data->textures[i];
+        if (texture.has_webp && (!webp_declared || !texture.webp_image || !texture.webp_image->mime_type ||
+            std::string_view(texture.webp_image->mime_type) != "image/webp" || (!texture.image && !webp_required))) {
+            throw InputError("invalid EXT_texture_webp source or missing required extension");
+        }
+        if (texture.image && texture.image->mime_type &&
+            std::string_view(texture.image->mime_type) == "image/webp") {
+            throw InputError("core texture source cannot reference WebP");
+        }
+    }
     for (std::size_t i = 0; i < data->images_count; ++i) {
         const auto& image = data->images[i];
-        if (!image.buffer_view || image.uri || !image.mime_type) throw InputError("expected embedded PNG/JPEG image");
+        if (!image.buffer_view || image.uri || !image.mime_type) throw InputError("expected an embedded PNG/JPEG/WebP image");
         const BytesView image_bytes{reinterpret_cast<const std::byte*>(cgltf_buffer_view_data(image.buffer_view)),
                                     image.buffer_view->size};
-        if (!image_signature(image_bytes, image.mime_type)) throw InputError("invalid or unsupported image signature");
+        if ((std::string_view(image.mime_type) == "image/webp" && !webp_declared) ||
+            !image_signature(image_bytes, image.mime_type)) throw InputError("invalid or unsupported image signature");
         asset.scene.image_bytes += image_bytes.size();
         asset.images.emplace_back(image_bytes.begin(), image_bytes.end());
     }
-    const bool quantized = data->extensions_used_count != 0;
+    const bool quantized = std::find(used.begin(), used.end(), Json(quantization)) != used.end();
     for (std::size_t i = 0; i < data->meshes_count; ++i) {
         const auto& mesh = data->meshes[i];
         if (mesh.weights_count) throw InputError("morph weights are unsupported");

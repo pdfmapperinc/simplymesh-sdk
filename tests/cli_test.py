@@ -6,7 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from fixture import decode_glb, encode_glb, grid
+from fixture import add_webp_transform, decode_glb, encode_glb, grid
 
 CLI, WORKER = map(Path, sys.argv[1:])
 
@@ -102,14 +102,73 @@ def main(directory):
     defective = directory / "defective.glb"
     frozen_output = directory / "frozen result"
     grid(defective, curvature=0.025, defective=True)
-    run("optimize", defective, "--out", frozen_output, "--levels", "1", codes=(2,))
+    run("optimize", defective, "--out", frozen_output, "--levels", "1")
     dirty_report = json.loads((frozen_output / "report.json").read_text())
-    assert len(dirty_report["accepted_lods"]) == 1
-    dirty_lod, = dirty_report["lod_candidates"]
-    dirty_primitive, = dirty_lod["primitives"]
-    assert dirty_primitive["input_faces_frozen_for_topology"] > 0
-    assert dirty_lod["metrics"]["degenerate_triangles"] == dirty_report["input"]["metrics"]["degenerate_triangles"] == 1
-    assert {"code": "INPUT_TOPOLOGY_UNREPAIRED"} in dirty_report["warnings"]
+    assert len(dirty_report["accepted_lods"]) == 1 and not dirty_report["accepted_lods"][0]["fallback"]
+    assert dirty_report["input"]["metrics"]["degenerate_triangles"] == 1
+    assert dirty_report["repair"]["metrics"]["degenerate_triangles"] == 0
+    mapping = json.loads((frozen_output / "mapping.json").read_text())["primitives"][0]
+    assert mapping["repaired_face_to_source_face"] == list(range(8192))
+    assert mapping["repaired_corner_to_source_corner"] == list(range(8192 * 3))
+    mask = json.loads((frozen_output / "repair_mask.json").read_text())["primitives"][0]
+    assert mask["changed_faces"][0]["affected_source_faces"] == [8192]
+    assert digest(defective) == digest(frozen_output / "source_original.glb")
+
+    wound = directory / "flipped.glb"
+    wound_package = directory / "flipped output"
+    grid(wound, size=24, curvature=0.025, flipped=True)
+    run("optimize", wound, "--out", wound_package, "--levels", "1", codes=(0, 2))
+    wound_report = json.loads((wound_package / "report.json").read_text())
+    assert wound_report["analysis"]["original"][0]["winding_conflicts"] > 0
+    assert wound_report["analysis"]["repaired"][0]["winding_conflicts"] == 0
+
+    door = directory / "intentional opening.glb"
+    door_package = directory / "protected opening"
+    grid(door, size=24, curvature=0.025, hole=True)
+    run("optimize", door, "--out", door_package, "--levels", "1", codes=(0, 2))
+    door_report = json.loads((door_package / "report.json").read_text())
+    for state in ("original", "repaired"):
+        assert door_report["analysis"][state][0]["boundary_loops"] == 2
+    assert door_report["repair"]["metrics"]["triangles"] == 1151
+
+    tiny = directory / "tiny.glb"
+    grid(tiny, size=1)
+    fallback = directory / "fallback"
+    run("optimize", tiny, "--out", fallback, "--levels", "1", codes=(2,))
+    fallback_report = json.loads((fallback / "manifest.json").read_text())
+    assert len(fallback_report["lods"]) == 1 and fallback_report["lods"][0]["fallback"]
+    assert fallback_report["lods"][0]["triangles"] == 2
+
+    invalid = directory / "flat zero area.glb"
+    invalid_doc, invalid_bin = decode_glb(tiny)
+    invalid_bin = bytearray(invalid_bin)
+    positions = invalid_doc["accessors"][invalid_doc["meshes"][0]["primitives"][0]["attributes"]["POSITION"]]
+    positions["min"][1] = positions["max"][1] = 0.0
+    view = invalid_doc["bufferViews"][positions["bufferView"]]
+    for i in range(positions["count"]):
+        struct.pack_into("<f", invalid_bin, view["byteOffset"] + i * 12 + 4, 0.0)
+    invalid.write_bytes(encode_glb(invalid_doc, invalid_bin))
+    unsuccessful = directory / "no valid LOD"
+    events = run("optimize", invalid, "--out", unsuccessful, "--levels", "1", exe=WORKER, codes=(4,))
+    assert events[-1]["status"] == "failed" and events[-1]["code"] == "NO_VALID_LOD0"
+    failed_manifest = json.loads((unsuccessful / "manifest.json").read_text())
+    assert not failed_manifest["lods"]
+    assert not (unsuccessful / "LOD0.glb").exists()
+    diagnosed, = run("validate", unsuccessful / "manifest.json", codes=(4,))
+    assert diagnosed["status"] == "diagnostic_valid" and diagnosed["package_status"] == "failed"
+
+    webp = directory / "texture extensions.glb"
+    webp_roundtrip = directory / "texture roundtrip.glb"
+    add_webp_transform(source, webp)
+    run("roundtrip", webp, "--out", webp_roundtrip)
+    webp_doc, webp_bin = decode_glb(webp)
+    copied_doc, copied_bin = decode_glb(webp_roundtrip)
+    for key in ("extensionsRequired", "extensionsUsed", "materials", "textures"):
+        assert webp_doc[key] == copied_doc[key]
+    assert image(webp_doc, webp_bin) == image(copied_doc, copied_bin)
+    webp_result = directory / "texture optimization"
+    run("optimize", webp, "--out", webp_result, "--levels", "1", codes=(0, 2))
+    assert (webp_result / "LOD0.glb").is_file()
 
     cancellation = directory / "cancel"
     cancellation.touch()

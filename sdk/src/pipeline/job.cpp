@@ -4,6 +4,7 @@
 #include "assetopt/build_info.hpp"
 #include "assetopt/glb.hpp"
 #include "assetopt/quality.hpp"
+#include "assetopt/repair.hpp"
 
 #include <algorithm>
 #include <chrono>
@@ -11,6 +12,7 @@
 #include <csignal>
 #include <fstream>
 #include <iostream>
+#include <iterator>
 #include <optional>
 #include <thread>
 #include <unordered_map>
@@ -208,6 +210,8 @@ Json pivots_json(const SceneAsset& scene) {
 
 Json metrics_json(const QualityMetrics& metrics, const QualityLimits& limits) {
     return {{"samples", metrics.samples}, {"surface_p95_over_diagonal", metrics.samples ? Json(metrics.p95) : Json()},
+            {"surface_p99_over_diagonal", metrics.samples ? Json(metrics.p99) : Json()},
+            {"directional_p95_over_diagonal", metrics.samples ? Json(metrics.directional_p95) : Json()},
             {"sampled_max_over_diagonal", metrics.samples ? Json(metrics.maximum) : Json()},
             {"rms_over_diagonal", metrics.samples ? Json(metrics.rms) : Json()},
             {"local_bounds_delta_over_diagonal", metrics.samples ? Json(metrics.bounds_delta) : Json()},
@@ -288,6 +292,128 @@ ProtectedFaces partition_faces(const Primitive& input, const PrimitiveStats& bef
     return parts;
 }
 
+Json analysis_json(const Primitive& p, const MeshAnalysis& data, std::size_t mesh, std::size_t primitive) {
+    auto boundaries = Json::array();
+    std::array<std::size_t, 3> types{};
+    for (const auto& region : data.boundaries) {
+        ++types[region.loop ? 0 : region.branched ? 2 : 1];
+        if (boundaries.size() >= 128) continue;
+        boundaries.push_back({{"vertices", region.vertices.size()}, {"edges", region.edge_count},
+            {"perimeter_over_diagonal", data.geometry.bounds.diagonal() > 0
+                ? Json(region.perimeter / data.geometry.bounds.diagonal()) : Json()},
+            {"type", region.loop ? "loop" : region.branched ? "branched" : "chain"},
+            {"classification", "protected_unclassified_opening"}});
+    }
+    auto streams = Json::array();
+    for (const auto& attr : p.attributes) streams.push_back(attr.semantic);
+    const auto& g = data.geometry;
+    return {{"mesh", mesh}, {"primitive", primitive}, {"material", p.material}, {"attribute_streams", streams},
+        {"triangles", g.triangles}, {"topology_vertices", g.topology_vertices}, {"render_vertices", g.render_vertices},
+        {"unused_topology_entries", p.positions.size() - g.topology_vertices},
+        {"unused_render_vertices", p.wedge_count - g.render_vertices},
+        {"excess_render_vertices_at_shared_positions", g.render_vertices - g.topology_vertices},
+        {"equivalent_render_wedges", data.equivalent_render_wedges},
+        {"vertex_components", g.components}, {"edge_components", data.edge_components},
+        {"suspicious_small_islands_preserved", data.suspicious_islands},
+        {"boundary_edges", g.boundary_edges}, {"boundary_loops", types[0]}, {"boundary_chains", types[1]},
+        {"branched_boundaries", types[2]}, {"boundary_regions", std::move(boundaries)},
+        {"nonmanifold_edges", g.nonmanifold_edges}, {"bow_tie_vertices", data.bow_ties.size()},
+        {"winding_conflicts", g.inconsistent_winding_edges}, {"coincident_faces", data.coincident_faces},
+        {"equivalent_duplicate_faces", data.equivalent_faces.size()}, {"exact_zero_area_faces", data.zero_area_faces.size()},
+        {"degenerate_faces", g.degenerate_triangles}, {"degenerate_uv_faces", g.degenerate_uv_triangles},
+        {"uv_seam_edges", data.uv_seam_edges}, {"normal_seam_edges", data.normal_seam_edges},
+        {"attribute_seam_edges", data.seam_edges}, {"short_edges", data.short_edges},
+        {"sliver_faces", data.sliver_faces}, {"minimum_triangle_shape", data.minimum_shape},
+        {"spatial_tolerance_local", data.spatial_tolerance}, {"near_or_coincident_vertex_pairs", data.close_vertex_pairs},
+        {"spatial_search_truncated", data.spatial_budget_hit},
+        {"protected_vertices", std::ranges::count(data.protected_vertices, true)}};
+}
+
+Json analyze_scene(const SceneAsset& scene) {
+    auto report = Json::array();
+    for (std::size_t mesh = 0; mesh < scene.meshes.size(); ++mesh) {
+        const auto& primitives = scene.meshes[mesh].primitives;
+        for (std::size_t p = 0; p < primitives.size(); ++p) {
+            report.push_back(analysis_json(primitives[p], analyze(primitives[p]), mesh, p));
+        }
+    }
+    return report;
+}
+
+struct RepairJob {
+    SceneAsset scene;
+    Json before = Json::array();
+    Json after = Json::array();
+    Json actions = Json::array();
+    Json mapping = Json::array();
+    Json mask = Json::array();
+    bool has_remaining_defects{};
+};
+
+RepairJob repair_scene(const SceneAsset& scene, const fs::path& cancel) {
+    RepairJob result{scene};
+    for (std::size_t i = 0; i < scene.meshes.size(); ++i) {
+        const auto& source = scene.meshes[i].primitives;
+        for (std::size_t j = 0; j < source.size(); ++j) {
+            check_cancel(cancel);
+            const auto diagnosed = analyze(source[j]);
+            result.before.push_back(analysis_json(source[j], diagnosed, i, j));
+            auto changed = repair_conservatively(source[j], diagnosed);
+            const auto checked = analyze(changed.reference);
+            result.after.push_back(analysis_json(changed.reference, checked, i, j));
+            result.has_remaining_defects |= checked.geometry.degenerate_triangles > 0 ||
+                checked.geometry.nonmanifold_edges > 0 || checked.geometry.inconsistent_winding_edges > 0 ||
+                !checked.bow_ties.empty() || !checked.equivalent_faces.empty();
+            auto face_map = Json::array();
+            for (const auto face : changed.face_sources) {
+                face_map.push_back(face == generated_face ? Json() : Json(face));
+            }
+            result.mapping.push_back({{"mesh", i}, {"primitive", j},
+                {"repaired_face_to_source_face", std::move(face_map)},
+                {"repaired_corner_to_source_corner", std::move(changed.corner_sources)}});
+            auto actions = Json::array();
+            auto mask = Json::array();
+            for (const auto& edit : changed.actions) {
+                actions.push_back({{"operation", edit.operation}, {"count", edit.count},
+                    {"applied", edit.applied}, {"reason", edit.reason}});
+                if (edit.applied && !edit.source_faces.empty()) {
+                    mask.push_back({{"operation", edit.operation}, {"affected_source_faces", edit.source_faces}});
+                }
+            }
+            result.actions.push_back({{"mesh", i}, {"primitive", j}, {"operations", std::move(actions)}});
+            result.mask.push_back({{"mesh", i}, {"primitive", j}, {"changed_faces", std::move(mask)}});
+            result.scene.meshes[i].primitives[j] = std::move(changed.reference);
+        }
+    }
+    return result;
+}
+
+std::vector<Index> new_defect_neighborhood(const Primitive& source, const Primitive& candidate) {
+    const auto original_edges = edge_incidence(source);
+    const auto after_edges = edge_incidence(candidate);
+    std::vector<bool> seeds(source.positions.size());
+    for (const auto& [edge, use] : after_edges) {
+        const auto old = original_edges.find(edge);
+        const auto original_count = old == original_edges.end() ? 0u : old->second.count;
+        const bool new_nonmanifold = use.count > 2 && use.count > original_count;
+        const bool new_winding = use.count == 2 && use.orientation != 0 &&
+            (original_count != 2 || old->second.orientation == 0);
+        if (new_nonmanifold || new_winding) seeds[edge.first] = seeds[edge.second] = true;
+    }
+    auto locked = seeds;
+    for (const auto& [edge, _] : original_edges) {
+        if (seeds[edge.first] || seeds[edge.second]) locked[edge.first] = locked[edge.second] = true;
+    }
+    std::vector<Index> result;
+    for (Index i = 0; i < locked.size(); ++i) if (locked[i]) result.push_back(i);
+    return result;
+}
+
+Json locks_json(const SimplificationLocks& locks) {
+    return {{"locked_render_vertices", locks.total}, {"boundary", locks.boundary}, {"bounds_extrema", locks.extrema},
+        {"attribute_or_topology_split", locks.render_splits}, {"adaptive_topology", locks.additional}};
+}
+
 struct LevelCandidate {
     SceneAsset scene;
     Json primitives = Json::array();
@@ -307,8 +433,8 @@ LevelCandidate build_level(const SceneAsset& source, const Level& settings,
             auto log = Json::array();
             bool accepted = false;
             std::string reason = "no_candidate_passed";
-            const auto before = measure(primitive);
-            const auto partition = partition_faces(primitive, before);
+            const auto diagnosed = analyze(primitive);
+            const auto partition = partition_faces(primitive, diagnosed.geometry);
             const auto frozen = partition.frozen.size() / 3;
             if (partition.safe.corners.empty()) {
                 reason = "input_topology_requires_repair";
@@ -319,34 +445,69 @@ LevelCandidate build_level(const SceneAsset& source, const Level& settings,
                     1 - (1 - settings.ratio) * 0.25, 1 - (1 - settings.ratio) * 0.06,
                     1 - (1 - settings.ratio) * 0.02};
                 std::size_t previous_target = 0;
+                std::size_t best_count = source_faces;
+                const bool protect_folds = !primitive.attribute("NORMAL");
                 for (const double ratio : ratios) {
-                    check_cancel(cancel);
                     const auto attempt_target = target_for(source_faces, ratio);
-                    if (attempt_target == previous_target) continue;
+                    if (attempt_target == previous_target ||
+                        (best_count < source_faces && attempt_target >= best_count)) continue;
                     previous_target = attempt_target;
                     const auto safe_target = attempt_target > frozen ? attempt_target - frozen : 1;
-                    auto candidate = backend.simplify(partition.safe, safe_target, static_cast<float>(settings.limits.maximum));
-                    candidate.primitive.corners.insert(candidate.primitive.corners.end(),
-                        partition.frozen.begin(), partition.frozen.end());
-                    const auto count = candidate.primitive.corners.size() / 3;
-                    Json record = {{"target_triangles", attempt_target}, {"triangles", count},
-                                   {"meshoptimizer_estimate_over_diagonal", candidate.estimated_error}};
-                    if (count >= source_faces) {
-                        record["status"] = "no_reduction";
-                        reason = "protected_geometry_or_error_limit";
+                    std::vector<Index> adaptive_locks;
+                    for (unsigned strategy = 0; strategy < 3; ++strategy) {
+                        check_cancel(cancel);
+                        const SimplificationTuning tuning{adaptive_locks, strategy != 0 && protect_folds, strategy == 2};
+                        auto candidate = backend.simplify(partition.safe, safe_target,
+                            static_cast<float>(settings.limits.maximum), tuning);
+                        candidate.primitive.corners.insert(candidate.primitive.corners.end(),
+                            partition.frozen.begin(), partition.frozen.end());
+                        const auto count = candidate.primitive.corners.size() / 3;
+                        Json record = {{"target_triangles", attempt_target}, {"triangles", count},
+                            {"strategy", strategy == 0 ? "attribute_default" : strategy == 1
+                                ? "selective_topology_locks" : "selective_locks_regularize_light"},
+                            {"locks", locks_json(candidate.locks)},
+                            {"meshoptimizer_estimate_over_diagonal", candidate.estimated_error}};
+                        if (count >= source_faces) {
+                            record["status"] = "no_reduction";
+                            reason = "protected_geometry_or_error_limit";
+                            log.push_back(std::move(record));
+                            break;
+                        }
+                        auto quality = compare(primitive, candidate.primitive, settings.limits);
+                        if (quality.violations.empty()) {
+                            const auto topology = analyze(candidate.primitive);
+                            if (topology.bow_ties.size() > diagnosed.bow_ties.size()) {
+                                quality.violations.emplace_back("disconnected_vertex_fans_added");
+                            }
+                            if (topology.edge_components != diagnosed.edge_components) {
+                                quality.violations.emplace_back("edge_connected_component_count_changed");
+                            }
+                            if (topology.coincident_faces > diagnosed.coincident_faces) {
+                                quality.violations.emplace_back("coincident_faces_added");
+                            }
+                        }
+                        record["status"] = quality.violations.empty() ? "accepted" : "rejected";
+                        record["quality"] = metrics_json(quality, settings.limits);
                         log.push_back(std::move(record));
-                        break;
+                        if (quality.violations.empty()) {
+                            if (count < best_count) {
+                                level.scene.meshes[i].primitives[j] = std::move(candidate.primitive);
+                                best_count = count;
+                            }
+                            accepted = true;
+                            reason = "passed_independent_checks";
+                            if (count <= attempt_target || strategy == 2) break;
+                            continue;
+                        }
+                        auto flagged = new_defect_neighborhood(primitive, candidate.primitive);
+                        if (strategy == 0 && flagged.empty()) {
+                            if (!protect_folds) break;
+                        }
+                        std::vector<Index> combined;
+                        std::ranges::set_union(adaptive_locks, flagged, std::back_inserter(combined));
+                        adaptive_locks = std::move(combined);
                     }
-                    const auto quality = compare(primitive, candidate.primitive, settings.limits);
-                    accepted = quality.violations.empty();
-                    record["status"] = accepted ? "accepted" : "rejected";
-                    record["quality"] = metrics_json(quality, settings.limits);
-                    log.push_back(std::move(record));
-                    if (accepted) {
-                        level.scene.meshes[i].primitives[j] = std::move(candidate.primitive);
-                        reason = "passed_independent_checks";
-                        break;
-                    }
+                    if (accepted) break;
                 }
             }
             level.primitives.push_back({{"mesh", i}, {"primitive", j}, {"input_triangles", source_faces},
@@ -395,25 +556,40 @@ int optimize(const Arguments& args, Events& events) {
     const auto asset = read_glb(input);
     const auto before = measure(asset.scene);
     const double input_ms = milliseconds(start);
-    events.send("backend_selected", {{"stage", "P06"}, {"job_fraction", 0.1}, {"backend", backend.name()},
+    events.send("progress", {{"stage", "P02"}, {"job_fraction", 0.04}});
+    auto repair = repair_scene(asset.scene, cancel);
+    events.send("progress", {{"stage", "P03"}, {"job_fraction", 0.1}});
+    const auto repaired = measure(repair.scene);
+    if (world_bounds_delta(before.world_bounds, repaired.world_bounds) != 0.0) {
+        throw std::runtime_error("repair changed world bounds");
+    }
+    fs::copy_file(input, package / "source_original.glb");
+    write_glb(asset, repair.scene, package / "source_repaired.glb");
+    {
+        const auto decoded = read_glb(package / "source_repaired.glb");
+        if (!equivalent_geometry(repair.scene, decoded.scene) || !equivalent_payload(asset, decoded)) {
+            throw std::runtime_error("repaired reference changed during export roundtrip");
+        }
+    }
+    write_json(package / "mapping.json", {{"schema_version", "1.0"}, {"primitives", std::move(repair.mapping)}});
+    write_json(package / "repair_mask.json", {{"schema_version", "1.0"}, {"primitives", std::move(repair.mask)}});
+    const double repair_ms = milliseconds(start) - input_ms;
+    events.send("backend_selected", {{"stage", "P06"}, {"job_fraction", 0.18}, {"backend", backend.name()},
                                       {"device", "CPU"}, {"reason", "CPU baseline"}});
     auto accepted_lods = Json::array();
     auto candidates = Json::array();
     auto warnings = Json::array();
     auto validation = Json::array();
-    std::size_t previous = before.geometry.triangles;
-    const auto& input_geometry = before.geometry;
-    const bool needs_repair = input_geometry.degenerate_triangles || input_geometry.nonmanifold_edges ||
-        input_geometry.inconsistent_winding_edges;
-    if (needs_repair) warnings.push_back({{"code", "INPUT_TOPOLOGY_UNREPAIRED"}});
-    bool all_targets_met = !needs_repair;
+    std::size_t previous = repaired.geometry.triangles;
+    bool all_targets_met = !repair.has_remaining_defects;
+    if (repair.has_remaining_defects) warnings.push_back({{"code", "INPUT_TOPOLOGY_UNREPAIRED"}});
     for (unsigned id = 0; id < count; ++id) {
         check_cancel(cancel);
         const auto lod_start = Clock::now();
         auto settings = levels[id];
         if (override_ratio) settings.ratio = *override_ratio;
-        events.send("progress", {{"stage", "P06"}, {"lod", id}, {"job_fraction", 0.1 + 0.8 * id / count}});
-        auto candidate = build_level(asset.scene, settings, backend, cancel);
+        events.send("progress", {{"stage", "P06"}, {"lod", id}, {"job_fraction", 0.18 + 0.8 * id / count}});
+        auto candidate = build_level(repair.scene, settings, backend, cancel);
         const auto after = measure(candidate.scene);
         const auto world_delta = world_bounds_delta(before.world_bounds, after.world_bounds);
         const auto triangles = after.geometry.triangles;
@@ -427,7 +603,7 @@ int optimize(const Arguments& args, Events& events) {
                        {"primitives", std::move(candidate.primitives)}};
         if (reduced && within_bounds) {
             check_cancel(cancel);
-            events.send("progress", {{"stage", "P14"}, {"lod", id}, {"job_fraction", 0.1 + 0.8 * (id + 0.75) / count}});
+            events.send("progress", {{"stage", "P14"}, {"lod", id}, {"job_fraction", 0.18 + 0.8 * (id + 0.75) / count}});
             const auto file = label + ".glb";
             write_glb(asset, candidate.scene, package / file);
             const auto decoded = read_glb(package / file);
@@ -442,7 +618,7 @@ int optimize(const Arguments& args, Events& events) {
             record["status"] = "accepted";
             record["target_met"] = target_met;
             accepted_lods.push_back({{"lod", id}, {"file", file}, {"triangles", triangles},
-                {"bytes", fs::file_size(package / file)}, {"target_met", target_met}});
+                {"bytes", fs::file_size(package / file)}, {"target_met", target_met}, {"fallback", false}});
             validation.push_back({{"lod", id}, {"geometry_and_corner_streams", "matched"},
                 {"scene_transforms_materials_embedded_images", "matched"}, {"decoder", "cgltf"}});
             previous = triangles;
@@ -452,23 +628,42 @@ int optimize(const Arguments& args, Events& events) {
             const auto reason = within_bounds ? "NO_DISTINCT_REDUCTION" : "WORLD_BOUNDS_LIMIT";
             record["reason"] = reason;
             warnings.push_back({{"lod", id}, {"code", reason}});
+            if (id == 0 && !repair.has_remaining_defects) {
+                fs::copy_file(package / "source_repaired.glb", package / "LOD0.glb");
+                accepted_lods.push_back({{"lod", 0}, {"file", "LOD0.glb"}, {"triangles", previous},
+                    {"bytes", fs::file_size(package / "LOD0.glb")}, {"target_met", false},
+                    {"fallback", true}});
+                validation.push_back({{"lod", 0}, {"decoder", "cgltf"}, {"reference_roundtrip", "matched"}});
+                record["status"] = "fallback";
+                record["metrics"] = stats_json(repaired);
+                record["triangle_reduction_fraction"] = 1.0 - double(repaired.geometry.triangles) / from_triangles;
+                warnings.push_back({{"lod", 0}, {"code", "LOD0_REFERENCE_FALLBACK"}});
+            }
         }
         record["duration_ms"] = milliseconds(lod_start);
         candidates.push_back(std::move(record));
+        if (id == 0 && accepted_lods.empty()) break;
     }
-    const char* status = all_targets_met ? "success" : "partial";
+    const bool failed = accepted_lods.empty();
+    const char* status = failed ? "failed" : all_targets_met ? "success" : "partial";
+    auto errors = Json::array();
+    if (failed) errors.push_back({{"code", "NO_VALID_LOD0"}, {"message", "No compatible LOD0 passed validation"}});
     const Json report = {
         {"schema_version", "1.0"}, {"status", status}, {"input", {{"file", utf8(input.filename())},
             {"bytes", fs::file_size(input)}, {"metrics", stats_json(before)}, {"pivots", pivots_json(asset.scene)}}},
         {"classification", "static_glb"}, {"resolved_config", {{"preset", "quality"}, {"levels", count}}},
         {"execution_environment", environment()}, {"compute_plan", {{"simplification", backend.name()},
             {"quality", "cpu/bidirectional_sampling"}}},
+        {"analysis", {{"original", std::move(repair.before)}, {"repaired", std::move(repair.after)}}},
+        {"repair", {{"metrics", stats_json(repaired)}, {"actions", std::move(repair.actions)},
+            {"source_original", "source_original.glb"}, {"source_repaired", "source_repaired.glb"},
+            {"mapping", "mapping.json"}, {"mask", "repair_mask.json"}}},
         {"quality", {{"distance", "bidirectional deterministic point-to-triangle sampling in primitive local coordinates"},
             {"normal", "sampled shading normals, or geometric normals when absent"},
-            {"visual", nullptr}, {"visual_reason", "render-based QA is outside the prototype"}}},
+            {"visual", nullptr}, {"visual_reason", "run the optional headless visual QA tool for rendered comparisons"}}},
         {"lod_candidates", std::move(candidates)}, {"accepted_lods", accepted_lods},
-        {"export_validation", std::move(validation)}, {"warnings", std::move(warnings)}, {"errors", Json::array()},
-        {"performance", {{"input_ms", input_ms}, {"total_before_publish_ms", milliseconds(start)}}},
+        {"export_validation", std::move(validation)}, {"warnings", std::move(warnings)}, {"errors", std::move(errors)},
+        {"performance", {{"input_ms", input_ms}, {"analyze_and_repair_ms", repair_ms}, {"total_before_publish_ms", milliseconds(start)}}},
         {"resource_accounting", resources()}
     };
     const Json manifest = {{"schema_version", "1.0"}, {"status", status}, {"report", "report.json"},
@@ -479,19 +674,25 @@ int optimize(const Arguments& args, Events& events) {
     check_cancel(cancel);
     transaction.publish(package);
     const auto published = utf8(output / "manifest.json");
-    if (events.enabled()) events.send("finished", {{"status", status}, {"job_fraction", 1.0}, {"manifest", published}});
+    if (events.enabled()) {
+        Json fields = {{"status", status}, {"job_fraction", 1.0}, {"manifest", published}};
+        if (failed) fields.update({{"code", "NO_VALID_LOD0"}, {"message", "No compatible LOD0 passed validation"}});
+        events.send("finished", std::move(fields));
+    }
     else emit({{"status", status}, {"manifest", published}, {"accepted_lods", accepted_lods.size()}});
-    return all_targets_met ? 0 : 2;
+    return failed ? 4 : all_targets_met ? 0 : 2;
 }
 
-void resolve_manifest(const fs::path& path) {
+int resolve_manifest(const fs::path& path) {
     const auto manifest = read_json(path);
     if (manifest.at("schema_version") != "1.0" || manifest.at("report") != "report.json" ||
-        (manifest.at("status") != "success" && manifest.at("status") != "partial")) {
+        (manifest.at("status") != "success" && manifest.at("status") != "partial" &&
+         manifest.at("status") != "failed")) {
         throw InputError("unsupported manifest contract");
     }
     const auto& lods = manifest.at("lods");
-    if (!lods.is_array() || (lods.empty() && manifest.at("status") == "success")) {
+    if (!lods.is_array() || lods.empty() != (manifest.at("status") == "failed") ||
+        (!lods.empty() && lods.front().at("lod") != 0)) {
         throw InputError("invalid manifest levels");
     }
     const auto report = read_json(path.parent_path() / "report.json");
@@ -512,7 +713,10 @@ void resolve_manifest(const fs::path& path) {
         previous_id = id;
         previous_count = stats.geometry.triangles;
     }
-    emit({{"status", "valid"}, {"package_status", manifest.at("status")}, {"lod_count", lods.size()}});
+    const bool failed = manifest.at("status") == "failed";
+    emit({{"status", failed ? "diagnostic_valid" : "valid"}, {"package_status", manifest.at("status")},
+          {"lod_count", lods.size()}});
+    return failed ? 4 : 0;
 }
 
 void roundtrip(const fs::path& input, const fs::path& output) {
@@ -580,7 +784,7 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
             args.allow({"--json"});
             if (!args.positional.empty()) throw InputError("capabilities does not take positional arguments");
             emit({{"execution_environment", environment()}, {"backend", cpu_backend().name()},
-                  {"formats", {"glb"}}, {"glb_input_extensions", {"KHR_mesh_quantization"}},
+                  {"formats", {"glb"}}, {"glb_input_extensions", {"KHR_mesh_quantization", "KHR_texture_transform", "EXT_texture_webp"}},
                   {"max_lods", 4}, {"gpu_backends", Json::array()},
                   {"worker_events", "jsonl"}, {"visual_qa", false}});
         } else if (worker) {
@@ -591,12 +795,12 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
             const auto path = path_from_utf8(args.positional[0]);
             if (command == "validate" && path.extension() == ".json") {
                 args.allow({});
-                resolve_manifest(path);
-                return 0;
+                return resolve_manifest(path);
             }
             const auto asset = read_glb(path);
-            const Json result = {{"status", command == "validate" ? "valid" : "inspected"},
+            Json result = {{"status", command == "validate" ? "valid" : "inspected"},
                 {"metrics", stats_json(measure(asset.scene))}, {"pivots", pivots_json(asset.scene)}};
+            if (command == "inspect") result["analysis"] = analyze_scene(asset.scene);
             if (!args.get("--report").empty()) {
                 const Transaction transaction(path_from_utf8(args.get("--report")));
                 const auto staged = transaction.staging() / "report.json";

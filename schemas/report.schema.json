@@ -4,12 +4,12 @@
   "type": "object",
   "required": [
     "schema_version", "status", "input", "classification", "resolved_config",
-    "execution_environment", "compute_plan", "quality", "lod_candidates",
+    "execution_environment", "compute_plan", "analysis", "repair", "quality", "lod_candidates",
     "accepted_lods", "export_validation", "warnings", "errors", "performance", "resource_accounting"
   ],
   "properties": {
     "schema_version": {"const": "1.0"},
-    "status": {"enum": ["success", "partial"]},
+    "status": {"enum": ["success", "partial", "failed"]},
     "input": {
       "type": "object",
       "required": ["file", "bytes", "metrics", "pivots"],
@@ -24,6 +24,8 @@
     "resolved_config": {"type": "object", "required": ["levels", "preset"]},
     "execution_environment": {"type": "object", "required": ["sdk_version", "os", "architecture", "dependencies"]},
     "compute_plan": {"type": "object", "required": ["simplification", "quality"]},
+    "analysis": {"type": "object", "required": ["original", "repaired"]},
+    "repair": {"type": "object", "required": ["metrics", "actions", "source_original", "source_repaired", "mapping", "mask"]},
     "quality": {"type": "object", "required": ["distance", "visual", "visual_reason"]},
     "lod_candidates": {
       "type": "array", "minItems": 1, "maxItems": 4,
@@ -32,7 +34,7 @@
         "required": ["lod", "status", "metrics", "primitives", "target_triangles", "triangle_reduction_fraction"],
         "properties": {
           "lod": {"type": "integer", "minimum": 0, "maximum": 3},
-          "status": {"enum": ["accepted", "skipped"]},
+          "status": {"enum": ["accepted", "skipped", "fallback"]},
           "metrics": {"$ref": "#/$defs/metrics"},
           "primitives": {"type": "array"},
           "target_triangles": {"type": "integer", "minimum": 1},

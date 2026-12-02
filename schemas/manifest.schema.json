@@ -5,7 +5,7 @@
   "required": ["schema_version", "status", "report", "coordinate_frame", "lods"],
   "properties": {
     "schema_version": {"const": "1.0"},
-    "status": {"enum": ["success", "partial"]},
+    "status": {"enum": ["success", "partial", "failed"]},
     "report": {"const": "report.json"},
     "coordinate_frame": {
       "const": {"up": "Y", "handedness": "right", "unit_scale_m": 1}
@@ -15,17 +15,20 @@
       "maxItems": 4,
       "items": {
         "type": "object",
-        "required": ["lod", "file", "triangles", "bytes", "target_met"],
+        "required": ["lod", "file", "triangles", "bytes", "target_met", "fallback"],
         "properties": {
           "lod": {"type": "integer", "minimum": 0, "maximum": 3},
           "file": {"type": "string", "pattern": "^LOD[0-3]\\.glb$"},
           "triangles": {"type": "integer", "minimum": 1},
           "bytes": {"type": "integer", "minimum": 28},
-          "target_met": {"type": "boolean"}
+          "target_met": {"type": "boolean"},
+          "fallback": {"type": "boolean"}
         }
       }
     }
   },
-  "if": {"properties": {"status": {"const": "success"}}},
-  "then": {"properties": {"lods": {"minItems": 1}}}
+  "if": {"properties": {"status": {"const": "failed"}}},
+  "then": {"properties": {"lods": {"maxItems": 0}}},
+  "else": {"properties": {"lods": {"minItems": 1,
+    "prefixItems": [{"properties": {"lod": {"const": 0}}}]}}}
 }

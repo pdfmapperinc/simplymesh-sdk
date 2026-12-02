@@ -4,6 +4,7 @@
 #include <cmath>
 #include <numbers>
 #include <numeric>
+#include <span>
 
 namespace assetopt {
 namespace {
@@ -192,8 +193,8 @@ private:
     std::vector<Node> nodes_;
 };
 
-double percentile95(std::vector<double>& values) {
-    const auto index = static_cast<std::size_t>(std::ceil(0.95 * values.size())) - 1;
+double percentile(std::span<double> values, double fraction) {
+    const auto index = static_cast<std::size_t>(std::ceil(fraction * values.size())) - 1;
     std::ranges::nth_element(values, values.begin() + index);
     return values[index];
 }
@@ -232,7 +233,8 @@ void sample(const Surface& from, const Surface& to, double diagonal, Samples& sa
             for (const auto& [a, b] : uv) {
                 const auto delta = difference(from.sample_attribute(*a, triangle, weights),
                     to.sample_attribute(*b, closest.triangle, closest.weights));
-                max_uv = std::max(max_uv, std::hypot(delta[0], delta[1]));
+                const auto scale = std::max(a->uv_error_scale, b->uv_error_scale);
+                max_uv = std::max(max_uv, std::hypot(delta[0], delta[1]) * scale);
             }
             samples.uv.push_back(max_uv);
         }
@@ -302,17 +304,22 @@ QualityMetrics compare(const Primitive& reference, const Primitive& candidate, c
     const Surface from(reference, diagonal), to(candidate, after.bounds.diagonal());
     Samples samples;
     sample(from, to, diagonal, samples);
+    const auto directional_split = samples.distances.size();
     sample(to, from, diagonal, samples);
+    const std::span distances(samples.distances);
+    result.directional_p95 = {percentile(distances.first(directional_split), 0.95),
+                              percentile(distances.subspan(directional_split), 0.95)};
     result.samples = samples.distances.size() + samples.extra;
     result.maximum = samples.max;
     const double sum_squared = std::inner_product(samples.distances.begin(), samples.distances.end(),
                                                    samples.distances.begin(), 0.0);
     result.rms = std::sqrt(sum_squared / samples.distances.size());
-    result.p95 = percentile95(samples.distances);
+    result.p95 = percentile(samples.distances, 0.95);
+    result.p99 = percentile(samples.distances, 0.99);
     result.has_uv = !samples.uv.empty();
-    if (result.has_uv) result.uv_p95 = percentile95(samples.uv);
+    if (result.has_uv) result.uv_p95 = percentile(samples.uv, 0.95);
     result.has_normals = !samples.normals.empty();
-    result.normal_p95_degrees = percentile95(samples.normals);
+    result.normal_p95_degrees = percentile(samples.normals, 0.95);
     if (result.p95 > limits.p95) violations.emplace_back("surface_p95_budget_exceeded");
     if (result.maximum > limits.maximum) violations.emplace_back("sampled_max_budget_exceeded");
     if (result.has_uv && result.uv_p95 > limits.uv_p95) violations.emplace_back("uv_p95_budget_exceeded");

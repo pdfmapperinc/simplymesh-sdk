@@ -28,6 +28,7 @@ struct AttributeStream {
     std::string semantic;
     unsigned width;
     std::vector<std::array<float, 4>> values;
+    double uv_error_scale{1.0};
 };
 
 struct Primitive {

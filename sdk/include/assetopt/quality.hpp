@@ -14,6 +14,8 @@ struct QualityLimits {
 struct QualityMetrics {
     std::size_t samples{};
     double p95{};
+    double p99{};
+    std::array<double, 2> directional_p95{};
     double maximum{};
     double rms{};
     double bounds_delta{};
