@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "assetopt"
+version = "0.1.0"
+name = "AI Asset Optimizer"
+tagline = "Optimize static assets with a local CPU worker"
+maintainer = "AI Asset Optimizer project"
+type = "add-on"
+blender_version_min = "4.5.0"
+license = ["SPDX:LicenseRef-Private-Development"]
+tags = ["Object"]
+
+[permissions]
+files = "Write snapshots and read local optimization results"

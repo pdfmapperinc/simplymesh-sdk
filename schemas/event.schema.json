@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Asset Optimizer worker event 1.0",
+  "type": "object",
+  "required": ["schema_version", "seq", "job_id", "event"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "seq": {"type": "integer", "minimum": 1},
+    "job_id": {"type": "string"},
+    "event": {"enum": ["started", "backend_selected", "progress", "finished"]},
+    "job_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+    "lod": {"type": "integer", "minimum": 0, "maximum": 3},
+    "stage": {"enum": ["P00", "P06", "P14"]},
+    "status": {"enum": ["success", "partial", "failed", "cancelled"]},
+    "manifest": {"type": "string"},
+    "code": {"type": "string"},
+    "message": {"type": "string"}
+  },
+  "if": {"properties": {"event": {"const": "finished"}}},
+  "then": {"required": ["status"]},
+  "else": {"required": ["stage", "job_fraction"]}
+}

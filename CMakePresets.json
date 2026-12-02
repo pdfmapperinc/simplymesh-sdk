@@ -1,0 +1,53 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {"major": 3, "minor": 25, "patch": 0},
+  "configurePresets": [
+    {
+      "name": "cpu",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
+    },
+    {
+      "name": "mac-arm64",
+      "hidden": true,
+      "inherits": "cpu",
+      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin"},
+      "cacheVariables": {
+        "CMAKE_OSX_ARCHITECTURES": "arm64",
+        "CMAKE_OSX_DEPLOYMENT_TARGET": "14.0",
+        "VCPKG_TARGET_TRIPLET": "arm64-osx",
+        "VCPKG_HOST_TRIPLET": "arm64-osx",
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/cmake/triplets"
+      }
+    },
+    {
+      "name": "win-x64",
+      "hidden": true,
+      "inherits": "cpu",
+      "condition": {"type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows"},
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-windows-static",
+        "VCPKG_HOST_TRIPLET": "x64-windows",
+        "CMAKE_MSVC_RUNTIME_LIBRARY": "MultiThreaded$<$<CONFIG:Debug>:Debug>"
+      }
+    },
+    {"name": "mac-arm64-cpu-debug", "inherits": "mac-arm64", "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}},
+    {"name": "mac-arm64-cpu-release", "inherits": "mac-arm64", "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}},
+    {"name": "win-x64-cpu-debug", "inherits": "win-x64", "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}},
+    {"name": "win-x64-cpu-release", "inherits": "win-x64", "cacheVariables": {"CMAKE_BUILD_TYPE": "Release"}}
+  ],
+  "buildPresets": [
+    {"name": "mac-arm64-cpu-debug", "configurePreset": "mac-arm64-cpu-debug"},
+    {"name": "mac-arm64-cpu-release", "configurePreset": "mac-arm64-cpu-release"},
+    {"name": "win-x64-cpu-debug", "configurePreset": "win-x64-cpu-debug"},
+    {"name": "win-x64-cpu-release", "configurePreset": "win-x64-cpu-release"}
+  ],
+  "testPresets": [
+    {"name": "mac-arm64-cpu-debug", "configurePreset": "mac-arm64-cpu-debug", "output": {"outputOnFailure": true}},
+    {"name": "mac-arm64-cpu-release", "configurePreset": "mac-arm64-cpu-release", "output": {"outputOnFailure": true}},
+    {"name": "win-x64-cpu-debug", "configurePreset": "win-x64-cpu-debug", "output": {"outputOnFailure": true}},
+    {"name": "win-x64-cpu-release", "configurePreset": "win-x64-cpu-release", "output": {"outputOnFailure": true}}
+  ]
+}

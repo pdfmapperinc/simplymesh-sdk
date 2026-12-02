@@ -1,0 +1,66 @@
+cmake_minimum_required(VERSION 3.25)
+project(assetopt VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+find_path(CGLTF_INCLUDE_DIR cgltf.h REQUIRED)
+find_package(meshoptimizer CONFIG REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
+include(CTest)
+
+file(READ "${CMAKE_CURRENT_SOURCE_DIR}/vcpkg.json" AO_DEPS)
+string(JSON AO_VCPKG GET "${AO_DEPS}" builtin-baseline)
+string(JSON AO_CGLTF GET "${AO_DEPS}" overrides 0 version)
+string(JSON AO_MESHOPT GET "${AO_DEPS}" overrides 1 version)
+string(JSON AO_JSON GET "${AO_DEPS}" overrides 2 version)
+configure_file(cmake/build_info.hpp.in generated/assetopt/build_info.hpp @ONLY)
+
+function(assetopt_warnings target)
+  if(MSVC)
+    target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8 /EHsc)
+  else()
+    target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+  endif()
+endfunction()
+
+add_library(assetopt_core STATIC
+  sdk/src/scene/scene.cpp
+  sdk/src/io/glb.cpp
+  sdk/src/quality/quality.cpp
+)
+target_include_directories(assetopt_core PUBLIC sdk/include "${CMAKE_CURRENT_BINARY_DIR}/generated")
+target_include_directories(assetopt_core SYSTEM PRIVATE "${CGLTF_INCLUDE_DIR}")
+target_link_libraries(assetopt_core PUBLIC nlohmann_json::nlohmann_json)
+
+add_library(assetopt_backend_cpu STATIC sdk/src/backends/cpu/simplify.cpp)
+target_link_libraries(assetopt_backend_cpu PUBLIC assetopt_core PRIVATE meshoptimizer::meshoptimizer)
+
+add_library(assetopt_application STATIC sdk/src/pipeline/job.cpp)
+target_link_libraries(assetopt_application PUBLIC assetopt_core)
+target_link_libraries(assetopt_application PRIVATE assetopt_backend_cpu)
+
+add_executable(assetopt_cli cli/main.cpp)
+set_target_properties(assetopt_cli PROPERTIES OUTPUT_NAME assetopt)
+target_link_libraries(assetopt_cli PRIVATE assetopt_application)
+
+add_executable(assetopt_worker worker/main.cpp)
+target_link_libraries(assetopt_worker PRIVATE assetopt_application)
+
+foreach(target assetopt_core assetopt_backend_cpu assetopt_application assetopt_cli assetopt_worker)
+  assetopt_warnings(${target})
+endforeach()
+
+install(TARGETS assetopt_cli assetopt_worker RUNTIME DESTINATION bin)
+
+if(BUILD_TESTING)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_executable(assetopt_tests tests/core.cpp)
+  target_link_libraries(assetopt_tests PRIVATE assetopt_backend_cpu)
+  assetopt_warnings(assetopt_tests)
+  add_test(NAME core COMMAND assetopt_tests)
+  add_test(NAME cli_roundtrip_lods COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_test.py"
+    "$<TARGET_FILE:assetopt_cli>" "$<TARGET_FILE:assetopt_worker>")
+endif()

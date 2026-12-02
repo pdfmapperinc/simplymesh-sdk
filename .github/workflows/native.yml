@@ -1,0 +1,82 @@
+name: Native CPU
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: ${{ matrix.name }} / ${{ matrix.configuration }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - configuration: debug
+            os: macos-15
+            name: macOS ARM64
+            preset: mac-arm64-cpu
+          - configuration: release
+            os: macos-15
+            name: macOS ARM64
+            preset: mac-arm64-cpu
+          - configuration: debug
+            os: windows-2022
+            name: Windows x64
+            preset: win-x64-cpu
+          - configuration: release
+            os: windows-2022
+            name: Windows x64
+            preset: win-x64-cpu
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      VCPKG_DISABLE_METRICS: 1
+      PRESET: ${{ matrix.preset }}-${{ matrix.configuration }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+
+      - name: Fetch vcpkg at the manifest baseline
+        shell: pwsh
+        run: |
+          $baseline = (Get-Content vcpkg.json -Raw | ConvertFrom-Json).'builtin-baseline'
+          $vcpkg = Join-Path $env:RUNNER_TEMP assetopt-vcpkg
+          git init $vcpkg
+          git -C $vcpkg fetch --depth 1 https://github.com/microsoft/vcpkg.git $baseline
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git -C $vcpkg checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          "VCPKG_ROOT=$vcpkg" >> $env:GITHUB_ENV
+
+      - name: Bootstrap and test ARM64
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
+          cmake --version
+          ninja --version
+          cmake --preset "$PRESET"
+          cmake --build --preset "$PRESET"
+          ctest --preset "$PRESET"
+          "./build/$PRESET/assetopt" capabilities --json
+
+      - name: Bootstrap and test MSVC x64
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: |
+          if not "%PROCESSOR_ARCHITECTURE%"=="AMD64" exit /b 1
+          call "%ProgramFiles%\Microsoft Visual Studio\2022\Enterprise\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          call "%VCPKG_ROOT%\bootstrap-vcpkg.bat" -disableMetrics || exit /b 1
+          cmake --version || exit /b 1
+          ninja --version || exit /b 1
+          cmake --preset "%PRESET%" || exit /b 1
+          cmake --build --preset "%PRESET%" || exit /b 1
+          ctest --preset "%PRESET%" || exit /b 1
+          "build\%PRESET%\assetopt.exe" capabilities --json || exit /b 1
