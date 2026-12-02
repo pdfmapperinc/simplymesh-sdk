@@ -1,0 +1,8 @@
+python3 tools/check_progress.py progress/v8
+OK: v8
+All versioned files exported from staged Git index, without Finder metadata. python3 tools/check_progress.py progress
+OK: v1, v2, v3, v4, v5, v6, v7, v8
+git apply --reverse --check progress/v8/code-review/implementation.patch
+OK
+Original task verbatim and all archived JSON: OK
+Working directory archive-wide run also sees pre-existing ignored progress/v7/.DS_Store; the standalone v8 and exported Git archive pass.

@@ -1,6 +1,6 @@
 # Индекс отчётов AI Asset Optimizer SDK
 
-**Последний отчёт** — [Progress Report v7](progress/v7/progress-v7.md), SDK 0.6.0. Исследование P04 для M2/M6 завершено. Производственный путь остаётся на реализации v6.
+**Последний отчёт** — [Progress Report v8](progress/v8/progress-v8.md), SDK 0.6.0. Исследованы локальные складки, происхождение контактов и условия допуска реконструкции Scoop.
 
 | Папка | Отчёт | SDK | Этап | Статус | Проверенный commit |
 |---|---|---|---|---|---|
@@ -11,6 +11,7 @@
 | [v5](progress/v5/) | [Отчёт v5](progress/v5/progress-v5.md) | 0.5.0 | M2/M3, контроль пересечений | COMPLETED | `1e98f44` |
 | [v6](progress/v6/) | [Отчёт v6](progress/v6/progress-v6.md) | 0.6.0 | M2/M3, локальный guard, Scoop LOD0 и экспериментальный staged LOD1 | COMPLETED | `1b6f107` |
 | [v7](progress/v7/) | [Отчёт v7](progress/v7/progress-v7.md) | 0.6.0 | M2/M6, исследование реконструкции и независимая оценка | COMPLETED | `551e658` |
+| [v8](progress/v8/) | [Отчёт v8](progress/v8/progress-v8.md) | 0.6.0 | M2/M6, локальное восстановление подтверждённой складки | COMPLETED | `5e0368c` |
 
 - [Обязательная структура и правила архива](progress/README.md)
 - [Точная копия предыдущего PROGRESS.md](progress/v1/archive/PROGRESS-before-migration.md)

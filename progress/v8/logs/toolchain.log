@@ -1,0 +1,22 @@
+ProductName:		macOS
+ProductVersion:		15.6.1
+BuildVersion:		24G90
+arm64
+Apple M2 Max
+34359738368
+Apple clang version 17.0.0 (clang-1700.6.4.2)
+Target: arm64-apple-darwin24.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+cmake version 4.5.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+1.13.2
+Python 3.9.6
+out/v7/reconstruction_probe:
+	/opt/homebrew/opt/gmp/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)
+	/opt/homebrew/opt/mpfr/lib/libmpfr.6.dylib (compatibility version 9.0.0, current version 9.2.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2000.67.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1356.0.0)
+f94666be81a962c30590aa1d3d3a2d00feaba8785ef825775ac89e755bbdc616  out/v8/scan
+ce9507819436e8d69c7deb0d2c740b44391ba08ca15477b0977b435bcf8fe386  out/v7/reconstruction_probe

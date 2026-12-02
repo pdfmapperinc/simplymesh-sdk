@@ -1,0 +1,452 @@
+{
+  "sha": "a511bb93e42e422902517f8f27c8381b8f7d1f910f73a49916492e4943689ee4",
+  "original_sha": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+  "input_scan": {
+    "complete": true,
+    "confirmed": 5307,
+    "semantic_unknown": 4933,
+    "numerically_ambiguous": false,
+    "new_forbidden": 0,
+    "unmatched_forbidden": 0,
+    "new_uncertain": 0,
+    "status": "inventory"
+  },
+  "bins": {
+    "1-8": 3,
+    "9-32": 69,
+    "33-80": 38,
+    "81-256": 6,
+    "257-1000000000": 8
+  },
+  "region_count": 124,
+  "eligible": 0,
+  "reasons": {
+    "no_single_bounded_cycle": 55,
+    "open_or_nonmanifold_support": 50,
+    "support_not_disk": 51,
+    "protected_crease": 116,
+    "ambiguous_neighbor_contact": 77,
+    "source_feature_map": 113,
+    "collar_normal_spread": 119,
+    "nearby_nonlocal_surface": 83,
+    "other_region_on_support": 54,
+    "region_face_limit": 14,
+    "multiple_contact_sheets": 58,
+    "nonmanifold_vertex_fan": 3,
+    "insufficient_collar": 3
+  },
+  "selected": [
+    "R6153",
+    "R5363",
+    "R5206"
+  ],
+  "inventory_seconds": 1.359566042,
+  "tests": [
+    {
+      "region": "R6153",
+      "region_faces": 26,
+      "target_pairs": 4,
+      "reasons": [
+        "protected_crease",
+        "source_feature_map",
+        "collar_normal_spread"
+      ],
+      "accepted": false,
+      "generated": false
+    },
+    {
+      "region": "R5363",
+      "region_faces": 31,
+      "target_pairs": 19,
+      "reasons": [
+        "protected_crease",
+        "source_feature_map",
+        "collar_normal_spread"
+      ],
+      "accepted": false,
+      "generated": false
+    },
+    {
+      "region": "R5206",
+      "region_faces": 32,
+      "target_pairs": 18,
+      "reasons": [
+        "protected_crease",
+        "source_feature_map",
+        "collar_normal_spread"
+      ],
+      "accepted": false,
+      "generated": false
+    }
+  ],
+  "selected_local_extractions": [
+    {
+      "region": "R6153",
+      "faces": 40,
+      "target_count": 4,
+      "locally_reproduced_with_same_type": 4,
+      "findings_in_local_face_ids": [
+        [
+          10,
+          21,
+          "forbidden/proper_intersection"
+        ],
+        [
+          10,
+          30,
+          "forbidden/proper_intersection"
+        ],
+        [
+          19,
+          21,
+          "forbidden/proper_intersection"
+        ],
+        [
+          19,
+          30,
+          "forbidden/proper_intersection"
+        ]
+      ],
+      "local_to_repaired_face": [
+        6119,
+        6123,
+        6124,
+        6125,
+        6126,
+        6127,
+        6149,
+        6150,
+        6151,
+        6152,
+        6153,
+        6154,
+        6155,
+        6156,
+        6163,
+        6164,
+        6300,
+        6301,
+        6302,
+        6303,
+        6304,
+        6305,
+        6306,
+        6307,
+        6308,
+        6309,
+        6324,
+        6325,
+        6326,
+        6327,
+        6328,
+        6329,
+        6330,
+        6331,
+        6349,
+        6350,
+        6351,
+        6352,
+        6353,
+        6685
+      ],
+      "complete": true
+    },
+    {
+      "region": "R5363",
+      "faces": 44,
+      "target_count": 19,
+      "locally_reproduced_with_same_type": 19,
+      "findings_in_local_face_ids": [
+        [
+          6,
+          8,
+          "forbidden/proper_intersection"
+        ],
+        [
+          6,
+          12,
+          "forbidden/proper_intersection"
+        ],
+        [
+          7,
+          12,
+          "forbidden/proper_intersection"
+        ],
+        [
+          8,
+          9,
+          "forbidden/proper_intersection"
+        ],
+        [
+          8,
+          24,
+          "forbidden/point_contact"
+        ],
+        [
+          8,
+          27,
+          "forbidden/point_contact"
+        ],
+        [
+          8,
+          28,
+          "forbidden/point_contact"
+        ],
+        [
+          8,
+          29,
+          "forbidden/point_contact"
+        ],
+        [
+          9,
+          11,
+          "forbidden/point_contact"
+        ],
+        [
+          9,
+          12,
+          "forbidden/proper_intersection"
+        ],
+        [
+          10,
+          12,
+          "forbidden/proper_intersection"
+        ],
+        [
+          11,
+          24,
+          "forbidden/point_contact"
+        ],
+        [
+          11,
+          27,
+          "forbidden/point_contact"
+        ],
+        [
+          11,
+          28,
+          "forbidden/point_contact"
+        ],
+        [
+          11,
+          29,
+          "forbidden/point_contact"
+        ],
+        [
+          12,
+          24,
+          "forbidden/point_contact"
+        ],
+        [
+          12,
+          27,
+          "forbidden/point_contact"
+        ],
+        [
+          12,
+          28,
+          "forbidden/point_contact"
+        ],
+        [
+          12,
+          29,
+          "forbidden/point_contact"
+        ]
+      ],
+      "local_to_repaired_face": [
+        4778,
+        5358,
+        5359,
+        5360,
+        5361,
+        5362,
+        5363,
+        5364,
+        5365,
+        5366,
+        5367,
+        5368,
+        5369,
+        5370,
+        5371,
+        5372,
+        5373,
+        6036,
+        6039,
+        6040,
+        6041,
+        6042,
+        6043,
+        6044,
+        6045,
+        6046,
+        6047,
+        6048,
+        6049,
+        6050,
+        6051,
+        6052,
+        6053,
+        6079,
+        6080,
+        6081,
+        6082,
+        6083,
+        6089,
+        6090,
+        6091,
+        6092,
+        6094,
+        6136
+      ],
+      "complete": true
+    },
+    {
+      "region": "R5206",
+      "faces": 46,
+      "target_count": 18,
+      "locally_reproduced_with_same_type": 18,
+      "findings_in_local_face_ids": [
+        [
+          12,
+          24,
+          "forbidden/proper_intersection"
+        ],
+        [
+          12,
+          37,
+          "forbidden/point_contact"
+        ],
+        [
+          12,
+          38,
+          "forbidden/point_contact"
+        ],
+        [
+          12,
+          39,
+          "forbidden/point_contact"
+        ],
+        [
+          13,
+          21,
+          "forbidden/proper_intersection"
+        ],
+        [
+          13,
+          23,
+          "forbidden/proper_intersection"
+        ],
+        [
+          13,
+          24,
+          "forbidden/proper_intersection"
+        ],
+        [
+          13,
+          37,
+          "forbidden/point_contact"
+        ],
+        [
+          13,
+          38,
+          "forbidden/point_contact"
+        ],
+        [
+          13,
+          39,
+          "forbidden/point_contact"
+        ],
+        [
+          13,
+          42,
+          "forbidden/proper_intersection"
+        ],
+        [
+          22,
+          37,
+          "forbidden/point_contact"
+        ],
+        [
+          22,
+          38,
+          "forbidden/point_contact"
+        ],
+        [
+          22,
+          39,
+          "forbidden/point_contact"
+        ],
+        [
+          22,
+          42,
+          "forbidden/proper_intersection"
+        ],
+        [
+          23,
+          37,
+          "forbidden/point_contact"
+        ],
+        [
+          23,
+          38,
+          "forbidden/point_contact"
+        ],
+        [
+          23,
+          39,
+          "forbidden/point_contact"
+        ]
+      ],
+      "local_to_repaired_face": [
+        5122,
+        5123,
+        5124,
+        5125,
+        5126,
+        5127,
+        5128,
+        5200,
+        5201,
+        5203,
+        5204,
+        5205,
+        5206,
+        5207,
+        5208,
+        5209,
+        5210,
+        5211,
+        5214,
+        5216,
+        5217,
+        5218,
+        5219,
+        5220,
+        5221,
+        5222,
+        5223,
+        5224,
+        5242,
+        5243,
+        5258,
+        5259,
+        5260,
+        5261,
+        5274,
+        5275,
+        5276,
+        5277,
+        5278,
+        5279,
+        5280,
+        5281,
+        5282,
+        5283,
+        5284,
+        5285
+      ],
+      "complete": true
+    }
+  ]
+}

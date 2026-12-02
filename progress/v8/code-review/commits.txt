@@ -1,0 +1,13 @@
+a15b6352ad94b1114b749d7b5176e28642a9998e Freeze local repair regions, evidence and identity-based gain gates before holdout
+5e0368c3bc12fa7257756af8070b0231ba522afc Verify held-out repairs, profile Scoop regions and reproduce SDK regressions
+A	research/reconstruction/local/README.md
+A	research/reconstruction/local/check_results.py
+A	research/reconstruction/local/evidence_tests.py
+A	research/reconstruction/local/experiment.py
+A	research/reconstruction/local/fixtures.py
+A	research/reconstruction/local/regions.py
+A	research/reconstruction/local/regress.sh
+A	research/reconstruction/local/review.py
+A	research/reconstruction/local/scan.cpp
+A	research/reconstruction/local/scoop.py
+A	research/reconstruction/local/verify_release.py

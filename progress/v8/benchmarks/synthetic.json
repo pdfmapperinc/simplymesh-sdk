@@ -1,0 +1,4191 @@
+[
+  {
+    "case": "aperture",
+    "split": "development",
+    "source_sha": "ee550ee4c72f405e3a5a9ff9ca274d5e41d4ffbbbb3a844c6bebd48119c394ea",
+    "inventory": {
+      "complete": true,
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 0,
+    "decisions": {},
+    "attempts": [],
+    "elapsed_seconds": 0.009102082999999983,
+    "process_rss_native_units": 66732032,
+    "input_is_exact_truth": true,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "close_parts",
+    "split": "development",
+    "source_sha": "1061bc70512fe70f8072dddc565319b5b1a336c391d8d44971bf1e519d80ca2e",
+    "inventory": {
+      "complete": true,
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 0,
+    "decisions": {},
+    "attempts": [],
+    "elapsed_seconds": 0.01371837499999995,
+    "process_rss_native_units": 67518464,
+    "input_is_exact_truth": true,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "crossing_parts",
+    "split": "development",
+    "source_sha": "a84ab81f994ba188a11b36b90641017c8ba23b2e7e8a4eea770526119384a2ff",
+    "inventory": {
+      "complete": true,
+      "confirmed": 0,
+      "semantic_unknown": 106,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 0,
+    "decisions": {},
+    "attempts": [],
+    "elapsed_seconds": 0.026894583000000027,
+    "process_rss_native_units": 68190208,
+    "input_is_exact_truth": true,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "curved_fold",
+    "split": "development",
+    "source_sha": "fe84d0ea5004aadb6900e1ffa077783c951e2b738c1a2a3c59c21c452a50d992",
+    "inventory": {
+      "complete": true,
+      "confirmed": 8,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 1,
+    "decisions": {
+      "R300": []
+    },
+    "attempts": [
+      {
+        "violations": [],
+        "interface": {
+          "exact_outside": true,
+          "seam": true,
+          "valid_patch_faces": true,
+          "patch_min_normal_cos": 0.9956460547152706,
+          "normal_consistent": true,
+          "preserved_euler": true
+        },
+        "local_scan": {
+          "before": {
+            "complete": true,
+            "confirmed": 8,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "after": {
+            "complete": true,
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "effect": {
+            "targeted": 8,
+            "eliminated_targets": [
+              [
+                17,
+                33,
+                "forbidden/proper_intersection"
+              ],
+              [
+                17,
+                34,
+                "forbidden/proper_intersection"
+              ],
+              [
+                18,
+                34,
+                "forbidden/proper_intersection"
+              ],
+              [
+                19,
+                22,
+                "forbidden/proper_intersection"
+              ],
+              [
+                19,
+                33,
+                "forbidden/proper_intersection"
+              ],
+              [
+                29,
+                34,
+                "forbidden/proper_intersection"
+              ],
+              [
+                30,
+                34,
+                "forbidden/proper_intersection"
+              ],
+              [
+                32,
+                34,
+                "forbidden/proper_intersection"
+              ]
+            ],
+            "remaining_targets": 0,
+            "remaining_exact": 0,
+            "novel_or_unmatched": [],
+            "passed": true
+          }
+        },
+        "effect": {
+          "targeted": 8,
+          "eliminated_targets": [
+            [
+              300,
+              340,
+              "forbidden/proper_intersection"
+            ],
+            [
+              300,
+              341,
+              "forbidden/proper_intersection"
+            ],
+            [
+              301,
+              341,
+              "forbidden/proper_intersection"
+            ],
+            [
+              302,
+              305,
+              "forbidden/proper_intersection"
+            ],
+            [
+              302,
+              340,
+              "forbidden/proper_intersection"
+            ],
+            [
+              336,
+              341,
+              "forbidden/proper_intersection"
+            ],
+            [
+              337,
+              341,
+              "forbidden/proper_intersection"
+            ],
+            [
+              339,
+              341,
+              "forbidden/proper_intersection"
+            ]
+          ],
+          "remaining_targets": 0,
+          "remaining_exact": 0,
+          "novel_or_unmatched": [],
+          "passed": true
+        },
+        "local_generated_contacts": [],
+        "repaired_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "original_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "decoded_topology": {
+          "triangles": 656,
+          "boundary_edges": 72,
+          "nonmanifold_edges": 0,
+          "winding_conflicts": 0,
+          "bow_tie_vertices": 0,
+          "coincident_faces": 0,
+          "degenerate_faces": 0,
+          "edge_components": 1,
+          "vertex_components": 1
+        },
+        "protection": {
+          "protected_faces": 0,
+          "protected_vertices": 72,
+          "fully_locked_faces": 0,
+          "eligible_edges_before_link_and_cost": 948,
+          "protected_area_fraction": 0.0
+        },
+        "oracle": {
+          "verdict": "passed",
+          "violations": [],
+          "old": {
+            "triangles": 648,
+            "boundary_edges": 72,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "new": {
+            "triangles": 656,
+            "boundary_edges": 72,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "intersection": {
+            "complete": true,
+            "status": "passed",
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "remaining_source_forbidden": 0,
+            "stop_reason": "complete",
+            "total_ms": 0.9
+          },
+          "intact": {
+            "p95": 3.912698048109938e-17,
+            "sample_max": 0.0006575156910769475,
+            "normal_p95": 1.4787793334710982e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.625860834184861,
+                -0.28675239129279556,
+                0.05278581492028368
+              ],
+              "nearest_point": [
+                0.625860834184861,
+                -0.28675239129279556,
+                0.05278581492028368
+              ],
+              "near_face": 244,
+              "barycentric": [
+                0.3672526930401513,
+                0.21351877042300174,
+                0.419228536536847
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "patch": {
+            "p95": 0.0011164572384964502,
+            "sample_max": 0.0013317864830501255,
+            "normal_p95": 3.555962840600018,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                -0.15769206079010262,
+                -0.04080585508626634,
+                0.004122184312092725
+              ],
+              "nearest_point": [
+                -0.15769330306334822,
+                -0.040805936895253136,
+                0.004109912962993694
+              ],
+              "near_face": 634,
+              "barycentric": [
+                0.044266376072752855,
+                0.08224352205227319,
+                0.873490101874974
+              ],
+              "distance": 1.2334340040608661e-05,
+              "exact_origin": false
+            }
+          },
+          "damaged_patch": {
+            "p95": 0.001243470563560387,
+            "sample_max": 0.0012988687723313557,
+            "normal_p95": 6.372062828051564,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                -0.15769206079010262,
+                -0.04080585508626634,
+                0.004122184312092725
+              ],
+              "nearest_point": [
+                -0.15753689449201924,
+                -0.0407363311236089,
+                0.0078028650800655575
+              ],
+              "near_face": 301,
+              "barycentric": [
+                0.48142149628253783,
+                0.4991066228367102,
+                0.0194718808807519
+              ],
+              "distance": 0.0036846059595524693,
+              "exact_origin": false
+            }
+          },
+          "reverse": {
+            "p95": 4.262303527634545e-05,
+            "sample_max": 0.0009592369049112862,
+            "normal_p95": 0.5765659737988298,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.7311968452956011,
+                -0.2630280817004189,
+                0.06983253564256207
+              ],
+              "nearest_point": [
+                0.7311968452956011,
+                -0.2630280817004189,
+                0.06983253564256207
+              ],
+              "near_face": 247,
+              "barycentric": [
+                0.3672526930401511,
+                0.21351877042300163,
+                0.4192285365368473
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "silhouette_iou": [
+            1.0,
+            0.9932584269662922,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "probes": [],
+          "euler": 1,
+          "volume_error": null
+        },
+        "geometry_to_truth": {
+          "directional_p95_over_diagonal": [
+            1.8551085810757475e-05,
+            1.5654787129146618e-05
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.002,
+            "surface_p95_over_diagonal": 0.0005,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.00016209414580868004,
+          "normal_p95_degrees": 0.5758786264193415,
+          "rms_over_diagonal": 9.185392730695197e-05,
+          "sampled_max_over_diagonal": 0.0013846451878052498,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 1.750240957540774e-05,
+          "surface_p99_over_diagonal": 0.00051038043695804,
+          "uv_p95": null,
+          "violations": []
+        },
+        "region": "R300",
+        "output_sha": "cf22e4dfb232dbd63a057280212aa2a7477c1d95a46a0c5d677ed3d668eee447",
+        "accepted": true
+      }
+    ],
+    "elapsed_seconds": 0.17917887500000002,
+    "process_rss_native_units": 71024640,
+    "input_is_exact_truth": false,
+    "delivered_geometry": "reconstruction"
+  },
+  {
+    "case": "excise_patch",
+    "split": "development",
+    "source_sha": "20d2832b1d7c5c8e4cc01c0e75a720b5620971b028f9394155947749f2e907c3",
+    "inventory": {
+      "complete": true,
+      "confirmed": 50,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 1,
+    "decisions": {
+      "R300": []
+    },
+    "attempts": [
+      {
+        "violations": [],
+        "interface": {
+          "exact_outside": true,
+          "seam": true,
+          "valid_patch_faces": true,
+          "patch_min_normal_cos": 0.9999999999999999,
+          "normal_consistent": true,
+          "preserved_euler": true
+        },
+        "local_scan": {
+          "before": {
+            "complete": true,
+            "confirmed": 50,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "after": {
+            "complete": true,
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "effect": {
+            "targeted": 50,
+            "eliminated_targets": [
+              [
+                17,
+                20,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                17,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                17,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                17,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                17,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                20,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                31,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                20,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                29,
+                31,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                29,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                29,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                29,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                31,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                32,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                45,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                46,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                47,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                48,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                49,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                47,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                49,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                43,
+                45,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                43,
+                46,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                43,
+                47,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                43,
+                48,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                43,
+                49,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                45,
+                46,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                45,
+                47,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                45,
+                48,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                45,
+                49,
+                "forbidden/coplanar_overlap"
+              ]
+            ],
+            "remaining_targets": 0,
+            "remaining_exact": 0,
+            "novel_or_unmatched": [],
+            "passed": true
+          }
+        },
+        "effect": {
+          "targeted": 50,
+          "eliminated_targets": [
+            [
+              300,
+              303,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              300,
+              305,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              300,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              300,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              300,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              303,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              305,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              338,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              302,
+              303,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              302,
+              305,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              302,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              302,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              302,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              303,
+              305,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              303,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              303,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              303,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              336,
+              338,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              336,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              336,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              336,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              338,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              339,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              374,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              375,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              376,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              377,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              378,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              338,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              338,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              338,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              339,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              339,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              339,
+              376,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              339,
+              378,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              372,
+              374,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              372,
+              375,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              372,
+              376,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              372,
+              377,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              372,
+              378,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              374,
+              375,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              374,
+              376,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              374,
+              377,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              374,
+              378,
+              "forbidden/coplanar_overlap"
+            ]
+          ],
+          "remaining_targets": 0,
+          "remaining_exact": 0,
+          "novel_or_unmatched": [],
+          "passed": true
+        },
+        "local_generated_contacts": [],
+        "repaired_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "original_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "decoded_topology": {
+          "triangles": 658,
+          "boundary_edges": 72,
+          "nonmanifold_edges": 0,
+          "winding_conflicts": 0,
+          "bow_tie_vertices": 0,
+          "coincident_faces": 0,
+          "degenerate_faces": 0,
+          "edge_components": 1,
+          "vertex_components": 1
+        },
+        "protection": {
+          "protected_faces": 0,
+          "protected_vertices": 72,
+          "fully_locked_faces": 0,
+          "eligible_edges_before_link_and_cost": 951,
+          "protected_area_fraction": 0.0
+        },
+        "oracle": {
+          "verdict": "passed",
+          "violations": [],
+          "old": {
+            "triangles": 648,
+            "boundary_edges": 72,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "new": {
+            "triangles": 658,
+            "boundary_edges": 72,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "intersection": {
+            "complete": true,
+            "status": "passed",
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "remaining_source_forbidden": 0,
+            "stop_reason": "complete",
+            "total_ms": 1.863042
+          },
+          "intact": {
+            "p95": 1.3919879257431714e-17,
+            "sample_max": 1.186733445990786e-16,
+            "normal_p95": 1.2074182697257333e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.625860834184861,
+                -0.28675239129279556,
+                0.0
+              ],
+              "nearest_point": [
+                0.625860834184861,
+                -0.28675239129279556,
+                0.0
+              ],
+              "near_face": 244,
+              "barycentric": [
+                0.36725269304015135,
+                0.21351877042300166,
+                0.41922853653684694
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "patch": {
+            "p95": 3.219770143779198e-17,
+            "sample_max": 8.301336086595084e-17,
+            "normal_p95": 0.0,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                -0.15769206079010262,
+                -0.04080585508626634,
+                0.0
+              ],
+              "nearest_point": [
+                -0.1576920607901027,
+                -0.04080585508626629,
+                0.0
+              ],
+              "near_face": 612,
+              "barycentric": [
+                0.13863145520306758,
+                0.4907816559793463,
+                0.3705868888175861
+              ],
+              "distance": 1.0007415106216802e-16,
+              "exact_origin": false
+            }
+          },
+          "damaged_patch": {
+            "p95": 1.4729768739588727e-17,
+            "sample_max": 5.3072333128159466e-17,
+            "normal_p95": 8.537736462515939e-07,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                -0.15769206079010262,
+                -0.04080585508626634,
+                0.0
+              ],
+              "nearest_point": [
+                -0.15769206079010267,
+                -0.04080585508626636,
+                0.0
+              ],
+              "near_face": 301,
+              "barycentric": [
+                0.48194588884532363,
+                0.498666087617973,
+                0.01938802353670343
+              ],
+              "distance": 5.721958498152797e-17,
+              "exact_origin": false
+            }
+          },
+          "reverse": {
+            "p95": 9.813077866773593e-18,
+            "sample_max": 3.95577815330262e-17,
+            "normal_p95": 1.2074182697257333e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.7311968452956011,
+                -0.2630280817004189,
+                0.0
+              ],
+              "nearest_point": [
+                0.7311968452956011,
+                -0.26302808170041897,
+                0.0
+              ],
+              "near_face": 247,
+              "barycentric": [
+                0.3672526930401516,
+                0.21351877042300085,
+                0.41922853653684755
+              ],
+              "distance": 5.551115123125783e-17,
+              "exact_origin": false
+            }
+          },
+          "silhouette_iou": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "probes": [],
+          "euler": 1,
+          "volume_error": null
+        },
+        "geometry_to_truth": {
+          "directional_p95_over_diagonal": [
+            3.925231146709437e-17,
+            3.925231146709437e-17
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.002,
+            "surface_p95_over_diagonal": 0.0005,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.0,
+          "rms_over_diagonal": 1.5716884734998667e-17,
+          "sampled_max_over_diagonal": 7.91155630660524e-17,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 3.925231146709437e-17,
+          "surface_p99_over_diagonal": 5.551115123125783e-17,
+          "uv_p95": null,
+          "violations": []
+        },
+        "region": "R300",
+        "output_sha": "d125aff4a3401a1228326448e21d60c2696c897382a1afca411c3470ef7f9dd6",
+        "accepted": true
+      }
+    ],
+    "elapsed_seconds": 0.18553370900000005,
+    "process_rss_native_units": 70926336,
+    "input_is_exact_truth": false,
+    "delivered_geometry": "reconstruction"
+  },
+  {
+    "case": "flat_fold",
+    "split": "development",
+    "source_sha": "b7a331680fa2bdcfd63dd46f486a38a212403f8f8e0040d693296108fb94813e",
+    "inventory": {
+      "complete": true,
+      "confirmed": 35,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 1,
+    "decisions": {
+      "R300": []
+    },
+    "attempts": [
+      {
+        "violations": [],
+        "interface": {
+          "exact_outside": true,
+          "seam": true,
+          "valid_patch_faces": true,
+          "patch_min_normal_cos": 1.0,
+          "normal_consistent": true,
+          "preserved_euler": true
+        },
+        "local_scan": {
+          "before": {
+            "complete": true,
+            "confirmed": 35,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "after": {
+            "complete": true,
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "effect": {
+            "targeted": 35,
+            "eliminated_targets": [
+              [
+                17,
+                20,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                17,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                17,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                17,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                17,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                20,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                31,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                20,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                29,
+                31,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                29,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                29,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                29,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                31,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                30,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                32,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                36,
+                "forbidden/coplanar_overlap"
+              ]
+            ],
+            "remaining_targets": 0,
+            "remaining_exact": 0,
+            "novel_or_unmatched": [],
+            "passed": true
+          }
+        },
+        "effect": {
+          "targeted": 35,
+          "eliminated_targets": [
+            [
+              300,
+              303,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              300,
+              305,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              300,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              300,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              300,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              303,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              305,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              338,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              301,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              302,
+              303,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              302,
+              305,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              302,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              302,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              302,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              303,
+              305,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              303,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              303,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              303,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              336,
+              338,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              336,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              336,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              336,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              338,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              337,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              338,
+              339,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              338,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              338,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              338,
+              343,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              339,
+              340,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              339,
+              341,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              339,
+              343,
+              "forbidden/coplanar_overlap"
+            ]
+          ],
+          "remaining_targets": 0,
+          "remaining_exact": 0,
+          "novel_or_unmatched": [],
+          "passed": true
+        },
+        "local_generated_contacts": [],
+        "repaired_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "original_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "decoded_topology": {
+          "triangles": 660,
+          "boundary_edges": 72,
+          "nonmanifold_edges": 0,
+          "winding_conflicts": 0,
+          "bow_tie_vertices": 0,
+          "coincident_faces": 0,
+          "degenerate_faces": 0,
+          "edge_components": 1,
+          "vertex_components": 1
+        },
+        "protection": {
+          "protected_faces": 0,
+          "protected_vertices": 72,
+          "fully_locked_faces": 0,
+          "eligible_edges_before_link_and_cost": 954,
+          "protected_area_fraction": 0.0
+        },
+        "oracle": {
+          "verdict": "passed",
+          "violations": [],
+          "old": {
+            "triangles": 648,
+            "boundary_edges": 72,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "new": {
+            "triangles": 660,
+            "boundary_edges": 72,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "intersection": {
+            "complete": true,
+            "status": "passed",
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "remaining_source_forbidden": 0,
+            "stop_reason": "complete",
+            "total_ms": 1.86225
+          },
+          "intact": {
+            "p95": 9.813077866773593e-18,
+            "sample_max": 4.9065389333867966e-17,
+            "normal_p95": 1.2074182697257333e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.625860834184861,
+                -0.28675239129279556,
+                0.0
+              ],
+              "nearest_point": [
+                0.625860834184861,
+                -0.28675239129279556,
+                0.0
+              ],
+              "near_face": 244,
+              "barycentric": [
+                0.36725269304015135,
+                0.21351877042300166,
+                0.41922853653684694
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "patch": {
+            "p95": 2.943923360032078e-17,
+            "sample_max": 6.582812753581314e-17,
+            "normal_p95": 0.0,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                -0.15769206079010262,
+                -0.04080585508626634,
+                0.0
+              ],
+              "nearest_point": [
+                -0.15769206079010262,
+                -0.040805855086266385,
+                0.0
+              ],
+              "near_face": 629,
+              "barycentric": [
+                0.045204662075492674,
+                0.08363814272977643,
+                0.8711571951947309
+              ],
+              "distance": 4.163336342344337e-17,
+              "exact_origin": false
+            }
+          },
+          "damaged_patch": {
+            "p95": 3.957670913248443e-17,
+            "sample_max": 3.7085775191244613e-16,
+            "normal_p95": 8.537736462515939e-07,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                -0.15769206079010262,
+                -0.04080585508626634,
+                0.0
+              ],
+              "nearest_point": [
+                -0.15769206079010267,
+                -0.04080585508626636,
+                0.0
+              ],
+              "near_face": 301,
+              "barycentric": [
+                0.48194588884532363,
+                0.498666087617973,
+                0.01938802353670343
+              ],
+              "distance": 5.721958498152797e-17,
+              "exact_origin": false
+            }
+          },
+          "reverse": {
+            "p95": 9.813077866773593e-18,
+            "sample_max": 4.0460356557118353e-17,
+            "normal_p95": 1.2074182697257333e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.7311968452956011,
+                -0.2630280817004189,
+                0.0
+              ],
+              "nearest_point": [
+                0.7311968452956011,
+                -0.26302808170041897,
+                0.0
+              ],
+              "near_face": 247,
+              "barycentric": [
+                0.3672526930401516,
+                0.21351877042300085,
+                0.41922853653684755
+              ],
+              "distance": 5.551115123125783e-17,
+              "exact_origin": false
+            }
+          },
+          "silhouette_iou": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "probes": [],
+          "euler": 1,
+          "volume_error": null
+        },
+        "geometry_to_truth": {
+          "directional_p95_over_diagonal": [
+            3.9263090956296097e-17,
+            3.925231146709437e-17
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.002,
+            "surface_p95_over_diagonal": 0.0005,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.0,
+          "rms_over_diagonal": 1.5774338910348992e-17,
+          "sampled_max_over_diagonal": 8.777083671441752e-17,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 3.925231146709437e-17,
+          "surface_p99_over_diagonal": 5.551115123125783e-17,
+          "uv_p95": null,
+          "violations": []
+        },
+        "region": "R300",
+        "output_sha": "9a637f0a4b0fa49fadeedcae68aed4fcc17f24d6a2ecb05dedb9c39dce705b68",
+        "accepted": true
+      }
+    ],
+    "elapsed_seconds": 0.17651516699999997,
+    "process_rss_native_units": 69697536,
+    "input_is_exact_truth": false,
+    "delivered_geometry": "reconstruction"
+  },
+  {
+    "case": "near_crease",
+    "split": "development",
+    "source_sha": "b0143baf68cfbabdf6545da0dbf542ab5b999dacdff5c71b6634dc37a6dc4471",
+    "inventory": {
+      "complete": true,
+      "confirmed": 35,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 1,
+    "decisions": {
+      "R296": [
+        "collar_normal_spread"
+      ]
+    },
+    "attempts": [],
+    "elapsed_seconds": 0.024837957999999993,
+    "process_rss_native_units": 68550656,
+    "input_is_exact_truth": false,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "sharp_edge",
+    "split": "development",
+    "source_sha": "7e58c5789970610323ccc05830f6c09c1d70e24c38e7a2dccb8dc72493105117",
+    "inventory": {
+      "complete": true,
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 0,
+    "decisions": {},
+    "attempts": [],
+    "elapsed_seconds": 0.01726466700000001,
+    "process_rss_native_units": 67125248,
+    "input_is_exact_truth": true,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "thin_shell",
+    "split": "development",
+    "source_sha": "756fc2f9870f53abd8b8666ee1cc88e71a5ab981d207d3ceaca5891558d08f14",
+    "inventory": {
+      "complete": true,
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 0,
+    "decisions": {},
+    "attempts": [],
+    "elapsed_seconds": 0.00508966700000002,
+    "process_rss_native_units": 66600960,
+    "input_is_exact_truth": true,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "unreliable_collar",
+    "split": "development",
+    "source_sha": "5809c8b251ff944823369d2bc5f8cd8005b7ed44baa5dc5c62cfe022aea7af42",
+    "inventory": {
+      "complete": true,
+      "confirmed": 35,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 1,
+    "decisions": {
+      "R12": [
+        "open_or_nonmanifold_support"
+      ]
+    },
+    "attempts": [],
+    "elapsed_seconds": 0.017319125000000046,
+    "process_rss_native_units": 68698112,
+    "input_is_exact_truth": false,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "aperture",
+    "split": "validation",
+    "source_sha": "54e0592d1b3cf24f301a9a9e8da8e301c0f9fd64743a2c344d93c3bc9cafcf6c",
+    "inventory": {
+      "complete": true,
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 0,
+    "decisions": {},
+    "attempts": [],
+    "elapsed_seconds": 0.011105582999999974,
+    "process_rss_native_units": 66387968,
+    "input_is_exact_truth": true,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "close_parts",
+    "split": "validation",
+    "source_sha": "ac33e3928e4e781e396e03e5ee15bddf87742fa35ae4da5c9a0d7f022f2d5b15",
+    "inventory": {
+      "complete": true,
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 0,
+    "decisions": {},
+    "attempts": [],
+    "elapsed_seconds": 0.017537374999999966,
+    "process_rss_native_units": 67944448,
+    "input_is_exact_truth": true,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "crossing_parts",
+    "split": "validation",
+    "source_sha": "2ba7a8eca885d059ba545b1fb5746a590aad3352b3ac991b9d15bdb7ac6b5189",
+    "inventory": {
+      "complete": true,
+      "confirmed": 0,
+      "semantic_unknown": 130,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 0,
+    "decisions": {},
+    "attempts": [],
+    "elapsed_seconds": 0.03576237500000001,
+    "process_rss_native_units": 68403200,
+    "input_is_exact_truth": true,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "curved_fold",
+    "split": "validation",
+    "source_sha": "a448d79de3efa00313118c47bd45a4efb110827642a27e7efa7e0eff5ff55f76",
+    "inventory": {
+      "complete": true,
+      "confirmed": 6,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 1,
+    "decisions": {
+      "R545": []
+    },
+    "attempts": [
+      {
+        "violations": [],
+        "interface": {
+          "exact_outside": true,
+          "seam": true,
+          "valid_patch_faces": true,
+          "patch_min_normal_cos": 0.9940901237304608,
+          "normal_consistent": true,
+          "preserved_euler": true
+        },
+        "local_scan": {
+          "before": {
+            "complete": true,
+            "confirmed": 6,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "after": {
+            "complete": true,
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "effect": {
+            "targeted": 6,
+            "eliminated_targets": [
+              [
+                14,
+                33,
+                "forbidden/proper_intersection"
+              ],
+              [
+                16,
+                31,
+                "forbidden/proper_intersection"
+              ],
+              [
+                16,
+                33,
+                "forbidden/proper_intersection"
+              ],
+              [
+                27,
+                33,
+                "forbidden/proper_intersection"
+              ],
+              [
+                29,
+                31,
+                "forbidden/proper_intersection"
+              ],
+              [
+                29,
+                33,
+                "forbidden/proper_intersection"
+              ]
+            ],
+            "remaining_targets": 0,
+            "remaining_exact": 0,
+            "novel_or_unmatched": [],
+            "passed": true
+          }
+        },
+        "effect": {
+          "targeted": 6,
+          "eliminated_targets": [
+            [
+              545,
+              594,
+              "forbidden/proper_intersection"
+            ],
+            [
+              547,
+              592,
+              "forbidden/proper_intersection"
+            ],
+            [
+              547,
+              594,
+              "forbidden/proper_intersection"
+            ],
+            [
+              588,
+              594,
+              "forbidden/proper_intersection"
+            ],
+            [
+              590,
+              592,
+              "forbidden/proper_intersection"
+            ],
+            [
+              590,
+              594,
+              "forbidden/proper_intersection"
+            ]
+          ],
+          "remaining_targets": 0,
+          "remaining_exact": 0,
+          "novel_or_unmatched": [],
+          "passed": true
+        },
+        "local_generated_contacts": [],
+        "repaired_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "original_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "decoded_topology": {
+          "triangles": 986,
+          "boundary_edges": 88,
+          "nonmanifold_edges": 0,
+          "winding_conflicts": 0,
+          "bow_tie_vertices": 0,
+          "coincident_faces": 0,
+          "degenerate_faces": 0,
+          "edge_components": 1,
+          "vertex_components": 1
+        },
+        "protection": {
+          "protected_faces": 0,
+          "protected_vertices": 88,
+          "fully_locked_faces": 4,
+          "eligible_edges_before_link_and_cost": 1431,
+          "protected_area_fraction": 0.0
+        },
+        "oracle": {
+          "verdict": "passed",
+          "violations": [],
+          "old": {
+            "triangles": 968,
+            "boundary_edges": 88,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "new": {
+            "triangles": 986,
+            "boundary_edges": 88,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "intersection": {
+            "complete": true,
+            "status": "passed",
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "remaining_source_forbidden": 0,
+            "stop_reason": "complete",
+            "total_ms": 1.26375
+          },
+          "intact": {
+            "p95": 2.493750080441728e-17,
+            "sample_max": 0.0003606295478399552,
+            "normal_p95": 1.2074182697257333e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.455288644297239,
+                0.27834807606614664,
+                0.1414335045907273
+              ],
+              "nearest_point": [
+                0.455288644297239,
+                0.27834807606614664,
+                0.1414335045907273
+              ],
+              "near_face": 368,
+              "barycentric": [
+                0.3672526930401517,
+                0.21351877042300169,
+                0.4192285365368466
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "patch": {
+            "p95": 0.0005208535830912021,
+            "sample_max": 0.000649318094448953,
+            "normal_p95": 3.315445548574473,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.12012237552181484,
+                0.35789353779475613,
+                0.13067665239190968
+              ],
+              "nearest_point": [
+                0.12016812563876604,
+                0.3579244359977018,
+                0.13155491479717588
+              ],
+              "near_face": 938,
+              "barycentric": [
+                0.5300693261319209,
+                0.23907047169788012,
+                0.23086020217019895
+              ],
+              "distance": 0.0008799958094504149,
+              "exact_origin": false
+            }
+          },
+          "damaged_patch": {
+            "p95": 0.001217741600595378,
+            "sample_max": 0.0012865580040291693,
+            "normal_p95": 3.3931448382998735,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.12012237552181484,
+                0.35789353779475613,
+                0.13067665239190968
+              ],
+              "nearest_point": [
+                0.12021913412358712,
+                0.3579758567288356,
+                0.132517635709754
+              ],
+              "near_face": 545,
+              "barycentric": [
+                0.43935727126366825,
+                0.22867150024322752,
+                0.3319712284931042
+              ],
+              "distance": 0.0018453612682903043,
+              "exact_origin": false
+            }
+          },
+          "reverse": {
+            "p95": 4.598247946402045e-17,
+            "sample_max": 0.0003829772092288509,
+            "normal_p95": 1.4787793334710982e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.43830419375752055,
+                0.30756136344206014,
+                0.13796126305297676
+              ],
+              "nearest_point": [
+                0.43830419375752055,
+                0.30756136344206014,
+                0.13796126305297676
+              ],
+              "near_face": 369,
+              "barycentric": [
+                0.3672526930401519,
+                0.21351877042300157,
+                0.4192285365368465
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "silhouette_iou": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "probes": [],
+          "euler": 1,
+          "volume_error": null
+        },
+        "geometry_to_truth": {
+          "directional_p95_over_diagonal": [
+            8.991343783225098e-17,
+            8.991343783225098e-17
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.002,
+            "surface_p95_over_diagonal": 0.0005,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.0,
+          "rms_over_diagonal": 3.7660483206874316e-05,
+          "sampled_max_over_diagonal": 0.0006951171724426017,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 8.991343783225098e-17,
+          "surface_p99_over_diagonal": 0.0001981808885118674,
+          "uv_p95": null,
+          "violations": []
+        },
+        "region": "R545",
+        "output_sha": "5ab9fd832ce890f97c5c84cef9bb8ee23ad8c44219e9082f1668205b7c7ff459",
+        "accepted": true,
+        "cycles": {
+          "iou_limit": 0.995,
+          "worst_iou": 0.9983779399837794,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0011898709926754236,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": 1.0,
+              "reference_pixels": 25597,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 25597,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0001368187222396955,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 0.9991896272285251,
+              "reference_pixels": 1233,
+              "lost_pixels": 0,
+              "gained_pixels": 1,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0011898709926754236,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 0.9983779399837794,
+              "reference_pixels": 1231,
+              "lost_pixels": 0,
+              "gained_pixels": 2,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 1.7016665879054926e-05,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 3855,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 3861,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 4.844542854698375e-05,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 20744,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 1.333815760062862e-07,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 10382,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.00010110028961207718,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "passed_additional_cycles": true
+      }
+    ],
+    "elapsed_seconds": 0.18565037500000003,
+    "process_rss_native_units": 71811072,
+    "input_is_exact_truth": false,
+    "delivered_geometry": "reconstruction"
+  },
+  {
+    "case": "excise_patch",
+    "split": "validation",
+    "source_sha": "8a4f54eebee1490e4020001a0d52416baabdfed1105d484d31d26b2535b3facf",
+    "inventory": {
+      "complete": true,
+      "confirmed": 62,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 1,
+    "decisions": {
+      "R545": []
+    },
+    "attempts": [
+      {
+        "violations": [],
+        "interface": {
+          "exact_outside": true,
+          "seam": true,
+          "valid_patch_faces": true,
+          "patch_min_normal_cos": 0.9999999999999999,
+          "normal_consistent": true,
+          "preserved_euler": true
+        },
+        "local_scan": {
+          "before": {
+            "complete": true,
+            "confirmed": 62,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "after": {
+            "complete": true,
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "effect": {
+            "targeted": 62,
+            "eliminated_targets": [
+              [
+                18,
+                19,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                20,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                21,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                35,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                37,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                20,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                21,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                35,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                37,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                35,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                37,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                38,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                49,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                50,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                51,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                52,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                47,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                49,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                50,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                51,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                32,
+                52,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                33,
+                35,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                33,
+                37,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                33,
+                38,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                33,
+                51,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                34,
+                35,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                34,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                34,
+                37,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                34,
+                38,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                34,
+                49,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                34,
+                50,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                34,
+                51,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                34,
+                52,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                45,
+                47,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                45,
+                49,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                45,
+                50,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                45,
+                51,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                45,
+                52,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                46,
+                47,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                46,
+                49,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                46,
+                50,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                46,
+                51,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                46,
+                52,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                47,
+                48,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                47,
+                49,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                47,
+                50,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                47,
+                51,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                47,
+                52,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                48,
+                49,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                48,
+                50,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                48,
+                51,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                48,
+                52,
+                "forbidden/coplanar_overlap"
+              ]
+            ],
+            "remaining_targets": 0,
+            "remaining_exact": 0,
+            "novel_or_unmatched": [],
+            "passed": true
+          }
+        },
+        "effect": {
+          "targeted": 62,
+          "eliminated_targets": [
+            [
+              545,
+              546,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              547,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              548,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              549,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              590,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              591,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              592,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              593,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              594,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              546,
+              547,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              547,
+              548,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              547,
+              549,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              547,
+              592,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              547,
+              594,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              590,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              591,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              592,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              593,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              594,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              595,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              636,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              637,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              638,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              639,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              589,
+              591,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              589,
+              593,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              589,
+              634,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              589,
+              636,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              589,
+              637,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              589,
+              638,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              589,
+              639,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              590,
+              592,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              590,
+              594,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              590,
+              595,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              590,
+              638,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              591,
+              592,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              591,
+              593,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              591,
+              594,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              591,
+              595,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              591,
+              636,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              591,
+              637,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              591,
+              638,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              591,
+              639,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              632,
+              634,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              632,
+              636,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              632,
+              637,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              632,
+              638,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              632,
+              639,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              633,
+              634,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              633,
+              636,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              633,
+              637,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              633,
+              638,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              633,
+              639,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              634,
+              635,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              634,
+              636,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              634,
+              637,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              634,
+              638,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              634,
+              639,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              635,
+              636,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              635,
+              637,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              635,
+              638,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              635,
+              639,
+              "forbidden/coplanar_overlap"
+            ]
+          ],
+          "remaining_targets": 0,
+          "remaining_exact": 0,
+          "novel_or_unmatched": [],
+          "passed": true
+        },
+        "local_generated_contacts": [],
+        "repaired_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "original_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "decoded_topology": {
+          "triangles": 972,
+          "boundary_edges": 88,
+          "nonmanifold_edges": 0,
+          "winding_conflicts": 0,
+          "bow_tie_vertices": 0,
+          "coincident_faces": 0,
+          "degenerate_faces": 0,
+          "edge_components": 1,
+          "vertex_components": 1
+        },
+        "protection": {
+          "protected_faces": 0,
+          "protected_vertices": 88,
+          "fully_locked_faces": 4,
+          "eligible_edges_before_link_and_cost": 1410,
+          "protected_area_fraction": 0.0
+        },
+        "oracle": {
+          "verdict": "passed",
+          "violations": [],
+          "old": {
+            "triangles": 968,
+            "boundary_edges": 88,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "new": {
+            "triangles": 972,
+            "boundary_edges": 88,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "intersection": {
+            "complete": true,
+            "status": "passed",
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "remaining_source_forbidden": 0,
+            "stop_reason": "complete",
+            "total_ms": 2.456291
+          },
+          "intact": {
+            "p95": 1.1214946133455535e-17,
+            "sample_max": 4.485978453382214e-17,
+            "normal_p95": 1.2074182697257333e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.455288644297239,
+                0.23215034909549792,
+                0.125
+              ],
+              "nearest_point": [
+                0.455288644297239,
+                0.23215034909549792,
+                0.125
+              ],
+              "near_face": 366,
+              "barycentric": [
+                0.3672526930401513,
+                0.21351877042300213,
+                0.41922853653684655
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "patch": {
+            "p95": 6.46619036935147e-17,
+            "sample_max": 2.426163800144433e-16,
+            "normal_p95": 1.2074182697257333e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.040576919973843904,
+                0.27834807606614664,
+                0.125
+              ],
+              "nearest_point": [
+                0.0405769199738439,
+                0.27834807606614664,
+                0.125
+              ],
+              "near_face": 926,
+              "barycentric": [
+                0.39714510440578116,
+                0.21351877042300085,
+                0.389336125171218
+              ],
+              "distance": 6.938893903907228e-18,
+              "exact_origin": false
+            }
+          },
+          "damaged_patch": {
+            "p95": 4.5208893180601377e-17,
+            "sample_max": 2.477462576646496e-16,
+            "normal_p95": 8.537736462515939e-07,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.040576919973843904,
+                0.27834807606614664,
+                0.125
+              ],
+              "nearest_point": [
+                0.040576919973843904,
+                0.27834807606614664,
+                0.125
+              ],
+              "near_face": 589,
+              "barycentric": [
+                0.38677801082482643,
+                0.06298489617474931,
+                0.5502370930004242
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "reverse": {
+            "p95": 1.1214946133455535e-17,
+            "sample_max": 4.485978453382214e-17,
+            "normal_p95": 1.2074182697257333e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.455288644297239,
+                0.391241255477105,
+                0.125
+              ],
+              "nearest_point": [
+                0.455288644297239,
+                0.391241255477105,
+                0.125
+              ],
+              "near_face": 370,
+              "barycentric": [
+                0.3672526930401513,
+                0.21351877042300213,
+                0.41922853653684655
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "silhouette_iou": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "probes": [],
+          "euler": 1,
+          "volume_error": null
+        },
+        "geometry_to_truth": {
+          "directional_p95_over_diagonal": [
+            4.485978453382214e-17,
+            4.486526024754822e-17
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.002,
+            "surface_p95_over_diagonal": 0.0005,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.0,
+          "rms_over_diagonal": 1.957954295808919e-17,
+          "sampled_max_over_diagonal": 1.268826313857322e-16,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 4.485978453382214e-17,
+          "surface_p99_over_diagonal": 8.971956906764428e-17,
+          "uv_p95": null,
+          "violations": []
+        },
+        "region": "R545",
+        "output_sha": "dbdcec32ce96272eeef35fec9a5ba30c8ba9c53755f0ff4a0372f6274ae4866b",
+        "accepted": true,
+        "cycles": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": 1.0,
+              "reference_pixels": 25600,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 25600,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 2560,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 2560,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 21065,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 10532,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "passed_additional_cycles": true
+      }
+    ],
+    "elapsed_seconds": 0.19596949999999996,
+    "process_rss_native_units": 72663040,
+    "input_is_exact_truth": false,
+    "delivered_geometry": "reconstruction"
+  },
+  {
+    "case": "flat_fold",
+    "split": "validation",
+    "source_sha": "cb517b57a17ffb035974a3bc06d3353932c8681c4c3950e12351668661c9c3c8",
+    "inventory": {
+      "complete": true,
+      "confirmed": 23,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 1,
+    "decisions": {
+      "R545": []
+    },
+    "attempts": [
+      {
+        "violations": [],
+        "interface": {
+          "exact_outside": true,
+          "seam": true,
+          "valid_patch_faces": true,
+          "patch_min_normal_cos": 1.0,
+          "normal_consistent": true,
+          "preserved_euler": true
+        },
+        "local_scan": {
+          "before": {
+            "complete": true,
+            "confirmed": 23,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "after": {
+            "complete": true,
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "status": "inventory"
+          },
+          "effect": {
+            "targeted": 23,
+            "eliminated_targets": [
+              [
+                18,
+                19,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                20,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                21,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                35,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                18,
+                37,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                19,
+                20,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                21,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                22,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                35,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                20,
+                37,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                33,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                35,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                31,
+                37,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                33,
+                34,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                33,
+                35,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                33,
+                36,
+                "forbidden/coplanar_overlap"
+              ],
+              [
+                33,
+                37,
+                "forbidden/coplanar_overlap"
+              ]
+            ],
+            "remaining_targets": 0,
+            "remaining_exact": 0,
+            "novel_or_unmatched": [],
+            "passed": true
+          }
+        },
+        "effect": {
+          "targeted": 23,
+          "eliminated_targets": [
+            [
+              545,
+              546,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              547,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              548,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              549,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              590,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              591,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              592,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              593,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              545,
+              594,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              546,
+              547,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              547,
+              548,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              547,
+              549,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              547,
+              592,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              547,
+              594,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              590,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              591,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              592,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              593,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              588,
+              594,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              590,
+              591,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              590,
+              592,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              590,
+              593,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              590,
+              594,
+              "forbidden/coplanar_overlap"
+            ]
+          ],
+          "remaining_targets": 0,
+          "remaining_exact": 0,
+          "novel_or_unmatched": [],
+          "passed": true
+        },
+        "local_generated_contacts": [],
+        "repaired_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "original_scan": {
+          "complete": true,
+          "confirmed": 0,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "passed"
+        },
+        "decoded_topology": {
+          "triangles": 982,
+          "boundary_edges": 88,
+          "nonmanifold_edges": 0,
+          "winding_conflicts": 0,
+          "bow_tie_vertices": 0,
+          "coincident_faces": 0,
+          "degenerate_faces": 0,
+          "edge_components": 1,
+          "vertex_components": 1
+        },
+        "protection": {
+          "protected_faces": 0,
+          "protected_vertices": 88,
+          "fully_locked_faces": 4,
+          "eligible_edges_before_link_and_cost": 1425,
+          "protected_area_fraction": 0.0
+        },
+        "oracle": {
+          "verdict": "passed",
+          "violations": [],
+          "old": {
+            "triangles": 968,
+            "boundary_edges": 88,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "new": {
+            "triangles": 982,
+            "boundary_edges": 88,
+            "nonmanifold_edges": 0,
+            "winding_conflicts": 0,
+            "bow_tie_vertices": 0,
+            "coincident_faces": 0,
+            "degenerate_faces": 0,
+            "edge_components": 1,
+            "vertex_components": 1
+          },
+          "intersection": {
+            "complete": true,
+            "status": "passed",
+            "confirmed": 0,
+            "semantic_unknown": 0,
+            "numerically_ambiguous": false,
+            "new_forbidden": 0,
+            "unmatched_forbidden": 0,
+            "new_uncertain": 0,
+            "remaining_source_forbidden": 0,
+            "stop_reason": "complete",
+            "total_ms": 2.414583
+          },
+          "intact": {
+            "p95": 1.1214946133455535e-17,
+            "sample_max": 8.971956906764428e-17,
+            "normal_p95": 1.2074182697257333e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.455288644297239,
+                0.27834807606614664,
+                0.125
+              ],
+              "nearest_point": [
+                0.455288644297239,
+                0.27834807606614664,
+                0.125
+              ],
+              "near_face": 368,
+              "barycentric": [
+                0.3672526930401516,
+                0.2135187704230017,
+                0.41922853653684666
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "patch": {
+            "p95": 2.803736533363884e-17,
+            "sample_max": 5.607473066727768e-17,
+            "normal_p95": 8.537736462515939e-07,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.12012237552181484,
+                0.35789353779475613,
+                0.125
+              ],
+              "nearest_point": [
+                0.12012237552181483,
+                0.3578935377947562,
+                0.125
+              ],
+              "near_face": 948,
+              "barycentric": [
+                0.2799840916793574,
+                0.38024662363779993,
+                0.3397692846828427
+              ],
+              "distance": 5.721958498152797e-17,
+              "exact_origin": false
+            }
+          },
+          "damaged_patch": {
+            "p95": 2.3120203746924777e-17,
+            "sample_max": 2.507738191840501e-17,
+            "normal_p95": 8.537736462515939e-07,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.12012237552181484,
+                0.35789353779475613,
+                0.125
+              ],
+              "nearest_point": [
+                0.12012237552181483,
+                0.35789353779475613,
+                0.125
+              ],
+              "near_face": 545,
+              "barycentric": [
+                0.4381560864541423,
+                0.22872056172034044,
+                0.3331233518255172
+              ],
+              "distance": 1.3877787807814457e-17,
+              "exact_origin": false
+            }
+          },
+          "reverse": {
+            "p95": 1.1214946133455535e-17,
+            "sample_max": 4.4947315903949904e-17,
+            "normal_p95": 1.2074182697257333e-06,
+            "samples": 640,
+            "example_correspondence": {
+              "query": [
+                0.455288644297239,
+                0.391241255477105,
+                0.125
+              ],
+              "nearest_point": [
+                0.455288644297239,
+                0.391241255477105,
+                0.125
+              ],
+              "near_face": 370,
+              "barycentric": [
+                0.3672526930401513,
+                0.21351877042300213,
+                0.41922853653684655
+              ],
+              "distance": 0.0,
+              "exact_origin": false
+            }
+          },
+          "silhouette_iou": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "probes": [],
+          "euler": 1,
+          "volume_error": null
+        },
+        "geometry_to_truth": {
+          "directional_p95_over_diagonal": [
+            4.485978453382214e-17,
+            4.485978453382214e-17
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.002,
+            "surface_p95_over_diagonal": 0.0005,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.0,
+          "rms_over_diagonal": 1.9541174811425423e-17,
+          "sampled_max_over_diagonal": 1.268826313857322e-16,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 4.485978453382214e-17,
+          "surface_p99_over_diagonal": 8.971956906764428e-17,
+          "uv_p95": null,
+          "violations": []
+        },
+        "region": "R545",
+        "output_sha": "5e91f3c8dfd084fcfb93f4a37907c89fb84284e686191fea340832ead4beb6e0",
+        "accepted": true,
+        "cycles": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": 1.0,
+              "reference_pixels": 25600,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 25600,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 2560,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 2560,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 21065,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 10532,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "passed_additional_cycles": true
+      }
+    ],
+    "elapsed_seconds": 0.18976037499999993,
+    "process_rss_native_units": 72466432,
+    "input_is_exact_truth": false,
+    "delivered_geometry": "reconstruction"
+  },
+  {
+    "case": "near_crease",
+    "split": "validation",
+    "source_sha": "5c85de79fafc43caf2070133a94906f2f2a03a123e9b859bef7c0bd88198a206",
+    "inventory": {
+      "complete": true,
+      "confirmed": 23,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 1,
+    "decisions": {
+      "R541": [
+        "collar_normal_spread"
+      ]
+    },
+    "attempts": [],
+    "elapsed_seconds": 0.029272458,
+    "process_rss_native_units": 68288512,
+    "input_is_exact_truth": false,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "sharp_edge",
+    "split": "validation",
+    "source_sha": "4db1278e15fa8733c3846ed50dfda3a28358604ba71fe1717e88e79c271def8e",
+    "inventory": {
+      "complete": true,
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 0,
+    "decisions": {},
+    "attempts": [],
+    "elapsed_seconds": 0.02049574999999998,
+    "process_rss_native_units": 66928640,
+    "input_is_exact_truth": true,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "thin_shell",
+    "split": "validation",
+    "source_sha": "cec88929c2bc73670a1610b425c2b2c400906ce8ca5cb4f8abffbdb3545eaedd",
+    "inventory": {
+      "complete": true,
+      "confirmed": 0,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 0,
+    "decisions": {},
+    "attempts": [],
+    "elapsed_seconds": 0.004886292000000014,
+    "process_rss_native_units": 67305472,
+    "input_is_exact_truth": true,
+    "delivered_geometry": "no_candidate_retained_input"
+  },
+  {
+    "case": "unreliable_collar",
+    "split": "validation",
+    "source_sha": "9a7b703b42910116afc51069e936ef1a49514a687c68420781e5a32c4903615e",
+    "inventory": {
+      "complete": true,
+      "confirmed": 23,
+      "semantic_unknown": 0,
+      "numerically_ambiguous": false,
+      "new_forbidden": 0,
+      "unmatched_forbidden": 0,
+      "new_uncertain": 0,
+      "status": "inventory"
+    },
+    "regions": 1,
+    "decisions": {
+      "R17": [
+        "open_or_nonmanifold_support"
+      ]
+    },
+    "attempts": [],
+    "elapsed_seconds": 0.020361958999999985,
+    "process_rss_native_units": 69533696,
+    "input_is_exact_truth": false,
+    "delivered_geometry": "no_candidate_retained_input"
+  }
+]

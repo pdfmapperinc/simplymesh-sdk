@@ -1,0 +1,45 @@
+STATUS Installed "assetopt"
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+17:44:19 | INFO: Data are loaded, start creating Blender stuff
+17:44:19 | INFO: Blender create Mesh node Panel
+17:44:19 | INFO: glTF import finished in 0.01s
+INFO Draco mesh compression is available, use library at /private/var/folders/z6/g7mpt6k936d674st8stywy2c0000gn/T/assetopt45v8.mLajGw0LyK/Blender.app/Contents/Resources/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.dylib
+17:44:23 | INFO: Starting glTF 2.0 export
+17:44:23 | INFO: Extracting primitive: Panel
+17:44:23 | INFO: Primitives created: 1
+17:44:23 | INFO: Finished glTF 2.0 export in 0.006940126419067383 s
+
+17:44:32 | INFO: Data are loaded, start creating Blender stuff
+17:44:32 | INFO: Blender create Mesh node Panel
+17:44:32 | INFO: glTF import finished in 0.01s
+17:44:32 | INFO: Data are loaded, start creating Blender stuff
+17:44:32 | INFO: Blender create Mesh node Panel
+17:44:32 | INFO: glTF import finished in 0.00s
+17:44:32 | INFO: Data are loaded, start creating Blender stuff
+17:44:32 | INFO: Blender create Mesh node Panel
+17:44:32 | INFO: glTF import finished in 0.00s
+17:44:32 | INFO: Data are loaded, start creating Blender stuff
+17:44:32 | INFO: Blender create Mesh node Panel
+17:44:32 | INFO: glTF import finished in 0.00s
+Info: Imported 4 validated LODs
+17:44:32 | INFO: Starting glTF 2.0 export
+17:44:32 | INFO: Extracting primitive: Panel
+17:44:32 | INFO: Primitives created: 1
+17:44:32 | INFO: Finished glTF 2.0 export in 0.007292032241821289 s
+
+17:44:33 | INFO: Data are loaded, start creating Blender stuff
+17:44:33 | INFO: Blender create Mesh node Panel
+17:44:33 | INFO: glTF import finished in 0.00s
+17:44:33 | INFO: Starting glTF 2.0 export
+17:44:33 | INFO: Extracting primitive: Panel.005
+17:44:33 | INFO: Primitives created: 1
+17:44:33 | INFO: Finished glTF 2.0 export in 0.002920866012573242 s
+
+17:44:36 | INFO: Data are loaded, start creating Blender stuff
+17:44:36 | INFO: Blender create Mesh node Panel.005
+17:44:36 | INFO: glTF import finished in 0.00s
+Warning: Imported verified fallback LOD0 (original-compatible mesh). See report for reason
+Saved session recovery to "/var/folders/z6/g7mpt6k936d674st8stywy2c0000gn/T/assetopt-blender-1ehbx0pr/temp/quit.blend"
+
+Blender quit
+ASSETOPT_BLENDER_MODAL_PASS 4.5.17 LTS import, cancellation, fallback warning and content verification
