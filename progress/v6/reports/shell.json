@@ -1,0 +1,2332 @@
+{
+  "accepted_lods": [
+    {
+      "bytes": 31700,
+      "candidate_id": "LOD0-original_compatible",
+      "fallback": true,
+      "fallback_reason": "VISUAL_SELECTION_REJECTED",
+      "file": "LOD0.glb",
+      "kind": "original_compatible",
+      "lod": 0,
+      "sha256": "be8cdcfb2b2102aa9d1b26c6055b19af9b95a38aa67e59065b371b294f7102cf",
+      "target_met": false,
+      "triangle_reduction_fraction": 0.0,
+      "triangles": 1640,
+      "verification": "sampled_visual"
+    }
+  ],
+  "analysis": {
+    "original": [
+      {
+        "attribute_seam_edges": 0,
+        "attribute_streams": [
+          "NORMAL"
+        ],
+        "boundary_chains": 0,
+        "boundary_edges": 122,
+        "boundary_loops": 1,
+        "boundary_regions": [
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 122,
+            "perimeter_over_diagonal": 4.241601037198068,
+            "type": "loop",
+            "vertices": 122
+          }
+        ],
+        "bow_tie_vertices": 0,
+        "branched_boundaries": 0,
+        "coincident_faces": 0,
+        "degenerate_faces": 0,
+        "degenerate_uv_faces": 0,
+        "edge_components": 1,
+        "equivalent_duplicate_faces": 0,
+        "equivalent_render_wedges": 0,
+        "exact_zero_area_faces": 0,
+        "excess_render_vertices_at_shared_positions": 0,
+        "material": -1,
+        "mesh": 0,
+        "minimum_triangle_shape": 0.004999874048591103,
+        "near_or_coincident_vertex_pairs": 0,
+        "nonmanifold_edges": 0,
+        "normal_seam_edges": 0,
+        "primitive": 0,
+        "protected_vertices": 122,
+        "render_vertices": 882,
+        "short_edges": 0,
+        "sliver_faces": 0,
+        "spatial_search_truncated": false,
+        "spatial_tolerance_local": 1.41467807731101e-07,
+        "suspicious_small_islands_preserved": 0,
+        "topology_vertices": 882,
+        "triangles": 1640,
+        "unused_render_vertices": 0,
+        "unused_topology_entries": 0,
+        "uv_seam_edges": 0,
+        "vertex_components": 1,
+        "winding_conflicts": 0
+      }
+    ],
+    "repaired": [
+      {
+        "attribute_seam_edges": 0,
+        "attribute_streams": [
+          "NORMAL"
+        ],
+        "boundary_chains": 0,
+        "boundary_edges": 122,
+        "boundary_loops": 1,
+        "boundary_regions": [
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 122,
+            "perimeter_over_diagonal": 4.241601037198068,
+            "type": "loop",
+            "vertices": 122
+          }
+        ],
+        "bow_tie_vertices": 0,
+        "branched_boundaries": 0,
+        "coincident_faces": 0,
+        "degenerate_faces": 0,
+        "degenerate_uv_faces": 0,
+        "edge_components": 1,
+        "equivalent_duplicate_faces": 0,
+        "equivalent_render_wedges": 0,
+        "exact_zero_area_faces": 0,
+        "excess_render_vertices_at_shared_positions": 0,
+        "material": -1,
+        "mesh": 0,
+        "minimum_triangle_shape": 0.004999874048591103,
+        "near_or_coincident_vertex_pairs": 0,
+        "nonmanifold_edges": 0,
+        "normal_seam_edges": 0,
+        "primitive": 0,
+        "protected_vertices": 122,
+        "render_vertices": 882,
+        "short_edges": 0,
+        "sliver_faces": 0,
+        "spatial_search_truncated": false,
+        "spatial_tolerance_local": 1.41467807731101e-07,
+        "suspicious_small_islands_preserved": 0,
+        "topology_vertices": 882,
+        "triangles": 1640,
+        "unused_render_vertices": 0,
+        "unused_topology_entries": 0,
+        "uv_seam_edges": 0,
+        "vertex_components": 1,
+        "winding_conflicts": 0
+      }
+    ]
+  },
+  "classification": "static_glb",
+  "collapse_policy": "combined",
+  "compute_plan": {
+    "quality": "cpu/bidirectional_sampling",
+    "simplification": "cpu/meshoptimizer"
+  },
+  "errors": [],
+  "estimated_working_set_bytes": 4314816,
+  "execution_environment": {
+    "architecture": "arm64",
+    "build": "Release",
+    "compiler": "AppleClang 17.0.0.17000604",
+    "dependencies": {
+      "cgltf": "1.15",
+      "meshoptimizer": "1.3",
+      "nlohmann-json": "3.12.0#2",
+      "vcpkg_baseline": "9eec002df1cd109f8f104cd966a763daf9751489"
+    },
+    "deployment_target": "14.0",
+    "logical_threads": 12,
+    "os": "Darwin",
+    "sdk_version": "0.6.0"
+  },
+  "export_validation": [
+    {
+      "candidate_id": "LOD0-original_compatible",
+      "decoder": "cgltf",
+      "geometry_and_corner_streams": "matched",
+      "lod": 0,
+      "sha256": "be8cdcfb2b2102aa9d1b26c6055b19af9b95a38aa67e59065b371b294f7102cf"
+    }
+  ],
+  "input": {
+    "bytes": 31700,
+    "file": "shell.glb",
+    "metrics": {
+      "boundary_edges": 122,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 0,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 0,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 882,
+      "textures": 0,
+      "topology_vertices": 882,
+      "triangles": 1640,
+      "world_bounds_m": {
+        "diagonal": 1.4146780773110101,
+        "max": [
+          1.0,
+          1.0,
+          0.0182499997317791
+        ],
+        "min": [
+          0.0,
+          0.0,
+          -0.017999999225139618
+        ]
+      }
+    },
+    "pivots": [
+      {
+        "local_matrix_column_major": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "mesh": 0,
+        "node": 0,
+        "world_pivot_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "intersections": {
+    "original": {
+      "address_fields": [
+        "node_part",
+        "mesh",
+        "primitive",
+        "face"
+      ],
+      "allowed_contacts": 9358,
+      "broad_ms": 1.0760879999995772,
+      "build_ms": 0.900875,
+      "complete": true,
+      "confirmed": 0,
+      "degenerate_faces": 0,
+      "diagnostics_truncated": false,
+      "index_capacity_bytes": 788800,
+      "inherited_findings": 0,
+      "inherited_semantic": 0,
+      "inherited_split_simplex": 0,
+      "narrow_ms": 2.1937040000004226,
+      "new_forbidden": 0,
+      "new_uncertain": 0,
+      "numerically_ambiguous": false,
+      "pair_tests": 22216,
+      "potential_pairs": 22216,
+      "prepare_ms": 0.719958,
+      "process_memory": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 2998272
+      },
+      "remaining_source_forbidden": 0,
+      "representatives": {},
+      "semantic_unknown": 0,
+      "status": "inventory",
+      "stop_reason": "complete",
+      "total_ms": 4.890625,
+      "triangles_indexed": 1640,
+      "types": {
+        "disjoint": 12858,
+        "shared_edge": 2399,
+        "shared_vertex": 6959
+      },
+      "unmatched_forbidden": 0
+    },
+    "repaired": {
+      "address_fields": [
+        "node_part",
+        "mesh",
+        "primitive",
+        "face"
+      ],
+      "allowed_contacts": 9358,
+      "broad_ms": 1.0455609999995845,
+      "build_ms": 0.854958,
+      "complete": true,
+      "confirmed": 0,
+      "degenerate_faces": 0,
+      "diagnostics_truncated": false,
+      "index_capacity_bytes": 788800,
+      "inherited_findings": 0,
+      "inherited_semantic": 0,
+      "inherited_split_simplex": 0,
+      "narrow_ms": 2.143022000000416,
+      "new_forbidden": 0,
+      "new_uncertain": 0,
+      "numerically_ambiguous": false,
+      "pair_tests": 22216,
+      "potential_pairs": 22216,
+      "prepare_ms": 0.720542,
+      "process_memory": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 5849088
+      },
+      "remaining_source_forbidden": 0,
+      "representatives": {},
+      "semantic_unknown": 0,
+      "status": "passed",
+      "stop_reason": "complete",
+      "total_ms": 4.764083,
+      "triangles_indexed": 1640,
+      "types": {
+        "disjoint": 12858,
+        "shared_edge": 2399,
+        "shared_vertex": 6959
+      },
+      "unmatched_forbidden": 0
+    }
+  },
+  "lod_candidates": [
+    {
+      "candidate_ids_finalized_before_visual": true,
+      "decoded_quality": [
+        {
+          "directional_p95_over_diagonal": [
+            7.851715604007971e-17,
+            7.851715604007971e-17
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.002,
+            "surface_p95_over_diagonal": 0.0005,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.0,
+          "rms_over_diagonal": 3.0883124345689325e-17,
+          "sampled_max_over_diagonal": 1.7550116992735868e-16,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 7.851715604007971e-17,
+          "surface_p99_over_diagonal": 8.787900678705887e-17,
+          "uv_p95": null,
+          "violations": []
+        }
+      ],
+      "duration_ms": 6717.66775,
+      "fallback_checks": [
+        {
+          "kind": "original_compatible",
+          "status": "passed"
+        }
+      ],
+      "fallback_reason": "VISUAL_SELECTION_REJECTED",
+      "intersections": {
+        "LOD0-original_compatible": {
+          "decoded": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 9358,
+            "broad_ms": 1.0158589999996166,
+            "build_ms": 0.878958,
+            "complete": true,
+            "confirmed": 0,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": false,
+            "index_capacity_bytes": 788800,
+            "inherited_findings": 0,
+            "inherited_semantic": 0,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 2.0368500000003835,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 22216,
+            "potential_pairs": 22216,
+            "prepare_ms": 0.722958,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 16433152
+            },
+            "remaining_source_forbidden": 0,
+            "representatives": {},
+            "semantic_unknown": 0,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 4.654625,
+            "triangles_indexed": 1640,
+            "types": {
+              "disjoint": 12858,
+              "shared_edge": 2399,
+              "shared_vertex": 6959
+            },
+            "unmatched_forbidden": 0
+          },
+          "native": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 9358,
+            "broad_ms": 1.0377879999996034,
+            "build_ms": 0.840583,
+            "complete": true,
+            "confirmed": 0,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": false,
+            "index_capacity_bytes": 788800,
+            "inherited_findings": 0,
+            "inherited_semantic": 0,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 2.1165870000003966,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 22216,
+            "potential_pairs": 22216,
+            "prepare_ms": 0.715417,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 15564800
+            },
+            "remaining_source_forbidden": 0,
+            "representatives": {},
+            "semantic_unknown": 0,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 4.710375,
+            "triangles_indexed": 1640,
+            "types": {
+              "disjoint": 12858,
+              "shared_edge": 2399,
+              "shared_vertex": 6959
+            },
+            "unmatched_forbidden": 0
+          },
+          "sha256": "be8cdcfb2b2102aa9d1b26c6055b19af9b95a38aa67e59065b371b294f7102cf"
+        },
+        "LOD0-plan-0": {
+          "local_examples": [
+            {
+              "faces": [
+                {
+                  "address": [
+                    0,
+                    0,
+                    0,
+                    344
+                  ],
+                  "corners": [
+                    {
+                      "attributes": {
+                        "NORMAL": [
+                          0.11238088458776474,
+                          0.0,
+                          0.9936652183532715,
+                          0.0
+                        ]
+                      },
+                      "local_position": [
+                        0.5,
+                        0.6000000238418579,
+                        2.096474993650082e-18
+                      ],
+                      "vertex": 262,
+                      "wedge": 262
+                    },
+                    {
+                      "attributes": {
+                        "NORMAL": [
+                          0.11238088458776474,
+                          0.0,
+                          0.9936652183532715,
+                          0.0
+                        ]
+                      },
+                      "local_position": [
+                        0.5,
+                        0.699999988079071,
+                        1.7833681066446724e-18
+                      ],
+                      "vertex": 304,
+                      "wedge": 304
+                    },
+                    {
+                      "attributes": {
+                        "NORMAL": [
+                          0.10694508254528046,
+                          0.0,
+                          0.9942649006843567,
+                          0.0
+                        ]
+                      },
+                      "local_position": [
+                        0.44999998807907104,
+                        0.6499999761581421,
+                        0.004956050775945187
+                      ],
+                      "vertex": 282,
+                      "wedge": 282
+                    }
+                  ],
+                  "material": -1,
+                  "world_matrix": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                },
+                {
+                  "address": [
+                    0,
+                    0,
+                    0,
+                    903
+                  ],
+                  "corners": [
+                    {
+                      "attributes": {
+                        "NORMAL": [
+                          -0.10694508254528046,
+                          0.0,
+                          -0.9942649006843567,
+                          0.0
+                        ]
+                      },
+                      "local_position": [
+                        0.44999998807907104,
+                        0.6000000238418579,
+                        0.005540067330002785
+                      ],
+                      "vertex": 702,
+                      "wedge": 702
+                    },
+                    {
+                      "attributes": {
+                        "NORMAL": [
+                          -0.10694508254528046,
+                          0.0,
+                          -0.9942649006843567,
+                          0.0
+                        ]
+                      },
+                      "local_position": [
+                        0.44999998807907104,
+                        0.699999988079071,
+                        0.004749999847263098
+                      ],
+                      "vertex": 744,
+                      "wedge": 744
+                    },
+                    {
+                      "attributes": {
+                        "NORMAL": [
+                          -0.11238088458776474,
+                          0.0,
+                          -0.9936652183532715,
+                          0.0
+                        ]
+                      },
+                      "local_position": [
+                        0.5,
+                        0.6000000238418579,
+                        0.0002500000118743628
+                      ],
+                      "vertex": 703,
+                      "wedge": 703
+                    }
+                  ],
+                  "material": -1,
+                  "world_matrix": [
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                }
+              ],
+              "origin": "spatially_new",
+              "policy": "forbidden",
+              "type": "proper_intersection"
+            }
+          ],
+          "native": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 6590,
+            "broad_ms": 0.8013469999998057,
+            "build_ms": 0.777209,
+            "complete": true,
+            "confirmed": 8,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": false,
+            "index_capacity_bytes": 564448,
+            "inherited_findings": 0,
+            "inherited_semantic": 0,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 1.6331940000001945,
+            "new_forbidden": 8,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 15428,
+            "potential_pairs": 15428,
+            "prepare_ms": 0.489791,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 8994816
+            },
+            "remaining_source_forbidden": 0,
+            "representatives": {
+              "spatially_new/forbidden": {
+                "component_ids": [
+                  0,
+                  0
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    344
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    903
+                  ]
+                ],
+                "origin": "spatially_new",
+                "policy": "forbidden",
+                "reason": "outside_reference_finding_coverage",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    0.44999998807907104,
+                    0.6000000238418579,
+                    0.0002500000118743628
+                  ],
+                  [
+                    0.5,
+                    0.699999988079071,
+                    0.004956050775945187
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 0,
+            "status": "rejected",
+            "stop_reason": "complete",
+            "total_ms": 3.701541,
+            "triangles_indexed": 1148,
+            "types": {
+              "disjoint": 8830,
+              "proper_intersection": 8,
+              "shared_edge": 1661,
+              "shared_vertex": 4929
+            },
+            "unmatched_forbidden": 0
+          }
+        },
+        "LOD0-plan-1": {
+          "decoded": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 7566,
+            "broad_ms": 0.8910989999997552,
+            "build_ms": 0.87025,
+            "complete": true,
+            "confirmed": 0,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": false,
+            "index_capacity_bytes": 639232,
+            "inherited_findings": 0,
+            "inherited_semantic": 0,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 1.910609000000245,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 17647,
+            "potential_pairs": 17647,
+            "prepare_ms": 0.587542,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 12795904
+            },
+            "remaining_source_forbidden": 0,
+            "representatives": {},
+            "semantic_unknown": 0,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 4.2595,
+            "triangles_indexed": 1312,
+            "types": {
+              "disjoint": 10081,
+              "shared_edge": 1907,
+              "shared_vertex": 5659
+            },
+            "unmatched_forbidden": 0
+          },
+          "native": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 7566,
+            "broad_ms": 0.9941579999997421,
+            "build_ms": 0.876125,
+            "complete": true,
+            "confirmed": 0,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": false,
+            "index_capacity_bytes": 639232,
+            "inherited_findings": 0,
+            "inherited_semantic": 0,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 1.8196340000002582,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 17647,
+            "potential_pairs": 17647,
+            "prepare_ms": 0.668958,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 12206080
+            },
+            "remaining_source_forbidden": 0,
+            "representatives": {},
+            "semantic_unknown": 0,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 4.358875,
+            "triangles_indexed": 1312,
+            "types": {
+              "disjoint": 10081,
+              "shared_edge": 1907,
+              "shared_vertex": 5659
+            },
+            "unmatched_forbidden": 0
+          },
+          "sha256": "71454952ce602f4b403522b35768c3a37b82514f5b3237d537d7f4f39b144570"
+        },
+        "LOD0-plan-2": {
+          "decoded": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 8488,
+            "broad_ms": 0.9869689999996922,
+            "build_ms": 0.87575,
+            "complete": true,
+            "confirmed": 0,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": false,
+            "index_capacity_bytes": 714016,
+            "inherited_findings": 0,
+            "inherited_semantic": 0,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 1.910864000000308,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 19908,
+            "potential_pairs": 19908,
+            "prepare_ms": 0.717542,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 14385152
+            },
+            "remaining_source_forbidden": 0,
+            "representatives": {},
+            "semantic_unknown": 0,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 4.491125,
+            "triangles_indexed": 1476,
+            "types": {
+              "disjoint": 11420,
+              "shared_edge": 2153,
+              "shared_vertex": 6335
+            },
+            "unmatched_forbidden": 0
+          },
+          "native": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 8488,
+            "broad_ms": 1.0668879999997,
+            "build_ms": 0.861083,
+            "complete": true,
+            "confirmed": 0,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": false,
+            "index_capacity_bytes": 714016,
+            "inherited_findings": 0,
+            "inherited_semantic": 0,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 1.9749870000003,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 19908,
+            "potential_pairs": 19908,
+            "prepare_ms": 0.596209,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 13713408
+            },
+            "remaining_source_forbidden": 0,
+            "representatives": {},
+            "semantic_unknown": 0,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 4.499167,
+            "triangles_indexed": 1476,
+            "types": {
+              "disjoint": 11420,
+              "shared_edge": 2153,
+              "shared_vertex": 6335
+            },
+            "unmatched_forbidden": 0
+          },
+          "sha256": "8bef108f2d9e94edf80b101c9176a5f390a4e3dbd85b68cd9f9441d08e74bef3"
+        }
+      },
+      "lod": 0,
+      "metrics": {
+        "boundary_edges": 122,
+        "components": 1,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 882,
+        "textures": 0,
+        "topology_vertices": 882,
+        "triangles": 1640,
+        "world_bounds_m": {
+          "diagonal": 1.4146780773110101,
+          "max": [
+            1.0,
+            1.0,
+            0.0182499997317791
+          ],
+          "min": [
+            0.0,
+            0.0,
+            -0.017999999225139618
+          ]
+        }
+      },
+      "preparation_ms": 98.087791,
+      "primitives": [
+        {
+          "attempts": [
+            {
+              "bow_ties": 0,
+              "duration_ms": 7.134125,
+              "geometry_qa_ms": 6.354792,
+              "guarded_collapses": 0,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 122,
+                "bounds_extrema": 5,
+                "fraction_of_used_wedges": 0.14058956916099774,
+                "locked_render_vertices": 124
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.00034488210803829134,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.00016903641650667175,
+                  0.00017146707221917085
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 179.9999527098793,
+                "rms_over_diagonal": 7.782869621791412e-05,
+                "sampled_max_over_diagonal": 0.00039371872457730185,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.0001700109349210632,
+                "surface_p99_over_diagonal": 0.00025005602835911775,
+                "uv_p95": null,
+                "violations": [
+                  "normal_p95_budget_exceeded"
+                ]
+              },
+              "replay": {
+                "accepted": 0,
+                "broad_query_ms": 0.0,
+                "degenerate": 0,
+                "index_build_ms": 0.0,
+                "index_peak_array_bytes": 0,
+                "index_slot_updates": 0,
+                "intersection": 0,
+                "inversion": 0,
+                "link": 0,
+                "narrow_ms": 0.0,
+                "narrow_tests": 0,
+                "nonmanifold_edge_incidence": 0,
+                "obsolete": 0,
+                "plane": 0,
+                "proposed": 0,
+                "protection": 0,
+                "provenance": 0,
+                "reconsidered": 0,
+                "refit_ms": 0.0,
+                "replay_ms": 0.0,
+                "spatial_queries": 0,
+                "stop_reason": "",
+                "uncertain": 0,
+                "valence_limit": 0
+              },
+              "selection_reason": "attribute_aware_proposal",
+              "status": "rejected",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "attribute_default",
+              "target_triangles": 656,
+              "triangles": 656
+            },
+            {
+              "bow_ties": 0,
+              "duration_ms": 7.959583,
+              "geometry_qa_ms": 7.275,
+              "guarded_collapses": 0,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 122,
+                "bounds_extrema": 5,
+                "fraction_of_used_wedges": 0.14058956916099774,
+                "locked_render_vertices": 124
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.00018788391025736928,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  8.946923102758112e-05,
+                  8.70746996929784e-05
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 0.20682712115193838,
+                "rms_over_diagonal": 4.3717837236833785e-05,
+                "sampled_max_over_diagonal": 0.0002539069663113954,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 8.814494908929672e-05,
+                "surface_p99_over_diagonal": 0.00015841464632266328,
+                "uv_p95": null,
+                "violations": []
+              },
+              "replay": {
+                "accepted": 0,
+                "broad_query_ms": 0.0,
+                "degenerate": 0,
+                "index_build_ms": 0.0,
+                "index_peak_array_bytes": 0,
+                "index_slot_updates": 0,
+                "intersection": 0,
+                "inversion": 0,
+                "link": 0,
+                "narrow_ms": 0.0,
+                "narrow_tests": 0,
+                "nonmanifold_edge_incidence": 0,
+                "obsolete": 0,
+                "plane": 0,
+                "proposed": 0,
+                "protection": 0,
+                "provenance": 0,
+                "reconsidered": 0,
+                "refit_ms": 0.0,
+                "replay_ms": 0.0,
+                "spatial_queries": 0,
+                "stop_reason": "",
+                "uncertain": 0,
+                "valence_limit": 0
+              },
+              "selection_reason": "attribute_aware_proposal",
+              "status": "accepted",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "attribute_default",
+              "target_triangles": 1148,
+              "triangles": 1148
+            }
+          ],
+          "candidate_id": "LOD0-plan-0",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 1640,
+          "mesh": 0,
+          "pass": 0,
+          "primitive": 0,
+          "reason": "passed_geometry",
+          "status": "accepted",
+          "target_triangles": 656
+        },
+        {
+          "attempts": [
+            {
+              "bow_ties": 0,
+              "duration_ms": 23.052542,
+              "geometry_qa_ms": 6.631791,
+              "guarded_collapses": 406,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 122,
+                "bounds_extrema": 5,
+                "fraction_of_used_wedges": 0.14058956916099774,
+                "locked_render_vertices": 124
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.00034488210803829134,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.00019288288855692098,
+                  0.0003026283198029837
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 179.99979882259262,
+                "rms_over_diagonal": 0.00012866948894053548,
+                "sampled_max_over_diagonal": 0.0012098446829098015,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.000252907418280111,
+                "surface_p99_over_diagonal": 0.0004969421899120008,
+                "uv_p95": null,
+                "violations": [
+                  "normal_p95_budget_exceeded"
+                ]
+              },
+              "replay": {
+                "accepted": 406,
+                "broad_query_ms": 2.5244029999999915,
+                "degenerate": 3,
+                "index_build_ms": 0.665917,
+                "index_peak_array_bytes": 255776,
+                "index_slot_updates": 2195,
+                "intersection": 243,
+                "inversion": 29,
+                "link": 0,
+                "narrow_ms": 7.607934000000565,
+                "narrow_tests": 49678,
+                "nonmanifold_edge_incidence": 0,
+                "obsolete": 592,
+                "plane": 3,
+                "proposed": 1276,
+                "protection": 0,
+                "provenance": 0,
+                "reconsidered": 213,
+                "refit_ms": 0.12863000000000016,
+                "replay_ms": 15.540375,
+                "spatial_queries": 1764,
+                "stop_reason": "proposal_edges_exhausted",
+                "uncertain": 0,
+                "valence_limit": 0
+              },
+              "selection_reason": "bounded_endpoint_replay",
+              "status": "rejected",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "guarded_link_replay",
+              "target_triangles": 656,
+              "triangles": 828
+            }
+          ],
+          "candidate_id": "LOD0-plan-0-guard",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 1640,
+          "mesh": 0,
+          "pass": 0,
+          "primitive": 0,
+          "reason": "geometry_rejected",
+          "status": "source_retained",
+          "target_triangles": 656
+        },
+        {
+          "attempts": [
+            {
+              "bow_ties": 0,
+              "duration_ms": 8.080417,
+              "geometry_qa_ms": 7.380667,
+              "guarded_collapses": 0,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 122,
+                "bounds_extrema": 5,
+                "fraction_of_used_wedges": 0.14058956916099774,
+                "locked_render_vertices": 124
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.0001544226543046534,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  6.916321844181947e-05,
+                  6.957933552703178e-05
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 0.009287952018202202,
+                "rms_over_diagonal": 2.74418301277551e-05,
+                "sampled_max_over_diagonal": 0.00014516126487512844,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 6.957933552703178e-05,
+                "surface_p99_over_diagonal": 8.888470965546253e-05,
+                "uv_p95": null,
+                "violations": []
+              },
+              "replay": {
+                "accepted": 0,
+                "broad_query_ms": 0.0,
+                "degenerate": 0,
+                "index_build_ms": 0.0,
+                "index_peak_array_bytes": 0,
+                "index_slot_updates": 0,
+                "intersection": 0,
+                "inversion": 0,
+                "link": 0,
+                "narrow_ms": 0.0,
+                "narrow_tests": 0,
+                "nonmanifold_edge_incidence": 0,
+                "obsolete": 0,
+                "plane": 0,
+                "proposed": 0,
+                "protection": 0,
+                "provenance": 0,
+                "reconsidered": 0,
+                "refit_ms": 0.0,
+                "replay_ms": 0.0,
+                "spatial_queries": 0,
+                "stop_reason": "",
+                "uncertain": 0,
+                "valence_limit": 0
+              },
+              "selection_reason": "attribute_aware_proposal",
+              "status": "accepted",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "attribute_default",
+              "target_triangles": 1312,
+              "triangles": 1312
+            }
+          ],
+          "candidate_id": "LOD0-plan-1",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 1640,
+          "mesh": 0,
+          "pass": 1,
+          "primitive": 0,
+          "reason": "passed_geometry",
+          "status": "accepted",
+          "target_triangles": 1312
+        },
+        {
+          "attempts": [
+            {
+              "bow_ties": 0,
+              "duration_ms": 7.759417,
+              "geometry_qa_ms": 7.089833,
+              "guarded_collapses": 0,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 122,
+                "bounds_extrema": 5,
+                "fraction_of_used_wedges": 0.14058956916099774,
+                "locked_render_vertices": 124
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.00012143432832090184,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  4.785350880018565e-05,
+                  4.7811044678109926e-05
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 6.408422941345654e-05,
+                "rms_over_diagonal": 1.778456762019846e-05,
+                "sampled_max_over_diagonal": 0.00011481240810492615,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 4.7829691202665354e-05,
+                "surface_p99_over_diagonal": 7.863512875972975e-05,
+                "uv_p95": null,
+                "violations": []
+              },
+              "replay": {
+                "accepted": 0,
+                "broad_query_ms": 0.0,
+                "degenerate": 0,
+                "index_build_ms": 0.0,
+                "index_peak_array_bytes": 0,
+                "index_slot_updates": 0,
+                "intersection": 0,
+                "inversion": 0,
+                "link": 0,
+                "narrow_ms": 0.0,
+                "narrow_tests": 0,
+                "nonmanifold_edge_incidence": 0,
+                "obsolete": 0,
+                "plane": 0,
+                "proposed": 0,
+                "protection": 0,
+                "provenance": 0,
+                "reconsidered": 0,
+                "refit_ms": 0.0,
+                "replay_ms": 0.0,
+                "spatial_queries": 0,
+                "stop_reason": "",
+                "uncertain": 0,
+                "valence_limit": 0
+              },
+              "selection_reason": "attribute_aware_proposal",
+              "status": "accepted",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "attribute_default",
+              "target_triangles": 1476,
+              "triangles": 1476
+            }
+          ],
+          "candidate_id": "LOD0-plan-2",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 1640,
+          "mesh": 0,
+          "pass": 2,
+          "primitive": 0,
+          "reason": "passed_geometry",
+          "status": "accepted",
+          "target_triangles": 1476
+        }
+      ],
+      "quality_reference": "repaired",
+      "ranked_candidates": [
+        {
+          "bytes": 25820,
+          "candidate_id": "LOD0-plan-1",
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                6.916321844181947e-05,
+                6.957933552703178e-05
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 0.009287952018202202,
+              "rms_over_diagonal": 2.74418301277551e-05,
+              "sampled_max_over_diagonal": 0.00014516126487512844,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 6.957933552703178e-05,
+              "surface_p99_over_diagonal": 8.888470965546253e-05,
+              "uv_p95": null,
+              "violations": []
+            }
+          ],
+          "metrics": {
+            "boundary_edges": 122,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 718,
+            "textures": 0,
+            "topology_vertices": 718,
+            "triangles": 1312,
+            "world_bounds_m": {
+              "diagonal": 1.4146780773110101,
+              "max": [
+                1.0,
+                1.0,
+                0.0182499997317791
+              ],
+              "min": [
+                0.0,
+                0.0,
+                -0.017999999225139618
+              ]
+            }
+          },
+          "sha256": "71454952ce602f4b403522b35768c3a37b82514f5b3237d537d7f4f39b144570"
+        },
+        {
+          "bytes": 28772,
+          "candidate_id": "LOD0-plan-2",
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                4.785350880018565e-05,
+                4.7811044678109926e-05
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 6.408422941345654e-05,
+              "rms_over_diagonal": 1.778456762019846e-05,
+              "sampled_max_over_diagonal": 0.00011481240810492615,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 4.7829691202665354e-05,
+              "surface_p99_over_diagonal": 7.863512875972975e-05,
+              "uv_p95": null,
+              "violations": []
+            }
+          ],
+          "metrics": {
+            "boundary_edges": 122,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 800,
+            "textures": 0,
+            "topology_vertices": 800,
+            "triangles": 1476,
+            "world_bounds_m": {
+              "diagonal": 1.4146780773110101,
+              "max": [
+                1.0,
+                1.0,
+                0.0182499997317791
+              ],
+              "min": [
+                0.0,
+                0.0,
+                -0.017999999225139618
+              ]
+            }
+          },
+          "sha256": "8bef108f2d9e94edf80b101c9176a5f390a4e3dbd85b68cd9f9441d08e74bef3"
+        }
+      ],
+      "selected_candidate_id": "LOD0-original_compatible",
+      "status": "fallback",
+      "target_met": false,
+      "target_ratio": 0.4,
+      "target_triangles": 656,
+      "triangle_reduction_fraction": 0.0,
+      "visual_attempts": [
+        {
+          "bytes": 25820,
+          "candidate_id": "LOD0-plan-1",
+          "check": {
+            "candidate_id": "LOD0-plan-1",
+            "comparisons": {
+              "original_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": false,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 1.0111152732861228e-05,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.993431855500821,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.00014551349158864468,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.993431855500821,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.00046947653754614294,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 3.40945553034544e-06,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 3.358726462465711e-05,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 0.993431855500821,
+                "worst_masked_rgb_mae_linear": 0.00046947653754614294
+              },
+              "original_repaired": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "repaired_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": false,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 1.0111152732861228e-05,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.993431855500821,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.00014551349158864468,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.993431855500821,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.00046947653754614294,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 3.40945553034544e-06,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 3.358726462465711e-05,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 0.993431855500821,
+                "worst_masked_rgb_mae_linear": 0.00046947653754614294
+              }
+            },
+            "duration_ms": 3133.500083,
+            "evidence": "visual/1-selection",
+            "id": 1,
+            "phase": "selection",
+            "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+            "renderer_peak_rss_bytes": 511770624,
+            "sha256": "71454952ce602f4b403522b35768c3a37b82514f5b3237d537d7f4f39b144570",
+            "status": "rejected"
+          },
+          "sha256": "71454952ce602f4b403522b35768c3a37b82514f5b3237d537d7f4f39b144570",
+          "triangles": 1312
+        },
+        {
+          "bytes": 28772,
+          "candidate_id": "LOD0-plan-2",
+          "check": {
+            "candidate_id": "LOD0-plan-2",
+            "comparisons": {
+              "original_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": false,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 6.863822363811778e-06,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.993431855500821,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.00010766467312350869,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.993431855500821,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 9.159246837953106e-05,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 1.12846805677691e-06,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 1.2446365872165188e-05,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 0.993431855500821,
+                "worst_masked_rgb_mae_linear": 0.00010766467312350869
+              },
+              "original_repaired": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "repaired_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": false,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 6.863822363811778e-06,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.993431855500821,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.00010766467312350869,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.993431855500821,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 9.159246837953106e-05,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 1.12846805677691e-06,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 1.2446365872165188e-05,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 0.993431855500821,
+                "worst_masked_rgb_mae_linear": 0.00010766467312350869
+              }
+            },
+            "duration_ms": 1284.309958,
+            "evidence": "visual/2-selection",
+            "id": 2,
+            "phase": "selection",
+            "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+            "renderer_peak_rss_bytes": 535232512,
+            "sha256": "8bef108f2d9e94edf80b101c9176a5f390a4e3dbd85b68cd9f9441d08e74bef3",
+            "status": "rejected"
+          },
+          "sha256": "8bef108f2d9e94edf80b101c9176a5f390a4e3dbd85b68cd9f9441d08e74bef3",
+          "triangles": 1476
+        },
+        {
+          "bytes": 31700,
+          "candidate_id": "LOD0-original_compatible",
+          "check": {
+            "candidate_id": "LOD0-original_compatible",
+            "comparisons": {
+              "original_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "original_repaired": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "repaired_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 25600,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 609,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 2560,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              }
+            },
+            "duration_ms": 1262.142167,
+            "evidence": "visual/3-selection",
+            "id": 3,
+            "phase": "selection",
+            "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+            "renderer_peak_rss_bytes": 567066624,
+            "sha256": "be8cdcfb2b2102aa9d1b26c6055b19af9b95a38aa67e59065b371b294f7102cf",
+            "status": "passed"
+          },
+          "sha256": "be8cdcfb2b2102aa9d1b26c6055b19af9b95a38aa67e59065b371b294f7102cf",
+          "triangles": 1640
+        },
+        {
+          "bytes": 31700,
+          "candidate_id": "LOD0-original_compatible",
+          "check": {
+            "candidate_id": "LOD0-original_compatible",
+            "comparisons": {
+              "original_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 21059,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 10532,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 1.0,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "original_repaired": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 21059,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 10532,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 1.0,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "repaired_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 21059,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 10532,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 1.0,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              }
+            },
+            "duration_ms": 923.056958,
+            "evidence": "visual/4-final",
+            "id": 4,
+            "phase": "final",
+            "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+            "renderer_peak_rss_bytes": 591953920,
+            "sha256": "be8cdcfb2b2102aa9d1b26c6055b19af9b95a38aa67e59065b371b294f7102cf",
+            "status": "passed"
+          },
+          "sha256": "be8cdcfb2b2102aa9d1b26c6055b19af9b95a38aa67e59065b371b294f7102cf",
+          "triangles": 1640
+        }
+      ],
+      "working_surface": "repaired",
+      "world_bounds_delta_over_diagonal": 0.0
+    }
+  ],
+  "lod_strategy": "independent",
+  "performance": {
+    "analyze_and_repair_ms": 18.462834,
+    "input_ms": 0.802208,
+    "native_ms": 134.01020900000003,
+    "total_before_publish_ms": 6737.0195,
+    "visual_wait_ms": 6603.009166
+  },
+  "protection_map": "protection.json",
+  "quality": {
+    "distance": "bidirectional deterministic point-to-triangle sampling in primitive local coordinates",
+    "normal": "sampled shading normals, or geometric normals when absent",
+    "visual": "provider_required",
+    "visual_reason": "six selection views and two final validation views required for every published LOD"
+  },
+  "repair": {
+    "actions": [
+      {
+        "mesh": 0,
+        "operations": [
+          {
+            "applied": false,
+            "count": 1,
+            "operation": "fill_holes_or_bridge_cracks",
+            "reason": "no_independent_evidence_of_accidental_opening"
+          }
+        ],
+        "primitive": 0
+      }
+    ],
+    "mapping": "mapping.json",
+    "mask": "repair_mask.json",
+    "metrics": {
+      "boundary_edges": 122,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 0,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 0,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 882,
+      "textures": 0,
+      "topology_vertices": 882,
+      "triangles": 1640,
+      "world_bounds_m": {
+        "diagonal": 1.4146780773110101,
+        "max": [
+          1.0,
+          1.0,
+          0.0182499997317791
+        ],
+        "min": [
+          0.0,
+          0.0,
+          -0.017999999225139618
+        ]
+      }
+    },
+    "source_original": "source_original.glb",
+    "source_repaired": "source_repaired.glb"
+  },
+  "resolved_config": {
+    "attempts_per_primitive_per_level": 12,
+    "estimated_working_set_limit_bytes": 1610612736,
+    "hole_pixel_floor": 4,
+    "hole_pixel_fraction": 0.0005,
+    "levels": 1,
+    "linear_rgb_mae_max": 0.04,
+    "max_visual_requests_per_job": 30,
+    "min_inter_lod_reduction": 0.05,
+    "preset": "quality",
+    "ranking": [
+      "triangles",
+      "render_vertices",
+      "glb_bytes",
+      "candidate_id"
+    ],
+    "visual_iou_limits": [
+      0.995,
+      0.985,
+      0.97,
+      0.94
+    ],
+    "visual_timeout_seconds": 180,
+    "wall_time_seconds": 900
+  },
+  "resource_accounting": {
+    "method": "getrusage/RUSAGE_SELF; process peak RSS",
+    "peak_rss_bytes": 16875520
+  },
+  "schema_version": "4.0",
+  "status": "partial",
+  "warnings": [
+    {
+      "code": "LOD0_REFERENCE_FALLBACK",
+      "kind": "original_compatible",
+      "lod": 0
+    }
+  ]
+}

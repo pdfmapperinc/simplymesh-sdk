@@ -1,0 +1,21 @@
+807cb6372133c9698a9b97c5acd366f39d09516b Inventory protected repaired faces and preserve the v5 engineering baseline
+a32be0f29382ece038beaaf91cc726a893effedb Vet local collapse transactions against the live surface and retain exact face origins
+1b6f10799dfc22bc9c153bcb9fcfb05ae4b61df0 Compare staged LOD1 to original references and verify published face lineage
+M	CMakeLists.txt
+M	blender_addon/blender_manifest.toml
+M	sdk/include/assetopt/backend.hpp
+A	sdk/include/assetopt/protection.hpp
+A	sdk/include/assetopt/replay_index.hpp
+M	sdk/src/backends/cpu/guarded.cpp
+M	sdk/src/backends/cpu/guarded.hpp
+M	sdk/src/backends/cpu/simplify.cpp
+M	sdk/src/geometry/intersections.cpp
+A	sdk/src/geometry/protection.cpp
+A	sdk/src/geometry/replay_index.cpp
+M	sdk/src/pipeline/job.cpp
+M	tests/core.cpp
+M	tests/intersections_test.py
+A	tests/replay_index.cpp
+A	tests/staged_package.py
+M	tools/run_visual_job.py
+M	vcpkg.json

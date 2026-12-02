@@ -1,0 +1,9 @@
+out/v6/release/staged valid
+out/v6/release/independent valid
+out/v6/release/map-only valid
+out/v6/release/guard-only valid
+out/v6/release/halo valid
+out/v6/release/fish valid
+out/v6/release/shell valid
+out/v6/release/webp/result valid
+progress/v6/logs/release-staged.jsonl valid

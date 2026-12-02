@@ -1,0 +1,8 @@
+out/v6/release/fish/manifest.json 4 {"lod_count":0,"package_status":"failed","status":"diagnostic_valid"}
+out/v6/release/guard-only/manifest.json 4 {"lod_count":0,"package_status":"failed","status":"diagnostic_valid"}
+out/v6/release/halo/manifest.json 0 {"lod_count":1,"package_status":"partial","status":"valid"}
+out/v6/release/independent/manifest.json 0 {"lod_count":1,"package_status":"partial","status":"valid"}
+out/v6/release/map-only/manifest.json 4 {"lod_count":0,"package_status":"failed","status":"diagnostic_valid"}
+out/v6/release/shell/manifest.json 0 {"lod_count":1,"package_status":"partial","status":"valid"}
+out/v6/release/staged/manifest.json 0 {"lod_count":2,"package_status":"partial","status":"valid"}
+out/v6/release/webp/result/manifest.json 0 {"lod_count":1,"package_status":"partial","status":"valid"}

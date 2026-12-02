@@ -4,7 +4,7 @@
 
 ## Запуск в Blender на macOS ARM64
 
-1. Установите `out/dist/assetopt-0.5.0-macos_arm64.zip` через **Preferences → Get Extensions → Install from Disk**. Если ZIP ещё не собран, команды приведены ниже.
+1. Установите `out/dist/assetopt-0.6.0-macos_arm64.zip` через **Preferences → Get Extensions → Install from Disk**. Если ZIP ещё не собран, команды приведены ниже.
 2. Выделите статический меш в **Object Mode**. В 3D View нажмите **N → Asset Optimizer → Optimize Asset**.
 3. Расширение покажет прогресс и кнопку **Cancel**. Одна фоновая копия Blender автоматически проверит внешний вид через Cycles CPU. Принятые уровни появятся в **Asset Optimizer Result**. Если выбран проверенный резервный LOD0, расширение покажет предупреждение. Изначально виден первый принятый уровень. Кнопка **Open Report** открывает JSON с проверками и причинами пропусков.
 
@@ -32,7 +32,7 @@ python3 tools/package_extension.py \
   --platform macos-arm64 --out out/dist
 
 python3 tools/test_extension.py /Applications/Blender.app/Contents/MacOS/Blender \
-  out/dist/assetopt-0.5.0-macos_arm64.zip
+  out/dist/assetopt-0.6.0-macos_arm64.zip
 ```
 
 Тест устанавливает пакет в изолированный профиль Blender. Добавьте `--gui`, чтобы проверить модальный оператор в окне Blender.
@@ -54,7 +54,7 @@ assetopt=./build/mac-arm64-cpu-release/assetopt
 "$assetopt" quality input.glb out/first-run/LOD0.glb
 ```
 
-Команда `intersections` с одним GLB выводит инвентаризацию исходных контактов. Со вторым GLB она проверяет происхождение пересечений и возвращает 4 при отказе или неполном анализе. В Optimize проверка обязательна и для резерва. На Scoop старый LOD0 заблокирован. WebP сохранил 2 560 треугольников. [Отчёт v5](progress/v5/progress-v5.md)
+Команда `intersections` с одним GLB выводит инвентаризацию исходных контактов. Со вторым GLB она проверяет происхождение пересечений и возвращает 4 при отказе или неполном анализе. В Optimize проверка обязательна и для резерва. В 0.6.0 Scoop LOD0 прошёл с 23 454 треугольниками. WebP сохранил 2 560. Защита берёт полный каталог исключительных контактов, локально проверяет изменения и сохраняет происхождение неизменённых граней. [Отчёт v6](progress/v6/progress-v6.md)
 
 Подготовьте родительский каталог `out/` перед запуском. Для каждого задания нужен новый путь. `optimize` возвращает 0, если выполнены все запрошенные бюджеты и визуальные проверки, 2 для частичного результата, 3 для недопустимого или неподдерживаемого входа, 4 при сбое обработки, 5 при превышении лимита ресурсов, 130 при отмене. При статусе `partial` читайте `manifest.json` и `report.json`. Манифест частичного результата всегда содержит LOD0. Проверенный резервный LOD0 получает отметку `fallback: true`, тип поверхности и причину выбора. SHA-256 связывает опубликованный файл с проверками. При отсутствии валидного LOD0 worker завершает обработку со статусом `failed` и сохраняет доступную диагностику. Операции ремонта, защищённые участки и ограничения отражены в отчёте.
 
@@ -68,3 +68,18 @@ python3 tools/run_visual_job.py --worker build/mac-arm64-cpu-release/assetopt_wo
 Режим `assetopt diagnose input.glb --out out/trace.json --strategy baseline --ratio 0.4 --lod 0` сохраняет восемь стадий выбранного эксперимента, идентификаторы дефектных рёбер и соседние грани. Отдельный `tools/visual_qa.py` также доступен для сравнения готовых файлов. Версии протокола и политика чтения старых пакетов описаны в [контракте worker](docs/visual-contract.md).
 
 Результат измеряется в локальных координатах примитивов и проверяется по габаритам сцены. Манифест и GLB публикуются вместе после повторного чтения GLB. Документация форматов, проверки и ограничения описаны в [архитектуре](docs/architecture.md) и [отчёте этапа](PROGRESS.md). Сравнение с Decimate и результаты Low/Medium Pilot приведены в [benchmarks/m2.md](benchmarks/m2.md).
+
+### Проверка последовательного LOD1 на macOS
+
+Следующая команда запускает оба этапа Cycles и записывает принятые GLB, метрики и причины отказа в новую папку. По умолчанию уровни в CLI и Blender независимы. Для эксперимента нужны визуально проверенный LOD0 и подтверждённое происхождение его граней.
+
+```sh
+python3 tools/run_visual_job.py \
+  --worker build/mac-arm64-cpu-release/assetopt_worker \
+  --blender /Applications/Blender.app/Contents/MacOS/Blender \
+  "Test AI glb models/Low level/Scoop/meshy-2026-11-30T16-09-31-033Z.glb" \
+  --levels 2 --lod-strategy staged --out out/scoop-staged
+build/mac-arm64-cpu-release/assetopt validate out/scoop-staged/manifest.json
+```
+
+Код выхода 2 у worker означает частичный результат. В частности, Scoop сохраняет подтверждённые исходные дефекты и превышает целевой бюджет. Проверенные файлы перечислены в `manifest.json`.

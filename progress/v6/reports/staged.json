@@ -1,0 +1,5301 @@
+{
+  "accepted_lods": [
+    {
+      "bytes": 236596,
+      "candidate_id": "LOD0-plan-0",
+      "fallback": false,
+      "file": "LOD0.glb",
+      "kind": "optimized",
+      "lod": 0,
+      "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+      "target_met": false,
+      "triangle_reduction_fraction": 0.2614309106940421,
+      "triangles": 23454,
+      "verification": "sampled_visual"
+    },
+    {
+      "bytes": 209596,
+      "candidate_id": "LOD1-plan-0",
+      "fallback": false,
+      "file": "LOD1.glb",
+      "kind": "optimized",
+      "lod": 1,
+      "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d",
+      "target_met": false,
+      "triangle_reduction_fraction": 0.34645421337699966,
+      "triangles": 20754,
+      "verification": "sampled_visual"
+    }
+  ],
+  "analysis": {
+    "original": [
+      {
+        "attribute_seam_edges": 0,
+        "attribute_streams": [],
+        "boundary_chains": 0,
+        "boundary_edges": 472,
+        "boundary_loops": 45,
+        "boundary_regions": [
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.034502678348441174,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 50,
+            "perimeter_over_diagonal": 0.3806557661191076,
+            "type": "branched",
+            "vertices": 48
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.02392976608915522,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03337640594297972,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.04045829383013612,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03663148028083936,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.059572792237310795,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 18,
+            "perimeter_over_diagonal": 0.16923821854675664,
+            "type": "branched",
+            "vertices": 16
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.023320489239314495,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03157711283964036,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.06878169880831238,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.07779249970468735,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 7,
+            "perimeter_over_diagonal": 0.09344627765169336,
+            "type": "loop",
+            "vertices": 7
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.19893689957931143,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.10161518085146024,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.07965925410295292,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.19410633856381002,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 10,
+            "perimeter_over_diagonal": 0.05992212404884403,
+            "type": "loop",
+            "vertices": 10
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 11,
+            "perimeter_over_diagonal": 0.07845822223837273,
+            "type": "loop",
+            "vertices": 11
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.015461597470850791,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 34,
+            "perimeter_over_diagonal": 0.18037587588892093,
+            "type": "branched",
+            "vertices": 33
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.027101818466308502,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.021022537928436103,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06669971380210138,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.054366855779568755,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06842051257795802,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 8,
+            "perimeter_over_diagonal": 0.08021923037791778,
+            "type": "loop",
+            "vertices": 8
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 34,
+            "perimeter_over_diagonal": 0.15808890223621846,
+            "type": "branched",
+            "vertices": 27
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 46,
+            "perimeter_over_diagonal": 0.2500578935314054,
+            "type": "branched",
+            "vertices": 44
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 49,
+            "perimeter_over_diagonal": 0.22805994680034197,
+            "type": "branched",
+            "vertices": 45
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.015644352366962874,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.020481364618147313,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03414700724713354,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.024752771615705035,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03265531295383102,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.023259120218159964,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.016161671590186083,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.02598683193817799,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03974107811339115,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.031857813597531454,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.024490193891294663,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.05733040373416355,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.025707232432861046,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.02561319477153674,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.025940093893390286,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.014610643133036295,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.01572896210785655,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.04210691099154795,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03607242540775129,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06506953187607947,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.025542637410396345,
+            "type": "loop",
+            "vertices": 5
+          }
+        ],
+        "bow_tie_vertices": 176,
+        "branched_boundaries": 6,
+        "coincident_faces": 3,
+        "degenerate_faces": 2,
+        "degenerate_uv_faces": 0,
+        "edge_components": 11,
+        "equivalent_duplicate_faces": 0,
+        "equivalent_render_wedges": 0,
+        "exact_zero_area_faces": 2,
+        "excess_render_vertices_at_shared_positions": 0,
+        "material": -1,
+        "mesh": 0,
+        "minimum_triangle_shape": 0.0,
+        "near_or_coincident_vertex_pairs": 0,
+        "nonmanifold_edges": 0,
+        "normal_seam_edges": 0,
+        "primitive": 0,
+        "protected_vertices": 534,
+        "render_vertices": 15848,
+        "short_edges": 0,
+        "sliver_faces": 2,
+        "spatial_search_truncated": false,
+        "spatial_tolerance_local": 0.0018969347326674155,
+        "suspicious_small_islands_preserved": 3,
+        "topology_vertices": 15848,
+        "triangles": 31756,
+        "unused_render_vertices": 0,
+        "unused_topology_entries": 0,
+        "uv_seam_edges": 0,
+        "vertex_components": 4,
+        "winding_conflicts": 0
+      }
+    ],
+    "repaired": [
+      {
+        "attribute_seam_edges": 0,
+        "attribute_streams": [],
+        "boundary_chains": 0,
+        "boundary_edges": 478,
+        "boundary_loops": 57,
+        "boundary_regions": [
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03450267834844118,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 50,
+            "perimeter_over_diagonal": 0.3806557661191077,
+            "type": "loop",
+            "vertices": 50
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.02392976608915522,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.04045829383013612,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03663148028083936,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.05957279223731078,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 13,
+            "perimeter_over_diagonal": 0.13641702514955367,
+            "type": "loop",
+            "vertices": 13
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.023320489239314495,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03157711283964036,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03282119339720298,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.06878169880831239,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.009699859295699881,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.07779249970468734,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 7,
+            "perimeter_over_diagonal": 0.09344627765169336,
+            "type": "loop",
+            "vertices": 7
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.19893689957931146,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.10161518085146024,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.07965925410295292,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 15,
+            "perimeter_over_diagonal": 0.19410633856381002,
+            "type": "loop",
+            "vertices": 15
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 10,
+            "perimeter_over_diagonal": 0.05992212404884403,
+            "type": "loop",
+            "vertices": 10
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 11,
+            "perimeter_over_diagonal": 0.07845822223837273,
+            "type": "loop",
+            "vertices": 11
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.015461597470850791,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 34,
+            "perimeter_over_diagonal": 0.18037587588892093,
+            "type": "loop",
+            "vertices": 34
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.027101818466308502,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.021022537928436103,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06669971380210138,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.054366855779568755,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06842051257795802,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 8,
+            "perimeter_over_diagonal": 0.08021923037791778,
+            "type": "loop",
+            "vertices": 8
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 30,
+            "perimeter_over_diagonal": 0.13669820570216787,
+            "type": "loop",
+            "vertices": 30
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.021390696534050607,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.0358723011951879,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 41,
+            "perimeter_over_diagonal": 0.2141855923362175,
+            "type": "loop",
+            "vertices": 41
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.016643622681652842,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 39,
+            "perimeter_over_diagonal": 0.1745236660089089,
+            "type": "loop",
+            "vertices": 39
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 7,
+            "perimeter_over_diagonal": 0.036892658109780194,
+            "type": "loop",
+            "vertices": 7
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.020481364618147313,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03414700724713354,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.024752771615705035,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03265531295383102,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.023259120218159964,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.015644352366962877,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 3,
+            "perimeter_over_diagonal": 0.016161671590186083,
+            "type": "loop",
+            "vertices": 3
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.02598683193817799,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03974107811339115,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.031857813597531454,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 7,
+            "perimeter_over_diagonal": 0.027126025221647893,
+            "type": "loop",
+            "vertices": 7
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.025707232432861046,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.025613194771536743,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.05733040373416355,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.025940093893390286,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.014610643133036295,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.015728962107856546,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.04210691099154795,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.03607242540775129,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 4,
+            "perimeter_over_diagonal": 0.03337640594297972,
+            "type": "loop",
+            "vertices": 4
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.06506953187607947,
+            "type": "loop",
+            "vertices": 5
+          },
+          {
+            "classification": "protected_unclassified_opening",
+            "edges": 5,
+            "perimeter_over_diagonal": 0.025542637410396345,
+            "type": "loop",
+            "vertices": 5
+          }
+        ],
+        "bow_tie_vertices": 0,
+        "branched_boundaries": 0,
+        "coincident_faces": 3,
+        "degenerate_faces": 0,
+        "degenerate_uv_faces": 0,
+        "edge_components": 11,
+        "equivalent_duplicate_faces": 0,
+        "equivalent_render_wedges": 0,
+        "exact_zero_area_faces": 0,
+        "excess_render_vertices_at_shared_positions": 0,
+        "material": -1,
+        "mesh": 0,
+        "minimum_triangle_shape": 0.001788570452509327,
+        "near_or_coincident_vertex_pairs": 185,
+        "nonmanifold_edges": 0,
+        "normal_seam_edges": 0,
+        "primitive": 0,
+        "protected_vertices": 478,
+        "render_vertices": 16029,
+        "short_edges": 0,
+        "sliver_faces": 0,
+        "spatial_search_truncated": false,
+        "spatial_tolerance_local": 0.0018969347326674155,
+        "suspicious_small_islands_preserved": 3,
+        "topology_vertices": 16029,
+        "triangles": 31754,
+        "unused_render_vertices": 0,
+        "unused_topology_entries": 0,
+        "uv_seam_edges": 0,
+        "vertex_components": 11,
+        "winding_conflicts": 0
+      }
+    ]
+  },
+  "classification": "static_glb",
+  "collapse_policy": "combined",
+  "compute_plan": {
+    "quality": "cpu/bidirectional_sampling",
+    "simplification": "cpu/meshoptimizer"
+  },
+  "errors": [],
+  "estimated_working_set_bytes": 81280000,
+  "execution_environment": {
+    "architecture": "arm64",
+    "build": "Release",
+    "compiler": "AppleClang 17.0.0.17000604",
+    "dependencies": {
+      "cgltf": "1.15",
+      "meshoptimizer": "1.3",
+      "nlohmann-json": "3.12.0#2",
+      "vcpkg_baseline": "9eec002df1cd109f8f104cd966a763daf9751489"
+    },
+    "deployment_target": "14.0",
+    "logical_threads": 12,
+    "os": "Darwin",
+    "sdk_version": "0.6.0"
+  },
+  "export_validation": [
+    {
+      "candidate_id": "LOD0-plan-0",
+      "decoder": "cgltf",
+      "geometry_and_corner_streams": "matched",
+      "lod": 0,
+      "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239"
+    },
+    {
+      "candidate_id": "LOD1-plan-0",
+      "decoder": "cgltf",
+      "geometry_and_corner_streams": "matched",
+      "lod": 1,
+      "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d"
+    }
+  ],
+  "input": {
+    "bytes": 318180,
+    "file": "meshy-2026-11-30T16-09-31-033Z.glb",
+    "metrics": {
+      "boundary_edges": 472,
+      "components": 4,
+      "degenerate_triangles": 2,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 0,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 0,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 15848,
+      "textures": 0,
+      "topology_vertices": 15848,
+      "triangles": 31756,
+      "world_bounds_m": {
+        "diagonal": 1.0996351725904676,
+        "max": [
+          0.474853541887569,
+          0.2233788488629216,
+          0.16379822084854823
+        ],
+        "min": [
+          -0.474853515625,
+          -0.223388671875,
+          -0.164306640625
+        ]
+      }
+    },
+    "pivots": [
+      {
+        "local_matrix_column_major": [
+          5.796905679744668e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.796905679744668e-05,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          5.796905679744668e-05,
+          0.0,
+          -0.474853515625,
+          -0.223388671875,
+          -0.164306640625,
+          1.0
+        ],
+        "mesh": 0,
+        "node": 0,
+        "world_pivot_m": [
+          -0.474853515625,
+          -0.223388671875,
+          -0.164306640625
+        ]
+      }
+    ]
+  },
+  "intersections": {
+    "original": {
+      "address_fields": [
+        "node_part",
+        "mesh",
+        "primitive",
+        "face"
+      ],
+      "allowed_contacts": 195479,
+      "broad_ms": 28.663728999951196,
+      "build_ms": 18.166083,
+      "complete": true,
+      "confirmed": 3764,
+      "degenerate_faces": 2,
+      "diagnostics_truncated": true,
+      "index_capacity_bytes": 15136080,
+      "inherited_findings": 0,
+      "inherited_semantic": 0,
+      "inherited_split_simplex": 0,
+      "narrow_ms": 33.057897000048804,
+      "new_forbidden": 0,
+      "new_uncertain": 0,
+      "numerically_ambiguous": false,
+      "pair_tests": 314255,
+      "potential_pairs": 314255,
+      "prepare_ms": 15.803833,
+      "process_memory": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 26656768
+      },
+      "remaining_source_forbidden": 0,
+      "representatives": {
+        "source/degenerate": {
+          "component_ids": [
+            1602,
+            1602
+          ],
+          "confidence": "exact_geometry",
+          "id": [
+            [
+              0,
+              0,
+              0,
+              4948
+            ],
+            [
+              0,
+              0,
+              0,
+              4948
+            ]
+          ],
+          "origin": "source",
+          "policy": "degenerate",
+          "reason": "source_inventory",
+          "resolution": "unresolved",
+          "type": "degenerate",
+          "world_overlap_aabb": [
+            [
+              -0.16918267913206364,
+              -0.06565486832914758,
+              -0.007094558590324596
+            ],
+            [
+              -0.16918267913206364,
+              -0.06032171510378248,
+              -0.007094558590324596
+            ]
+          ]
+        },
+        "source/forbidden": {
+          "component_ids": [
+            1602,
+            1602
+          ],
+          "confidence": "exact_geometry",
+          "id": [
+            [
+              0,
+              0,
+              0,
+              1669
+            ],
+            [
+              0,
+              0,
+              0,
+              21466
+            ]
+          ],
+          "origin": "source",
+          "policy": "forbidden",
+          "reason": "source_inventory",
+          "resolution": "unresolved",
+          "type": "proper_intersection",
+          "world_overlap_aabb": [
+            [
+              -0.4382170717290137,
+              -0.19944745141765452,
+              -0.020253534483344993
+            ],
+            [
+              -0.42650732225592947,
+              -0.19017240233006305,
+              -0.018282586552231805
+            ]
+          ]
+        },
+        "source/semantic_unknown": {
+          "component_ids": [
+            0,
+            1602
+          ],
+          "confidence": "exact_geometry",
+          "id": [
+            [
+              0,
+              0,
+              0,
+              180
+            ],
+            [
+              0,
+              0,
+              0,
+              2674
+            ]
+          ],
+          "origin": "source",
+          "policy": "semantic_unknown",
+          "reason": "source_inventory",
+          "resolution": "unresolved",
+          "type": "proper_intersection",
+          "world_overlap_aabb": [
+            [
+              -0.42749279622148606,
+              -0.16089802864735248,
+              -0.07984572487112018
+            ],
+            [
+              -0.42262339545050054,
+              -0.14965203162864782,
+              -0.07399085013457807
+            ]
+          ]
+        }
+      },
+      "semantic_unknown": 4478,
+      "status": "inventory",
+      "stop_reason": "complete",
+      "total_ms": 95.691542,
+      "triangles_indexed": 31754,
+      "types": {
+        "boundary_contact": 66,
+        "coincident_triangles": 3,
+        "coplanar_overlap": 14,
+        "disjoint": 110534,
+        "point_contact": 176,
+        "proper_intersection": 7983,
+        "shared_edge": 47371,
+        "shared_vertex": 148108
+      },
+      "unmatched_forbidden": 0
+    },
+    "repaired": {
+      "address_fields": [
+        "node_part",
+        "mesh",
+        "primitive",
+        "face"
+      ],
+      "allowed_contacts": 193481,
+      "broad_ms": 33.61049699996085,
+      "build_ms": 18.662458,
+      "complete": true,
+      "confirmed": 5307,
+      "degenerate_faces": 0,
+      "diagnostics_truncated": true,
+      "index_capacity_bytes": 15135184,
+      "inherited_findings": 10240,
+      "inherited_semantic": 4933,
+      "inherited_split_simplex": 1998,
+      "narrow_ms": 34.855504000039154,
+      "new_forbidden": 0,
+      "new_uncertain": 0,
+      "numerically_ambiguous": false,
+      "pair_tests": 314255,
+      "potential_pairs": 314255,
+      "prepare_ms": 15.263458,
+      "process_memory": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 63406080
+      },
+      "remaining_source_forbidden": 3764,
+      "representatives": {
+        "inherited/forbidden": {
+          "component_ids": [
+            1602,
+            1602
+          ],
+          "confidence": "exact_geometry",
+          "id": [
+            [
+              0,
+              0,
+              0,
+              1669
+            ],
+            [
+              0,
+              0,
+              0,
+              21465
+            ]
+          ],
+          "origin": "inherited",
+          "policy": "forbidden",
+          "reason": "same_faces_and_geometry",
+          "resolution": "unresolved",
+          "type": "proper_intersection",
+          "world_overlap_aabb": [
+            [
+              -0.4382170717290137,
+              -0.19944745141765452,
+              -0.020253534483344993
+            ],
+            [
+              -0.42650732225592947,
+              -0.19017240233006305,
+              -0.018282586552231805
+            ]
+          ]
+        },
+        "inherited/semantic_unknown": {
+          "component_ids": [
+            0,
+            1602
+          ],
+          "confidence": "exact_geometry",
+          "id": [
+            [
+              0,
+              0,
+              0,
+              180
+            ],
+            [
+              0,
+              0,
+              0,
+              2674
+            ]
+          ],
+          "origin": "inherited",
+          "policy": "semantic_unknown",
+          "reason": "same_faces_and_geometry",
+          "resolution": "unresolved",
+          "type": "proper_intersection",
+          "world_overlap_aabb": [
+            [
+              -0.42749279622148606,
+              -0.16089802864735248,
+              -0.07984572487112018
+            ],
+            [
+              -0.42262339545050054,
+              -0.14965203162864782,
+              -0.07399085013457807
+            ]
+          ]
+        },
+        "inherited_split_simplex/forbidden": {
+          "component_ids": [
+            1602,
+            1602
+          ],
+          "confidence": "exact_geometry",
+          "id": [
+            [
+              0,
+              0,
+              0,
+              2149
+            ],
+            [
+              0,
+              0,
+              0,
+              21267
+            ]
+          ],
+          "origin": "inherited_split_simplex",
+          "policy": "forbidden",
+          "reason": "same_faces_and_geometry",
+          "resolution": "unresolved",
+          "type": "point_contact",
+          "world_overlap_aabb": [
+            [
+              -0.460187344255246,
+              -0.16136178110173205,
+              -0.02761560469662072
+            ],
+            [
+              -0.44946306874771835,
+              -0.14918827917426825,
+              -0.02465918279995094
+            ]
+          ]
+        },
+        "inherited_split_simplex/semantic_unknown": {
+          "component_ids": [
+            1602,
+            0
+          ],
+          "confidence": "exact_geometry",
+          "id": [
+            [
+              0,
+              0,
+              0,
+              2477
+            ],
+            [
+              0,
+              0,
+              0,
+              31744
+            ]
+          ],
+          "origin": "inherited_split_simplex",
+          "policy": "semantic_unknown",
+          "reason": "same_faces_and_geometry",
+          "resolution": "unresolved",
+          "type": "point_contact",
+          "world_overlap_aabb": [
+            [
+              -0.3801320768179721,
+              -0.19846197745209793,
+              -0.0270938831854437
+            ],
+            [
+              -0.3747409545358096,
+              -0.19654899857778219,
+              -0.020775255994522013
+            ]
+          ]
+        }
+      },
+      "semantic_unknown": 4933,
+      "status": "passed",
+      "stop_reason": "complete",
+      "total_ms": 102.391917,
+      "triangles_indexed": 31754,
+      "types": {
+        "boundary_contact": 66,
+        "coincident_triangles": 3,
+        "coplanar_overlap": 14,
+        "disjoint": 110534,
+        "point_contact": 2174,
+        "proper_intersection": 7983,
+        "shared_edge": 47371,
+        "shared_vertex": 146110
+      },
+      "unmatched_forbidden": 0
+    }
+  },
+  "lod_candidates": [
+    {
+      "candidate_ids_finalized_before_visual": true,
+      "decoded_quality": [
+        {
+          "directional_p95_over_diagonal": [
+            0.0004255918920585019,
+            0.0004422078911767064
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.002,
+            "surface_p95_over_diagonal": 0.0005,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 13.27435910696461,
+          "rms_over_diagonal": 0.00018422799513483865,
+          "sampled_max_over_diagonal": 0.0011130278674027618,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 0.0004354348756441497,
+          "surface_p99_over_diagonal": 0.0006580413073852047,
+          "uv_p95": null,
+          "violations": []
+        }
+      ],
+      "duration_ms": 5755.279375,
+      "intersections": {
+        "LOD0-plan-0": {
+          "decoded": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 147831,
+            "broad_ms": 27.91630299996449,
+            "build_ms": 16.373292,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 11350384,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 26.786196000035506,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 254935,
+            "potential_pairs": 254935,
+            "prepare_ms": 11.25175,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 84475904
+            },
+            "remaining_source_forbidden": 5307,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  21437,
+                  21437
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1171
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    15846
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4382170717290137,
+                    -0.19898369896327495,
+                    -0.020253534483344993
+                  ],
+                  [
+                    -0.42650732225592947,
+                    -0.18970864987568348,
+                    -0.018282586552231805
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  21437
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    86
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1925
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 82.327541,
+            "triangles_indexed": 23454,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 96864,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 34921,
+              "shared_vertex": 112910
+            },
+            "unmatched_forbidden": 0
+          },
+          "decoded_original": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 147831,
+            "broad_ms": 57.52208700004892,
+            "build_ms": 17.256417,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 11350384,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 1998,
+            "narrow_ms": 55.962078999951096,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 254935,
+            "potential_pairs": 254935,
+            "prepare_ms": 12.258167,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 85196800
+            },
+            "remaining_source_forbidden": 3764,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  21437,
+                  21437
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1171
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    15846
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4382170717290137,
+                    -0.19898369896327495,
+                    -0.020253534483344993
+                  ],
+                  [
+                    -0.42650732225592947,
+                    -0.18970864987568348,
+                    -0.018282586552231805
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  21437
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    86
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1925
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              },
+              "inherited_split_simplex/forbidden": {
+                "component_ids": [
+                  21437,
+                  21437
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1539
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    15697
+                  ]
+                ],
+                "origin": "inherited_split_simplex",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.460187344255246,
+                    -0.16136178110173205,
+                    -0.02761560469662072
+                  ],
+                  [
+                    -0.44946306874771835,
+                    -0.14918827917426825,
+                    -0.02465918279995094
+                  ]
+                ]
+              },
+              "inherited_split_simplex/semantic_unknown": {
+                "component_ids": [
+                  21437,
+                  0
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1790
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    23444
+                  ]
+                ],
+                "origin": "inherited_split_simplex",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.3801320768179721,
+                    -0.19846197745209793,
+                    -0.0270938831854437
+                  ],
+                  [
+                    -0.3747409545358096,
+                    -0.19654899857778219,
+                    -0.020775255994522013
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 142.99875,
+            "triangles_indexed": 23454,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 96864,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 34921,
+              "shared_vertex": 112910
+            },
+            "unmatched_forbidden": 0
+          },
+          "face_lineage": "stable_repaired_slots",
+          "native": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 147831,
+            "broad_ms": 31.3433539999529,
+            "build_ms": 21.665625,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 11350384,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 30.287230000047092,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 254935,
+            "potential_pairs": 254935,
+            "prepare_ms": 13.351083,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 84475904
+            },
+            "remaining_source_forbidden": 5307,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  21437,
+                  21437
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1171
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    15846
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4382170717290137,
+                    -0.19898369896327495,
+                    -0.020253534483344993
+                  ],
+                  [
+                    -0.42650732225592947,
+                    -0.18970864987568348,
+                    -0.018282586552231805
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  21437
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    86
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1925
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 96.647292,
+            "triangles_indexed": 23454,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 96864,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 34921,
+              "shared_vertex": 112910
+            },
+            "unmatched_forbidden": 0
+          },
+          "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239"
+        },
+        "LOD0-plan-1": {
+          "decoded": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 170657,
+            "broad_ms": 28.696078999956953,
+            "build_ms": 16.4475,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 13242784,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 27.687838000043044,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 281241,
+            "potential_pairs": 281241,
+            "prepare_ms": 13.0085,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 117243904
+            },
+            "remaining_source_forbidden": 5307,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  1430,
+                  1430
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1504
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    18632
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4440719464655558,
+                    -0.18628847552463412,
+                    -0.02222448241445818
+                  ],
+                  [
+                    -0.4323621969924716,
+                    -0.17799890040259925,
+                    -0.020253534483344993
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  1430
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    163
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    2389
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 85.839917,
+            "triangles_indexed": 27604,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 100344,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 41146,
+              "shared_vertex": 129511
+            },
+            "unmatched_forbidden": 0
+          },
+          "decoded_original": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 170657,
+            "broad_ms": 28.724932999958234,
+            "build_ms": 16.674959,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 13242784,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 1998,
+            "narrow_ms": 27.675817000041768,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 281241,
+            "potential_pairs": 281241,
+            "prepare_ms": 12.784916,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 117243904
+            },
+            "remaining_source_forbidden": 3764,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  1430,
+                  1430
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1504
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    18632
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4440719464655558,
+                    -0.18628847552463412,
+                    -0.02222448241445818
+                  ],
+                  [
+                    -0.4323621969924716,
+                    -0.17799890040259925,
+                    -0.020253534483344993
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  1430
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    163
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    2389
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              },
+              "inherited_split_simplex/forbidden": {
+                "component_ids": [
+                  1430,
+                  1430
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1927
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    18490
+                  ]
+                ],
+                "origin": "inherited_split_simplex",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.460187344255246,
+                    -0.16136178110173205,
+                    -0.02761560469662072
+                  ],
+                  [
+                    -0.44946306874771835,
+                    -0.14918827917426825,
+                    -0.02465918279995094
+                  ]
+                ]
+              },
+              "inherited_split_simplex/semantic_unknown": {
+                "component_ids": [
+                  1430,
+                  0
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    2225
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    27595
+                  ]
+                ],
+                "origin": "inherited_split_simplex",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.3801320768179721,
+                    -0.19846197745209793,
+                    -0.0270938831854437
+                  ],
+                  [
+                    -0.3747409545358096,
+                    -0.19654899857778219,
+                    -0.020775255994522013
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 85.860625,
+            "triangles_indexed": 27604,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 100344,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 41146,
+              "shared_vertex": 129511
+            },
+            "unmatched_forbidden": 0
+          },
+          "face_lineage": "stable_repaired_slots",
+          "native": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 170657,
+            "broad_ms": 28.9521719999558,
+            "build_ms": 18.904791,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 13242784,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 28.382162000044197,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 281241,
+            "potential_pairs": 281241,
+            "prepare_ms": 13.3115,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 117243904
+            },
+            "remaining_source_forbidden": 5307,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  1430,
+                  1430
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1504
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    18632
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4440719464655558,
+                    -0.18628847552463412,
+                    -0.02222448241445818
+                  ],
+                  [
+                    -0.4323621969924716,
+                    -0.17799890040259925,
+                    -0.020253534483344993
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  1430
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    163
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    2389
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 89.550625,
+            "triangles_indexed": 27604,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 100344,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 41146,
+              "shared_vertex": 129511
+            },
+            "unmatched_forbidden": 0
+          },
+          "sha256": "0ad6ed0076883cfdc4cd1e62b11b871167359b03ce030058b71b0c367720df08"
+        },
+        "LOD0-plan-2": {
+          "decoded": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 182194,
+            "broad_ms": 29.964927999952288,
+            "build_ms": 17.553834,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 14175760,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 30.249113000047707,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 297330,
+            "potential_pairs": 297330,
+            "prepare_ms": 18.01,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 129974272
+            },
+            "remaining_source_forbidden": 5307,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  1518,
+                  1518
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1596
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    19989
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4440719464655558,
+                    -0.18628847552463412,
+                    -0.02222448241445818
+                  ],
+                  [
+                    -0.4323621969924716,
+                    -0.17799890040259925,
+                    -0.020253534483344993
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  1518
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    202
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    2532
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4255218482903729,
+                    -0.16089802864735248,
+                    -0.0768893029744504
+                  ],
+                  [
+                    -0.41868149958827416,
+                    -0.14965203162864782,
+                    -0.07201990220346488
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 95.777875,
+            "triangles_indexed": 29650,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 104896,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 44215,
+              "shared_vertex": 137979
+            },
+            "unmatched_forbidden": 0
+          },
+          "decoded_original": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 182194,
+            "broad_ms": 32.9093179999502,
+            "build_ms": 18.818583,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 14175760,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 1998,
+            "narrow_ms": 32.5632650000498,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 297330,
+            "potential_pairs": 297330,
+            "prepare_ms": 14.39425,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 129974272
+            },
+            "remaining_source_forbidden": 3764,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  1518,
+                  1518
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1596
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    19989
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4440719464655558,
+                    -0.18628847552463412,
+                    -0.02222448241445818
+                  ],
+                  [
+                    -0.4323621969924716,
+                    -0.17799890040259925,
+                    -0.020253534483344993
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  1518
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    202
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    2532
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4255218482903729,
+                    -0.16089802864735248,
+                    -0.0768893029744504
+                  ],
+                  [
+                    -0.41868149958827416,
+                    -0.14965203162864782,
+                    -0.07201990220346488
+                  ]
+                ]
+              },
+              "inherited_split_simplex/forbidden": {
+                "component_ids": [
+                  1518,
+                  1518
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    2042
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    19836
+                  ]
+                ],
+                "origin": "inherited_split_simplex",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.460187344255246,
+                    -0.16136178110173205,
+                    -0.02761560469662072
+                  ],
+                  [
+                    -0.44946306874771835,
+                    -0.14918827917426825,
+                    -0.02465918279995094
+                  ]
+                ]
+              },
+              "inherited_split_simplex/semantic_unknown": {
+                "component_ids": [
+                  1518,
+                  0
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    2356
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    29640
+                  ]
+                ],
+                "origin": "inherited_split_simplex",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.3801320768179721,
+                    -0.19846197745209793,
+                    -0.0270938831854437
+                  ],
+                  [
+                    -0.3747409545358096,
+                    -0.19654899857778219,
+                    -0.020775255994522013
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 98.685416,
+            "triangles_indexed": 29650,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 104896,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 44215,
+              "shared_vertex": 137979
+            },
+            "unmatched_forbidden": 0
+          },
+          "face_lineage": "stable_repaired_slots",
+          "native": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 182194,
+            "broad_ms": 32.02210099994585,
+            "build_ms": 18.669333,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 14175760,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 31.81273300005415,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 297330,
+            "potential_pairs": 297330,
+            "prepare_ms": 14.588583,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 129974272
+            },
+            "remaining_source_forbidden": 5307,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  1518,
+                  1518
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1596
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    19989
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4440719464655558,
+                    -0.18628847552463412,
+                    -0.02222448241445818
+                  ],
+                  [
+                    -0.4323621969924716,
+                    -0.17799890040259925,
+                    -0.020253534483344993
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  1518
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    202
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    2532
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4255218482903729,
+                    -0.16089802864735248,
+                    -0.0768893029744504
+                  ],
+                  [
+                    -0.41868149958827416,
+                    -0.14965203162864782,
+                    -0.07201990220346488
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 97.09275,
+            "triangles_indexed": 29650,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 104896,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 44215,
+              "shared_vertex": 137979
+            },
+            "unmatched_forbidden": 0
+          },
+          "sha256": "942811579d448a4299384c2517d11fcf7e99ae539948a989584348dff74446d0"
+        }
+      },
+      "lod": 0,
+      "metrics": {
+        "boundary_edges": 478,
+        "components": 11,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 11879,
+        "textures": 0,
+        "topology_vertices": 11879,
+        "triangles": 23454,
+        "world_bounds_m": {
+          "diagonal": 1.0996351725904676,
+          "max": [
+            0.474853541887569,
+            0.2233788488629216,
+            0.16379822084854823
+          ],
+          "min": [
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625
+          ]
+        }
+      },
+      "preparation_ms": 1782.485958,
+      "primitives": [
+        {
+          "attempts": [
+            {
+              "bow_ties": 0,
+              "duration_ms": 210.53925,
+              "geometry_qa_ms": 69.04875,
+              "guarded_collapses": 4150,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 478,
+                "bounds_extrema": 6,
+                "fraction_of_used_wedges": 0.03019527107118348,
+                "locked_render_vertices": 484
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.0009189093834720552,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.0004255918920585019,
+                  0.0004422078911767064
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 13.27435910696461,
+                "rms_over_diagonal": 0.00018422799513483865,
+                "sampled_max_over_diagonal": 0.0011130278674027618,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.0004354348756441497,
+                "surface_p99_over_diagonal": 0.0006580413073852047,
+                "uv_p95": null,
+                "violations": []
+              },
+              "replay": {
+                "accepted": 4150,
+                "broad_query_ms": 25.568635999999664,
+                "degenerate": 1,
+                "index_build_ms": 17.112916,
+                "index_peak_array_bytes": 4953560,
+                "index_slot_updates": 22447,
+                "intersection": 3,
+                "inversion": 2651,
+                "link": 17,
+                "narrow_ms": 30.69231100005829,
+                "narrow_tests": 253096,
+                "nonmanifold_edge_incidence": 0,
+                "obsolete": 5267,
+                "plane": 1231,
+                "proposed": 21852,
+                "protection": 0,
+                "provenance": 8526,
+                "reconsidered": 7710,
+                "refit_ms": 1.7957759999999647,
+                "replay_ms": 121.238125,
+                "spatial_queries": 14167,
+                "stop_reason": "proposal_edges_exhausted",
+                "uncertain": 6,
+                "valence_limit": 0
+              },
+              "selection_reason": "bounded_endpoint_replay",
+              "status": "accepted",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "guarded_link_replay",
+              "target_triangles": 12702,
+              "triangles": 23454
+            }
+          ],
+          "candidate_id": "LOD0-plan-0",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 31754,
+          "mesh": 0,
+          "pass": 0,
+          "primitive": 0,
+          "reason": "passed_geometry",
+          "status": "accepted",
+          "target_triangles": 12702
+        },
+        {
+          "attempts": [
+            {
+              "bow_ties": 0,
+              "duration_ms": 176.094708,
+              "geometry_qa_ms": 74.78275,
+              "guarded_collapses": 2075,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 478,
+                "bounds_extrema": 6,
+                "fraction_of_used_wedges": 0.03019527107118348,
+                "locked_render_vertices": 484
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.000298183731501922,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.00016005316058568408,
+                  0.00016003370950005437
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 6.132960703663515,
+                "rms_over_diagonal": 7.955773809062106e-05,
+                "sampled_max_over_diagonal": 0.0010322170504209268,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.00016005316058568408,
+                "surface_p99_over_diagonal": 0.0003803513939536068,
+                "uv_p95": null,
+                "violations": []
+              },
+              "replay": {
+                "accepted": 2075,
+                "broad_query_ms": 14.420476000000294,
+                "degenerate": 0,
+                "index_build_ms": 16.876583,
+                "index_peak_array_bytes": 4953560,
+                "index_slot_updates": 11575,
+                "intersection": 5,
+                "inversion": 430,
+                "link": 4,
+                "narrow_ms": 19.395479000014088,
+                "narrow_tests": 127583,
+                "nonmanifold_edge_incidence": 0,
+                "obsolete": 6257,
+                "plane": 82,
+                "proposed": 13444,
+                "protection": 0,
+                "provenance": 4591,
+                "reconsidered": 4015,
+                "refit_ms": 0.9950289999999968,
+                "replay_ms": 75.243667,
+                "spatial_queries": 7435,
+                "stop_reason": "proposal_edges_exhausted",
+                "uncertain": 0,
+                "valence_limit": 0
+              },
+              "selection_reason": "bounded_endpoint_replay",
+              "status": "accepted",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "guarded_link_replay",
+              "target_triangles": 25404,
+              "triangles": 27604
+            }
+          ],
+          "candidate_id": "LOD0-plan-1",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 31754,
+          "mesh": 0,
+          "pass": 1,
+          "primitive": 0,
+          "reason": "passed_geometry",
+          "status": "accepted",
+          "target_triangles": 25404
+        },
+        {
+          "attempts": [
+            {
+              "bow_ties": 0,
+              "duration_ms": 140.388333,
+              "geometry_qa_ms": 77.275417,
+              "guarded_collapses": 1052,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 478,
+                "bounds_extrema": 6,
+                "fraction_of_used_wedges": 0.03019527107118348,
+                "locked_render_vertices": 484
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.0001971642195712775,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  7.412854110870006e-05,
+                  6.632562261555415e-05
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 2.860262532995167,
+                "rms_over_diagonal": 4.351664437039903e-05,
+                "sampled_max_over_diagonal": 0.0010322170504209268,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 6.936498884663742e-05,
+                "surface_p99_over_diagonal": 0.0002314486956050116,
+                "uv_p95": null,
+                "violations": []
+              },
+              "replay": {
+                "accepted": 1052,
+                "broad_query_ms": 6.141412000000012,
+                "degenerate": 0,
+                "index_build_ms": 16.70625,
+                "index_peak_array_bytes": 4953560,
+                "index_slot_updates": 5945,
+                "intersection": 1,
+                "inversion": 189,
+                "link": 3,
+                "narrow_ms": 9.430869000001413,
+                "narrow_tests": 65506,
+                "nonmanifold_edge_incidence": 0,
+                "obsolete": 3791,
+                "plane": 27,
+                "proposed": 7638,
+                "protection": 0,
+                "provenance": 2575,
+                "reconsidered": 2259,
+                "refit_ms": 0.4540940000000041,
+                "replay_ms": 44.139166,
+                "spatial_queries": 3844,
+                "stop_reason": "proposal_edges_exhausted",
+                "uncertain": 0,
+                "valence_limit": 0
+              },
+              "selection_reason": "bounded_endpoint_replay",
+              "status": "accepted",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "guarded_link_replay",
+              "target_triangles": 28579,
+              "triangles": 29650
+            }
+          ],
+          "candidate_id": "LOD0-plan-2",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 31754,
+          "mesh": 0,
+          "pass": 2,
+          "primitive": 0,
+          "reason": "passed_geometry",
+          "status": "accepted",
+          "target_triangles": 28579
+        }
+      ],
+      "quality_reference": "repaired",
+      "ranked_candidates": [
+        {
+          "bytes": 236596,
+          "candidate_id": "LOD0-plan-0",
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                0.0004255918920585019,
+                0.0004422078911767064
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 13.27435910696461,
+              "rms_over_diagonal": 0.00018422799513483865,
+              "sampled_max_over_diagonal": 0.0011130278674027618,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.0004354348756441497,
+              "surface_p99_over_diagonal": 0.0006580413073852047,
+              "uv_p95": null,
+              "violations": []
+            }
+          ],
+          "metrics": {
+            "boundary_edges": 478,
+            "components": 11,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 11879,
+            "textures": 0,
+            "topology_vertices": 11879,
+            "triangles": 23454,
+            "world_bounds_m": {
+              "diagonal": 1.0996351725904676,
+              "max": [
+                0.474853541887569,
+                0.2233788488629216,
+                0.16379822084854823
+              ],
+              "min": [
+                -0.474853515625,
+                -0.223388671875,
+                -0.164306640625
+              ]
+            }
+          },
+          "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239"
+        },
+        {
+          "bytes": 278096,
+          "candidate_id": "LOD0-plan-1",
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                0.00016005316058568408,
+                0.00016003370950005437
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 6.132960703663515,
+              "rms_over_diagonal": 7.955773809062106e-05,
+              "sampled_max_over_diagonal": 0.0010322170504209268,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.00016005316058568408,
+              "surface_p99_over_diagonal": 0.0003803513939536068,
+              "uv_p95": null,
+              "violations": []
+            }
+          ],
+          "metrics": {
+            "boundary_edges": 478,
+            "components": 11,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 13954,
+            "textures": 0,
+            "topology_vertices": 13954,
+            "triangles": 27604,
+            "world_bounds_m": {
+              "diagonal": 1.0996351725904676,
+              "max": [
+                0.474853541887569,
+                0.2233788488629216,
+                0.16379822084854823
+              ],
+              "min": [
+                -0.474853515625,
+                -0.223388671875,
+                -0.164306640625
+              ]
+            }
+          },
+          "sha256": "0ad6ed0076883cfdc4cd1e62b11b871167359b03ce030058b71b0c367720df08"
+        },
+        {
+          "bytes": 298556,
+          "candidate_id": "LOD0-plan-2",
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                7.412854110870006e-05,
+                6.632562261555415e-05
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 2.860262532995167,
+              "rms_over_diagonal": 4.351664437039903e-05,
+              "sampled_max_over_diagonal": 0.0010322170504209268,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 6.936498884663742e-05,
+              "surface_p99_over_diagonal": 0.0002314486956050116,
+              "uv_p95": null,
+              "violations": []
+            }
+          ],
+          "metrics": {
+            "boundary_edges": 478,
+            "components": 11,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 14977,
+            "textures": 0,
+            "topology_vertices": 14977,
+            "triangles": 29650,
+            "world_bounds_m": {
+              "diagonal": 1.0996351725904676,
+              "max": [
+                0.474853541887569,
+                0.2233788488629216,
+                0.16379822084854823
+              ],
+              "min": [
+                -0.474853515625,
+                -0.223388671875,
+                -0.164306640625
+              ]
+            }
+          },
+          "sha256": "942811579d448a4299384c2517d11fcf7e99ae539948a989584348dff74446d0"
+        }
+      ],
+      "selected_candidate_id": "LOD0-plan-0",
+      "status": "accepted",
+      "target_met": false,
+      "target_ratio": 0.4,
+      "target_triangles": 12702,
+      "triangle_reduction_fraction": 0.2614309106940421,
+      "visual_attempts": [
+        {
+          "bytes": 236596,
+          "candidate_id": "LOD0-plan-0",
+          "check": {
+            "candidate_id": "LOD0-plan-0",
+            "comparisons": {
+              "original_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 3,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 1,
+                    "holdout": false,
+                    "iou": 0.9979492437836452,
+                    "lost_pixels": 7,
+                    "masked_rgb_mae_linear": 0.016774920746684074,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3900,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.9982028241335045,
+                    "lost_pixels": 7,
+                    "masked_rgb_mae_linear": 0.020612576976418495,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3895,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.9974779319041615,
+                    "lost_pixels": 8,
+                    "masked_rgb_mae_linear": 0.020153800025582314,
+                    "new_enclosed_background_pixels": 2,
+                    "reference_pixels": 3172,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 2,
+                    "holdout": false,
+                    "iou": 0.9974755443357526,
+                    "lost_pixels": 6,
+                    "masked_rgb_mae_linear": 0.023621831089258194,
+                    "new_enclosed_background_pixels": 3,
+                    "reference_pixels": 3167,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 2,
+                    "holdout": false,
+                    "iou": 0.9985110738879583,
+                    "lost_pixels": 6,
+                    "masked_rgb_mae_linear": 0.002338056918233633,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5371,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 1,
+                    "holdout": false,
+                    "iou": 0.9990701134461596,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.026486137881875038,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5376,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9974755443357526,
+                "worst_masked_rgb_mae_linear": 0.026486137881875038
+              },
+              "original_repaired": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3900,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3895,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3172,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3167,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5371,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5376,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "repaired_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 3,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 1,
+                    "holdout": false,
+                    "iou": 0.9979492437836452,
+                    "lost_pixels": 7,
+                    "masked_rgb_mae_linear": 0.016774920746684074,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3900,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.9982028241335045,
+                    "lost_pixels": 7,
+                    "masked_rgb_mae_linear": 0.020612576976418495,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3895,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.9974779319041615,
+                    "lost_pixels": 8,
+                    "masked_rgb_mae_linear": 0.020153800025582314,
+                    "new_enclosed_background_pixels": 2,
+                    "reference_pixels": 3172,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 2,
+                    "holdout": false,
+                    "iou": 0.9974755443357526,
+                    "lost_pixels": 6,
+                    "masked_rgb_mae_linear": 0.023621831089258194,
+                    "new_enclosed_background_pixels": 3,
+                    "reference_pixels": 3167,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 2,
+                    "holdout": false,
+                    "iou": 0.9985110738879583,
+                    "lost_pixels": 6,
+                    "masked_rgb_mae_linear": 0.002338056918233633,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5371,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 1,
+                    "holdout": false,
+                    "iou": 0.9990701134461596,
+                    "lost_pixels": 4,
+                    "masked_rgb_mae_linear": 0.026486137881875038,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5376,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9974755443357526,
+                "worst_masked_rgb_mae_linear": 0.026486137881875038
+              }
+            },
+            "duration_ms": 3125.078666,
+            "evidence": "visual/1-selection",
+            "id": 1,
+            "phase": "selection",
+            "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+            "renderer_peak_rss_bytes": 518586368,
+            "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+            "status": "passed"
+          },
+          "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+          "triangles": 23454
+        },
+        {
+          "bytes": 236596,
+          "candidate_id": "LOD0-plan-0",
+          "check": {
+            "candidate_id": "LOD0-plan-0",
+            "comparisons": {
+              "original_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 5,
+                    "holdout": true,
+                    "iou": 0.9966725820763088,
+                    "lost_pixels": 10,
+                    "masked_rgb_mae_linear": 0.010472211055457592,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 4503,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 1,
+                    "holdout": true,
+                    "iou": 0.9991845610220168,
+                    "lost_pixels": 2,
+                    "masked_rgb_mae_linear": 0.027012234553694725,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3678,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 0.9966725820763088,
+                "worst_iou": 0.9966725820763088,
+                "worst_masked_rgb_mae_linear": 0.027012234553694725
+              },
+              "original_repaired": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 4503,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3678,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 1.0,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "repaired_candidate": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 5,
+                    "holdout": true,
+                    "iou": 0.9966725820763088,
+                    "lost_pixels": 10,
+                    "masked_rgb_mae_linear": 0.010472211055457592,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 4503,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 1,
+                    "holdout": true,
+                    "iou": 0.9991845610220168,
+                    "lost_pixels": 2,
+                    "masked_rgb_mae_linear": 0.027012234553694725,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3678,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 0.9966725820763088,
+                "worst_iou": 0.9966725820763088,
+                "worst_masked_rgb_mae_linear": 0.027012234553694725
+              }
+            },
+            "duration_ms": 844.481667,
+            "evidence": "visual/2-final",
+            "id": 2,
+            "phase": "final",
+            "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+            "renderer_peak_rss_bytes": 593362944,
+            "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+            "status": "passed"
+          },
+          "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+          "triangles": 23454
+        }
+      ],
+      "working_surface": "repaired",
+      "world_bounds_delta_over_diagonal": 0.0,
+      "decoded_face_lineage_archive": "staged-LOD0-lineage.json"
+    },
+    {
+      "candidate_ids_finalized_before_visual": true,
+      "decoded_quality": [
+        {
+          "directional_p95_over_diagonal": [
+            0.0007556908460686102,
+            0.000790732833135929
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.005,
+            "surface_p95_over_diagonal": 0.001,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 17.467868707221363,
+          "rms_over_diagonal": 0.0003422732106225436,
+          "sampled_max_over_diagonal": 0.002852658569181024,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 0.0007677860907543302,
+          "surface_p99_over_diagonal": 0.0012310535825446928,
+          "uv_p95": null,
+          "violations": []
+        }
+      ],
+      "duration_ms": 2869.255666,
+      "intersections": {
+        "LOD1-plan-0": {
+          "decoded": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 131972,
+            "broad_ms": 24.438311999971635,
+            "build_ms": 14.592125,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 10119184,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 23.92785500002837,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 235735,
+            "potential_pairs": 235735,
+            "prepare_ms": 10.055041,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 140017664
+            },
+            "remaining_source_forbidden": 5307,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  0,
+                  0
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    149
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    20744
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.3801320768179721,
+                    -0.19654899857778219,
+                    -0.0270938831854437
+                  ],
+                  [
+                    -0.3791466028524155,
+                    -0.19654899857778219,
+                    -0.0270938831854437
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  18924
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    55
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1652
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 73.013333,
+            "triangles_indexed": 20754,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 93523,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 30871,
+              "shared_vertex": 101101
+            },
+            "unmatched_forbidden": 0
+          },
+          "decoded_original": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 131972,
+            "broad_ms": 25.397183999969194,
+            "build_ms": 14.598625,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 10119184,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 1998,
+            "narrow_ms": 24.61727400003081,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 235735,
+            "potential_pairs": 235735,
+            "prepare_ms": 10.01675,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 140017664
+            },
+            "remaining_source_forbidden": 3764,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  18924,
+                  18924
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    963
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    13914
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4382170717290137,
+                    -0.19898369896327495,
+                    -0.020253534483344993
+                  ],
+                  [
+                    -0.42650732225592947,
+                    -0.18970864987568348,
+                    -0.018282586552231805
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  18924
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    55
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1652
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              },
+              "inherited_split_simplex/forbidden": {
+                "component_ids": [
+                  0,
+                  0
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    149
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    20744
+                  ]
+                ],
+                "origin": "inherited_split_simplex",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.3801320768179721,
+                    -0.19654899857778219,
+                    -0.0270938831854437
+                  ],
+                  [
+                    -0.3791466028524155,
+                    -0.19654899857778219,
+                    -0.0270938831854437
+                  ]
+                ]
+              },
+              "inherited_split_simplex/semantic_unknown": {
+                "component_ids": [
+                  18924,
+                  0
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1539
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    20744
+                  ]
+                ],
+                "origin": "inherited_split_simplex",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.3801320768179721,
+                    -0.19846197745209793,
+                    -0.0270938831854437
+                  ],
+                  [
+                    -0.3747409545358096,
+                    -0.19654899857778219,
+                    -0.020775255994522013
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 74.629833,
+            "triangles_indexed": 20754,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 93523,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 30871,
+              "shared_vertex": 101101
+            },
+            "unmatched_forbidden": 0
+          },
+          "face_lineage": "stable_repaired_slots",
+          "native": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 131972,
+            "broad_ms": 24.340324999971156,
+            "build_ms": 14.736042,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 10119184,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 23.857216000028846,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 235735,
+            "potential_pairs": 235735,
+            "prepare_ms": 10.070125,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 140017664
+            },
+            "remaining_source_forbidden": 5307,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  0,
+                  0
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    149
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    20744
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.3801320768179721,
+                    -0.19654899857778219,
+                    -0.0270938831854437
+                  ],
+                  [
+                    -0.3791466028524155,
+                    -0.19654899857778219,
+                    -0.0270938831854437
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  18924
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    55
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1652
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 73.003708,
+            "triangles_indexed": 20754,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 93523,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 30871,
+              "shared_vertex": 101101
+            },
+            "unmatched_forbidden": 0
+          },
+          "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d"
+        },
+        "LOD1-plan-3": {
+          "decoded": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 132173,
+            "broad_ms": 24.511939999971084,
+            "build_ms": 14.626375,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 10150192,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 23.958769000028916,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 235793,
+            "potential_pairs": 235793,
+            "prepare_ms": 10.107208,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 152813568
+            },
+            "remaining_source_forbidden": 5307,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  19000,
+                  19000
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1320
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1333
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4699841148540145,
+                    -0.14084073499543592,
+                    -0.032948757921985816
+                  ],
+                  [
+                    -0.4675494144685217,
+                    -0.1291309855223517,
+                    -0.03149953150204965
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  19000
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    56
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1687
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 73.204292,
+            "triangles_indexed": 20822,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 93380,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 30973,
+              "shared_vertex": 101200
+            },
+            "unmatched_forbidden": 0
+          },
+          "decoded_original": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 132173,
+            "broad_ms": 24.996725999970256,
+            "build_ms": 14.444709,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 10150192,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 1998,
+            "narrow_ms": 24.153482000029737,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 235793,
+            "potential_pairs": 235793,
+            "prepare_ms": 9.902,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 152813568
+            },
+            "remaining_source_forbidden": 3764,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  19000,
+                  19000
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1320
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1333
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4699841148540145,
+                    -0.14084073499543592,
+                    -0.032948757921985816
+                  ],
+                  [
+                    -0.4675494144685217,
+                    -0.1291309855223517,
+                    -0.03149953150204965
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  19000
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    56
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1687
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              },
+              "inherited_split_simplex/forbidden": {
+                "component_ids": [
+                  0,
+                  0
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    149
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    20812
+                  ]
+                ],
+                "origin": "inherited_split_simplex",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.3801320768179721,
+                    -0.19654899857778219,
+                    -0.0270938831854437
+                  ],
+                  [
+                    -0.3801320768179721,
+                    -0.19654899857778219,
+                    -0.0270938831854437
+                  ]
+                ]
+              },
+              "inherited_split_simplex/semantic_unknown": {
+                "component_ids": [
+                  19000,
+                  0
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1570
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    20812
+                  ]
+                ],
+                "origin": "inherited_split_simplex",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "point_contact",
+                "world_overlap_aabb": [
+                  [
+                    -0.3801320768179721,
+                    -0.19846197745209793,
+                    -0.0270938831854437
+                  ],
+                  [
+                    -0.3747409545358096,
+                    -0.19654899857778219,
+                    -0.020775255994522013
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 73.496917,
+            "triangles_indexed": 20822,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 93380,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 30973,
+              "shared_vertex": 101200
+            },
+            "unmatched_forbidden": 0
+          },
+          "face_lineage": "stable_repaired_slots",
+          "native": {
+            "address_fields": [
+              "node_part",
+              "mesh",
+              "primitive",
+              "face"
+            ],
+            "allowed_contacts": 132173,
+            "broad_ms": 24.528950999970135,
+            "build_ms": 15.7705,
+            "complete": true,
+            "confirmed": 5307,
+            "degenerate_faces": 0,
+            "diagnostics_truncated": true,
+            "index_capacity_bytes": 10150192,
+            "inherited_findings": 10240,
+            "inherited_semantic": 4933,
+            "inherited_split_simplex": 0,
+            "narrow_ms": 23.933799000029865,
+            "new_forbidden": 0,
+            "new_uncertain": 0,
+            "numerically_ambiguous": false,
+            "pair_tests": 235793,
+            "potential_pairs": 235793,
+            "prepare_ms": 10.013292,
+            "process_memory": {
+              "method": "getrusage/RUSAGE_SELF; process peak RSS",
+              "peak_rss_bytes": 152813568
+            },
+            "remaining_source_forbidden": 5307,
+            "representatives": {
+              "inherited/forbidden": {
+                "component_ids": [
+                  19000,
+                  19000
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1320
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1333
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "forbidden",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.4699841148540145,
+                    -0.14084073499543592,
+                    -0.032948757921985816
+                  ],
+                  [
+                    -0.4675494144685217,
+                    -0.1291309855223517,
+                    -0.03149953150204965
+                  ]
+                ]
+              },
+              "inherited/semantic_unknown": {
+                "component_ids": [
+                  0,
+                  19000
+                ],
+                "confidence": "exact_geometry",
+                "id": [
+                  [
+                    0,
+                    0,
+                    0,
+                    56
+                  ],
+                  [
+                    0,
+                    0,
+                    0,
+                    1687
+                  ]
+                ],
+                "origin": "inherited",
+                "policy": "semantic_unknown",
+                "reason": "same_faces_and_geometry",
+                "resolution": "unresolved",
+                "type": "proper_intersection",
+                "world_overlap_aabb": [
+                  [
+                    -0.42749279622148606,
+                    -0.16089802864735248,
+                    -0.07984572487112018
+                  ],
+                  [
+                    -0.42262339545050054,
+                    -0.14965203162864782,
+                    -0.07399085013457807
+                  ]
+                ]
+              }
+            },
+            "semantic_unknown": 4933,
+            "status": "passed",
+            "stop_reason": "complete",
+            "total_ms": 74.246542,
+            "triangles_indexed": 20822,
+            "types": {
+              "boundary_contact": 66,
+              "coincident_triangles": 3,
+              "coplanar_overlap": 14,
+              "disjoint": 93380,
+              "point_contact": 2174,
+              "proper_intersection": 7983,
+              "shared_edge": 30973,
+              "shared_vertex": 101200
+            },
+            "unmatched_forbidden": 0
+          },
+          "sha256": "ce62b15a75da7fd40cec341e16b3f08b56c487f99474617b73b20e28e0ebf198"
+        }
+      },
+      "lod": 1,
+      "metrics": {
+        "boundary_edges": 478,
+        "components": 11,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 10529,
+        "textures": 0,
+        "topology_vertices": 10529,
+        "triangles": 20754,
+        "world_bounds_m": {
+          "diagonal": 1.0996351725904676,
+          "max": [
+            0.474853541887569,
+            0.2233788488629216,
+            0.16379822084854823
+          ],
+          "min": [
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625
+          ]
+        }
+      },
+      "preparation_ms": 989.977291,
+      "primitives": [
+        {
+          "attempts": [
+            {
+              "bow_ties": 0,
+              "duration_ms": 147.818291,
+              "geometry_qa_ms": 71.805458,
+              "guarded_collapses": 1350,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 478,
+                "bounds_extrema": 6,
+                "fraction_of_used_wedges": 0.040744170384712515,
+                "locked_render_vertices": 484
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.0013252745848149061,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.0007556908460686102,
+                  0.000790732833135929
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.005,
+                  "surface_p95_over_diagonal": 0.001,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 17.467868707221363,
+                "rms_over_diagonal": 0.0003422732106225436,
+                "sampled_max_over_diagonal": 0.002852658569181024,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.0007677860907543302,
+                "surface_p99_over_diagonal": 0.0012310535825446928,
+                "uv_p95": null,
+                "violations": []
+              },
+              "replay": {
+                "accepted": 1350,
+                "broad_query_ms": 9.12421400000011,
+                "degenerate": 0,
+                "index_build_ms": 11.850167,
+                "index_peak_array_bytes": 3658760,
+                "index_slot_updates": 7215,
+                "intersection": 2,
+                "inversion": 4036,
+                "link": 34,
+                "narrow_ms": 11.04492400000141,
+                "narrow_tests": 93561,
+                "nonmanifold_edge_incidence": 0,
+                "obsolete": 1837,
+                "plane": 243,
+                "proposed": 15547,
+                "protection": 0,
+                "provenance": 8041,
+                "reconsidered": 6766,
+                "refit_ms": 0.664894999999999,
+                "replay_ms": 59.516958,
+                "spatial_queries": 4526,
+                "stop_reason": "proposal_edges_exhausted",
+                "uncertain": 4,
+                "valence_limit": 0
+              },
+              "selection_reason": "bounded_endpoint_replay",
+              "status": "accepted",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "guarded_link_replay",
+              "target_triangles": 7939,
+              "triangles": 20754
+            }
+          ],
+          "candidate_id": "LOD1-plan-0",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 23454,
+          "mesh": 0,
+          "pass": 0,
+          "primitive": 0,
+          "reason": "passed_geometry",
+          "status": "accepted",
+          "target_triangles": 7939
+        },
+        {
+          "attempts": [],
+          "candidate_id": "LOD1-plan-1",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 23454,
+          "mesh": 0,
+          "pass": 1,
+          "primitive": 0,
+          "reason": "target_not_below_working_surface",
+          "status": "source_retained",
+          "target_triangles": 23816
+        },
+        {
+          "attempts": [],
+          "candidate_id": "LOD1-plan-2",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 23454,
+          "mesh": 0,
+          "pass": 2,
+          "primitive": 0,
+          "reason": "target_not_below_working_surface",
+          "status": "source_retained",
+          "target_triangles": 27785
+        },
+        {
+          "attempts": [
+            {
+              "bow_ties": 0,
+              "duration_ms": 139.329625,
+              "geometry_qa_ms": 65.9055,
+              "guarded_collapses": 1316,
+              "locks": {
+                "adaptive_topology": 0,
+                "attribute_or_topology_split": 0,
+                "boundary": 478,
+                "bounds_extrema": 6,
+                "fraction_of_used_wedges": 0.040744170384712515,
+                "locked_render_vertices": 484
+              },
+              "meshoptimizer_estimate_over_diagonal": 0.0010541266528889537,
+              "new_nonmanifold_edges": 0,
+              "nonmanifold_edges": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  0.0006260645461002523,
+                  0.0006506410054170273
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.005,
+                  "surface_p95_over_diagonal": 0.001,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 16.256676188035918,
+                "rms_over_diagonal": 0.000292901474696589,
+                "sampled_max_over_diagonal": 0.002852658569181024,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 0.0006380427066830153,
+                "surface_p99_over_diagonal": 0.0010214351480169355,
+                "uv_p95": null,
+                "violations": []
+              },
+              "replay": {
+                "accepted": 1316,
+                "broad_query_ms": 8.802439000000048,
+                "degenerate": 0,
+                "index_build_ms": 11.932333,
+                "index_peak_array_bytes": 3658760,
+                "index_slot_updates": 6988,
+                "intersection": 5,
+                "inversion": 3861,
+                "link": 30,
+                "narrow_ms": 10.737832000001507,
+                "narrow_tests": 91625,
+                "nonmanifold_edge_incidence": 0,
+                "obsolete": 2151,
+                "plane": 176,
+                "proposed": 16505,
+                "protection": 0,
+                "provenance": 8962,
+                "reconsidered": 8104,
+                "refit_ms": 0.5344960000000022,
+                "replay_ms": 57.115666,
+                "spatial_queries": 4371,
+                "stop_reason": "proposal_edges_exhausted",
+                "uncertain": 4,
+                "valence_limit": 0
+              },
+              "selection_reason": "bounded_endpoint_replay",
+              "status": "accepted",
+              "stop_reason": "not_exposed_by_meshoptimizer",
+              "strategy": "guarded_link_replay",
+              "target_triangles": 10321,
+              "triangles": 20822
+            }
+          ],
+          "candidate_id": "LOD1-plan-3",
+          "input_faces_frozen_for_topology": 0,
+          "input_triangles": 23454,
+          "mesh": 0,
+          "pass": 3,
+          "primitive": 0,
+          "reason": "passed_geometry",
+          "status": "accepted",
+          "target_triangles": 10321
+        }
+      ],
+      "quality_reference": "repaired",
+      "ranked_candidates": [
+        {
+          "bytes": 209596,
+          "candidate_id": "LOD1-plan-0",
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                0.0007556908460686102,
+                0.000790732833135929
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.005,
+                "surface_p95_over_diagonal": 0.001,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 17.467868707221363,
+              "rms_over_diagonal": 0.0003422732106225436,
+              "sampled_max_over_diagonal": 0.002852658569181024,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.0007677860907543302,
+              "surface_p99_over_diagonal": 0.0012310535825446928,
+              "uv_p95": null,
+              "violations": []
+            }
+          ],
+          "metrics": {
+            "boundary_edges": 478,
+            "components": 11,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 10529,
+            "textures": 0,
+            "topology_vertices": 10529,
+            "triangles": 20754,
+            "world_bounds_m": {
+              "diagonal": 1.0996351725904676,
+              "max": [
+                0.474853541887569,
+                0.2233788488629216,
+                0.16379822084854823
+              ],
+              "min": [
+                -0.474853515625,
+                -0.223388671875,
+                -0.164306640625
+              ]
+            }
+          },
+          "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d"
+        },
+        {
+          "bytes": 210276,
+          "candidate_id": "LOD1-plan-3",
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                0.0006260645461002523,
+                0.0006506410054170273
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.005,
+                "surface_p95_over_diagonal": 0.001,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 16.256676188035918,
+              "rms_over_diagonal": 0.000292901474696589,
+              "sampled_max_over_diagonal": 0.002852658569181024,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.0006380427066830153,
+              "surface_p99_over_diagonal": 0.0010214351480169355,
+              "uv_p95": null,
+              "violations": []
+            }
+          ],
+          "metrics": {
+            "boundary_edges": 478,
+            "components": 11,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 10563,
+            "textures": 0,
+            "topology_vertices": 10563,
+            "triangles": 20822,
+            "world_bounds_m": {
+              "diagonal": 1.0996351725904676,
+              "max": [
+                0.474853541887569,
+                0.2233788488629216,
+                0.16379822084854823
+              ],
+              "min": [
+                -0.474853515625,
+                -0.223388671875,
+                -0.164306640625
+              ]
+            }
+          },
+          "sha256": "ce62b15a75da7fd40cec341e16b3f08b56c487f99474617b73b20e28e0ebf198"
+        }
+      ],
+      "selected_candidate_id": "LOD1-plan-0",
+      "status": "accepted",
+      "target_met": false,
+      "target_ratio": 0.25,
+      "target_triangles": 7939,
+      "triangle_reduction_fraction": 0.34645421337699966,
+      "visual_attempts": [
+        {
+          "bytes": 209596,
+          "candidate_id": "LOD1-plan-0",
+          "check": {
+            "candidate_id": "LOD1-plan-0",
+            "comparisons": {
+              "original_candidate": {
+                "iou_limit": 0.985,
+                "new_enclosed_background_pixels": 4,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 7,
+                    "holdout": false,
+                    "iou": 0.9943690811364219,
+                    "lost_pixels": 15,
+                    "masked_rgb_mae_linear": 0.025045864284038544,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3900,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 4,
+                    "holdout": false,
+                    "iou": 0.9948704796101564,
+                    "lost_pixels": 16,
+                    "masked_rgb_mae_linear": 0.031500399112701416,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3895,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.9968474148802018,
+                    "lost_pixels": 10,
+                    "masked_rgb_mae_linear": 0.02905435487627983,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 3172,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 1,
+                    "holdout": false,
+                    "iou": 0.9962121212121212,
+                    "lost_pixels": 11,
+                    "masked_rgb_mae_linear": 0.034508734941482544,
+                    "new_enclosed_background_pixels": 4,
+                    "reference_pixels": 3167,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 7,
+                    "holdout": false,
+                    "iou": 0.9966530308664932,
+                    "lost_pixels": 11,
+                    "masked_rgb_mae_linear": 0.0028684274293482304,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5371,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 3,
+                    "holdout": false,
+                    "iou": 0.9981409183863171,
+                    "lost_pixels": 7,
+                    "masked_rgb_mae_linear": 0.03619607910513878,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5376,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9943690811364219,
+                "worst_masked_rgb_mae_linear": 0.03619607910513878
+              },
+              "original_repaired": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3900,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3895,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3172,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3167,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5371,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5376,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "repaired_candidate": {
+                "iou_limit": 0.985,
+                "new_enclosed_background_pixels": 4,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 7,
+                    "holdout": false,
+                    "iou": 0.9943690811364219,
+                    "lost_pixels": 15,
+                    "masked_rgb_mae_linear": 0.025045864284038544,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3900,
+                    "view": "front"
+                  },
+                  {
+                    "gained_pixels": 4,
+                    "holdout": false,
+                    "iou": 0.9948704796101564,
+                    "lost_pixels": 16,
+                    "masked_rgb_mae_linear": 0.031500399112701416,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3895,
+                    "view": "rear"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": false,
+                    "iou": 0.9968474148802018,
+                    "lost_pixels": 10,
+                    "masked_rgb_mae_linear": 0.02905435487627983,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 3172,
+                    "view": "left"
+                  },
+                  {
+                    "gained_pixels": 1,
+                    "holdout": false,
+                    "iou": 0.9962121212121212,
+                    "lost_pixels": 11,
+                    "masked_rgb_mae_linear": 0.034508734941482544,
+                    "new_enclosed_background_pixels": 4,
+                    "reference_pixels": 3167,
+                    "view": "right"
+                  },
+                  {
+                    "gained_pixels": 7,
+                    "holdout": false,
+                    "iou": 0.9966530308664932,
+                    "lost_pixels": 11,
+                    "masked_rgb_mae_linear": 0.0028684274293482304,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5371,
+                    "view": "above"
+                  },
+                  {
+                    "gained_pixels": 3,
+                    "holdout": false,
+                    "iou": 0.9981409183863171,
+                    "lost_pixels": 7,
+                    "masked_rgb_mae_linear": 0.03619607910513878,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 5376,
+                    "view": "below"
+                  }
+                ],
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9943690811364219,
+                "worst_masked_rgb_mae_linear": 0.03619607910513878
+              }
+            },
+            "duration_ms": 1368.97475,
+            "evidence": "visual/3-selection",
+            "id": 3,
+            "phase": "selection",
+            "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+            "renderer_peak_rss_bytes": 601620480,
+            "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d",
+            "status": "passed"
+          },
+          "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d",
+          "triangles": 20754
+        },
+        {
+          "bytes": 209596,
+          "candidate_id": "LOD1-plan-0",
+          "check": {
+            "candidate_id": "LOD1-plan-0",
+            "comparisons": {
+              "original_candidate": {
+                "iou_limit": 0.985,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 4,
+                    "holdout": true,
+                    "iou": 0.9957843354781452,
+                    "lost_pixels": 15,
+                    "masked_rgb_mae_linear": 0.014710487797856331,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 4503,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 4,
+                    "holdout": true,
+                    "iou": 0.9980988593155894,
+                    "lost_pixels": 3,
+                    "masked_rgb_mae_linear": 0.03756393492221832,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 3678,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 0.9957843354781452,
+                "worst_iou": 0.9957843354781452,
+                "worst_masked_rgb_mae_linear": 0.03756393492221832
+              },
+              "original_repaired": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 4503,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 0,
+                    "holdout": true,
+                    "iou": 1.0,
+                    "lost_pixels": 0,
+                    "masked_rgb_mae_linear": 0.0,
+                    "new_enclosed_background_pixels": 0,
+                    "reference_pixels": 3678,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 1.0,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.0
+              },
+              "repaired_candidate": {
+                "iou_limit": 0.985,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "views": [
+                  {
+                    "gained_pixels": 4,
+                    "holdout": true,
+                    "iou": 0.9957843354781452,
+                    "lost_pixels": 15,
+                    "masked_rgb_mae_linear": 0.014710487797856331,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 4503,
+                    "view": "diagonal"
+                  },
+                  {
+                    "gained_pixels": 4,
+                    "holdout": true,
+                    "iou": 0.9980988593155894,
+                    "lost_pixels": 3,
+                    "masked_rgb_mae_linear": 0.03756393492221832,
+                    "new_enclosed_background_pixels": 1,
+                    "reference_pixels": 3678,
+                    "view": "lower-diagonal"
+                  }
+                ],
+                "worst_holdout_iou": 0.9957843354781452,
+                "worst_iou": 0.9957843354781452,
+                "worst_masked_rgb_mae_linear": 0.03756393492221832
+              }
+            },
+            "duration_ms": 485.298791,
+            "evidence": "visual/4-final",
+            "id": 4,
+            "phase": "final",
+            "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+            "renderer_peak_rss_bytes": 613466112,
+            "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d",
+            "status": "passed"
+          },
+          "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d",
+          "triangles": 20754
+        }
+      ],
+      "working_seed_sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+      "working_surface": "verified_LOD0",
+      "world_bounds_delta_over_diagonal": 0.0,
+      "decoded_face_lineage_archive": "staged-LOD1-lineage.json"
+    }
+  ],
+  "lod_strategy": "staged",
+  "performance": {
+    "analyze_and_repair_ms": 463.936083,
+    "input_ms": 11.989792,
+    "native_ms": 3277.144085,
+    "total_before_publish_ms": 9100.978084,
+    "visual_wait_ms": 5823.833874
+  },
+  "protection_map": "protection.json",
+  "quality": {
+    "distance": "bidirectional deterministic point-to-triangle sampling in primitive local coordinates",
+    "normal": "sampled shading normals, or geometric normals when absent",
+    "visual": "provider_required",
+    "visual_reason": "six selection views and two final validation views required for every published LOD"
+  },
+  "repair": {
+    "actions": [
+      {
+        "mesh": 0,
+        "operations": [
+          {
+            "applied": true,
+            "count": 2,
+            "operation": "remove_redundant_zero_area_triangles",
+            "reason": "exactly_redundant_surface"
+          },
+          {
+            "applied": true,
+            "count": 177,
+            "operation": "split_disconnected_vertex_fans",
+            "reason": "split_changed_connectivity_only"
+          },
+          {
+            "applied": false,
+            "count": 57,
+            "operation": "fill_holes_or_bridge_cracks",
+            "reason": "no_independent_evidence_of_accidental_opening"
+          }
+        ],
+        "primitive": 0
+      }
+    ],
+    "mapping": "mapping.json",
+    "mask": "repair_mask.json",
+    "metrics": {
+      "boundary_edges": 478,
+      "components": 11,
+      "degenerate_triangles": 0,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 0,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 0,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 16029,
+      "textures": 0,
+      "topology_vertices": 16029,
+      "triangles": 31754,
+      "world_bounds_m": {
+        "diagonal": 1.0996351725904676,
+        "max": [
+          0.474853541887569,
+          0.2233788488629216,
+          0.16379822084854823
+        ],
+        "min": [
+          -0.474853515625,
+          -0.223388671875,
+          -0.164306640625
+        ]
+      }
+    },
+    "source_original": "source_original.glb",
+    "source_repaired": "source_repaired.glb"
+  },
+  "resolved_config": {
+    "attempts_per_primitive_per_level": 12,
+    "estimated_working_set_limit_bytes": 1610612736,
+    "hole_pixel_floor": 4,
+    "hole_pixel_fraction": 0.0005,
+    "levels": 2,
+    "linear_rgb_mae_max": 0.04,
+    "max_visual_requests_per_job": 30,
+    "min_inter_lod_reduction": 0.05,
+    "preset": "quality",
+    "ranking": [
+      "triangles",
+      "render_vertices",
+      "glb_bytes",
+      "candidate_id"
+    ],
+    "visual_iou_limits": [
+      0.995,
+      0.985,
+      0.97,
+      0.94
+    ],
+    "visual_timeout_seconds": 180,
+    "wall_time_seconds": 900
+  },
+  "resource_accounting": {
+    "method": "getrusage/RUSAGE_SELF; process peak RSS",
+    "peak_rss_bytes": 152961024
+  },
+  "schema_version": "4.0",
+  "status": "partial",
+  "warnings": [
+    {
+      "code": "REFERENCE_INTERSECTION_FINDINGS"
+    },
+    {
+      "code": "INPUT_TOPOLOGY_UNREPAIRED"
+    },
+    {
+      "code": "LOD_BUDGET_UNMET",
+      "lod": 0
+    },
+    {
+      "code": "LOD_BUDGET_UNMET",
+      "lod": 1
+    }
+  ]
+}

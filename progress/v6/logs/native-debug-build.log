@@ -1,0 +1,4 @@
+[1/4] Building CXX object CMakeFiles/assetopt_application.dir/sdk/src/pipeline/job.cpp.o
+[2/4] Linking CXX static library libassetopt_application.a
+[3/4] Linking CXX executable assetopt_worker
+[4/4] Linking CXX executable assetopt
