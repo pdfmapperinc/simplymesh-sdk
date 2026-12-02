@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/feature/controller.py", line 104, in <module>
+    save(args.out,dict(conflict=conflict_demo(args.root),cross_side=relocated(args.root)))
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/feature/controller.py", line 94, in relocated
+    assert audit["effect"]["novel_or_unmatched"] and "native_lineage" in audit["violations"]
+AssertionError

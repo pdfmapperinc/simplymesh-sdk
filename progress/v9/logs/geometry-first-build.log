@@ -1,0 +1,8 @@
+In file included from research/reconstruction/feature/geometry.cpp:4:
+In file included from .deps/reconstruction-v7/CGAL-6.2.1/include/CGAL/Polygon_mesh_processing/region_growing.h:21:
+In file included from .deps/reconstruction-v7/CGAL-6.2.1/include/CGAL/Shape_detection/Region_growing/Region_growing.h:29:
+In file included from .deps/reconstruction-v7/CGAL-6.2.1/include/CGAL/Shape_detection/Region_growing/internal/utils.h:18:
+.deps/reconstruction-v7/CGAL-6.2.1/include/CGAL/Shape_detection/Region_growing/internal/cylinder_fitting.h:56:10: fatal error: 'Eigen/Dense' file not found
+   56 | #include <Eigen/Dense>
+      |          ^~~~~~~~~~~~~
+1 error generated.

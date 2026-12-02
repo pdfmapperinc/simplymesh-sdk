@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/feature/run.py", line 110, in <module>
+    if a.case:synthetic(a.root,a.split,a.case,not a.geometry_only)
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/feature/run.py", line 72, in synthetic
+    out.mkdir(parents=True,exist_ok=True);sha=digest(src);start=time.monotonic()
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/local/experiment.py", line 24, in digest
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1249, in read_bytes
+    with self.open(mode='rb') as f:
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: 'out/v9/corpus/development/sphere_face/input.glb'
+Traceback (most recent call last):
+  File "/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/feature/run.py", line 112, in <module>
+    for name in CASES:subprocess.run([sys.executable,__file__,*sys.argv[1:],"--case",name],check=True)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/Users/georgii/Desktop/Projects/Simplygon SDK/.deps/research-py/bin/python', '/Users/georgii/Desktop/Projects/Simplygon SDK/research/reconstruction/feature/run.py', 'out/v9', 'development', '--geometry-only', '--case', 'sphere_face']' returned non-zero exit status 1.
