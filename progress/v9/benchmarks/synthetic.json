@@ -1,0 +1,3757 @@
+[
+  {
+    "case": "convex_right",
+    "split": "development",
+    "input_sha": "5d18b39475ced18ec6eb2d7e311b3a6b79dc7430d3def2badd7445a44ab51ede",
+    "output_sha": "f64dd36bbda4147d4cd1c653be85e0413d4df1f3b37e9cb1212e415609a23584",
+    "confirmed": 60,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [
+      {
+        "feature": {
+          "side_normal_errors": [
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          ],
+          "signed_turns": [
+            -89.99999999999997,
+            -89.99999999999997,
+            -89.99999999999997
+          ],
+          "expected_turn": -90.0,
+          "length": 0.6000000089406967,
+          "direction_error": 0.0,
+          "fitted_line_distance": {
+            "min": 3.1031676915590914e-17,
+            "p05": 3.1031676915590914e-17,
+            "p50": 3.1031676915590914e-17,
+            "p95": 3.1031676915590914e-17,
+            "max": 3.1031676915590914e-17
+          },
+          "incidence_ok": true,
+          "t_junction_vertices": [],
+          "oracle": {
+            "line_distance": {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "direction_error": 0.0,
+            "expected_signed_turn": -90,
+            "signed_error": 2.842170943040401e-14,
+            "side_normals": [
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              }
+            ],
+            "expected_length": 0.6000000089406967,
+            "length_error": 0.0
+          }
+        },
+        "clearance": {
+          "radius": 0.08000001907348633,
+          "before_triangle_pairs": 60,
+          "after_triangle_pairs": 68,
+          "sheet_faces_before": 0,
+          "sheet_faces_after": 0,
+          "before_min": null,
+          "after_min": null,
+          "reduced_source_faces": [],
+          "passed": true
+        },
+        "source_triangle_quality": {
+          "min_angle": {
+            "min": 6.904927547505318,
+            "p05": 14.827146516735276,
+            "p50": 44.999998932783,
+            "p95": 45.0,
+            "max": 45.0
+          },
+          "aspect": {
+            "min": 2.0000000000000004,
+            "p05": 2.0000000000000004,
+            "p50": 2.0000000000000027,
+            "p95": 6.017600160217284,
+            "max": 11.497600231742855
+          },
+          "area": {
+            "min": 0.004999999776482578,
+            "p05": 0.004999999776482578,
+            "p50": 0.005000000149011613,
+            "p95": 0.006200000363588337,
+            "max": 0.016200000661611563
+          },
+          "edges": {
+            "min": 0.09999999403953552,
+            "p05": 0.09999999515712261,
+            "p50": 0.10000000149011612,
+            "p95": 0.24530797662440057,
+            "max": 0.33908111971028476
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "patch_triangle_quality": {
+          "min_angle": {
+            "min": 18.43495629344169,
+            "p05": 18.434957360658665,
+            "p50": 44.99999573113056,
+            "p95": 45.000006403304404,
+            "max": 45.00001259316125
+          },
+          "aspect": {
+            "min": 1.9999991059303917,
+            "p05": 1.9999991059305482,
+            "p50": 1.9999995529651935,
+            "p95": 4.999998137355572,
+            "max": 4.999998249114128
+          },
+          "area": {
+            "min": 0.004999997913837401,
+            "p05": 0.004999997913837401,
+            "p50": 0.004999999403953459,
+            "p95": 0.005000002756715194,
+            "max": 0.020000005438923996
+          },
+          "edges": {
+            "min": 0.09999995678663504,
+            "p05": 0.09999996423721563,
+            "p50": 0.10000002384186235,
+            "p95": 0.2236068110779836,
+            "max": 0.4000000134110451
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "geometry": {
+          "input": {
+            "boundary_edges": 80,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 441,
+            "textures": 0,
+            "topology_vertices": 441,
+            "triangles": 800,
+            "world_bounds_m": {
+              "diagonal": 2.449489742783178,
+              "max": [
+                6.123234262925839e-17,
+                1.0,
+                0.0
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                -1.0
+              ]
+            }
+          },
+          "output": {
+            "boundary_edges": 80,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 438,
+            "textures": 0,
+            "topology_vertices": 438,
+            "triangles": 794,
+            "world_bounds_m": {
+              "diagonal": 2.449489742783178,
+              "max": [
+                6.123234262925839e-17,
+                1.0,
+                1.3877787807814457e-17
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                -1.0
+              ]
+            }
+          },
+          "primitives": [
+            {
+              "mesh": 0,
+              "primitive": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  4.532466518368395e-17,
+                  4.532466518368395e-17
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 5.665583147960494e-18,
+                "normal_p95_degrees": 0.0,
+                "rms_over_diagonal": 1.8815964857512482e-17,
+                "sampled_max_over_diagonal": 6.409875621278547e-17,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 4.532466518368395e-17,
+                "surface_p99_over_diagonal": 6.409875621278547e-17,
+                "uv_p95": null,
+                "violations": []
+              }
+            }
+          ],
+          "same_payload": true,
+          "same_pivots": true,
+          "world_bounds_delta_over_diagonal": 5.665583147960494e-18
+        },
+        "output_sha": "f64dd36bbda4147d4cd1c653be85e0413d4df1f3b37e9cb1212e415609a23584",
+        "visual": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": 1.0,
+              "reference_pixels": 17010,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 17010,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 17010,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 17010,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 1656,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 1656,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 20948,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 20948,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "violations": [],
+        "accepted": true
+      }
+    ],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.04492116700000004,
+    "total_seconds": 3.6358127499999995,
+    "parent_peak_rss": 72761344
+  },
+  {
+    "case": "concave_right",
+    "split": "development",
+    "input_sha": "4c2f13e03fab56524327e8ebc5849182d96e20bc359f0a9c8f9e220455e7a506",
+    "output_sha": "8568d10e82cabe549d3aa2c93f2139072d6814665ec77a8103edfc2ce2e0140f",
+    "confirmed": 60,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [
+      {
+        "feature": {
+          "side_normal_errors": [
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            }
+          ],
+          "signed_turns": [
+            90.00000000000001,
+            90.00000000000001,
+            90.00000000000001
+          ],
+          "expected_turn": 90.0,
+          "length": 0.6000000089406967,
+          "direction_error": 0.0,
+          "fitted_line_distance": {
+            "min": 1.3877787807814457e-17,
+            "p05": 1.3877787807814457e-17,
+            "p50": 1.3877787807814457e-17,
+            "p95": 1.3877787807814457e-17,
+            "max": 1.3877787807814457e-17
+          },
+          "incidence_ok": true,
+          "t_junction_vertices": [],
+          "oracle": {
+            "line_distance": {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "direction_error": 0.0,
+            "expected_signed_turn": 90,
+            "signed_error": 1.4210854715202004e-14,
+            "side_normals": [
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              }
+            ],
+            "expected_length": 0.6000000089406967,
+            "length_error": 0.0
+          }
+        },
+        "clearance": {
+          "radius": 0.08000001907348633,
+          "before_triangle_pairs": 60,
+          "after_triangle_pairs": 68,
+          "sheet_faces_before": 0,
+          "sheet_faces_after": 0,
+          "before_min": null,
+          "after_min": null,
+          "reduced_source_faces": [],
+          "passed": true
+        },
+        "source_triangle_quality": {
+          "min_angle": {
+            "min": 6.904927547505318,
+            "p05": 14.827146516735276,
+            "p50": 44.999998932783,
+            "p95": 45.0,
+            "max": 45.0
+          },
+          "aspect": {
+            "min": 2.0000000000000004,
+            "p05": 2.0000000000000004,
+            "p50": 2.0000000000000027,
+            "p95": 6.017600160217284,
+            "max": 11.497600231742855
+          },
+          "area": {
+            "min": 0.004999999776482578,
+            "p05": 0.004999999776482578,
+            "p50": 0.005000000149011613,
+            "p95": 0.006200000363588337,
+            "max": 0.016200000661611563
+          },
+          "edges": {
+            "min": 0.09999999403953552,
+            "p05": 0.09999999515712261,
+            "p50": 0.10000000149011612,
+            "p95": 0.24530797662440057,
+            "max": 0.33908111971028476
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "patch_triangle_quality": {
+          "min_angle": {
+            "min": 18.43495629344169,
+            "p05": 18.434957360658665,
+            "p50": 44.99999573113056,
+            "p95": 45.000006403304404,
+            "max": 45.00001259316125
+          },
+          "aspect": {
+            "min": 1.9999991059303917,
+            "p05": 1.9999991059305482,
+            "p50": 1.9999995529651935,
+            "p95": 4.999998137355572,
+            "max": 4.999998249114128
+          },
+          "area": {
+            "min": 0.004999997913837401,
+            "p05": 0.004999997913837401,
+            "p50": 0.004999999403953459,
+            "p95": 0.005000002756715194,
+            "max": 0.020000005438923996
+          },
+          "edges": {
+            "min": 0.09999995678663504,
+            "p05": 0.09999996423721563,
+            "p50": 0.10000002384186235,
+            "p95": 0.2236068110779836,
+            "max": 0.4000000134110451
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "geometry": {
+          "input": {
+            "boundary_edges": 80,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 441,
+            "textures": 0,
+            "topology_vertices": 441,
+            "triangles": 800,
+            "world_bounds_m": {
+              "diagonal": 2.449489742783178,
+              "max": [
+                6.123234262925839e-17,
+                1.0,
+                1.0
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                0.0
+              ]
+            }
+          },
+          "output": {
+            "boundary_edges": 80,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 438,
+            "textures": 0,
+            "topology_vertices": 438,
+            "triangles": 794,
+            "world_bounds_m": {
+              "diagonal": 2.449489742783178,
+              "max": [
+                6.123234262925839e-17,
+                1.0,
+                1.0
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                0.0
+              ]
+            }
+          },
+          "primitives": [
+            {
+              "mesh": 0,
+              "primitive": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  4.532466518368395e-17,
+                  4.532466518368395e-17
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 0.0,
+                "rms_over_diagonal": 1.8783344181901983e-17,
+                "sampled_max_over_diagonal": 6.409875621278547e-17,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 4.532466518368395e-17,
+                "surface_p99_over_diagonal": 6.409875621278547e-17,
+                "uv_p95": null,
+                "violations": []
+              }
+            }
+          ],
+          "same_payload": true,
+          "same_pivots": true,
+          "world_bounds_delta_over_diagonal": 0.0
+        },
+        "output_sha": "8568d10e82cabe549d3aa2c93f2139072d6814665ec77a8103edfc2ce2e0140f",
+        "visual": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": 1.0,
+              "reference_pixels": 17010,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 17010,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 17010,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 17010,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 1656,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 1656,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 14878,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 14878,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "violations": [],
+        "accepted": true
+      }
+    ],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.04198299999999999,
+    "total_seconds": 3.46458925,
+    "parent_peak_rss": 72564736
+  },
+  {
+    "case": "oblique",
+    "split": "development",
+    "input_sha": "69368526c31879e234bab5fe4337ef504b473f0cb7cc229d784d90c87cde2a54",
+    "output_sha": "436f7b74b4c1e7a092448ae3b5c87c24ec3373ada03ea9ad91177f5edca39b55",
+    "confirmed": 60,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [
+      {
+        "feature": {
+          "side_normal_errors": [
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 8.537736462515939e-07,
+              "max": 8.537736462515939e-07
+            },
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 8.537736462515939e-07,
+              "max": 1.2074182697257333e-06
+            }
+          ],
+          "signed_turns": [
+            66.99999972741017,
+            66.99999943063295,
+            66.99999943063295
+          ],
+          "expected_turn": 66.99999977635122,
+          "length": 0.6000000089406967,
+          "direction_error": 0.0,
+          "fitted_line_distance": {
+            "min": 3.936757660157424e-11,
+            "p05": 3.9367576705691735e-11,
+            "p50": 3.936757864142736e-11,
+            "p95": 3.936758057716302e-11,
+            "max": 3.9367580681280526e-11
+          },
+          "incidence_ok": true,
+          "t_junction_vertices": [],
+          "oracle": {
+            "line_distance": {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "direction_error": 0.0,
+            "expected_signed_turn": 67,
+            "signed_error": 5.693670459550049e-07,
+            "side_normals": [
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 8.537736462515939e-07,
+                "max": 8.537736462515939e-07
+              },
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 8.537736462515939e-07,
+                "max": 1.2074182697257333e-06
+              }
+            ],
+            "expected_length": 0.6000000089406967,
+            "length_error": 0.0
+          }
+        },
+        "clearance": {
+          "radius": 0.08000000715255738,
+          "before_triangle_pairs": 60,
+          "after_triangle_pairs": 70,
+          "sheet_faces_before": 0,
+          "sheet_faces_after": 0,
+          "before_min": null,
+          "after_min": null,
+          "reduced_source_faces": [],
+          "passed": true
+        },
+        "source_triangle_quality": {
+          "min_angle": {
+            "min": 6.904927478933402,
+            "p05": 14.827146459367247,
+            "p50": 44.99999893278292,
+            "p95": 45.0,
+            "max": 45.0
+          },
+          "aspect": {
+            "min": 2.0000000000000004,
+            "p05": 2.0000000000000004,
+            "p50": 2.000000000000002,
+            "p95": 6.017600194773521,
+            "max": 11.497600357421147
+          },
+          "area": {
+            "min": 0.004999999710319399,
+            "p05": 0.004999999710319399,
+            "p50": 0.005000000149011613,
+            "p95": 0.006200000334873515,
+            "max": 0.016200000661611563
+          },
+          "edges": {
+            "min": 0.09999999403953552,
+            "p05": 0.09999999495863307,
+            "p50": 0.10000000149011612,
+            "p95": 0.24530797654348613,
+            "max": 0.33908111971028476
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "patch_triangle_quality": {
+          "min_angle": {
+            "min": 18.434951144445602,
+            "p05": 18.434952212980413,
+            "p50": 44.99999805510939,
+            "p95": 45.000002259614156,
+            "max": 45.00000405542469
+          },
+          "aspect": {
+            "min": 1.999999701976783,
+            "p05": 1.9999997019768028,
+            "p50": 1.9999999329447866,
+            "p95": 4.999999342556769,
+            "max": 4.99999945500538
+          },
+          "area": {
+            "min": 0.0049999992946253005,
+            "p05": 0.004999999337790369,
+            "p50": 0.005000000021056845,
+            "p95": 0.00500000126544887,
+            "max": 0.020000002458691657
+          },
+          "edges": {
+            "min": 0.0999999865889552,
+            "p05": 0.09999999185297,
+            "p50": 0.10000000894069672,
+            "p95": 0.22360680441398095,
+            "max": 0.4000000134110451
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "geometry": {
+          "input": {
+            "boundary_edges": 80,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 441,
+            "textures": 0,
+            "topology_vertices": 441,
+            "triangles": 800,
+            "world_bounds_m": {
+              "diagonal": 2.6041240901861666,
+              "max": [
+                0.3907311260700226,
+                1.0,
+                0.9205048680305481
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                0.0
+              ]
+            }
+          },
+          "output": {
+            "boundary_edges": 80,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 438,
+            "textures": 0,
+            "topology_vertices": 438,
+            "triangles": 794,
+            "world_bounds_m": {
+              "diagonal": 2.6041240901861666,
+              "max": [
+                0.3907311260700226,
+                1.0,
+                0.9205048680305481
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                0.0
+              ]
+            }
+          },
+          "primitives": [
+            {
+              "mesh": 0,
+              "primitive": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  4.766543504211043e-17,
+                  4.766543504211043e-17
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 0.0,
+                "rms_over_diagonal": 1.9306723099141375e-11,
+                "sampled_max_over_diagonal": 1.9890526764579069e-10,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 4.766543504211043e-17,
+                "surface_p99_over_diagonal": 1.2865034372466968e-10,
+                "uv_p95": null,
+                "violations": []
+              }
+            }
+          ],
+          "same_payload": true,
+          "same_pivots": true,
+          "world_bounds_delta_over_diagonal": 0.0
+        },
+        "output_sha": "436f7b74b4c1e7a092448ae3b5c87c24ec3373ada03ea9ad91177f5edca39b55",
+        "visual": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": 1.0,
+              "reference_pixels": 21042,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 21043,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 13920,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 13920,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 2112,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 2110,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 12499,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 10025,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "violations": [],
+        "accepted": true
+      }
+    ],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.04406629200000001,
+    "total_seconds": 3.367867834,
+    "parent_peak_rss": 72286208
+  },
+  {
+    "case": "both_sides",
+    "split": "development",
+    "input_sha": "ae32edf04448f892c7470cd48d9a8991c7d99cd5f85880231459ec7549bd11c5",
+    "output_sha": "2b440e3a028edc4c99925c00120aa327bf7563249881aeb46fa05fd07c275eaa",
+    "confirmed": 104,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [
+      {
+        "feature": {
+          "side_normal_errors": [
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 8.537736462515939e-07
+            },
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 1.2074182697257333e-06,
+              "p95": 5.122641877509565e-06,
+              "max": 5.122641877509565e-06
+            }
+          ],
+          "signed_turns": [
+            -61.00000089439788,
+            -61.00000089439788,
+            -61.00000089439788
+          ],
+          "expected_turn": -61.000000260502524,
+          "length": 0.6000000089406967,
+          "direction_error": 0.0,
+          "fitted_line_distance": {
+            "min": 5.593923290264e-10,
+            "p05": 5.593923291305868e-10,
+            "p50": 5.593923310676099e-10,
+            "p95": 5.59392333004633e-10,
+            "max": 5.593923331088197e-10
+          },
+          "incidence_ok": true,
+          "t_junction_vertices": [],
+          "oracle": {
+            "line_distance": {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "direction_error": 0.0,
+            "expected_signed_turn": -61,
+            "signed_error": 8.943978784259343e-07,
+            "side_normals": [
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 8.537736462515939e-07
+              },
+              {
+                "min": 0.0,
+                "p05": 3.4150945850063764e-07,
+                "p50": 1.2074182697257333e-06,
+                "p95": 4.90455619685548e-06,
+                "max": 4.90455619685548e-06
+              }
+            ],
+            "expected_length": 0.6000000089406967,
+            "length_error": 0.0
+          }
+        },
+        "clearance": {
+          "radius": 0.08000001907348633,
+          "before_triangle_pairs": 68,
+          "after_triangle_pairs": 64,
+          "sheet_faces_before": 0,
+          "sheet_faces_after": 0,
+          "before_min": null,
+          "after_min": null,
+          "reduced_source_faces": [],
+          "passed": true
+        },
+        "source_triangle_quality": {
+          "min_angle": {
+            "min": 17.15242128273036,
+            "p05": 17.720955942279698,
+            "p50": 44.99999801031922,
+            "p95": 45.0,
+            "max": 45.0
+          },
+          "aspect": {
+            "min": 2.0,
+            "p05": 2.0000000000000004,
+            "p50": 2.0000000000000044,
+            "p95": 3.548642050761423,
+            "max": 4.852903271092038
+          },
+          "area": {
+            "min": 0.004999999690000376,
+            "p05": 0.004999999702972707,
+            "p50": 0.005000000149011613,
+            "p95": 0.01620000038140921,
+            "max": 0.016200000661611563
+          },
+          "edges": {
+            "min": 0.09999999403953552,
+            "p05": 0.09999999505010415,
+            "p50": 0.10000000894069672,
+            "p95": 0.28071939092533416,
+            "max": 0.33908111971028476
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "patch_triangle_quality": {
+          "min_angle": {
+            "min": 18.434956151145684,
+            "p05": 18.434957403810895,
+            "p50": 44.999998119403244,
+            "p95": 45.000009800281155,
+            "max": 45.00001270470201
+          },
+          "aspect": {
+            "min": 1.9999990013023259,
+            "p05": 1.999999001302506,
+            "p50": 1.9999995006511488,
+            "p95": 4.999998114761119,
+            "max": 4.999998273949448
+          },
+          "area": {
+            "min": 0.004999997330266622,
+            "p05": 0.004999997646916124,
+            "p50": 0.004999999621261844,
+            "p95": 0.005000002801018092,
+            "max": 0.020000005616135536
+          },
+          "edges": {
+            "min": 0.09999994511521713,
+            "p05": 0.09999995678663566,
+            "p50": 0.10000002472791558,
+            "p95": 0.2236068110779836,
+            "max": 0.4000000134110451
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "geometry": {
+          "input": {
+            "boundary_edges": 80,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 441,
+            "textures": 0,
+            "topology_vertices": 441,
+            "triangles": 800,
+            "world_bounds_m": {
+              "diagonal": 2.6400036417750776,
+              "max": [
+                0.48480960726737976,
+                1.0,
+                0.0
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                -0.874619722366333
+              ]
+            }
+          },
+          "output": {
+            "boundary_edges": 80,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 438,
+            "textures": 0,
+            "topology_vertices": 438,
+            "triangles": 794,
+            "world_bounds_m": {
+              "diagonal": 2.6400036417750776,
+              "max": [
+                0.48480960726737976,
+                1.0,
+                1.3877787807814457e-17
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                -0.874619722366333
+              ]
+            }
+          },
+          "primitives": [
+            {
+              "mesh": 0,
+              "primitive": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  5.947311715176579e-17,
+                  4.817873134832838e-17
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 5.2567305545394445e-18,
+                "normal_p95_degrees": 0.0,
+                "rms_over_diagonal": 7.232077188913216e-11,
+                "sampled_max_over_diagonal": 8.043201870117114e-10,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 4.817873134832838e-17,
+                "surface_p99_over_diagonal": 4.3032915060745346e-10,
+                "uv_p95": null,
+                "violations": []
+              }
+            }
+          ],
+          "same_payload": true,
+          "same_pivots": true,
+          "world_bounds_delta_over_diagonal": 5.2567305545394445e-18
+        },
+        "output_sha": "2b440e3a028edc4c99925c00120aa327bf7563249881aeb46fa05fd07c275eaa",
+        "visual": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": 1.0,
+              "reference_pixels": 22016,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 22016,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 13070,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 13070,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 2180,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 2184,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 23191,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 19431,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "violations": [],
+        "accepted": true
+      }
+    ],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.04772604199999997,
+    "total_seconds": 3.495523875,
+    "parent_peak_rss": 71663616
+  },
+  {
+    "case": "one_side",
+    "split": "development",
+    "input_sha": "f60f212773540eeb2f4f63ce8129905bbec03bf88e7a1dcdb3ccca28cebd3426",
+    "output_sha": "89f85c8954de2ed3c4344746ca493aceb398a9731e377e691ec256268c7631cf",
+    "confirmed": 32,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [
+      {
+        "feature": {
+          "side_normal_errors": [
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 4.2688682312579694e-07,
+              "max": 8.537736462515939e-07
+            },
+            {
+              "min": 8.537736462515939e-07,
+              "p05": 8.537736462515939e-07,
+              "p50": 8.537736462515939e-07,
+              "p95": 1.2074182697257333e-06,
+              "max": 1.2074182697257333e-06
+            }
+          ],
+          "signed_turns": [
+            71.99999891735482,
+            71.99999891735482,
+            71.99999891735482
+          ],
+          "expected_turn": 71.99999891735482,
+          "length": 0.4000000134110451,
+          "direction_error": 0.0,
+          "fitted_line_distance": {
+            "min": 1.0971766100901436e-17,
+            "p05": 1.1194258386179268e-17,
+            "p50": 1.3877787786162909e-17,
+            "p95": 1.6561317277827324e-17,
+            "max": 1.6783809579682124e-17
+          },
+          "incidence_ok": true,
+          "t_junction_vertices": [],
+          "oracle": {
+            "line_distance": {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "direction_error": 0.0,
+            "expected_signed_turn": 72,
+            "signed_error": 1.0826451841694507e-06,
+            "side_normals": [
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 4.2688682312579694e-07,
+                "max": 8.537736462515939e-07
+              },
+              {
+                "min": 8.537736462515939e-07,
+                "p05": 8.537736462515939e-07,
+                "p50": 8.537736462515939e-07,
+                "p95": 1.2074182697257333e-06,
+                "max": 1.2074182697257333e-06
+              }
+            ],
+            "expected_length": 0.4000000134110451,
+            "length_error": 0.0
+          }
+        },
+        "clearance": {
+          "radius": 0.08000001907348633,
+          "before_triangle_pairs": 136,
+          "after_triangle_pairs": 127,
+          "sheet_faces_before": 2,
+          "sheet_faces_after": 2,
+          "before_min": 0.052000001072883606,
+          "after_min": 0.052000001072883606,
+          "reduced_source_faces": [],
+          "passed": true
+        },
+        "source_triangle_quality": {
+          "min_angle": {
+            "min": 20.942650890498886,
+            "p05": 23.901614198551005,
+            "p50": 44.99999826677893,
+            "p95": 45.0,
+            "max": 45.0
+          },
+          "aspect": {
+            "min": 2.0,
+            "p05": 2.0000000000000004,
+            "p50": 2.0000000000000036,
+            "p95": 3.320645194727221,
+            "max": 4.852903215051567
+          },
+          "area": {
+            "min": 0.004999999776482578,
+            "p05": 0.004999999776482578,
+            "p50": 0.005000000149011613,
+            "p95": 0.00670000037848947,
+            "max": 0.016200000661611563
+          },
+          "edges": {
+            "min": 0.09999999403953552,
+            "p05": 0.09999999684053064,
+            "p50": 0.10000000894069672,
+            "p95": 0.1466156992685156,
+            "max": 0.3240000084042549
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "patch_triangle_quality": {
+          "min_angle": {
+            "min": 44.9999807900911,
+            "p05": 44.99998836733237,
+            "p50": 44.99999912055118,
+            "p95": 45.00000640330197,
+            "max": 45.0000123797175
+          },
+          "aspect": {
+            "min": 1.9999991059303917,
+            "p05": 1.9999991059304345,
+            "p50": 1.9999995678663987,
+            "p95": 2.000000146098233,
+            "max": 2.000000447035279
+          },
+          "area": {
+            "min": 0.004999997913837401,
+            "p05": 0.004999998230487081,
+            "p50": 0.00500000003277185,
+            "p95": 0.005750002318167608,
+            "max": 0.010000002533197438
+          },
+          "edges": {
+            "min": 0.09999995678663504,
+            "p05": 0.09999996423721552,
+            "p50": 0.10000002384185791,
+            "p95": 0.14142137931270954,
+            "max": 0.20000000298023224
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "geometry": {
+          "input": {
+            "boundary_edges": 84,
+            "components": 2,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 445,
+            "textures": 0,
+            "topology_vertices": 445,
+            "triangles": 802,
+            "world_bounds_m": {
+              "diagonal": 2.5922283729764426,
+              "max": [
+                0.30901700258255005,
+                1.0,
+                0.9510565400123596
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                -0.052000001072883606
+              ]
+            }
+          },
+          "output": {
+            "boundary_edges": 84,
+            "components": 2,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 444,
+            "textures": 0,
+            "topology_vertices": 444,
+            "triangles": 800,
+            "world_bounds_m": {
+              "diagonal": 2.5922283729764426,
+              "max": [
+                0.30901700258255005,
+                1.0,
+                0.9510565400123596
+              ],
+              "min": [
+                -1.0,
+                -1.0,
+                -0.052000001072883606
+              ]
+            }
+          },
+          "primitives": [
+            {
+              "mesh": 0,
+              "primitive": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  4.4147024681955337e-17,
+                  4.4147024681955337e-17
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 0.0,
+                "rms_over_diagonal": 1.8677517361732906e-17,
+                "sampled_max_over_diagonal": 8.582494714663797e-17,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 4.4147024681955337e-17,
+                "surface_p99_over_diagonal": 6.056921816965406e-17,
+                "uv_p95": null,
+                "violations": []
+              }
+            }
+          ],
+          "same_payload": true,
+          "same_pivots": true,
+          "world_bounds_delta_over_diagonal": 0.0
+        },
+        "output_sha": "89f85c8954de2ed3c4344746ca493aceb398a9731e377e691ec256268c7631cf",
+        "visual": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": 1.0,
+              "reference_pixels": 19847,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 19847,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 14448,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 14449,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 2043,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 2042,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 12844,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 11178,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "violations": [],
+        "accepted": true
+      }
+    ],
+    "smooth": [],
+    "probes": [
+      {
+        "label": "wall_gap_or_thickness",
+        "truth": [
+          0.4133333,
+          0.5
+        ],
+        "output": [
+          0.4133333,
+          0.5
+        ]
+      }
+    ],
+    "generation_seconds": 0.04731450000000004,
+    "total_seconds": 3.4574925829999996,
+    "parent_peak_rss": 72728576
+  },
+  {
+    "case": "crossing_parts",
+    "split": "development",
+    "input_sha": "f844952f34dd241ee76b1b4a89fc26a9fe8451e33aba967a79dbd7dfe60cbd7d",
+    "output_sha": "f844952f34dd241ee76b1b4a89fc26a9fe8451e33aba967a79dbd7dfe60cbd7d",
+    "confirmed": 0,
+    "uncertain": 118,
+    "regions": 0,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.029941041999999973,
+    "total_seconds": 0.030207749999999978,
+    "parent_peak_rss": 67764224
+  },
+  {
+    "case": "parallel_parts",
+    "split": "development",
+    "input_sha": "d1476b9fd1dc0b1b9d45e9146d348b9389e547d4f701c4fff01df8f0a7385fe4",
+    "output_sha": "d1476b9fd1dc0b1b9d45e9146d348b9389e547d4f701c4fff01df8f0a7385fe4",
+    "confirmed": 0,
+    "uncertain": 0,
+    "regions": 0,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [
+      {
+        "label": "wall_gap_or_thickness",
+        "truth": [
+          0.5,
+          0.53
+        ],
+        "output": [
+          0.5,
+          0.53
+        ]
+      }
+    ],
+    "generation_seconds": 0.015067041000000003,
+    "total_seconds": 0.03025412500000002,
+    "parent_peak_rss": 70156288
+  },
+  {
+    "case": "thin_shell",
+    "split": "development",
+    "input_sha": "c95a6f0d6756154698afcc36716c79fd4b08d0d54c9a4055d5960370435ed0ab",
+    "output_sha": "c95a6f0d6756154698afcc36716c79fd4b08d0d54c9a4055d5960370435ed0ab",
+    "confirmed": 0,
+    "uncertain": 0,
+    "regions": 0,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [
+      {
+        "label": "wall_gap_or_thickness",
+        "truth": [
+          0.4833333,
+          0.5166667
+        ],
+        "output": [
+          0.4833333,
+          0.5166667
+        ]
+      }
+    ],
+    "generation_seconds": 0.004725582999999978,
+    "total_seconds": 0.0077361669999999605,
+    "parent_peak_rss": 66437120
+  },
+  {
+    "case": "intact_corner",
+    "split": "development",
+    "input_sha": "2e228edb6fec01cc831e63a6cc41bdbbbd6764c3afaba3ccb3d2627798677c73",
+    "output_sha": "2e228edb6fec01cc831e63a6cc41bdbbbd6764c3afaba3ccb3d2627798677c73",
+    "confirmed": 0,
+    "uncertain": 0,
+    "regions": 0,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.019268000000000007,
+    "total_seconds": 0.019520125,
+    "parent_peak_rss": 66846720
+  },
+  {
+    "case": "smooth_curve",
+    "split": "development",
+    "input_sha": "46c6618ea799d173d3b3006d8a6b61fc30a2e16da3f992957a4b9e904795ecea",
+    "output_sha": "46c6618ea799d173d3b3006d8a6b61fc30a2e16da3f992957a4b9e904795ecea",
+    "confirmed": 60,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.04022237500000003,
+    "total_seconds": 0.04049745900000001,
+    "parent_peak_rss": 67321856
+  },
+  {
+    "case": "artificial_fold",
+    "split": "development",
+    "input_sha": "355f9d3da2a38ef88a85c6dc39e6885be7f677aae95facb0e7b04468a8ed626d",
+    "output_sha": "355f9d3da2a38ef88a85c6dc39e6885be7f677aae95facb0e7b04468a8ed626d",
+    "confirmed": 60,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [
+      {
+        "region": "R378",
+        "audit": [],
+        "oracle": [],
+        "gained": true
+      }
+    ],
+    "probes": [],
+    "generation_seconds": 0.034549291999999954,
+    "total_seconds": 0.18831533399999995,
+    "parent_peak_rss": 71139328
+  },
+  {
+    "case": "ambiguous_support",
+    "split": "development",
+    "input_sha": "6859a4d60d2908806a8c016969ccfdafb75184c8743d5adbd272309169d0efcf",
+    "output_sha": "6859a4d60d2908806a8c016969ccfdafb75184c8743d5adbd272309169d0efcf",
+    "confirmed": 32,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.03275354199999997,
+    "total_seconds": 0.033156709000000006,
+    "parent_peak_rss": 68517888
+  },
+  {
+    "case": "convex_right",
+    "split": "validation",
+    "input_sha": "77beea80bdda9dba13f29fd5cb1bb9c050ca098d34e3b46450793ec676bca298",
+    "output_sha": "7e9019614fa40339ae0da1f0f95642e69fc550cadb6743c66c10c739fbaa1a96",
+    "confirmed": 32,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [
+      {
+        "feature": {
+          "side_normal_errors": [
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 8.537736462515939e-07,
+              "max": 8.537736462515939e-07
+            },
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 8.537736462515939e-07,
+              "max": 8.537736462515939e-07
+            }
+          ],
+          "signed_turns": [
+            -90.0,
+            -90.0,
+            -90.0
+          ],
+          "expected_turn": -90.0,
+          "length": 0.8125,
+          "direction_error": 0.0,
+          "fitted_line_distance": {
+            "min": 0.0,
+            "p05": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "incidence_ok": true,
+          "t_junction_vertices": [],
+          "oracle": {
+            "line_distance": {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "direction_error": 0.0,
+            "expected_signed_turn": -90,
+            "signed_error": 0.0,
+            "side_normals": [
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 8.537736462515939e-07,
+                "max": 8.537736462515939e-07
+              },
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 8.537736462515939e-07,
+                "max": 8.537736462515939e-07
+              }
+            ],
+            "expected_length": 0.8125,
+            "length_error": 0.0
+          }
+        },
+        "clearance": {
+          "radius": 0.11829519271850586,
+          "before_triangle_pairs": 128,
+          "after_triangle_pairs": 156,
+          "sheet_faces_before": 0,
+          "sheet_faces_after": 0,
+          "before_min": null,
+          "after_min": null,
+          "reduced_source_faces": [],
+          "passed": true
+        },
+        "source_triangle_quality": {
+          "min_angle": {
+            "min": 23.45450904011614,
+            "p05": 23.569451312070033,
+            "p50": 40.8718079746895,
+            "p95": 44.95678697681399,
+            "max": 44.956788329363135
+          },
+          "aspect": {
+            "min": 2.0000022751878124,
+            "p05": 2.000002275330244,
+            "p50": 2.020959126133193,
+            "p95": 3.3487274910847438,
+            "max": 4.596425121575729
+          },
+          "area": {
+            "min": 0.008750437531357846,
+            "p05": 0.008750438351821588,
+            "p50": 0.010185189140858641,
+            "p95": 0.0165965412465873,
+            "max": 0.037417688050619624
+          },
+          "edges": {
+            "min": 0.11591660976409912,
+            "p05": 0.12114179134368896,
+            "p50": 0.15097816288471222,
+            "p95": 0.22437659852124994,
+            "max": 0.4956701993942261
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "patch_triangle_quality": {
+          "min_angle": {
+            "min": 21.474488629711388,
+            "p05": 21.664800681670545,
+            "p50": 39.98466088694341,
+            "p95": 48.55852153173764,
+            "max": 48.831454118254406
+          },
+          "aspect": {
+            "min": 1.6711837077438998,
+            "p05": 1.671902076090439,
+            "p50": 2.000663201254539,
+            "p95": 4.346956283825533,
+            "max": 4.380609988121534
+          },
+          "area": {
+            "min": 0.008750437531357846,
+            "p05": 0.008750438092727774,
+            "p50": 0.010760971407677844,
+            "p95": 0.0216181850080061,
+            "max": 0.04004785757736329
+          },
+          "edges": {
+            "min": 0.11591660976409912,
+            "p05": 0.12118265335445344,
+            "p50": 0.15439983503332452,
+            "p95": 0.30939670107706907,
+            "max": 0.5416667461395264
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "geometry": {
+          "input": {
+            "boundary_edges": 96,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 625,
+            "textures": 0,
+            "topology_vertices": 625,
+            "triangles": 1152,
+            "world_bounds_m": {
+              "diagonal": 3.9804208320226646,
+              "max": [
+                0.375,
+                -0.25,
+                2.125
+              ],
+              "min": [
+                -1.25,
+                -1.875,
+                -1.125
+              ]
+            }
+          },
+          "output": {
+            "boundary_edges": 96,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 622,
+            "textures": 0,
+            "topology_vertices": 622,
+            "triangles": 1146,
+            "world_bounds_m": {
+              "diagonal": 3.9804208320226646,
+              "max": [
+                0.375,
+                -0.25,
+                2.125
+              ],
+              "min": [
+                -1.25,
+                -1.875,
+                -1.125
+              ]
+            }
+          },
+          "primitives": [
+            {
+              "mesh": 0,
+              "primitive": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  5.578420330299563e-17,
+                  5.578420330299563e-17
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 0.0,
+                "rms_over_diagonal": 1.9754680990695645e-17,
+                "sampled_max_over_diagonal": 1.2473727065616652e-16,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 5.578420330299563e-17,
+                "surface_p99_over_diagonal": 6.236863532808326e-17,
+                "uv_p95": null,
+                "violations": []
+              }
+            }
+          ],
+          "same_payload": true,
+          "same_pivots": true,
+          "world_bounds_delta_over_diagonal": 0.0
+        },
+        "output_sha": "7e9019614fa40339ae0da1f0f95642e69fc550cadb6743c66c10c739fbaa1a96",
+        "visual": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 17023,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 17022,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 16935,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 16935,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 14002,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 20936,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "visual_directory": "cycles",
+        "violations": [],
+        "accepted": true
+      }
+    ],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.03880945799999996,
+    "total_seconds": 3.4598791660000003,
+    "parent_peak_rss": 74547200
+  },
+  {
+    "case": "concave_right",
+    "split": "validation",
+    "input_sha": "6cf632cce7f55cff19994fd0f58f4164ac72e39a88147002095718a23542547e",
+    "output_sha": "4f3c1472435e5b7fd805b5fcb6b6dc7de4550ab51d4911d5e7297ddf8d7815cf",
+    "confirmed": 32,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [
+      {
+        "feature": {
+          "side_normal_errors": [
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 8.537736462515939e-07,
+              "max": 8.537736462515939e-07
+            },
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 8.537736462515939e-07,
+              "max": 8.537736462515939e-07
+            }
+          ],
+          "signed_turns": [
+            90.0,
+            90.0,
+            90.0
+          ],
+          "expected_turn": 90.0,
+          "length": 0.8125,
+          "direction_error": 0.0,
+          "fitted_line_distance": {
+            "min": 0.0,
+            "p05": 0.0,
+            "p50": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "incidence_ok": true,
+          "t_junction_vertices": [],
+          "oracle": {
+            "line_distance": {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "direction_error": 0.0,
+            "expected_signed_turn": 90,
+            "signed_error": 0.0,
+            "side_normals": [
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 8.537736462515939e-07,
+                "max": 8.537736462515939e-07
+              },
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 8.537736462515939e-07,
+                "max": 8.537736462515939e-07
+              }
+            ],
+            "expected_length": 0.8125,
+            "length_error": 0.0
+          }
+        },
+        "clearance": {
+          "radius": 0.11829519271850586,
+          "before_triangle_pairs": 128,
+          "after_triangle_pairs": 156,
+          "sheet_faces_before": 0,
+          "sheet_faces_after": 0,
+          "before_min": null,
+          "after_min": null,
+          "reduced_source_faces": [],
+          "passed": true
+        },
+        "source_triangle_quality": {
+          "min_angle": {
+            "min": 23.45450904011614,
+            "p05": 23.569451274699045,
+            "p50": 40.871808679532315,
+            "p95": 44.956788329363135,
+            "max": 44.956788329363135
+          },
+          "aspect": {
+            "min": 2.0000022751878124,
+            "p05": 2.0000022751878124,
+            "p50": 2.0209591190986016,
+            "p95": 3.3487275065105844,
+            "max": 4.596425121575729
+          },
+          "area": {
+            "min": 0.008750437531357846,
+            "p05": 0.008750437531357846,
+            "p50": 0.010185188655857047,
+            "p95": 0.01659653979320235,
+            "max": 0.037417684357588854
+          },
+          "edges": {
+            "min": 0.11591660976409912,
+            "p05": 0.12114179134368896,
+            "p50": 0.15097814798355103,
+            "p95": 0.22437658864107254,
+            "max": 0.4956701993942261
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "patch_triangle_quality": {
+          "min_angle": {
+            "min": 21.474488629711388,
+            "p05": 21.664800681670545,
+            "p50": 39.98466088694341,
+            "p95": 48.55852347390951,
+            "max": 48.831454118254406
+          },
+          "aspect": {
+            "min": 1.6711837077438998,
+            "p05": 1.6719020570025231,
+            "p50": 2.0006632063384218,
+            "p95": 4.346956283825533,
+            "max": 4.380609988121534
+          },
+          "area": {
+            "min": 0.008750437531357846,
+            "p05": 0.008750437531357846,
+            "p50": 0.010760970621781496,
+            "p95": 0.021618184257763788,
+            "max": 0.04004785757736329
+          },
+          "edges": {
+            "min": 0.11591660976409912,
+            "p05": 0.12118265335445344,
+            "p50": 0.1543998128803446,
+            "p95": 0.30939670107706907,
+            "max": 0.5416667461395264
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "geometry": {
+          "input": {
+            "boundary_edges": 96,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 625,
+            "textures": 0,
+            "topology_vertices": 625,
+            "triangles": 1152,
+            "world_bounds_m": {
+              "diagonal": 3.9804208320226646,
+              "max": [
+                2.0,
+                -0.25,
+                2.125
+              ],
+              "min": [
+                0.375,
+                -1.875,
+                -1.125
+              ]
+            }
+          },
+          "output": {
+            "boundary_edges": 96,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 622,
+            "textures": 0,
+            "topology_vertices": 622,
+            "triangles": 1146,
+            "world_bounds_m": {
+              "diagonal": 3.9804208320226646,
+              "max": [
+                2.0,
+                -0.25,
+                2.125
+              ],
+              "min": [
+                0.375,
+                -1.875,
+                -1.125
+              ]
+            }
+          },
+          "primitives": [
+            {
+              "mesh": 0,
+              "primitive": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  5.578420330299563e-17,
+                  5.578420330299563e-17
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 0.0,
+                "rms_over_diagonal": 2.2039250297969098e-17,
+                "sampled_max_over_diagonal": 1.2473727065616652e-16,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 5.578420330299563e-17,
+                "surface_p99_over_diagonal": 6.390883355469575e-17,
+                "uv_p95": null,
+                "violations": []
+              }
+            }
+          ],
+          "same_payload": true,
+          "same_pivots": true,
+          "world_bounds_delta_over_diagonal": 0.0
+        },
+        "output_sha": "4f3c1472435e5b7fd805b5fcb6b6dc7de4550ab51d4911d5e7297ddf8d7815cf",
+        "visual": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 17023,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 17022,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 16935,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 16935,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 10513,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 14835,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "visual_directory": "cycles",
+        "violations": [],
+        "accepted": true
+      }
+    ],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.04002954200000003,
+    "total_seconds": 3.3728750830000003,
+    "parent_peak_rss": 74252288
+  },
+  {
+    "case": "oblique",
+    "split": "validation",
+    "input_sha": "7126af04bc5a84844a0b9cbc3f3fedf3d540051a65403d81d2ec37289309da91",
+    "output_sha": "cf03702740c341d814e7ce6f266d2b40dd119598e5e10c2b1c373800a5fd78d4",
+    "confirmed": 32,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [
+      {
+        "feature": {
+          "side_normal_errors": [
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 8.537736462515939e-07,
+              "max": 8.537736462515939e-07
+            },
+            {
+              "min": 4.829673078902934e-06,
+              "p05": 4.889579573264971e-06,
+              "p50": 7.871404088081626e-06,
+              "p95": 8.913658556096819e-06,
+              "max": 8.913658556096819e-06
+            }
+          ],
+          "signed_turns": [
+            56.00000724635786,
+            56.00000820165011,
+            56.00000724635786
+          ],
+          "expected_turn": 55.999999392635786,
+          "length": 0.8125,
+          "direction_error": 0.0,
+          "fitted_line_distance": {
+            "min": 1.4291880674565799e-08,
+            "p05": 1.4295312233212799e-08,
+            "p50": 1.4366651117990025e-08,
+            "p95": 1.4444375341707896e-08,
+            "max": 1.44489614450342e-08
+          },
+          "incidence_ok": true,
+          "t_junction_vertices": [],
+          "oracle": {
+            "line_distance": {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "direction_error": 0.0,
+            "expected_signed_turn": 56,
+            "signed_error": 8.201650111061554e-06,
+            "side_normals": [
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 8.537736462515939e-07,
+                "max": 8.537736462515939e-07
+              },
+              {
+                "min": 5.399738656763834e-06,
+                "p05": 5.399738656763834e-06,
+                "p50": 7.244509618354405e-06,
+                "p95": 8.242324421802636e-06,
+                "max": 8.2776426154535e-06
+              }
+            ],
+            "expected_length": 0.8125,
+            "length_error": 0.0
+          }
+        },
+        "clearance": {
+          "radius": 0.11829519271850586,
+          "before_triangle_pairs": 128,
+          "after_triangle_pairs": 150,
+          "sheet_faces_before": 0,
+          "sheet_faces_after": 0,
+          "before_min": null,
+          "after_min": null,
+          "reduced_source_faces": [],
+          "passed": true
+        },
+        "source_triangle_quality": {
+          "min_angle": {
+            "min": 23.45450904011614,
+            "p05": 23.569451356350886,
+            "p50": 40.87180866376913,
+            "p95": 44.956788299114564,
+            "max": 44.956788329363135
+          },
+          "aspect": {
+            "min": 2.0000022751878124,
+            "p05": 2.000002275190998,
+            "p50": 2.0209591192559238,
+            "p95": 3.3487274728066754,
+            "max": 4.596425121575729
+          },
+          "area": {
+            "min": 0.008750437531357846,
+            "p05": 0.008750439323988791,
+            "p50": 0.010185189715536863,
+            "p95": 0.016596542968702617,
+            "max": 0.037417692426490505
+          },
+          "edges": {
+            "min": 0.11591660976409912,
+            "p05": 0.12114179134368896,
+            "p50": 0.15097818054109297,
+            "p95": 0.22437661022826938,
+            "max": 0.4956701993942261
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "patch_triangle_quality": {
+          "min_angle": {
+            "min": 21.474488629711388,
+            "p05": 21.66480254131151,
+            "p50": 39.98466074774183,
+            "p95": 48.55852350811244,
+            "max": 48.831454310238
+          },
+          "aspect": {
+            "min": 1.6711831495490201,
+            "p05": 1.6719016985339898,
+            "p50": 2.0006631952306746,
+            "p95": 4.346956176376604,
+            "max": 4.380609988121534
+          },
+          "area": {
+            "min": 0.008750437531357846,
+            "p05": 0.008750438757894809,
+            "p50": 0.010760971721066558,
+            "p95": 0.021618185896967956,
+            "max": 0.040047857972593796
+          },
+          "edges": {
+            "min": 0.11591660976409912,
+            "p05": 0.12118265041483009,
+            "p50": 0.15439985179837845,
+            "p95": 0.30939670107706907,
+            "max": 0.5416667461395264
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "geometry": {
+          "input": {
+            "boundary_edges": 96,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 625,
+            "textures": 0,
+            "topology_vertices": 625,
+            "triangles": 1152,
+            "world_bounds_m": {
+              "diagonal": 4.335549296155053,
+              "max": [
+                1.7221860885620117,
+                0.658688485622406,
+                2.125
+              ],
+              "min": [
+                0.375,
+                -1.875,
+                -1.125
+              ]
+            }
+          },
+          "output": {
+            "boundary_edges": 96,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 622,
+            "textures": 0,
+            "topology_vertices": 622,
+            "triangles": 1146,
+            "world_bounds_m": {
+              "diagonal": 4.335549296155053,
+              "max": [
+                1.7221860885620117,
+                0.658688485622406,
+                2.125
+              ],
+              "min": [
+                0.375,
+                -1.875,
+                -1.125
+              ]
+            }
+          },
+          "primitives": [
+            {
+              "mesh": 0,
+              "primitive": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  5.279108235007057e-17,
+                  5.279108235007057e-17
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 0.0,
+                "rms_over_diagonal": 3.259926822563123e-11,
+                "sampled_max_over_diagonal": 5.68652052604754e-10,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 5.279108235007057e-17,
+                "surface_p99_over_diagonal": 1.4064420140383845e-10,
+                "uv_p95": null,
+                "violations": []
+              }
+            }
+          ],
+          "same_payload": true,
+          "same_pivots": true,
+          "world_bounds_delta_over_diagonal": 0.0
+        },
+        "output_sha": "cf03702740c341d814e7ce6f266d2b40dd119598e5e10c2b1c373800a5fd78d4",
+        "visual": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 22440,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 22440,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 11833,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 11831,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 6546,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 13493,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "visual_directory": "cycles",
+        "violations": [],
+        "accepted": true
+      }
+    ],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.04939470900000004,
+    "total_seconds": 3.367792959,
+    "parent_peak_rss": 75563008
+  },
+  {
+    "case": "both_sides",
+    "split": "validation",
+    "input_sha": "15e7a76e8dd074a8a6ca17aa447750db8c8da8493ba6e98277e5fd290e70c248",
+    "output_sha": "d01f25a16b3f14df357fd42cdfea3ee96e94c5ca1bf1db971a7ddc73b008c4a5",
+    "confirmed": 132,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [
+      {
+        "feature": {
+          "side_normal_errors": [
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            {
+              "min": 1.7075472925031877e-06,
+              "p05": 1.7075472925031877e-06,
+              "p50": 2.091309789151873e-06,
+              "p95": 5.798006274931124e-06,
+              "max": 6.613302226726415e-06
+            }
+          ],
+          "signed_turns": [
+            -73.99999759917071,
+            -73.99999759917071,
+            -73.99999759917071
+          ],
+          "expected_turn": -73.99999966230537,
+          "length": 0.8125,
+          "direction_error": 0.0,
+          "fitted_line_distance": {
+            "min": 1.2276706141466682e-09,
+            "p05": 1.2277095051755603e-09,
+            "p50": 1.2285180131785991e-09,
+            "p95": 1.2293988884137827e-09,
+            "max": 1.2294508642927671e-09
+          },
+          "incidence_ok": true,
+          "t_junction_vertices": [],
+          "oracle": {
+            "line_distance": {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "direction_error": 0.0,
+            "expected_signed_turn": -74,
+            "signed_error": 2.4008292882626847e-06,
+            "side_normals": [
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              {
+                "min": 2.091309789151873e-06,
+                "p05": 2.091309789151873e-06,
+                "p50": 2.561320938754782e-06,
+                "p95": 5.661122260144836e-06,
+                "max": 6.331754823653221e-06
+              }
+            ],
+            "expected_length": 0.8125,
+            "length_error": 0.0
+          }
+        },
+        "clearance": {
+          "radius": 0.11829519271850586,
+          "before_triangle_pairs": 216,
+          "after_triangle_pairs": 256,
+          "sheet_faces_before": 0,
+          "sheet_faces_after": 0,
+          "before_min": null,
+          "after_min": null,
+          "reduced_source_faces": [],
+          "passed": true
+        },
+        "source_triangle_quality": {
+          "min_angle": {
+            "min": 6.5996315093215525,
+            "p05": 14.973014899061702,
+            "p50": 39.13310571698427,
+            "p95": 44.436352032025276,
+            "max": 44.64903870327945
+          },
+          "aspect": {
+            "min": 2.0001500929653306,
+            "p05": 2.0004323061766143,
+            "p50": 2.042736241419852,
+            "p95": 5.019209415979006,
+            "max": 11.949517202061672
+          },
+          "area": {
+            "min": 0.008570234513613051,
+            "p05": 0.008635541689034732,
+            "p50": 0.010113155799798917,
+            "p95": 0.037273132521336724,
+            "max": 0.037417685849684724
+          },
+          "edges": {
+            "min": 0.11591660976409912,
+            "p05": 0.11591660976409912,
+            "p50": 0.15097815400406978,
+            "p95": 0.4956701993942261,
+            "max": 0.5181537894814516
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "patch_triangle_quality": {
+          "min_angle": {
+            "min": 20.615088582756936,
+            "p05": 24.008389532614306,
+            "p50": 44.999998915403744,
+            "p95": 50.328489701586854,
+            "max": 50.61984880241014
+          },
+          "aspect": {
+            "min": 1.605593293027746,
+            "p05": 1.607957052380928,
+            "p50": 1.9999999999999998,
+            "p95": 4.046708306255724,
+            "max": 4.539754675740585
+          },
+          "area": {
+            "min": 0.007273883632732005,
+            "p05": 0.007299079408784909,
+            "p50": 0.01093261923461597,
+            "p95": 0.011753321169145368,
+            "max": 0.04004785757736329
+          },
+          "edges": {
+            "min": 0.09843194714394524,
+            "p05": 0.11591660976409912,
+            "p50": 0.15135039605911726,
+            "p95": 0.2230688973191956,
+            "max": 0.5416667461395264
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "geometry": {
+          "input": {
+            "boundary_edges": 96,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 625,
+            "textures": 0,
+            "topology_vertices": 625,
+            "triangles": 1152,
+            "world_bounds_m": {
+              "diagonal": 4.1592619122834815,
+              "max": [
+                0.375,
+                0.19791069626808167,
+                2.125
+              ],
+              "min": [
+                -1.187050223350525,
+                -1.875,
+                -1.125
+              ]
+            }
+          },
+          "output": {
+            "boundary_edges": 96,
+            "components": 1,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 622,
+            "textures": 0,
+            "topology_vertices": 622,
+            "triangles": 1146,
+            "world_bounds_m": {
+              "diagonal": 4.1592619122834815,
+              "max": [
+                0.375,
+                0.19791069626808167,
+                2.125
+              ],
+              "min": [
+                -1.187050223350525,
+                -1.875,
+                -1.125
+              ]
+            }
+          },
+          "primitives": [
+            {
+              "mesh": 0,
+              "primitive": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  5.662395727160795e-17,
+                  5.502859515775362e-17
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 0.0,
+                "rms_over_diagonal": 2.1557672037672689e-10,
+                "sampled_max_over_diagonal": 2.160660758263174e-09,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 5.5431740438589693e-17,
+                "surface_p99_over_diagonal": 1.4283495530648014e-09,
+                "uv_p95": null,
+                "violations": []
+              }
+            }
+          ],
+          "same_payload": true,
+          "same_pivots": true,
+          "world_bounds_delta_over_diagonal": 0.0
+        },
+        "output_sha": "d01f25a16b3f14df357fd42cdfea3ee96e94c5ca1bf1db971a7ddc73b008c4a5",
+        "visual": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 20012,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 20012,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 15155,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 15152,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 14383,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 22452,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "visual_directory": "cycles",
+        "violations": [],
+        "accepted": true
+      }
+    ],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.052316207999999975,
+    "total_seconds": 3.5635046669999997,
+    "parent_peak_rss": 75350016
+  },
+  {
+    "case": "one_side",
+    "split": "validation",
+    "input_sha": "3f1cf65ffce0f98910990d9f5be3bbad8a7460689a552572b85d470a2fa805a5",
+    "output_sha": "97a365085d56143e91444d003cf180a65dd8bd8d2b669a323f5047fc89ef81a7",
+    "confirmed": 60,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [
+      {
+        "feature": {
+          "side_normal_errors": [
+            {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 3.415094585006363e-07,
+              "max": 8.537736462515939e-07
+            },
+            {
+              "min": 0.0,
+              "p05": 3.415094585006376e-07,
+              "p50": 8.537736462515939e-07,
+              "p95": 8.537736462515939e-07,
+              "max": 8.537736462515939e-07
+            }
+          ],
+          "signed_turns": [
+            72.00000100290038,
+            72.00000100290038,
+            72.00000100290038
+          ],
+          "expected_turn": 71.99999933774723,
+          "length": 0.8125,
+          "direction_error": 0.0,
+          "fitted_line_distance": {
+            "min": 3.754041317705489e-09,
+            "p05": 3.754798663495003e-09,
+            "p50": 3.7676339856384035e-09,
+            "p95": 3.779414837523014e-09,
+            "max": 3.779981522638429e-09
+          },
+          "incidence_ok": true,
+          "t_junction_vertices": [],
+          "oracle": {
+            "line_distance": {
+              "min": 0.0,
+              "p05": 0.0,
+              "p50": 0.0,
+              "p95": 0.0,
+              "max": 0.0
+            },
+            "direction_error": 0.0,
+            "expected_signed_turn": 72,
+            "signed_error": 1.0029003760791966e-06,
+            "side_normals": [
+              {
+                "min": 0.0,
+                "p05": 0.0,
+                "p50": 0.0,
+                "p95": 3.415094585006363e-07,
+                "max": 8.537736462515939e-07
+              },
+              {
+                "min": 8.537736462515939e-07,
+                "p05": 9.952314956412497e-07,
+                "p50": 1.2074182697257333e-06,
+                "p95": 1.2074182697257333e-06,
+                "max": 1.2074182697257333e-06
+              }
+            ],
+            "expected_length": 0.8125,
+            "length_error": 0.0
+          }
+        },
+        "clearance": {
+          "radius": 0.11829519271850586,
+          "before_triangle_pairs": 252,
+          "after_triangle_pairs": 274,
+          "sheet_faces_before": 2,
+          "sheet_faces_after": 2,
+          "before_min": 0.0845000147819519,
+          "after_min": 0.0845000147819519,
+          "reduced_source_faces": [],
+          "passed": true
+        },
+        "source_triangle_quality": {
+          "min_angle": {
+            "min": 6.5996315093215525,
+            "p05": 12.721293997479856,
+            "p50": 40.0489790974286,
+            "p95": 44.64903870327945,
+            "max": 44.75484977481721
+          },
+          "aspect": {
+            "min": 2.0000732305963527,
+            "p05": 2.0001500929653306,
+            "p50": 2.030930126896358,
+            "p95": 6.7318024177031655,
+            "max": 11.949517202061672
+          },
+          "area": {
+            "min": 0.008570236057074965,
+            "p05": 0.008688973569729086,
+            "p50": 0.010113157535463237,
+            "p95": 0.015462582631986166,
+            "max": 0.037417684357588854
+          },
+          "edges": {
+            "min": 0.11591660976409912,
+            "p05": 0.1167003870010376,
+            "p50": 0.1509781785624271,
+            "p95": 0.3774223567838252,
+            "max": 0.5181537877272102
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "patch_triangle_quality": {
+          "min_angle": {
+            "min": 17.769965724516556,
+            "p05": 21.009207932584076,
+            "p50": 42.84128391358087,
+            "p95": 49.75352093410507,
+            "max": 50.29632605330636
+          },
+          "aspect": {
+            "min": 1.6303324538527288,
+            "p05": 1.6370343945657955,
+            "p50": 1.9999999999999998,
+            "p95": 4.366342834548164,
+            "max": 5.043269086582617
+          },
+          "area": {
+            "min": 0.0070945353953533186,
+            "p05": 0.007195371637563142,
+            "p50": 0.01093261923461597,
+            "p95": 0.011845266432433265,
+            "max": 0.04088992935999114
+          },
+          "edges": {
+            "min": 0.09600739833122497,
+            "p05": 0.11591660976409912,
+            "p50": 0.1531763957893367,
+            "p95": 0.30423978087233733,
+            "max": 0.5416667461395264
+          },
+          "degenerate": 0,
+          "near_degenerate": 0
+        },
+        "geometry": {
+          "input": {
+            "boundary_edges": 100,
+            "components": 2,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 629,
+            "textures": 0,
+            "topology_vertices": 629,
+            "triangles": 1154,
+            "world_bounds_m": {
+              "diagonal": 4.2123710698907715,
+              "max": [
+                1.9204667806625366,
+                0.25215262174606323,
+                2.125
+              ],
+              "min": [
+                0.2904999852180481,
+                -1.875,
+                -1.125
+              ]
+            }
+          },
+          "output": {
+            "boundary_edges": 100,
+            "components": 2,
+            "degenerate_triangles": 0,
+            "degenerate_uv_triangles": 0,
+            "embedded_image_bytes": 0,
+            "inconsistent_winding_edges": 0,
+            "instances": 1,
+            "materials": 0,
+            "mesh_count": 1,
+            "nonmanifold_edges": 0,
+            "primitive_count": 1,
+            "render_vertices": 626,
+            "textures": 0,
+            "topology_vertices": 626,
+            "triangles": 1148,
+            "world_bounds_m": {
+              "diagonal": 4.2123710698907715,
+              "max": [
+                1.9204667806625366,
+                0.25215262174606323,
+                2.125
+              ],
+              "min": [
+                0.2904999852180481,
+                -1.875,
+                -1.125
+              ]
+            }
+          },
+          "primitives": [
+            {
+              "mesh": 0,
+              "primitive": 0,
+              "quality": {
+                "directional_p95_over_diagonal": [
+                  5.312271897532356e-17,
+                  5.4334800075447007e-17
+                ],
+                "limits": {
+                  "normal_p95_degrees": 20.0,
+                  "sampled_max_over_diagonal": 0.002,
+                  "surface_p95_over_diagonal": 0.0005,
+                  "uv_p95": 0.015
+                },
+                "local_bounds_delta_over_diagonal": 0.0,
+                "normal_p95_degrees": 0.0,
+                "rms_over_diagonal": 2.2703743909705706e-17,
+                "sampled_max_over_diagonal": 1.0624543795064712e-16,
+                "samples": 6144,
+                "surface_p95_over_diagonal": 5.4334800075447007e-17,
+                "surface_p99_over_diagonal": 7.454673069552195e-17,
+                "uv_p95": null,
+                "violations": []
+              }
+            }
+          ],
+          "same_payload": true,
+          "same_pivots": true,
+          "world_bounds_delta_over_diagonal": 0.0
+        },
+        "output_sha": "97a365085d56143e91444d003cf180a65dd8bd8d2b669a323f5047fc89ef81a7",
+        "visual": {
+          "iou_limit": 0.995,
+          "worst_iou": 1.0,
+          "worst_holdout_iou": 1.0,
+          "worst_masked_rgb_mae_linear": 0.0,
+          "new_enclosed_background_pixels": 0,
+          "views": [
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "front",
+              "holdout": false
+            },
+            {
+              "iou": null,
+              "reference_pixels": 0,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": null,
+              "view": "rear",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 19853,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "left",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 19853,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "right",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 14439,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "above",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 14445,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "below",
+              "holdout": false
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 8205,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "diagonal",
+              "holdout": true
+            },
+            {
+              "iou": 1.0,
+              "reference_pixels": 12782,
+              "lost_pixels": 0,
+              "gained_pixels": 0,
+              "new_enclosed_background_pixels": 0,
+              "masked_rgb_mae_linear": 0.0,
+              "view": "lower-diagonal",
+              "holdout": true
+            }
+          ],
+          "passed_sampled_views": true
+        },
+        "visual_directory": "cycles",
+        "violations": [],
+        "accepted": true
+      }
+    ],
+    "smooth": [],
+    "probes": [
+      {
+        "label": "wall_gap_or_thickness",
+        "truth": [
+          0.4133333,
+          0.5
+        ],
+        "output": [
+          0.4133333,
+          0.5
+        ]
+      }
+    ],
+    "generation_seconds": 0.05101041700000003,
+    "total_seconds": 3.4654362919999997,
+    "parent_peak_rss": 75202560
+  },
+  {
+    "case": "crossing_parts",
+    "split": "validation",
+    "input_sha": "67a3ed07b252e974e3afd0d37dbf95bd04744f986ba6b265f466624649977fe9",
+    "output_sha": "67a3ed07b252e974e3afd0d37dbf95bd04744f986ba6b265f466624649977fe9",
+    "confirmed": 0,
+    "uncertain": 142,
+    "regions": 0,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.03982245899999998,
+    "total_seconds": 0.04011979199999999,
+    "parent_peak_rss": 68468736
+  },
+  {
+    "case": "parallel_parts",
+    "split": "validation",
+    "input_sha": "341ce63a9c2ad3f06071c460207e0a6dcce6b07c58c2d87d8a3f11a91b31c61d",
+    "output_sha": "341ce63a9c2ad3f06071c460207e0a6dcce6b07c58c2d87d8a3f11a91b31c61d",
+    "confirmed": 0,
+    "uncertain": 0,
+    "regions": 0,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [
+      {
+        "label": "wall_gap_or_thickness",
+        "truth": [
+          0.5,
+          0.53
+        ],
+        "output": [
+          0.5,
+          0.53
+        ]
+      }
+    ],
+    "generation_seconds": 0.018752292000000004,
+    "total_seconds": 0.03967958399999999,
+    "parent_peak_rss": 71811072
+  },
+  {
+    "case": "thin_shell",
+    "split": "validation",
+    "input_sha": "13bb9d31c9abae876cc4b89ad993aebc900b07dc0128eebb1c609dd52e8762de",
+    "output_sha": "13bb9d31c9abae876cc4b89ad993aebc900b07dc0128eebb1c609dd52e8762de",
+    "confirmed": 0,
+    "uncertain": 0,
+    "regions": 0,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [
+      {
+        "label": "wall_gap_or_thickness",
+        "truth": [
+          0.4883333,
+          0.5116667
+        ],
+        "output": [
+          0.4883333,
+          0.5116667
+        ]
+      }
+    ],
+    "generation_seconds": 0.005091709,
+    "total_seconds": 0.00814766699999997,
+    "parent_peak_rss": 67059712
+  },
+  {
+    "case": "intact_corner",
+    "split": "validation",
+    "input_sha": "137f9c1873ccbfc4c76188c1f32198fd1a63035cefede9d70d8ba9deab3bba79",
+    "output_sha": "137f9c1873ccbfc4c76188c1f32198fd1a63035cefede9d70d8ba9deab3bba79",
+    "confirmed": 0,
+    "uncertain": 0,
+    "regions": 0,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.012365208999999988,
+    "total_seconds": 0.012640291999999997,
+    "parent_peak_rss": 67076096
+  },
+  {
+    "case": "smooth_curve",
+    "split": "validation",
+    "input_sha": "f276732d086f95b999a3c4f3be5fcad3fed3101294ca6813a796ba4784759de8",
+    "output_sha": "f276732d086f95b999a3c4f3be5fcad3fed3101294ca6813a796ba4784759de8",
+    "confirmed": 32,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.04835800000000001,
+    "total_seconds": 0.048690750000000005,
+    "parent_peak_rss": 69238784
+  },
+  {
+    "case": "artificial_fold",
+    "split": "validation",
+    "input_sha": "192ad10a3ac876cf5b8acacf040887aa8ac16a428e65174f7fcdfba805834595",
+    "output_sha": "192ad10a3ac876cf5b8acacf040887aa8ac16a428e65174f7fcdfba805834595",
+    "confirmed": 32,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [
+      {
+        "region": "R647",
+        "audit": [],
+        "oracle": [],
+        "gained": true
+      }
+    ],
+    "probes": [],
+    "generation_seconds": 0.03732579199999997,
+    "total_seconds": 0.21492916700000003,
+    "parent_peak_rss": 74366976
+  },
+  {
+    "case": "ambiguous_support",
+    "split": "validation",
+    "input_sha": "8632e741c7d840879fbb2d8cbbfbb16925575ae5dfdc3bf24bf01ce9a2ba5505",
+    "output_sha": "8632e741c7d840879fbb2d8cbbfbb16925575ae5dfdc3bf24bf01ce9a2ba5505",
+    "confirmed": 60,
+    "uncertain": 0,
+    "regions": 1,
+    "construction_errors": [],
+    "attempts": [],
+    "smooth": [],
+    "probes": [],
+    "generation_seconds": 0.04022308299999999,
+    "total_seconds": 0.04057283300000003,
+    "parent_peak_rss": 69664768
+  }
+]

@@ -1,0 +1,35 @@
+macOS ARM64, checkout root, America/New_York, 2026-12-02
+Validated sequence (shell variables below abbreviate repeated paths).
+py=.deps/research-py/bin/python
+lab=research/reconstruction/feature
+base=research/reconstruction/local
+ev=progress/v9
+work=out/v9
+git rev-parse 361a5c1
+git status --short
+shasum -a 512 .deps/feature-v9/eigen.tar.gz
+c++ -std=c++20 -O2 -DNDEBUG -fno-fast-math -ffp-contract=off -I.deps/feature-v9/eigen-5.0.1 -I.deps/reconstruction-v7/CGAL-6.2.1/include -I.deps/reconstruction-v7/boost/1.92.0_1/include -I/opt/homebrew/opt/gmp/include -I/opt/homebrew/opt/mpfr/include "$lab/geometry.cpp" -L/opt/homebrew/opt/gmp/lib -lgmp -L/opt/homebrew/opt/mpfr/lib -lmpfr -o "$work/geometry"
+"$py" "$lab/feature_corpus.py" "$work/corpus" development
+"$py" "$lab/run.py" "$work" development
+"$py" "$lab/controller.py" "$work" "$ev/reports/controller.json"
+git rev-parse c430b74
+"$py" "$lab/feature_corpus.py" "$work/corpus" validation
+"$py" "$lab/run.py" "$work" validation
+/usr/bin/time -l "$py" "$lab/scoop.py" "$work"
+"$py" "$lab/collect.py" "$work" "$ev"
+"$py" "$lab/plates.py" "$work" "$ev/comparisons"
+python3 "$base/check_results.py" progress/v8
+sh "$base/regress.sh" "$work/regress" "$ev/logs"
+python3 "$base/verify_release.py" "$work" "$ev/reports/regressions.json"
+# Also exercised the packaged Blender 4.5.17 from a locally mounted read-only volume.
+# test_extension.py was first run in background, then with --gui, with the original 0.6.0 ZIP.
+"$py" "$lab/feature_corpus.py" out/v9-repeat-final/corpus validation
+"$py" "$lab/run.py" out/v9-repeat-final validation
+python3 "$ev/code-review/verify-evidence.py"
+git apply --reverse --check "$ev/code-review/implementation.patch"
+git diff --exit-code 361a5c1 f87f88f -- sdk cli worker blender_addon CMakeLists.txt CMakePresets.json vcpkg.json research/reconstruction/local
+python3 tools/check_progress.py progress/v9
+
+The standalone C++ adapter was also rebuilt from the recorded command to out/v9/geometry-rebuild.
+A four-vertex constrained triangulation produced the same triangle indices as the measured executable.
+For another run use the new output directories in code-review/reproduce.md.

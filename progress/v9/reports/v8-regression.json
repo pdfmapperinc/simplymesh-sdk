@@ -1,0 +1,903 @@
+{
+  "holes": [
+    {
+      "case": "sphere_face",
+      "signal": "none",
+      "decision": "abstain_missing",
+      "input_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "output_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "truth_verdict": "rejected",
+      "violations": [
+        "topology",
+        "volume",
+        "damage_unresolved"
+      ],
+      "evidence_is_synthetic": true
+    },
+    {
+      "case": "sphere_face",
+      "signal": "verified",
+      "decision": "propose_closure",
+      "input_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "output_sha": "a2f095edc489c3e040a445426271cdbda1d67178c23a2a980f9a1130759ca516",
+      "truth_verdict": "passed",
+      "violations": [],
+      "evidence_is_synthetic": true
+    },
+    {
+      "case": "sphere_face",
+      "signal": "contradictory",
+      "decision": "abstain_conflict",
+      "input_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "output_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "truth_verdict": "rejected",
+      "violations": [
+        "topology",
+        "volume",
+        "damage_unresolved"
+      ],
+      "evidence_is_synthetic": true
+    },
+    {
+      "case": "sphere_face",
+      "signal": "unverified",
+      "decision": "abstain_unverifiable",
+      "input_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "output_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "truth_verdict": "rejected",
+      "violations": [
+        "topology",
+        "volume",
+        "damage_unresolved"
+      ],
+      "evidence_is_synthetic": true
+    },
+    {
+      "case": "sphere_aperture",
+      "signal": "none",
+      "decision": "abstain_missing",
+      "input_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "output_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "truth_verdict": "passed",
+      "violations": [],
+      "evidence_is_synthetic": true
+    },
+    {
+      "case": "sphere_aperture",
+      "signal": "verified",
+      "decision": "preserve_aperture",
+      "input_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "output_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "truth_verdict": "passed",
+      "violations": [],
+      "evidence_is_synthetic": true
+    },
+    {
+      "case": "sphere_aperture",
+      "signal": "contradictory",
+      "decision": "abstain_conflict",
+      "input_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "output_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "truth_verdict": "passed",
+      "violations": [],
+      "evidence_is_synthetic": true
+    },
+    {
+      "case": "sphere_aperture",
+      "signal": "unverified",
+      "decision": "abstain_unverifiable",
+      "input_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "output_sha": "17ad81b993eb3f2923e80a796a0f8c148bba317c976891b2cfad64a5ac679909",
+      "truth_verdict": "passed",
+      "violations": [],
+      "evidence_is_synthetic": true
+    }
+  ],
+  "effect": {
+    "relocated": {
+      "violations": [
+        "normal_consistent",
+        "local_effect",
+        "positive_repair_effect",
+        "native_lineage"
+      ],
+      "interface": {
+        "exact_outside": true,
+        "seam": true,
+        "valid_patch_faces": true,
+        "patch_min_normal_cos": -1.0,
+        "normal_consistent": false,
+        "preserved_euler": true
+      },
+      "local_scan": {
+        "before": {
+          "complete": true,
+          "confirmed": 35,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "inventory"
+        },
+        "after": {
+          "complete": true,
+          "confirmed": 23,
+          "semantic_unknown": 0,
+          "numerically_ambiguous": false,
+          "new_forbidden": 0,
+          "unmatched_forbidden": 0,
+          "new_uncertain": 0,
+          "status": "inventory"
+        },
+        "effect": {
+          "targeted": 35,
+          "eliminated_targets": [
+            [
+              17,
+              20,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              17,
+              22,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              17,
+              33,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              17,
+              34,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              17,
+              36,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              18,
+              20,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              18,
+              22,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              18,
+              31,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              18,
+              33,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              18,
+              34,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              18,
+              36,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              19,
+              20,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              19,
+              22,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              19,
+              33,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              19,
+              34,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              19,
+              36,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              20,
+              22,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              20,
+              33,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              20,
+              34,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              20,
+              36,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              29,
+              31,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              29,
+              33,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              29,
+              34,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              29,
+              36,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              30,
+              31,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              30,
+              33,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              30,
+              34,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              30,
+              36,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              32,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              33,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              34,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              36,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              32,
+              33,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              32,
+              34,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              32,
+              36,
+              "forbidden/coplanar_overlap"
+            ]
+          ],
+          "remaining_targets": 0,
+          "remaining_exact": 0,
+          "novel_or_unmatched": [
+            [
+              31,
+              32,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              33,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              34,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              35,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              42,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              43,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              44,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              45,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              31,
+              46,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              32,
+              33,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              33,
+              34,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              33,
+              35,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              33,
+              44,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              33,
+              46,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              40,
+              42,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              40,
+              43,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              40,
+              44,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              40,
+              45,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              40,
+              46,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              42,
+              43,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              42,
+              44,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              42,
+              45,
+              "forbidden/coplanar_overlap"
+            ],
+            [
+              42,
+              46,
+              "forbidden/coplanar_overlap"
+            ]
+          ],
+          "passed": false
+        }
+      },
+      "effect": {
+        "targeted": 35,
+        "eliminated_targets": [
+          [
+            300,
+            303,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            300,
+            305,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            300,
+            340,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            300,
+            341,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            300,
+            343,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            301,
+            303,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            301,
+            305,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            301,
+            338,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            301,
+            340,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            301,
+            341,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            301,
+            343,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            302,
+            303,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            302,
+            305,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            302,
+            340,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            302,
+            341,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            302,
+            343,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            303,
+            305,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            303,
+            340,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            303,
+            341,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            303,
+            343,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            336,
+            338,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            336,
+            340,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            336,
+            341,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            336,
+            343,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            337,
+            338,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            337,
+            340,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            337,
+            341,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            337,
+            343,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            338,
+            339,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            338,
+            340,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            338,
+            341,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            338,
+            343,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            339,
+            340,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            339,
+            341,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            339,
+            343,
+            "forbidden/coplanar_overlap"
+          ]
+        ],
+        "remaining_targets": 0,
+        "remaining_exact": 0,
+        "novel_or_unmatched": [
+          [
+            619,
+            620,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            619,
+            621,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            619,
+            622,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            619,
+            623,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            619,
+            630,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            619,
+            631,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            619,
+            632,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            619,
+            633,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            619,
+            634,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            620,
+            621,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            621,
+            622,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            621,
+            623,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            621,
+            632,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            621,
+            634,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            628,
+            630,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            628,
+            631,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            628,
+            632,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            628,
+            633,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            628,
+            634,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            630,
+            631,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            630,
+            632,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            630,
+            633,
+            "forbidden/coplanar_overlap"
+          ],
+          [
+            630,
+            634,
+            "forbidden/coplanar_overlap"
+          ]
+        ],
+        "passed": false
+      },
+      "local_generated_contacts": [
+        [
+          619,
+          620,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          619,
+          621,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          619,
+          622,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          619,
+          623,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          619,
+          630,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          619,
+          631,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          619,
+          632,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          619,
+          633,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          619,
+          634,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          620,
+          621,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          621,
+          622,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          621,
+          623,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          621,
+          632,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          621,
+          634,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          628,
+          630,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          628,
+          631,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          628,
+          632,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          628,
+          633,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          628,
+          634,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          630,
+          631,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          630,
+          632,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          630,
+          633,
+          "forbidden/coplanar_overlap"
+        ],
+        [
+          630,
+          634,
+          "forbidden/coplanar_overlap"
+        ]
+      ],
+      "repaired_scan": {
+        "complete": true,
+        "confirmed": 23,
+        "semantic_unknown": 0,
+        "numerically_ambiguous": false,
+        "new_forbidden": 4,
+        "unmatched_forbidden": 19,
+        "new_uncertain": 0,
+        "status": "rejected"
+      },
+      "original_scan": {
+        "complete": true,
+        "confirmed": 23,
+        "semantic_unknown": 0,
+        "numerically_ambiguous": false,
+        "new_forbidden": 4,
+        "unmatched_forbidden": 19,
+        "new_uncertain": 0,
+        "status": "rejected"
+      },
+      "decoded_topology": {
+        "triangles": 648,
+        "boundary_edges": 72,
+        "nonmanifold_edges": 0,
+        "winding_conflicts": 0,
+        "bow_tie_vertices": 0,
+        "coincident_faces": 0,
+        "degenerate_faces": 0,
+        "edge_components": 1,
+        "vertex_components": 1
+      },
+      "protection": {
+        "protected_faces": 11,
+        "protected_vertices": 83,
+        "fully_locked_faces": 12,
+        "eligible_edges_before_link_and_cost": 914,
+        "protected_area_fraction": 0.024024024070610918
+      }
+    },
+    "unchanged_gain": {
+      "targeted": 35,
+      "eliminated_targets": [],
+      "remaining_targets": 35,
+      "remaining_exact": 35,
+      "novel_or_unmatched": [],
+      "passed": false
+    },
+    "forged_origin": "claimed source face changed",
+    "outside_change_detected": true,
+    "source_vertex": 178,
+    "relocated_vertex": 179
+  }
+}

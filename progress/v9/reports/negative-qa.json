@@ -1,0 +1,57 @@
+{
+  "exchanged_sides": [
+    "crease_incidence",
+    "signed_dihedral",
+    "side_normals",
+    "oracle_crease"
+  ],
+  "t_vertex": [
+    "crease_incidence"
+  ],
+  "collapsed_triangle": {
+    "min_angle": {
+      "min": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "aspect": {
+      "min": 3.6231061587745468e+28,
+      "p05": 3.6231061587745468e+28,
+      "p50": 3.6231061587745468e+28,
+      "p95": 3.6231061587745468e+28,
+      "max": 3.6231061587745468e+28
+    },
+    "area": {
+      "min": 0.0,
+      "p05": 0.0,
+      "p50": 0.0,
+      "p95": 0.0,
+      "max": 0.0
+    },
+    "edges": {
+      "min": 0.0,
+      "p05": 0.01903445864419198,
+      "p50": 0.1903445864419198,
+      "p95": 0.1903445864419198,
+      "max": 0.1903445864419198
+    },
+    "degenerate": 1,
+    "near_degenerate": 0
+  },
+  "narrowed_gap": {
+    "radius": 0.11829519271850586,
+    "before_triangle_pairs": 252,
+    "after_triangle_pairs": 274,
+    "sheet_faces_before": 2,
+    "sheet_faces_after": 2,
+    "before_min": 0.0845000147819519,
+    "after_min": 0.044500023126602166,
+    "reduced_source_faces": [
+      1153,
+      1152
+    ],
+    "passed": false
+  }
+}

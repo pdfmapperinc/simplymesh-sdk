@@ -1,0 +1,19 @@
+R5363 [('R5363', ['sharp_segmentation_not_two']), ('R6153', ['sharp_segmentation_not_two']), ('R5206', ['sharp_segmentation_not_two'])]
+        1.90 real         7.93 user         1.03 sys
+           168787968  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               28547  page reclaims
+                  31  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  26  voluntary context switches
+                4216  involuntary context switches
+         70819103920  instructions retired
+         27042117705  cycles elapsed
+           134482048  peak memory footprint

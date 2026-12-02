@@ -1,6 +1,6 @@
 # Индекс отчётов AI Asset Optimizer SDK
 
-**Последний отчёт** — [Progress Report v8](progress/v8/progress-v8.md), SDK 0.6.0. Исследованы локальные складки, происхождение контактов и условия допуска реконструкции Scoop.
+**Последний отчёт** — [Progress Report v9](progress/v9/progress-v9.md), SDK 0.6.0. Двухстороннее восстановление подтвердилось на синтетике. На выбранном участке Scoop геометрическая опора оказалась недостаточной.
 
 | Папка | Отчёт | SDK | Этап | Статус | Проверенный commit |
 |---|---|---|---|---|---|
@@ -12,6 +12,7 @@
 | [v6](progress/v6/) | [Отчёт v6](progress/v6/progress-v6.md) | 0.6.0 | M2/M3, локальный guard, Scoop LOD0 и экспериментальный staged LOD1 | COMPLETED | `1b6f107` |
 | [v7](progress/v7/) | [Отчёт v7](progress/v7/progress-v7.md) | 0.6.0 | M2/M6, исследование реконструкции и независимая оценка | COMPLETED | `551e658` |
 | [v8](progress/v8/) | [Отчёт v8](progress/v8/progress-v8.md) | 0.6.0 | M2/M6, локальное восстановление подтверждённой складки | COMPLETED | `5e0368c` |
+| [v9](progress/v9/) | [Отчёт v9](progress/v9/progress-v9.md) | 0.6.0 | M2/M6, сохранение конструктивного перегиба и проверка конфликтов | COMPLETED | `f87f88f` |
 
 - [Обязательная структура и правила архива](progress/README.md)
 - [Точная копия предыдущего PROGRESS.md](progress/v1/archive/PROGRESS-before-migration.md)

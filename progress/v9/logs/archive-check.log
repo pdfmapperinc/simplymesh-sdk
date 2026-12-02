@@ -1,0 +1,4 @@
+OK: v9
+Git-index export, full archive: OK: v1, v2, v3, v4, v5, v6, v7, v8, v9
+Verified 24 truth and 24 damaged GLB hashes, 10 reconstructed GLB hashes, 14 unchanged outputs, the outside-face partition and archived graph counts.
+Verified verbatim assignment, all sections, 74 unique specification IDs, all 23 registry records, JSON parsing and exclusion of private inputs.

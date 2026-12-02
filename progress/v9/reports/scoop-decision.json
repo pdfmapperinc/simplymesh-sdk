@@ -1,0 +1,27 @@
+{
+  "region": "R5363",
+  "source_sha256": "a511bb93e42e422902517f8f27c8381b8f7d1f910f73a49916492e4943689ee4",
+  "admission": "REJECTED_BEFORE_EXCISION",
+  "reason": [
+    "sharp_segmentation_not_two"
+  ],
+  "feature_line": null,
+  "faces": 31,
+  "target_pairs": 19,
+  "candidate": null,
+  "qa": {
+    "effect": "NOT_APPLICABLE",
+    "exact_outside": "NOT_APPLICABLE",
+    "seam": "NOT_APPLICABLE",
+    "line": "NOT_APPLICABLE",
+    "side_normals": "NOT_APPLICABLE",
+    "topology": "NOT_APPLICABLE",
+    "intersection": "NOT_APPLICABLE",
+    "provenance": "NOT_APPLICABLE",
+    "geometry": "NOT_APPLICABLE",
+    "visual": "NOT_APPLICABLE",
+    "decoded_glb": "NOT_APPLICABLE"
+  },
+  "retained_reference_sha256": "a511bb93e42e422902517f8f27c8381b8f7d1f910f73a49916492e4943689ee4",
+  "simplifier_B": "DEFERRED"
+}

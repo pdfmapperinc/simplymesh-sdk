@@ -1,0 +1,12 @@
+c430b74d6b48e084cec4b92d2e30b256b4f9b266 Freeze two-sided crease reconstruction, source evidence and decoded gates before holdout
+f87f88f30306b81e7d175e2c8b51167417f8a921 Verify crease fidelity, local clearance and conflicts on independent fixtures
+A	research/reconstruction/feature/README.md
+A	research/reconstruction/feature/collect.py
+A	research/reconstruction/feature/controller.py
+A	research/reconstruction/feature/feature_corpus.py
+A	research/reconstruction/feature/geometry.cpp
+A	research/reconstruction/feature/plates.py
+A	research/reconstruction/feature/quality.py
+A	research/reconstruction/feature/run.py
+A	research/reconstruction/feature/scoop.py
+A	research/reconstruction/feature/strategy.py

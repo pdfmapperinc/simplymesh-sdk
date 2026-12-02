@@ -22,3 +22,5 @@
 CGAL 6.2.1, отдельный C++ probe, анализ Python и аудит на исходном ядре исполнены на macOS 15.6.1 ARM64. На этом же Mac прошли Release, Debug, ASan/UBSan и регрессии Blender 4.5.17 / 5.2.0 с прежним ZIP 0.6.0. Windows x64 для SDK и исследования — NOT_TESTED. [Измерения и журналы](../progress/v7/progress-v7.md)
 
 Лаборатория v8 с нативным аудитором и локальным fit проверена на macOS 15.6.1 ARM64. Повторены три конфигурации SDK и Blender 4.5.17 / 5.2.0 GUI и background. Windows x64 NOT_TESTED. [Отчёт v8](../progress/v8/progress-v8.md)
+
+Лаборатория v9 с CGAL 6.2.1 и Eigen 5.0.1 проверена на macOS 15.6.1 ARM64. Release, Debug, ASan/UBSan прошли по 6/6. Расширение SDK 0.6.0 прошло background и GUI в Blender 4.5.17 LTS и 5.2.0. Windows x64 для v9 — NOT_TESTED. [Отчёт v9](../progress/v9/progress-v9.md)

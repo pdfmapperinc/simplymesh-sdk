@@ -1,0 +1,22 @@
+{
+  "source_sha": "a511bb93e42e422902517f8f27c8381b8f7d1f910f73a49916492e4943689ee4",
+  "original_sha": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+  "all_regions": 124,
+  "seven": {
+    "R957": 10,
+    "R5206": 18,
+    "R5363": 19,
+    "R6153": 4,
+    "R8682": 18,
+    "R23354": 14,
+    "R25884": 17
+  },
+  "selected": "R5363",
+  "inventory": {
+    "complete": true,
+    "confirmed": 5307,
+    "semantic_unknown": 4933
+  },
+  "analysis_seconds": 1.452888834,
+  "attempt": null
+}
