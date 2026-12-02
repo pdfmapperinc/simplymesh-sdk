@@ -1,0 +1,19 @@
+{"event":"started","job_fraction":0.0,"job_id":"fish","schema_version":"2.0","seq":1,"stage":"P00"}
+{"event":"progress","job_fraction":0.04,"job_id":"fish","schema_version":"2.0","seq":2,"stage":"P02"}
+{"event":"progress","job_fraction":0.1,"job_id":"fish","schema_version":"2.0","seq":3,"stage":"P03"}
+{"backend":"cpu/meshoptimizer","device":"CPU","event":"backend_selected","job_fraction":0.18,"job_id":"fish","reason":"CPU baseline","schema_version":"2.0","seq":4,"stage":"P06"}
+{"event":"progress","job_fraction":0.18,"job_id":"fish","lod":0,"schema_version":"2.0","seq":5,"stage":"P06"}
+{"event":"progress","job_fraction":0.24,"job_id":"fish","lod":0,"schema_version":"2.0","seq":6,"stage":"P14"}
+{"event":"progress","job_fraction":0.28,"job_id":"fish","lod":0,"schema_version":"2.0","seq":7,"stage":"P11"}
+{"event":"progress","job_fraction":0.28,"job_id":"fish","lod":0,"schema_version":"2.0","seq":8,"stage":"P11"}
+{"event":"progress","job_fraction":0.38,"job_id":"fish","lod":1,"schema_version":"2.0","seq":9,"stage":"P06"}
+{"event":"progress","job_fraction":0.44,"job_id":"fish","lod":1,"schema_version":"2.0","seq":10,"stage":"P14"}
+{"event":"progress","job_fraction":0.48000000000000004,"job_id":"fish","lod":1,"schema_version":"2.0","seq":11,"stage":"P11"}
+{"event":"progress","job_fraction":0.5800000000000001,"job_id":"fish","lod":2,"schema_version":"2.0","seq":12,"stage":"P06"}
+{"event":"progress","job_fraction":0.6399999999999999,"job_id":"fish","lod":2,"schema_version":"2.0","seq":13,"stage":"P14"}
+{"event":"progress","job_fraction":0.6799999999999999,"job_id":"fish","lod":2,"schema_version":"2.0","seq":14,"stage":"P11"}
+{"event":"progress","job_fraction":0.78,"job_id":"fish","lod":3,"schema_version":"2.0","seq":15,"stage":"P06"}
+{"event":"progress","job_fraction":0.8400000000000001,"job_id":"fish","lod":3,"schema_version":"2.0","seq":16,"stage":"P14"}
+{"event":"progress","job_fraction":0.8800000000000001,"job_id":"fish","lod":3,"schema_version":"2.0","seq":17,"stage":"P11"}
+{"event":"progress","job_fraction":0.8800000000000001,"job_id":"fish","lod":3,"schema_version":"2.0","seq":18,"stage":"P11"}
+{"event":"finished","job_fraction":1.0,"job_id":"fish","manifest":"/Users/georgii/Desktop/Projects/Simplygon SDK/out/v4/verified/fish/manifest.json","schema_version":"2.0","seq":19,"status":"partial"}

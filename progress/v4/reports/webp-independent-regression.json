@@ -1,0 +1,78 @@
+{
+  "source": "source_original.glb",
+  "blender": "5.2.0 LTS",
+  "renderer": "Cycles CPU",
+  "suite": "independent_regression",
+  "size": 256,
+  "samples": 12,
+  "seed": 17,
+  "camera_world_center": [
+    2.25,
+    -4.875,
+    -2.5
+  ],
+  "camera_ortho_scale": 1.6494226341117153,
+  "color_metric": "linear RGB converted from Standard sRGB PNG, on the common foreground mask",
+  "comparisons": {
+    "source_vs_repaired": {
+      "iou_limit": 0.995,
+      "worst_iou": 1.0,
+      "worst_holdout_iou": 1.0,
+      "worst_masked_rgb_mae_linear": 0.0,
+      "new_enclosed_background_pixels": 0,
+      "views": [
+        {
+          "iou": 1.0,
+          "reference_pixels": 6103,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0,
+          "view": "regression-upper-oblique",
+          "holdout": true
+        },
+        {
+          "iou": 1.0,
+          "reference_pixels": 18608,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0,
+          "view": "regression-low-oblique",
+          "holdout": true
+        }
+      ],
+      "passed_sampled_views": true
+    },
+    "candidate-0-LOD0": {
+      "iou_limit": 0.995,
+      "worst_iou": 1.0,
+      "worst_holdout_iou": 1.0,
+      "worst_masked_rgb_mae_linear": 0.00032963670673780143,
+      "new_enclosed_background_pixels": 0,
+      "views": [
+        {
+          "iou": 1.0,
+          "reference_pixels": 6103,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.00032963670673780143,
+          "view": "regression-upper-oblique",
+          "holdout": true
+        },
+        {
+          "iou": 1.0,
+          "reference_pixels": 18608,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.00016044022049754858,
+          "view": "regression-low-oblique",
+          "holdout": true
+        }
+      ],
+      "passed_sampled_views": true
+    }
+  }
+}

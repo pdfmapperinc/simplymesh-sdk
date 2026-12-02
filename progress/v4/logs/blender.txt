@@ -1,0 +1,10 @@
+blender45-background.log
+ASSETOPT_BLENDER_PASS 4.5.17 LTS 4 3276
+ASSETOPT_BLENDER_CANCEL_PASS 4.5.17 LTS
+blender45-gui.log
+ASSETOPT_BLENDER_MODAL_PASS 4.5.17 LTS import, cancellation, fallback warning and content verification
+blender52-background.log
+ASSETOPT_BLENDER_PASS 5.2.0 LTS 4 3276
+ASSETOPT_BLENDER_CANCEL_PASS 5.2.0 LTS
+blender52-gui.log
+ASSETOPT_BLENDER_MODAL_PASS 5.2.0 LTS import, cancellation, fallback warning and content verification

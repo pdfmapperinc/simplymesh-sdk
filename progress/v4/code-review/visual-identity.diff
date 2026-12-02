@@ -1,0 +1,438 @@
+diff --git a/blender_addon/__init__.py b/blender_addon/__init__.py
+index 089576d..63aa9a1 100644
+--- a/blender_addon/__init__.py
++++ b/blender_addon/__init__.py
+@@ -157,6 +157,6 @@ class ASSETOPT_OT_optimize(bpy.types.Operator):
+                 message = "Result saved. Switch back to the original scene to import"
+             elif levels[0].get("fallback"):
+-                reduced = sum(not level.get("fallback") for level in levels)
+-                message = f"Imported reference LOD0 and {reduced} reduced LODs"
++                source = "repaired reference" if levels[0]["kind"] == "repaired_reference" else "original-compatible mesh"
++                message = f"Imported verified fallback LOD0 ({source}). See report for reason"
+             elif code == 2:
+                 message = f"Imported {len(levels)} validated LODs. See report for limits"
+diff --git a/blender_addon/blender_manifest.toml b/blender_addon/blender_manifest.toml
+index 86f2169..5cc48ee 100644
+--- a/blender_addon/blender_manifest.toml
++++ b/blender_addon/blender_manifest.toml
+@@ -1,5 +1,5 @@
+ schema_version = "1.0.0"
+ id = "assetopt"
+-version = "0.3.0"
++version = "0.4.0"
+ name = "AI Asset Optimizer"
+ tagline = "Optimize static assets with a local CPU worker"
+diff --git a/blender_addon/import_result.py b/blender_addon/import_result.py
+index dadb156..ba4640f 100644
+--- a/blender_addon/import_result.py
++++ b/blender_addon/import_result.py
+@@ -1,3 +1,6 @@
++import hashlib
+ import json
++import shutil
++import tempfile
+ from pathlib import Path
+
+@@ -5,30 +8,54 @@ import bpy
+
+
++def verify_content(path, level):
++    digest = hashlib.sha256()
++    with path.open("rb") as stream:
++        size = 0
++        for block in iter(lambda: stream.read(65536), b""):
++            digest.update(block)
++            size += len(block)
++    if size != level["bytes"] or digest.hexdigest() != level["sha256"]:
++        raise ValueError("Published GLB content does not match verification")
++
++
+ def read_levels(directory):
+     manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+     report = json.loads((directory / "report.json").read_text(encoding="utf-8"))
+     levels = manifest["lods"]
+-    if (not isinstance(levels, list) or len(levels) > 4
+-            or not levels or levels[0].get("lod") != 0
+-            or manifest.get("schema_version") != "2.0" or report.get("schema_version") != "2.0" or manifest.get("report") != "report.json"
+-            or manifest.get("status") not in {"success", "partial"}
+-            or report.get("status") != manifest["status"] or report.get("accepted_lods") != levels):
++    if (not isinstance(levels, list) or not 1 <= len(levels) <= 4 or levels[0].get("lod") != 0
++            or manifest.get("schema_version") != "3.0" or report.get("schema_version") != "3.0"
++            or manifest.get("report") != "report.json" or manifest.get("status") not in {"success", "partial"}
++            or report.get("status") != manifest["status"] or report.get("accepted_lods") != levels
++            or report["quality"]["visual"] != "provider_required"):
+         raise ValueError("Worker manifest and report do not match")
+     previous_id = -1
+-    previous_count = float("inf")
++    previous_count = None
+     for level in levels:
+         identifier = level["lod"]
+         count = level["triangles"]
+         expected = f"LOD{identifier}.glb"
++        fallback = level["fallback"]
++        kind = level["kind"]
+         if (type(identifier) is not int or not previous_id < identifier <= 3
+-                or type(count) is not int or not 0 < count < previous_count or level["file"] != expected
+-                or level.get("verification") != "sampled_visual" or level.get("fallback") is not False
+-                or (directory / expected).stat().st_size != level["bytes"]):
++                or type(count) is not int or count <= 0 or level["file"] != expected
++                or level.get("verification") != "sampled_visual" or type(fallback) is not bool
++                or previous_count is not None and (previous_count - count) / previous_count < 0.05
++                or not fallback and kind != "optimized"
++                or fallback and (kind not in {"repaired_reference", "original_compatible"}
++                                 or identifier != 0 or len(levels) != 1 or level["target_met"] is not False
++                                 or not level.get("fallback_reason") or manifest["status"] != "partial")
++                or manifest["status"] == "success" and level["target_met"] is not True):
+             raise ValueError("Worker output contains an invalid LOD")
+         candidate = next((c for c in report["lod_candidates"] if c["lod"] == identifier), None)
+-        checks = candidate["visual_attempts"][-2:] if candidate and candidate["status"] == "accepted" else []
+-        if (len(checks) != 2 or [v["check"]["phase"] for v in checks] != ["selection","holdout"]
+-                or any(v["triangles"] != count or v["check"]["status"] != "passed" for v in checks)):
+-            raise ValueError("Missing final visual verification")
++        if (candidate is None or candidate["status"] != ("fallback" if fallback else "accepted")
++                or candidate["selected_candidate_id"] != level["candidate_id"]):
++            raise ValueError("Worker report refers to a different candidate")
++        checks = candidate["visual_attempts"][-2:]
++        if (len(checks) != 2 or [v["check"]["phase"] for v in checks] != ["selection", "final"]
++                or any(v["triangles"] != count or v["bytes"] != level["bytes"] or v["check"]["status"] != "passed"
++                       or any(v[key] != level[key] or v["check"][key] != level[key]
++                              for key in ("candidate_id", "sha256")) for v in checks)):
++            raise ValueError("Missing visual verification for this GLB")
++        verify_content(directory / expected, level)
+         previous_id, previous_count = identifier, count
+     return levels
+@@ -52,7 +79,14 @@ def import_levels(context, directory):
+             root.children.link(collection)
+             collection["triangles"] = level["triangles"]
+-            collection["reference_fallback"] = level.get("fallback", False)
++            collection["reference_fallback"] = level["fallback"]
++            if level["fallback"]:
++                collection["fallback_kind"] = level["kind"]
++                collection["fallback_reason"] = level["fallback_reason"]
+             existing = set(bpy.data.objects)
+-            result = bpy.ops.import_scene.gltf(filepath=str(directory / level["file"]))
++            with tempfile.TemporaryDirectory(prefix="assetopt-import-") as temporary:
++                snapshot = Path(temporary) / level["file"]
++                shutil.copyfile(directory / level["file"], snapshot)
++                verify_content(snapshot, level)
++                result = bpy.ops.import_scene.gltf(filepath=str(snapshot))
+             created = set(bpy.data.objects) - existing
+             if result != {"FINISHED"} or not any(obj.type == "MESH" for obj in created):
+diff --git a/blender_addon/process.py b/blender_addon/process.py
+index 0ad941b..f378143 100644
+--- a/blender_addon/process.py
++++ b/blender_addon/process.py
+@@ -32,4 +32,5 @@ class VisualHost:
+                                                         subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0))
+             except OSError:
++                (self.channel / "unavailable").touch()
+                 self.failed = True
+         elif self.process.poll() is not None:
+diff --git a/blender_headless/visual_qa.py b/blender_headless/visual_qa.py
+index c232da5..626a6c2 100644
+--- a/blender_headless/visual_qa.py
++++ b/blender_headless/visual_qa.py
+@@ -1,3 +1,4 @@
+ """Blender-side reference renderer. Invoked by tools/visual_qa.py."""
++import hashlib
+ import json
+ import math
+@@ -18,4 +19,9 @@ VIEWS = [
+     ("diagonal", (1, -2, 1), True), ("lower-diagonal", (-2, 1, -1), True),
+ ]
++# These cameras are reserved for offline regression and never served over IPC.
++REGRESSION_VIEWS = [
++    ("regression-upper-oblique", (-3, -1, 2), True),
++    ("regression-low-oblique", (2, 3, -0.6), True),
++]
+ IOU_LIMITS = (0.995, 0.985, 0.97, 0.94)
+
+@@ -219,5 +225,10 @@ def compare_variant(out, label, originals, variant, iou_limit, views=VIEWS):
+
+ def main():
+-    out, size, original, reference, *candidate = sys.argv[sys.argv.index("--") + 1:]
++    args = sys.argv[sys.argv.index("--") + 1:]
++    regression = args[0] == "--regression"
++    if regression:
++        args = args[1:]
++    views = REGRESSION_VIEWS if regression else VIEWS
++    out, size, original, reference, *candidate = args
+     out, size = Path(out), int(size)
+     scene, camera = setup(size)
+@@ -225,8 +236,8 @@ def main():
+     center, width = reference_frame(meshes)
+     add_lights(scene, center, width)
+-    source_images = render(scene, camera, center, width, out / "before")
++    source_images = render(scene, camera, center, width, out / "before", views)
+     clear_asset(objects)
+     report = {"source": str(original), "blender": bpy.app.version_string, "renderer": "Cycles CPU",
+-              "size": size, "samples": scene.cycles.samples, "seed": scene.cycles.seed,
++              "suite": "independent_regression" if regression else "standard", "size": size, "samples": scene.cycles.samples, "seed": scene.cycles.seed,
+               "camera_world_center": list(center), "camera_ortho_scale": width * 1.13,
+               "color_metric": "linear RGB converted from Standard sRGB PNG, on the common foreground mask",
+@@ -235,8 +246,8 @@ def main():
+     if reference != "-":
+         objects, _ = import_asset(reference)
+-        reference_images = render(scene, camera, center, width, out / "repaired")
++        reference_images = render(scene, camera, center, width, out / "repaired", views)
+         clear_asset(objects)
+         report["comparisons"]["source_vs_repaired"] = compare_variant(
+-            out, "repair", source_images, reference_images, IOU_LIMITS[0])
++            out, "repair", source_images, reference_images, IOU_LIMITS[0], views)
+     for index, path in enumerate(candidate):
+         filename = Path(path).stem
+@@ -244,7 +255,7 @@ def main():
+         label = f"candidate-{index}-{filename}"
+         objects, _ = import_asset(path)
+-        images = render(scene, camera, center, width, out / label)
++        images = render(scene, camera, center, width, out / label, views)
+         clear_asset(objects)
+-        report["comparisons"][label] = compare_variant(out, label, reference_images, images, IOU_LIMITS[lod])
++        report["comparisons"][label] = compare_variant(out, label, reference_images, images, IOU_LIMITS[lod], views)
+     (out / "visual_report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
+     print("ASSETOPT_VISUAL_QA", out / "visual_report.json")
+@@ -270,7 +281,7 @@ class Session:
+     def check(self, request):
+         phase, lod = request["phase"], request["lod"]
+-        if request["protocol"] != 1 or request["size"] != 256 or phase not in {"selection","holdout"} or not 0 <= lod < 4:
++        if request["protocol"] != 2 or request["size"] != 256 or phase not in {"selection","final"} or not 0 <= lod < 4:
+             raise ValueError("Unsupported visual request")
+-        views = [v for v in VIEWS if v[2] == (phase == "holdout")]
++        views = [v for v in VIEWS if v[2] == (phase == "final")]
+         out = Path(request["evidence"])
+         if phase not in self.cache:
+@@ -280,10 +291,23 @@ class Session:
+             self.cache[phase] = original,repaired,repair
+         original,repaired,repair = self.cache[phase]
+-        after = self.images(request["candidate"],out/"candidate",views)
++        candidate = Path(request["candidate"])
++        def content_digest():
++            digest = hashlib.sha256()
++            with candidate.open("rb") as stream:
++                for block in iter(lambda: stream.read(65536), b""):
++                    digest.update(block)
++            return digest.hexdigest()
++
++        digest = content_digest()
++        if digest != request["sha256"]:
++            raise ValueError("Visual input SHA-256 mismatch")
++        after = self.images(candidate,out/"candidate",views)
++        if content_digest() != digest:
++            raise ValueError("Visual input changed during rendering")
+         comparisons = {"original_repaired":repair,
+                        "repaired_candidate":compare_variant(out,"repaired_candidate",repaired,after,IOU_LIMITS[lod],views),
+                        "original_candidate":compare_variant(out,"original_candidate",original,after,IOU_LIMITS[lod],views)}
+-        result = {key:request[key] for key in ("protocol","id","phase","size","lod")}
+-        result.update(renderer="Cycles CPU / Blender "+bpy.app.version_string, comparisons=comparisons)
++        result = {key:request[key] for key in ("protocol","id","phase","size","lod","candidate_id")}
++        result.update(sha256=digest, renderer="Cycles CPU / Blender "+bpy.app.version_string, comparisons=comparisons)
+         if sys.platform == "darwin":
+             import resource
+@@ -295,5 +319,5 @@ def serve(channel):
+     session = Session()
+     # A normal supervisor stops us at worker exit. Bound idle lifetime if it disappears.
+-    for seq in range(1, 17):
++    for seq in range(1, 31):
+         request = channel / f"request-{seq}.json"
+         deadline = time.monotonic()+300
+diff --git a/sdk/src/pipeline/content_identity.cpp b/sdk/src/pipeline/content_identity.cpp
+new file mode 100644
+index 0000000..11ba97d
+--- /dev/null
++++ b/sdk/src/pipeline/content_identity.cpp
+@@ -0,0 +1,99 @@
++#include "content_identity.hpp"
++
++#include <array>
++#include <fstream>
++#include <memory>
++#include <stdexcept>
++
++#if defined(__APPLE__)
++#include <CommonCrypto/CommonDigest.h>
++#elif defined(_WIN32)
++#define WIN32_LEAN_AND_MEAN
++#define NOMINMAX
++#include <windows.h>
++#include <bcrypt.h>
++#else
++#include <openssl/evp.h>
++#endif
++
++namespace assetopt {
++namespace {
++class Digest {
++public:
++    Digest() {
++#if defined(__APPLE__)
++        check(CC_SHA256_Init(&state_) == 1);
++#elif defined(_WIN32)
++        BCRYPT_ALG_HANDLE provider{};
++        check(BCryptOpenAlgorithmProvider(&provider, BCRYPT_SHA256_ALGORITHM, nullptr, 0) == 0);
++        const auto status = BCryptCreateHash(provider, &state_, nullptr, 0, nullptr, 0, 0);
++        if (status != 0) BCryptCloseAlgorithmProvider(provider, 0);
++        check(status == 0);
++        provider_ = provider;
++#else
++        check(state_ && EVP_DigestInit_ex(state_.get(), EVP_sha256(), nullptr) == 1);
++#endif
++    }
++
++    ~Digest() {
++#if defined(_WIN32)
++        BCryptDestroyHash(state_);
++        BCryptCloseAlgorithmProvider(provider_, 0);
++#endif
++    }
++
++    void append(unsigned char* bytes, unsigned count) {
++#if defined(__APPLE__)
++        check(CC_SHA256_Update(&state_, bytes, count) == 1);
++#elif defined(_WIN32)
++        check(BCryptHashData(state_, bytes, count, 0) == 0);
++#else
++        check(EVP_DigestUpdate(state_.get(), bytes, count) == 1);
++#endif
++    }
++
++    std::array<unsigned char, 32> finish() {
++        std::array<unsigned char, 32> bytes{};
++#if defined(__APPLE__)
++        check(CC_SHA256_Final(bytes.data(), &state_) == 1);
++#elif defined(_WIN32)
++        check(BCryptFinishHash(state_, bytes.data(), static_cast<ULONG>(bytes.size()), 0) == 0);
++#else
++        check(EVP_DigestFinal_ex(state_.get(), bytes.data(), nullptr) == 1);
++#endif
++        return bytes;
++    }
++private:
++    static void check(bool ok) {
++        if (!ok) throw std::runtime_error("SHA-256 provider failed");
++    }
++#if defined(__APPLE__)
++    CC_SHA256_CTX state_{};
++#elif defined(_WIN32)
++    BCRYPT_ALG_HANDLE provider_{};
++    BCRYPT_HASH_HANDLE state_{};
++#else
++    std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> state_{EVP_MD_CTX_new(), EVP_MD_CTX_free};
++#endif
++};
++}
++
++std::string sha256_file(const std::filesystem::path& path) {
++    std::ifstream file(path, std::ios::binary);
++    if (!file) throw std::runtime_error("could not read GLB for SHA-256");
++    Digest digest;
++    std::array<unsigned char, 64 * 1024> buffer;
++    while (file) {
++        file.read(reinterpret_cast<char*>(buffer.data()), buffer.size());
++        if (const auto count = file.gcount(); count > 0) digest.append(buffer.data(), static_cast<unsigned>(count));
++    }
++    if (!file.eof() || file.bad()) throw std::runtime_error("GLB hash read failed");
++    std::string result;
++    constexpr char hex[] = "0123456789abcdef";
++    for (auto byte : digest.finish()) {
++        result.push_back(hex[byte >> 4]);
++        result.push_back(hex[byte & 15]);
++    }
++    return result;
++}
++}
+diff --git a/sdk/src/pipeline/content_identity.hpp b/sdk/src/pipeline/content_identity.hpp
+new file mode 100644
+index 0000000..2c7f8c0
+--- /dev/null
++++ b/sdk/src/pipeline/content_identity.hpp
+@@ -0,0 +1,8 @@
++#pragma once
++
++#include <filesystem>
++#include <string>
++
++namespace assetopt {
++std::string sha256_file(const std::filesystem::path& path);
++}
+diff --git a/sdk/src/pipeline/visual.cpp b/sdk/src/pipeline/visual.cpp
+index 2b40e67..47af2a6 100644
+--- a/sdk/src/pipeline/visual.cpp
++++ b/sdk/src/pipeline/visual.cpp
+@@ -1,3 +1,4 @@
+ #include "visual.hpp"
++#include "content_identity.hpp"
+ #include "assetopt/application.hpp"
+ #include "assetopt/scene.hpp"
+@@ -62,13 +63,17 @@ bool validate_rows(const Json& rows, bool holdout, double iou_limit) {
+ } // namespace
+
+-Json VisualProvider::evaluate(unsigned lod, bool holdout, const std::string& file,
++Json VisualProvider::evaluate(unsigned lod, bool holdout, const fs::path& file,
++                              const std::string& candidate_id, const std::string& digest, bool original_fallback,
+                               const std::function<void()>& checkpoint) {
+     const auto start = Clock::now();
+     const auto id = ++sequence_;
+     const auto token = std::to_string(id);
+-    const auto phase = holdout ? "holdout" : "selection";
++    const auto phase = holdout ? "final" : "selection";
+     const auto evidence = fs::path("visual") / (token + "-" + phase);
+     fs::create_directories(package_ / evidence);
+-    const Json request = {{"protocol", 1},
++    if (sha256_file(file) != digest) throw std::runtime_error("candidate changed before visual request");
++    const Json request = {{"protocol", 2},
++                          {"candidate_id", candidate_id},
++                          {"sha256", digest},
+                           {"id", id},
+                           {"lod", lod},
+@@ -77,5 +82,5 @@ Json VisualProvider::evaluate(unsigned lod, bool holdout, const std::string& fil
+                           {"original", utf8(package_ / "source_original.glb")},
+                           {"repaired", utf8(package_ / "source_repaired.glb")},
+-                          {"candidate", utf8(package_ / file)},
++                          {"candidate", utf8(file)},
+                           {"evidence", utf8(package_ / evidence)}};
+     const auto pending = channel_ / ("request-" + token + ".tmp");
+@@ -87,5 +92,6 @@ Json VisualProvider::evaluate(unsigned lod, bool holdout, const std::string& fil
+     }
+     fs::rename(pending, channel_ / ("request-" + token + ".json"));
+-    Json result = {{"id", id}, {"phase", phase}, {"evidence", utf8(evidence)}, {"status", "provider_error"}};
++    Json result = {{"id", id}, {"phase", phase}, {"evidence", utf8(evidence)}, {"status", "provider_error"},
++                   {"candidate_id", candidate_id}, {"sha256", digest}};
+     const auto response = channel_ / ("response-" + token + ".json");
+     while (!fs::is_regular_file(response) && !fs::exists(channel_ / "stopped") && Clock::now() - start < timeout_) {
+@@ -98,12 +104,14 @@ Json VisualProvider::evaluate(unsigned lod, bool holdout, const std::string& fil
+             if (fs::file_size(response) > 128 * 1024) throw std::runtime_error("oversize visual response");
+             const auto data = Json::parse(std::ifstream(response, std::ios::binary));
+-            if (data.at("protocol") != 1 || data.at("id") != id || data.at("phase") != phase ||
++            if (data.at("protocol") != 2 || data.at("candidate_id") != candidate_id || data.at("sha256") != digest || data.at("id") != id || data.at("phase") != phase ||
+                 data.at("lod") != lod || data.at("size") != 256)
+                 throw std::runtime_error("visual protocol mismatch");
++            if (sha256_file(file) != digest) throw std::runtime_error("candidate changed during visual verification");
+             bool passed = true;
+             for (const auto* pair : {"original_repaired", "repaired_candidate", "original_candidate"}) {
+                 const auto limit =
+                     std::string_view(pair) == "original_repaired" ? silhouette_limits[0] : silhouette_limits.at(lod);
+-                passed &= validate_rows(data.at("comparisons").at(pair).at("views"), holdout, limit);
++                const bool pair_passed = validate_rows(data.at("comparisons").at(pair).at("views"), holdout, limit);
++                if (!original_fallback || std::string_view(pair) == "original_candidate") passed &= pair_passed;
+             }
+             result["comparisons"] = data.at("comparisons");
+@@ -116,5 +124,6 @@ Json VisualProvider::evaluate(unsigned lod, bool holdout, const std::string& fil
+         }
+     } else {
+-        result["reason"] = fs::exists(channel_ / "stopped") ? "renderer_exited_without_response" : "renderer_timeout";
++        result["reason"] = fs::exists(channel_ / "unavailable") ? "renderer_unavailable"
++                         : fs::exists(channel_ / "stopped") ? "renderer_exited_without_response" : "renderer_timeout";
+     }
+     result["duration_ms"] = std::chrono::duration<double, std::milli>(Clock::now() - start).count();
+diff --git a/sdk/src/pipeline/visual.hpp b/sdk/src/pipeline/visual.hpp
+index 022c6d3..7b07b66 100644
+--- a/sdk/src/pipeline/visual.hpp
++++ b/sdk/src/pipeline/visual.hpp
+@@ -14,5 +14,6 @@ class VisualProvider {
+     VisualProvider(std::filesystem::path channel, std::filesystem::path package, std::chrono::seconds timeout);
+     bool enabled() const { return !channel_.empty(); }
+-    nlohmann::json evaluate(unsigned lod, bool holdout, const std::string& file,
++    nlohmann::json evaluate(unsigned lod, bool final, const std::filesystem::path& file,
++                            const std::string& candidate_id, const std::string& digest, bool original_fallback,
+                             const std::function<void()>& checkpoint);
+     double wait_ms() const { return wait_ms_; }

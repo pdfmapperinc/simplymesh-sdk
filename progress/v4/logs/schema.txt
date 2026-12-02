@@ -1,0 +1,4 @@
+out/v4/verified/scoop valid
+out/v4/verified/webp/result valid
+out/v4/verified/fish valid
+out/v4/fish.jsonl valid

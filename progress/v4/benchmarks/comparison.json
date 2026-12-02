@@ -1,0 +1,1261 @@
+{
+  "scoop": {
+    "source_sha256": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+    "0.3.0": {
+      "source": {
+        "boundary_edges": 472,
+        "components": 4,
+        "degenerate_triangles": 2,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 15848,
+        "textures": 0,
+        "topology_vertices": 15848,
+        "triangles": 31756,
+        "world_bounds_m": {
+          "diagonal": 1.0996351725904676,
+          "max": [
+            0.474853541887569,
+            0.2233788488629216,
+            0.16379822084854823
+          ],
+          "min": [
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625
+          ]
+        }
+      },
+      "repaired": {
+        "boundary_edges": 478,
+        "components": 11,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 16029,
+        "textures": 0,
+        "topology_vertices": 16029,
+        "triangles": 31754,
+        "world_bounds_m": {
+          "diagonal": 1.0996351725904676,
+          "max": [
+            0.474853541887569,
+            0.2233788488629216,
+            0.16379822084854823
+          ],
+          "min": [
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625
+          ]
+        }
+      },
+      "status": "partial",
+      "accepted": [
+        {
+          "bytes": 194156,
+          "fallback": false,
+          "file": "LOD0.glb",
+          "lod": 0,
+          "target_met": false,
+          "triangles": 19210,
+          "verification": "sampled_visual"
+        }
+      ],
+      "candidates": [
+        {
+          "lod": 0,
+          "reason": null,
+          "native_attempts": 2,
+          "visual_attempts": [
+            {
+              "bytes": 194156,
+              "pass": 0,
+              "triangles": 19210,
+              "check": {
+                "duration_ms": 2940.68125,
+                "evidence": "visual/1-selection",
+                "id": 1,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 500613120,
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 2,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9971626733921816,
+                "worst_masked_rgb_mae_linear": 0.02919553965330124
+              }
+            },
+            {
+              "bytes": 194156,
+              "pass": 0,
+              "triangles": 19210,
+              "check": {
+                "duration_ms": 834.12175,
+                "evidence": "visual/2-holdout",
+                "id": 2,
+                "phase": "holdout",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 557465600,
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": 0.99622892635315,
+                "worst_iou": 0.99622892635315,
+                "worst_masked_rgb_mae_linear": 0.030125441029667854
+              }
+            }
+          ],
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                0.0004654237088952322,
+                0.00047825869745507705
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 19.245061051122075,
+              "rms_over_diagonal": 0.00020624390625673258,
+              "sampled_max_over_diagonal": 0.0011130278674027618,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.0004697054570096626,
+              "surface_p99_over_diagonal": 0.0007239409293267359,
+              "uv_p95": null,
+              "violations": []
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "reason": "NO_GEOMETRY_CANDIDATE",
+          "native_attempts": 3,
+          "visual_attempts": [],
+          "decoded_quality": null
+        },
+        {
+          "lod": 2,
+          "reason": "NO_DISTINCT_REDUCTION",
+          "native_attempts": 2,
+          "visual_attempts": [],
+          "decoded_quality": null
+        },
+        {
+          "lod": 3,
+          "reason": "NO_DISTINCT_REDUCTION",
+          "native_attempts": 2,
+          "visual_attempts": [],
+          "decoded_quality": null
+        }
+      ],
+      "performance": {
+        "analyze_and_repair_ms": 193.03075,
+        "input_ms": 11.766292,
+        "native_ms": 1212.7453750000004,
+        "total_before_publish_ms": 4987.5485,
+        "visual_wait_ms": 3774.803
+      },
+      "worker_rss": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 114589696
+      }
+    },
+    "0.4.0": {
+      "source": {
+        "boundary_edges": 472,
+        "components": 4,
+        "degenerate_triangles": 2,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 15848,
+        "textures": 0,
+        "topology_vertices": 15848,
+        "triangles": 31756,
+        "world_bounds_m": {
+          "diagonal": 1.0996351725904676,
+          "max": [
+            0.474853541887569,
+            0.2233788488629216,
+            0.16379822084854823
+          ],
+          "min": [
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625
+          ]
+        }
+      },
+      "repaired": {
+        "boundary_edges": 478,
+        "components": 11,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 16029,
+        "textures": 0,
+        "topology_vertices": 16029,
+        "triangles": 31754,
+        "world_bounds_m": {
+          "diagonal": 1.0996351725904676,
+          "max": [
+            0.474853541887569,
+            0.2233788488629216,
+            0.16379822084854823
+          ],
+          "min": [
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625
+          ]
+        }
+      },
+      "status": "partial",
+      "accepted": [
+        {
+          "bytes": 194156,
+          "candidate_id": "LOD0-plan-0",
+          "fallback": false,
+          "file": "LOD0.glb",
+          "kind": "optimized",
+          "lod": 0,
+          "sha256": "72f2513ad06b8d31d0a19902c75df36dea66ea7e1145a0b958c498e5edc8f28e",
+          "target_met": false,
+          "triangle_reduction_fraction": 0.3950749464668094,
+          "triangles": 19210,
+          "verification": "sampled_visual"
+        }
+      ],
+      "candidates": [
+        {
+          "lod": 0,
+          "reason": null,
+          "native_attempts": 6,
+          "visual_attempts": [
+            {
+              "bytes": 194156,
+              "candidate_id": "LOD0-plan-0",
+              "sha256": "72f2513ad06b8d31d0a19902c75df36dea66ea7e1145a0b958c498e5edc8f28e",
+              "triangles": 19210,
+              "check": {
+                "candidate_id": "LOD0-plan-0",
+                "duration_ms": 2984.389458,
+                "evidence": "visual/1-selection",
+                "id": 1,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 527138816,
+                "sha256": "72f2513ad06b8d31d0a19902c75df36dea66ea7e1145a0b958c498e5edc8f28e",
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 2,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9971626733921816,
+                "worst_masked_rgb_mae_linear": 0.02919553965330124
+              }
+            },
+            {
+              "bytes": 194156,
+              "candidate_id": "LOD0-plan-0",
+              "sha256": "72f2513ad06b8d31d0a19902c75df36dea66ea7e1145a0b958c498e5edc8f28e",
+              "triangles": 19210,
+              "check": {
+                "candidate_id": "LOD0-plan-0",
+                "duration_ms": 798.977792,
+                "evidence": "visual/2-final",
+                "id": 2,
+                "phase": "final",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 584515584,
+                "sha256": "72f2513ad06b8d31d0a19902c75df36dea66ea7e1145a0b958c498e5edc8f28e",
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": 0.99622892635315,
+                "worst_iou": 0.99622892635315,
+                "worst_masked_rgb_mae_linear": 0.030125441029667854
+              }
+            }
+          ],
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                0.0004654237088952322,
+                0.00047825869745507705
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 19.245061051122075,
+              "rms_over_diagonal": 0.00020624390625673258,
+              "sampled_max_over_diagonal": 0.0011130278674027618,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.0004697054570096626,
+              "surface_p99_over_diagonal": 0.0007239409293267359,
+              "uv_p95": null,
+              "violations": []
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "reason": "COST_NOT_LOWER",
+          "native_attempts": 9,
+          "visual_attempts": [],
+          "decoded_quality": null
+        },
+        {
+          "lod": 2,
+          "reason": "COST_NOT_LOWER",
+          "native_attempts": 6,
+          "visual_attempts": [],
+          "decoded_quality": null
+        },
+        {
+          "lod": 3,
+          "reason": "COST_NOT_LOWER",
+          "native_attempts": 6,
+          "visual_attempts": [],
+          "decoded_quality": null
+        }
+      ],
+      "performance": {
+        "analyze_and_repair_ms": 197.783667,
+        "input_ms": 11.625125,
+        "native_ms": 3300.499084,
+        "total_before_publish_ms": 7083.866459,
+        "visual_wait_ms": 3783.3672500000002
+      },
+      "worker_rss": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 157351936
+      }
+    }
+  },
+  "fish": {
+    "source_sha256": "7d60f037732a40e42b42151fa1dbe1be31fb315e6b8636f622970c921bd99d52",
+    "0.3.0": {
+      "source": {
+        "boundary_edges": 1136,
+        "components": 77,
+        "degenerate_triangles": 1,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 1,
+        "primitive_count": 1,
+        "render_vertices": 15667,
+        "textures": 0,
+        "topology_vertices": 15667,
+        "triangles": 30226,
+        "world_bounds_m": {
+          "diagonal": 1.1750375687106416,
+          "max": [
+            0.4748535120925226,
+            0.27513745165924774,
+            0.20970433718321146
+          ],
+          "min": [
+            -0.473388671875,
+            -0.278076171875,
+            -0.209228515625
+          ]
+        }
+      },
+      "repaired": {
+        "boundary_edges": 1139,
+        "components": 94,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 1,
+        "primitive_count": 1,
+        "render_vertices": 15764,
+        "textures": 0,
+        "topology_vertices": 15764,
+        "triangles": 30225,
+        "world_bounds_m": {
+          "diagonal": 1.1750375687106416,
+          "max": [
+            0.4748535120925226,
+            0.27513745165924774,
+            0.20970433718321146
+          ],
+          "min": [
+            -0.473388671875,
+            -0.278076171875,
+            -0.209228515625
+          ]
+        }
+      },
+      "status": "failed",
+      "accepted": [],
+      "candidates": [
+        {
+          "lod": 0,
+          "reason": "VISUAL_HOLDOUT_REJECTED",
+          "native_attempts": 5,
+          "visual_attempts": [
+            {
+              "pass": 1,
+              "triangles": 24949,
+              "check": {
+                "duration_ms": 2796.229125,
+                "evidence": "visual/1-selection",
+                "id": 1,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 495337472,
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9974595534162322,
+                "worst_masked_rgb_mae_linear": 0.028910160064697266
+              }
+            },
+            {
+              "pass": 1,
+              "triangles": 24949,
+              "check": {
+                "duration_ms": 863.221,
+                "evidence": "visual/2-holdout",
+                "id": 2,
+                "phase": "holdout",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 583450624,
+                "status": "rejected"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 7,
+                "passed_sampled_views": false,
+                "worst_holdout_iou": 0.9968726544908681,
+                "worst_iou": 0.9968726544908681,
+                "worst_masked_rgb_mae_linear": 0.02500416710972786
+              }
+            }
+          ],
+          "decoded_quality": null
+        }
+      ],
+      "performance": {
+        "analyze_and_repair_ms": 233.45458299999999,
+        "input_ms": 12.383709,
+        "native_ms": 851.6452920000006,
+        "total_before_publish_ms": 4511.095542,
+        "visual_wait_ms": 3659.450125
+      },
+      "worker_rss": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 90030080
+      }
+    },
+    "0.4.0": {
+      "source": {
+        "boundary_edges": 1136,
+        "components": 77,
+        "degenerate_triangles": 1,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 1,
+        "primitive_count": 1,
+        "render_vertices": 15667,
+        "textures": 0,
+        "topology_vertices": 15667,
+        "triangles": 30226,
+        "world_bounds_m": {
+          "diagonal": 1.1750375687106416,
+          "max": [
+            0.4748535120925226,
+            0.27513745165924774,
+            0.20970433718321146
+          ],
+          "min": [
+            -0.473388671875,
+            -0.278076171875,
+            -0.209228515625
+          ]
+        }
+      },
+      "repaired": {
+        "boundary_edges": 1139,
+        "components": 94,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 1,
+        "primitive_count": 1,
+        "render_vertices": 15764,
+        "textures": 0,
+        "topology_vertices": 15764,
+        "triangles": 30225,
+        "world_bounds_m": {
+          "diagonal": 1.1750375687106416,
+          "max": [
+            0.4748535120925226,
+            0.27513745165924774,
+            0.20970433718321146
+          ],
+          "min": [
+            -0.473388671875,
+            -0.278076171875,
+            -0.209228515625
+          ]
+        }
+      },
+      "status": "partial",
+      "accepted": [
+        {
+          "bytes": 280064,
+          "candidate_id": "LOD0-plan-2",
+          "fallback": false,
+          "file": "LOD0.glb",
+          "kind": "optimized",
+          "lod": 0,
+          "sha256": "9a2ccaabe98a3a92bfbd3fb506eb680fa8a84b580832f613c12484b6d8d689bc",
+          "target_met": false,
+          "triangle_reduction_fraction": 0.09346258188314693,
+          "triangles": 27401,
+          "verification": "sampled_visual"
+        }
+      ],
+      "candidates": [
+        {
+          "lod": 0,
+          "reason": null,
+          "native_attempts": 7,
+          "visual_attempts": [
+            {
+              "bytes": 255544,
+              "candidate_id": "LOD0-plan-1",
+              "sha256": "0029fee6e263ca6eafb31c4adfa026848f8c98425104fa32993594b7c19b9102",
+              "triangles": 24949,
+              "check": {
+                "candidate_id": "LOD0-plan-1",
+                "duration_ms": 3104.939125,
+                "evidence": "visual/1-selection",
+                "id": 1,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 528498688,
+                "sha256": "0029fee6e263ca6eafb31c4adfa026848f8c98425104fa32993594b7c19b9102",
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9974595534162322,
+                "worst_masked_rgb_mae_linear": 0.028910160064697266
+              }
+            },
+            {
+              "bytes": 255544,
+              "candidate_id": "LOD0-plan-1",
+              "sha256": "0029fee6e263ca6eafb31c4adfa026848f8c98425104fa32993594b7c19b9102",
+              "triangles": 24949,
+              "check": {
+                "candidate_id": "LOD0-plan-1",
+                "duration_ms": 907.665584,
+                "evidence": "visual/2-final",
+                "id": 2,
+                "phase": "final",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 589496320,
+                "sha256": "0029fee6e263ca6eafb31c4adfa026848f8c98425104fa32993594b7c19b9102",
+                "status": "rejected"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 7,
+                "passed_sampled_views": false,
+                "worst_holdout_iou": 0.9968726544908681,
+                "worst_iou": 0.9968726544908681,
+                "worst_masked_rgb_mae_linear": 0.02500416710972786
+              }
+            },
+            {
+              "bytes": 280064,
+              "candidate_id": "LOD0-plan-2",
+              "sha256": "9a2ccaabe98a3a92bfbd3fb506eb680fa8a84b580832f613c12484b6d8d689bc",
+              "triangles": 27401,
+              "check": {
+                "candidate_id": "LOD0-plan-2",
+                "duration_ms": 1314.551,
+                "evidence": "visual/3-selection",
+                "id": 3,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 614776832,
+                "sha256": "9a2ccaabe98a3a92bfbd3fb506eb680fa8a84b580832f613c12484b6d8d689bc",
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.999134448932487,
+                "worst_masked_rgb_mae_linear": 0.013485494069755077
+              }
+            },
+            {
+              "bytes": 280064,
+              "candidate_id": "LOD0-plan-2",
+              "sha256": "9a2ccaabe98a3a92bfbd3fb506eb680fa8a84b580832f613c12484b6d8d689bc",
+              "triangles": 27401,
+              "check": {
+                "candidate_id": "LOD0-plan-2",
+                "duration_ms": 493.8425,
+                "evidence": "visual/4-final",
+                "id": 4,
+                "phase": "final",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 651771904,
+                "sha256": "9a2ccaabe98a3a92bfbd3fb506eb680fa8a84b580832f613c12484b6d8d689bc",
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 2,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": 0.9989986231067718,
+                "worst_iou": 0.9989986231067718,
+                "worst_masked_rgb_mae_linear": 0.012483627535402775
+              }
+            }
+          ],
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                0.00012495025468124807,
+                0.0001275837910267701
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 4.399356029266048,
+              "rms_over_diagonal": 6.518215228229779e-05,
+              "sampled_max_over_diagonal": 0.0010096182266109087,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.00012698386963107023,
+              "surface_p99_over_diagonal": 0.000310284390324972,
+              "uv_p95": null,
+              "violations": []
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "reason": "VISUAL_SELECTION_REJECTED",
+          "native_attempts": 10,
+          "visual_attempts": [
+            {
+              "bytes": 244144,
+              "candidate_id": "LOD1-plan-1",
+              "sha256": "fa344eabf6b3cdba06428bc7af3dc26363d336de4067bdc1464ce18ccc434a92",
+              "triangles": 23809,
+              "check": {
+                "candidate_id": "LOD1-plan-1",
+                "duration_ms": 1323.020833,
+                "evidence": "visual/5-selection",
+                "id": 5,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 657162240,
+                "sha256": "fa344eabf6b3cdba06428bc7af3dc26363d336de4067bdc1464ce18ccc434a92",
+                "status": "rejected"
+              },
+              "original_comparison": {
+                "iou_limit": 0.985,
+                "new_enclosed_background_pixels": 6,
+                "passed_sampled_views": false,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9957213531220751,
+                "worst_masked_rgb_mae_linear": 0.042670056223869324
+              }
+            }
+          ],
+          "decoded_quality": null
+        },
+        {
+          "lod": 2,
+          "reason": "VISUAL_SELECTION_REJECTED",
+          "native_attempts": 7,
+          "visual_attempts": [
+            {
+              "bytes": 234944,
+              "candidate_id": "LOD2-plan-1",
+              "sha256": "5c2369a0644b0b3dbbd6db4d0e222897d79ad943857b89a000ee8314fe5817f7",
+              "triangles": 22889,
+              "check": {
+                "candidate_id": "LOD2-plan-1",
+                "duration_ms": 1375.514792,
+                "evidence": "visual/6-selection",
+                "id": 6,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 663732224,
+                "sha256": "5c2369a0644b0b3dbbd6db4d0e222897d79ad943857b89a000ee8314fe5817f7",
+                "status": "rejected"
+              },
+              "original_comparison": {
+                "iou_limit": 0.97,
+                "new_enclosed_background_pixels": 6,
+                "passed_sampled_views": false,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9942513368983957,
+                "worst_masked_rgb_mae_linear": 0.050053805112838745
+              }
+            }
+          ],
+          "decoded_quality": null
+        },
+        {
+          "lod": 3,
+          "reason": "VISUAL_FINAL_REJECTED",
+          "native_attempts": 6,
+          "visual_attempts": [
+            {
+              "bytes": 230704,
+              "candidate_id": "LOD3-plan-1",
+              "sha256": "6eb9e4c087b3ea9b73023fadbb546df5ab310c74d129e2986cf2a333120d46ad",
+              "triangles": 22465,
+              "check": {
+                "candidate_id": "LOD3-plan-1",
+                "duration_ms": 1309.900791,
+                "evidence": "visual/7-selection",
+                "id": 7,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 663961600,
+                "sha256": "6eb9e4c087b3ea9b73023fadbb546df5ab310c74d129e2986cf2a333120d46ad",
+                "status": "rejected"
+              },
+              "original_comparison": {
+                "iou_limit": 0.94,
+                "new_enclosed_background_pixels": 6,
+                "passed_sampled_views": false,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9942482611021937,
+                "worst_masked_rgb_mae_linear": 0.05351158604025841
+              }
+            },
+            {
+              "bytes": 265124,
+              "candidate_id": "LOD3-plan-2",
+              "sha256": "721ad0911f2e97a21e7881a5831dc46a41ed443cfd7ff1c13868a61ec5e444c6",
+              "triangles": 25907,
+              "check": {
+                "candidate_id": "LOD3-plan-2",
+                "duration_ms": 1357.353541,
+                "evidence": "visual/8-selection",
+                "id": 8,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 668778496,
+                "sha256": "721ad0911f2e97a21e7881a5831dc46a41ed443cfd7ff1c13868a61ec5e444c6",
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.94,
+                "new_enclosed_background_pixels": 1,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9965226695198609,
+                "worst_masked_rgb_mae_linear": 0.026961050927639008
+              }
+            },
+            {
+              "bytes": 265124,
+              "candidate_id": "LOD3-plan-2",
+              "sha256": "721ad0911f2e97a21e7881a5831dc46a41ed443cfd7ff1c13868a61ec5e444c6",
+              "triangles": 25907,
+              "check": {
+                "candidate_id": "LOD3-plan-2",
+                "duration_ms": 479.426625,
+                "evidence": "visual/9-final",
+                "id": 9,
+                "phase": "final",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 682950656,
+                "sha256": "721ad0911f2e97a21e7881a5831dc46a41ed443cfd7ff1c13868a61ec5e444c6",
+                "status": "rejected"
+              },
+              "original_comparison": {
+                "iou_limit": 0.94,
+                "new_enclosed_background_pixels": 6,
+                "passed_sampled_views": false,
+                "worst_holdout_iou": 0.9972469027656113,
+                "worst_iou": 0.9972469027656113,
+                "worst_masked_rgb_mae_linear": 0.025858158245682716
+              }
+            }
+          ],
+          "decoded_quality": null
+        }
+      ],
+      "performance": {
+        "analyze_and_repair_ms": 194.842208,
+        "input_ms": 11.347833,
+        "native_ms": 4464.680291999999,
+        "total_before_publish_ms": 16130.895166,
+        "visual_wait_ms": 11666.214791
+      },
+      "worker_rss": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 150929408
+      }
+    }
+  },
+  "webp": {
+    "source_sha256": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+    "0.3.0": {
+      "source": {
+        "boundary_edges": 160,
+        "components": 1,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 64,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 1,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 1681,
+        "textures": 1,
+        "topology_vertices": 1681,
+        "triangles": 3200,
+        "world_bounds_m": {
+          "diagonal": 1.4596660577569234,
+          "max": [
+            2.875,
+            -2.125,
+            4.9125000005587935
+          ],
+          "min": [
+            1.625,
+            -2.875,
+            4.8374999994412065
+          ]
+        }
+      },
+      "repaired": {
+        "boundary_edges": 160,
+        "components": 1,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 64,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 1,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 1681,
+        "textures": 1,
+        "topology_vertices": 1681,
+        "triangles": 3200,
+        "world_bounds_m": {
+          "diagonal": 1.4596660577569234,
+          "max": [
+            2.875,
+            -2.125,
+            4.9125000005587935
+          ],
+          "min": [
+            1.625,
+            -2.875,
+            4.8374999994412065
+          ]
+        }
+      },
+      "status": "partial",
+      "accepted": [
+        {
+          "bytes": 60664,
+          "fallback": false,
+          "file": "LOD0.glb",
+          "lod": 0,
+          "target_met": false,
+          "triangles": 2560,
+          "verification": "sampled_visual"
+        }
+      ],
+      "candidates": [
+        {
+          "lod": 0,
+          "reason": null,
+          "native_attempts": 2,
+          "visual_attempts": [
+            {
+              "bytes": 32496,
+              "pass": 0,
+              "triangles": 1280,
+              "check": {
+                "duration_ms": 2957.783916,
+                "evidence": "visual/1-selection",
+                "id": 1,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 496304128,
+                "status": "rejected"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": false,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9942987457240593,
+                "worst_masked_rgb_mae_linear": 0.0035638490226119757
+              }
+            },
+            {
+              "bytes": 60664,
+              "pass": 1,
+              "triangles": 2560,
+              "check": {
+                "duration_ms": 1242.11975,
+                "evidence": "visual/2-selection",
+                "id": 2,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 513441792,
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9977194982896237,
+                "worst_masked_rgb_mae_linear": 0.0008796557667665184
+              }
+            },
+            {
+              "bytes": 60664,
+              "pass": 1,
+              "triangles": 2560,
+              "check": {
+                "duration_ms": 854.778417,
+                "evidence": "visual/3-holdout",
+                "id": 3,
+                "phase": "holdout",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 582844416,
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": 1.0,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.00024943205062299967
+              }
+            }
+          ],
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                2.782887340606054e-05,
+                2.7469265990412087e-05
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 0.07067934874281713,
+              "rms_over_diagonal": 1.1521764430999715e-05,
+              "sampled_max_over_diagonal": 7.679763136416946e-05,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 2.753142048627277e-05,
+              "surface_p99_over_diagonal": 4.632176320216725e-05,
+              "uv_p95": 3.1361373942436552e-06,
+              "violations": []
+            }
+          ]
+        }
+      ],
+      "performance": {
+        "analyze_and_repair_ms": 11.501417,
+        "input_ms": 1.312791,
+        "native_ms": 52.036417000000256,
+        "total_before_publish_ms": 5106.718583,
+        "visual_wait_ms": 5054.682083
+      },
+      "worker_rss": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 11665408
+      }
+    },
+    "0.4.0": {
+      "source": {
+        "boundary_edges": 160,
+        "components": 1,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 64,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 1,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 1681,
+        "textures": 1,
+        "topology_vertices": 1681,
+        "triangles": 3200,
+        "world_bounds_m": {
+          "diagonal": 1.4596660577569234,
+          "max": [
+            2.875,
+            -2.125,
+            4.9125000005587935
+          ],
+          "min": [
+            1.625,
+            -2.875,
+            4.8374999994412065
+          ]
+        }
+      },
+      "repaired": {
+        "boundary_edges": 160,
+        "components": 1,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 64,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 1,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 1681,
+        "textures": 1,
+        "topology_vertices": 1681,
+        "triangles": 3200,
+        "world_bounds_m": {
+          "diagonal": 1.4596660577569234,
+          "max": [
+            2.875,
+            -2.125,
+            4.9125000005587935
+          ],
+          "min": [
+            1.625,
+            -2.875,
+            4.8374999994412065
+          ]
+        }
+      },
+      "status": "partial",
+      "accepted": [
+        {
+          "bytes": 60664,
+          "candidate_id": "LOD0-plan-1",
+          "fallback": false,
+          "file": "LOD0.glb",
+          "kind": "optimized",
+          "lod": 0,
+          "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+          "target_met": false,
+          "triangle_reduction_fraction": 0.19999999999999996,
+          "triangles": 2560,
+          "verification": "sampled_visual"
+        }
+      ],
+      "candidates": [
+        {
+          "lod": 0,
+          "reason": null,
+          "native_attempts": 3,
+          "visual_attempts": [
+            {
+              "bytes": 32496,
+              "candidate_id": "LOD0-plan-0",
+              "sha256": "ffb0916face4dfebfd1342b9ae50bda3ed9bf160e7f29c6eb2dc6238257fa90a",
+              "triangles": 1280,
+              "check": {
+                "candidate_id": "LOD0-plan-0",
+                "duration_ms": 3148.84025,
+                "evidence": "visual/1-selection",
+                "id": 1,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 510377984,
+                "sha256": "ffb0916face4dfebfd1342b9ae50bda3ed9bf160e7f29c6eb2dc6238257fa90a",
+                "status": "rejected"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": false,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9942987457240593,
+                "worst_masked_rgb_mae_linear": 0.0035638490226119757
+              }
+            },
+            {
+              "bytes": 60664,
+              "candidate_id": "LOD0-plan-1",
+              "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+              "triangles": 2560,
+              "check": {
+                "candidate_id": "LOD0-plan-1",
+                "duration_ms": 1226.681333,
+                "evidence": "visual/2-selection",
+                "id": 2,
+                "phase": "selection",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 518094848,
+                "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": null,
+                "worst_iou": 0.9977194982896237,
+                "worst_masked_rgb_mae_linear": 0.0008796557667665184
+              }
+            },
+            {
+              "bytes": 60664,
+              "candidate_id": "LOD0-plan-1",
+              "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+              "triangles": 2560,
+              "check": {
+                "candidate_id": "LOD0-plan-1",
+                "duration_ms": 870.483333,
+                "evidence": "visual/3-final",
+                "id": 3,
+                "phase": "final",
+                "renderer": "Cycles CPU / Blender 5.2.0 LTS",
+                "renderer_peak_rss_bytes": 598376448,
+                "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+                "status": "passed"
+              },
+              "original_comparison": {
+                "iou_limit": 0.995,
+                "new_enclosed_background_pixels": 0,
+                "passed_sampled_views": true,
+                "worst_holdout_iou": 1.0,
+                "worst_iou": 1.0,
+                "worst_masked_rgb_mae_linear": 0.00024943205062299967
+              }
+            }
+          ],
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                2.782887340606054e-05,
+                2.7469265990412087e-05
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 0.07067934874281713,
+              "rms_over_diagonal": 1.1521764430999715e-05,
+              "sampled_max_over_diagonal": 7.679763136416946e-05,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 2.753142048627277e-05,
+              "surface_p99_over_diagonal": 4.632176320216725e-05,
+              "uv_p95": 3.1361373942436552e-06,
+              "violations": []
+            }
+          ]
+        }
+      ],
+      "performance": {
+        "analyze_and_repair_ms": 10.840542,
+        "input_ms": 1.278333,
+        "native_ms": 74.25429200000053,
+        "total_before_publish_ms": 5320.259291,
+        "visual_wait_ms": 5246.004916
+      },
+      "worker_rss": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 15826944
+      }
+    }
+  }
+}

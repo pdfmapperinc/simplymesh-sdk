@@ -1,0 +1,274 @@
+{
+  "implementation": "845d981049ad3be0fa8463fd9d62b0752cf3823c",
+  "zip": {
+    "name": "assetopt-0.3.0-macos_arm64.zip",
+    "bytes": 436612,
+    "sha256": "e85e818a80f85354f34c5e354c8d605c77e46362a5884d48bb30f9d8ffc070c8"
+  },
+  "source_sha256": {
+    "scoop": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+    "webp": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+    "fish": "7d60f037732a40e42b42151fa1dbe1be31fb315e6b8636f622970c921bd99d52"
+  },
+  "models_not_tested": [
+    {
+      "asset": "Medium UP Level/Ship Repair/1/meshy-2026-11-30T16-12-51-128Z.glb",
+      "v3_status": "NOT_TESTED"
+    },
+    {
+      "asset": "Medium UP Level/alcove/meshy-2026-11-29T17-40-01-612Z.glb",
+      "v3_status": "NOT_TESTED"
+    },
+    {
+      "asset": "Medium UP Level/food counter/meshy-2026-11-30T16-09-19-696Z.glb",
+      "v3_status": "NOT_TESTED"
+    },
+    {
+      "asset": "Medium UP Level/woodshed/1/meshy-2026-11-30T16-16-29-662Z.glb",
+      "v3_status": "NOT_TESTED"
+    },
+    {
+      "asset": "Medium UP Level/woodshed/2/meshy-2026-11-30T16-16-46-712Z.glb",
+      "v3_status": "NOT_TESTED"
+    },
+    {
+      "asset": "Medium level/drying rack with laundry/meshy-2026-11-30T16-07-40-836Z.glb",
+      "v3_status": "NOT_TESTED"
+    },
+    {
+      "asset": "Medium level/ships/1/meshy-2026-11-30T16-14-48-295Z.glb",
+      "v3_status": "NOT_TESTED"
+    },
+    {
+      "asset": "Medium level/ships/2/meshy-2026-11-30T16-14-56-772Z.glb",
+      "v3_status": "NOT_TESTED"
+    },
+    {
+      "asset": "Medium level/stump with an axe/meshy-2026-11-30T16-15-43-940Z.glb",
+      "v3_status": "NOT_TESTED"
+    },
+    {
+      "asset": "Top level - Ship repair/meshy-2026-11-30T16-14-38-349Z.glb",
+      "v3_status": "NOT_TESTED"
+    }
+  ],
+  "final_manifests": {
+    "scoop": {
+      "coordinate_frame": {
+        "handedness": "right",
+        "unit_scale_m": 1,
+        "up": "Y"
+      },
+      "lods": [
+        {
+          "bytes": 194156,
+          "fallback": false,
+          "file": "LOD0.glb",
+          "lod": 0,
+          "target_met": false,
+          "triangles": 19210,
+          "verification": "sampled_visual"
+        }
+      ],
+      "report": "report.json",
+      "schema_version": "2.0",
+      "status": "partial"
+    },
+    "webp": {
+      "coordinate_frame": {
+        "handedness": "right",
+        "unit_scale_m": 1,
+        "up": "Y"
+      },
+      "lods": [
+        {
+          "bytes": 60664,
+          "fallback": false,
+          "file": "LOD0.glb",
+          "lod": 0,
+          "target_met": false,
+          "triangles": 2560,
+          "verification": "sampled_visual"
+        }
+      ],
+      "report": "report.json",
+      "schema_version": "2.0",
+      "status": "partial"
+    },
+    "fish": {
+      "coordinate_frame": {
+        "handedness": "right",
+        "unit_scale_m": 1,
+        "up": "Y"
+      },
+      "lods": [],
+      "report": "report.json",
+      "schema_version": "2.0",
+      "status": "failed"
+    }
+  },
+  "model_policy": "Low Scoop, one Medium Fish pilot",
+  "frozen_binary_sha256": {
+    "assetopt_worker": "97856b0971450bc7cfbea2b6db6d2d0b53c5815ee8283da0eb1ad84272fb1aae",
+    "assetopt_tests": "2d1890604ff9ebd6ad54c7287faf847936916838cf43f75ecd0841551d1e07fe",
+    "assetopt-0.3.0-macos_arm64.zip": "e85e818a80f85354f34c5e354c8d605c77e46362a5884d48bb30f9d8ffc070c8",
+    "assetopt": "e57edfcd4f4dae2baa802214cc5677988e83b28b5bbe54741b475d29768f5428"
+  },
+  "gates": [
+    {
+      "normal_p95_degrees": 20.0,
+      "sampled_max_over_diagonal": 0.002,
+      "surface_p95_over_diagonal": 0.0005,
+      "uv_p95": 0.015
+    },
+    {
+      "normal_p95_degrees": 20.0,
+      "sampled_max_over_diagonal": 0.005,
+      "surface_p95_over_diagonal": 0.001,
+      "uv_p95": 0.015
+    },
+    {
+      "normal_p95_degrees": 20.0,
+      "sampled_max_over_diagonal": 0.012,
+      "surface_p95_over_diagonal": 0.003,
+      "uv_p95": 0.015
+    },
+    {
+      "normal_p95_degrees": 20.0,
+      "sampled_max_over_diagonal": 0.03,
+      "surface_p95_over_diagonal": 0.008,
+      "uv_p95": 0.015
+    }
+  ],
+  "visual": {
+    "size": 256,
+    "iou": [
+      0.995,
+      0.985,
+      0.97,
+      0.94
+    ],
+    "mae": 0.04,
+    "enclosed": "max(4, foreground*0.0005)",
+    "minimum_additional_reduction": 0.05
+  },
+  "scoop": {
+    "accepted_lods": [
+      {
+        "bytes": 194156,
+        "fallback": false,
+        "file": "LOD0.glb",
+        "lod": 0,
+        "target_met": false,
+        "triangles": 19210,
+        "verification": "sampled_visual"
+      }
+    ],
+    "config": {
+      "attempts_per_primitive_per_level": 6,
+      "estimated_working_set_limit_bytes": 1610612736,
+      "hole_pixel_floor": 4,
+      "hole_pixel_fraction": 0.0005,
+      "levels": 4,
+      "linear_rgb_mae_max": 0.04,
+      "min_inter_lod_reduction": 0.05,
+      "preset": "quality",
+      "visual_iou_limits": [
+        0.995,
+        0.985,
+        0.97,
+        0.94
+      ],
+      "visual_timeout_seconds": 180,
+      "wall_time_seconds": 900
+    },
+    "performance": {
+      "analyze_and_repair_ms": 193.03075,
+      "input_ms": 11.766292,
+      "native_ms": 1212.7453750000004,
+      "total_before_publish_ms": 4987.5485,
+      "visual_wait_ms": 3774.803
+    },
+    "resources": {
+      "method": "getrusage/RUSAGE_SELF; process peak RSS",
+      "peak_rss_bytes": 114589696
+    },
+    "status": "partial"
+  },
+  "fish": {
+    "accepted_lods": [],
+    "config": {
+      "attempts_per_primitive_per_level": 6,
+      "estimated_working_set_limit_bytes": 1610612736,
+      "hole_pixel_floor": 4,
+      "hole_pixel_fraction": 0.0005,
+      "levels": 4,
+      "linear_rgb_mae_max": 0.04,
+      "min_inter_lod_reduction": 0.05,
+      "preset": "quality",
+      "visual_iou_limits": [
+        0.995,
+        0.985,
+        0.97,
+        0.94
+      ],
+      "visual_timeout_seconds": 180,
+      "wall_time_seconds": 900
+    },
+    "performance": {
+      "analyze_and_repair_ms": 233.45458299999999,
+      "input_ms": 12.383709,
+      "native_ms": 851.6452920000006,
+      "total_before_publish_ms": 4511.095542,
+      "visual_wait_ms": 3659.450125
+    },
+    "resources": {
+      "method": "getrusage/RUSAGE_SELF; process peak RSS",
+      "peak_rss_bytes": 90030080
+    },
+    "status": "failed"
+  },
+  "webp": {
+    "accepted_lods": [
+      {
+        "bytes": 60664,
+        "fallback": false,
+        "file": "LOD0.glb",
+        "lod": 0,
+        "target_met": false,
+        "triangles": 2560,
+        "verification": "sampled_visual"
+      }
+    ],
+    "config": {
+      "attempts_per_primitive_per_level": 6,
+      "estimated_working_set_limit_bytes": 1610612736,
+      "hole_pixel_floor": 4,
+      "hole_pixel_fraction": 0.0005,
+      "levels": 1,
+      "linear_rgb_mae_max": 0.04,
+      "min_inter_lod_reduction": 0.05,
+      "preset": "quality",
+      "visual_iou_limits": [
+        0.995,
+        0.985,
+        0.97,
+        0.94
+      ],
+      "visual_timeout_seconds": 180,
+      "wall_time_seconds": 900
+    },
+    "performance": {
+      "analyze_and_repair_ms": 11.501417,
+      "input_ms": 1.312791,
+      "native_ms": 52.036417000000256,
+      "total_before_publish_ms": 5106.718583,
+      "visual_wait_ms": 5054.682083
+    },
+    "resources": {
+      "method": "getrusage/RUSAGE_SELF; process peak RSS",
+      "peak_rss_bytes": 11665408
+    },
+    "status": "partial"
+  }
+}

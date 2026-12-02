@@ -34,3 +34,7 @@ python3 benchmarks/compare.py \
 ## Сравнение 0.3.0
 
 Из корня проекта запустите `python3 benchmarks/v3_comparison.py --cli build/mac-arm64-cpu-release/assetopt --blender /Applications/Blender.app/Contents/MacOS/Blender --package out/v3/verified/scoop --out out/repeat-decimate`. Обе цели для Decimate вычисляются из фактического пакета. Входом служит тот же repaired reference. Утилита `benchmarks/glb_layout.py` раскладывает размер GLB по категориям байтов. [Данные v3](../progress/v3/progress-v3.md#13-benchmark-results)
+
+## Кандидаты и измерение силуэта в 0.4.0
+
+[Сравнение v3/v4](../progress/v4/progress-v4.md#13-benchmark-results) включает полезные LOD, фактические бюджеты, причины отклонений и время. Запуск `benchmarks/visual_sampling.py` через Blender Python указан в отчёте. Он использует синтетические проекции и сохранённый alpha исторического Fish.

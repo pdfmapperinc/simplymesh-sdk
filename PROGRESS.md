@@ -1,12 +1,13 @@
 # Индекс отчётов AI Asset Optimizer SDK
 
-**Последний отчёт** — [Progress Report v3](progress/v3/progress-v3.md), SDK 0.3.0, M2/M3, PARTIAL.
+**Последний отчёт** — [Progress Report v4](progress/v4/progress-v4.md), SDK 0.4.0, M2/M3, COMPLETED в объёме итерации.
 
 | Папка | Отчёт | SDK | Этап | Статус | Проверенный commit |
 |---|---|---|---|---|---|
 | [v1](progress/v1/) | [Отчёт v1](progress/v1/progress-v1.md) | 0.1.0 | M0, первый вертикальный срез M1 | PARTIAL | `2e983ee` |
 | [v2](progress/v2/) | [Отчёт v2](progress/v2/progress-v2.md) | 0.2.0 | M2, начальный M3 | PARTIAL | `28a5a41` |
 | [v3](progress/v3/) | [Отчёт v3](progress/v3/progress-v3.md) | 0.3.0 | M2/M3, топология и штатный Visual QA | PARTIAL | `845d981` |
+| [v4](progress/v4/) | [Отчёт v4](progress/v4/progress-v4.md) | 0.4.0 | M2/M3, выбор, fallback и целостность | COMPLETED | `ba2221b` |
 
 - [Обязательная структура и правила архива](progress/README.md)
 - [Точная копия предыдущего PROGRESS.md](progress/v1/archive/PROGRESS-before-migration.md)

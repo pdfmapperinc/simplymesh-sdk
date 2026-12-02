@@ -1,0 +1,1110 @@
+diff --git a/benchmarks/visual_sampling.py b/benchmarks/visual_sampling.py
+new file mode 100644
+index 0000000..95c28e6
+--- /dev/null
++++ b/benchmarks/visual_sampling.py
+@@ -0,0 +1,100 @@
++"""Offline analysis of the production silhouette metric on controlled and recorded alpha masks."""
++import argparse
++import json
++import sys
++from collections import deque
++from pathlib import Path
++
++import numpy as np
++
++ROOT = Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(ROOT/"blender_headless"))
++from visual_qa import compare, holes, image_array
++
++
++def fixture(name, size, supersample):
++    coordinates = (np.arange(size*supersample)+.5)/(size*supersample)
++    x, y = coordinates[None,:], coordinates[:,None]
++    square = (abs(x-.5)<.31) & (abs(y-.5)<.31)
++    if name == "geometric_hole":
++        before = square
++        after = square & ((x-.5)**2 + (y-.5)**2 >= .016**2)
++    elif name == "thin_surface":
++        before = square & ((abs(x-.5)<.0025) | (abs(y-.5)<.021))
++        after = square & ((abs(x-.5013)<.0018) | (abs(y-.5)<.021))
++    elif name == "subpixel_silhouette":
++        before = square
++        after = (abs(x-.5012)<.31) & (abs(y-.5)<.31)
++    else:
++        before = square
++        after = square & ~((y>.79) & (abs(x-.5)<.018))
++    return [mask.reshape(size,supersample,size,supersample).mean((1,3)) for mask in (before,after)]
++
++
++def enclosed(mask, connectivity):
++    if connectivity == 4:
++        return holes(mask)
++    # Pixel connectivity is a diagnostic variable. The production gate uses four neighbors.
++    exterior = np.zeros_like(mask)
++    padded = np.pad(mask, 1, constant_values=False)
++    reached = np.pad(exterior, 1, constant_values=False)
++    reached[0,0] = True
++    queue = deque([(0,0)])
++    while queue:
++        y,x = queue.popleft()
++        for dy in (-1,0,1):
++            for dx in (-1,0,1):
++                yy,xx = y+dy,x+dx
++                if 0 <= yy < padded.shape[0] and 0 <= xx < padded.shape[1] and not (padded[yy,xx] or reached[yy,xx]):
++                    reached[yy,xx] = True
++                    queue.append((yy,xx))
++    return ~mask & ~reached[1:-1,1:-1]
++
++
++def sample(before, after):
++    size = before.shape[0]
++    rows = []
++    for threshold in (.25,.40,.50,.60,.75):
++        a, b = before >= threshold, after >= threshold
++        cells = a & enclosed(b,4)
++        yx = np.argwhere(cells)
++        area = np.count_nonzero(a)
++        union = np.count_nonzero(a|b)
++        scaled_floor = 4*(size/256)**2
++        rows.append({"threshold":threshold,"iou":float(np.count_nonzero(a&b)/union) if union else None,
++                     "reference_pixels":int(area), "lost":int(np.count_nonzero(a&~b)),
++                     "new_enclosed_4":int(np.count_nonzero(cells)),
++                     "new_enclosed_8":int(np.count_nonzero(a&enclosed(b,8))),
++                     "scaled_limit":max(scaled_floor,.0005*area),
++                     "hotspots":[{"yx_bottom_left":p.tolist(),"original_alpha":float(before[tuple(p)]),
++                                   "candidate_alpha":float(after[tuple(p)])} for p in yx[:24]]})
++    a,b = (np.repeat(x[...,None],4,axis=2).astype(np.float32) for x in (before,after))
++    production, _ = compare(a,b)
++    assert production["new_enclosed_background_pixels"] == rows[2]["new_enclosed_4"]
++    return rows
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    parser.add_argument("--historical",type=Path,required=True)
++    parser.add_argument("--out",type=Path,required=True)
++    args = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
++    cases = {}
++    for name in ("geometric_hole","thin_surface","subpixel_silhouette","border_notch"):
++        rows = {f"{size}px-{aa}x":sample(*fixture(name,size,aa))
++                for size in (128,256,512) for aa in (1,4)}
++        for values in rows.values():
++            if name == "geometric_hole":
++                assert values[2]["new_enclosed_4"] > values[2]["scaled_limit"]
++            else:
++                assert values[2]["new_enclosed_4"] == 0
++        cases[name] = rows
++    historical = {view:sample(*(image_array(args.historical/folder/f"{view}.png")[...,3]
++                              for folder in ("original","candidate")))
++                  for view in ("diagonal","lower-diagonal")}
++    assert historical["diagonal"][2]["new_enclosed_4"] == 7
++    args.out.write_text(json.dumps({"analytic_fixtures":cases,"historical_fish":historical},indent=2)+"\n")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/schemas/manifest.schema.json b/schemas/manifest.schema.json
+index bcb58b3..5280d1e 100644
+--- a/schemas/manifest.schema.json
++++ b/schemas/manifest.schema.json
+@@ -1,13 +1,33 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+-  "title": "Asset Optimizer package manifest 2.0",
++  "title": "Asset Optimizer package manifest 3.0",
+   "type": "object",
+-  "required": ["schema_version", "status", "report", "coordinate_frame", "lods"],
++  "required": [
++    "schema_version",
++    "status",
++    "report",
++    "coordinate_frame",
++    "lods"
++  ],
+   "properties": {
+-    "schema_version": {"const": "2.0"},
+-    "status": {"enum": ["success", "partial", "failed"]},
+-    "report": {"const": "report.json"},
++    "schema_version": {
++      "const": "3.0"
++    },
++    "status": {
++      "enum": [
++        "success",
++        "partial",
++        "failed"
++      ]
++    },
++    "report": {
++      "const": "report.json"
++    },
+     "coordinate_frame": {
+-      "const": {"up": "Y", "handedness": "right", "unit_scale_m": 1}
++      "const": {
++        "up": "Y",
++        "handedness": "right",
++        "unit_scale_m": 1
++      }
+     },
+     "lods": {
+@@ -16,20 +36,212 @@
+       "items": {
+         "type": "object",
+-        "required": ["lod", "file", "triangles", "bytes", "target_met", "fallback", "verification"],
++        "required": [
++          "lod",
++          "file",
++          "triangles",
++          "bytes",
++          "target_met",
++          "fallback",
++          "verification",
++          "kind",
++          "candidate_id",
++          "sha256",
++          "triangle_reduction_fraction"
++        ],
+         "properties": {
+-          "lod": {"type": "integer", "minimum": 0, "maximum": 3},
+-          "file": {"type": "string", "pattern": "^LOD[0-3]\\.glb$"},
+-          "triangles": {"type": "integer", "minimum": 1},
+-          "bytes": {"type": "integer", "minimum": 28},
+-          "target_met": {"type": "boolean"},
+-          "fallback": {"type": "boolean"},
+-          "verification": {"enum": ["geometry_only", "sampled_visual"]}
+-        }
++          "lod": {
++            "type": "integer",
++            "minimum": 0,
++            "maximum": 3
++          },
++          "file": {
++            "type": "string",
++            "pattern": "^LOD[0-3]\\.glb$"
++          },
++          "triangles": {
++            "type": "integer",
++            "minimum": 1
++          },
++          "bytes": {
++            "type": "integer",
++            "minimum": 28
++          },
++          "target_met": {
++            "type": "boolean"
++          },
++          "fallback": {
++            "type": "boolean"
++          },
++          "verification": {
++            "enum": [
++              "geometry_only",
++              "sampled_visual"
++            ]
++          },
++          "kind": {
++            "enum": [
++              "optimized",
++              "repaired_reference",
++              "original_compatible"
++            ]
++          },
++          "candidate_id": {
++            "type": "string",
++            "minLength": 1
++          },
++          "sha256": {
++            "type": "string",
++            "pattern": "^[0-9a-f]{64}$"
++          },
++          "triangle_reduction_fraction": {
++            "type": "number",
++            "minimum": 0,
++            "maximum": 1
++          },
++          "fallback_reason": {
++            "type": "string",
++            "minLength": 1
++          }
++        },
++        "allOf": [
++          {
++            "if": {
++              "properties": {
++                "fallback": {
++                  "const": true
++                }
++              }
++            },
++            "then": {
++              "required": [
++                "fallback_reason"
++              ],
++              "properties": {
++                "lod": {
++                  "const": 0
++                },
++                "target_met": {
++                  "const": false
++                },
++                "kind": {
++                  "enum": [
++                    "repaired_reference",
++                    "original_compatible"
++                  ]
++                }
++              }
++            },
++            "else": {
++              "properties": {
++                "kind": {
++                  "const": "optimized"
++                },
++                "triangle_reduction_fraction": {
++                  "exclusiveMinimum": 0
++                }
++              }
++            }
++          },
++          {
++            "if": {
++              "properties": {
++                "kind": {
++                  "const": "original_compatible"
++                }
++              }
++            },
++            "then": {
++              "properties": {
++                "triangle_reduction_fraction": {
++                  "const": 0
++                }
++              }
++            }
++          }
++        ]
++      }
++    }
++  },
++  "if": {
++    "properties": {
++      "status": {
++        "const": "failed"
++      }
++    }
++  },
++  "then": {
++    "properties": {
++      "lods": {
++        "maxItems": 0
++      }
++    }
++  },
++  "else": {
++    "properties": {
++      "lods": {
++        "minItems": 1,
++        "prefixItems": [
++          {
++            "properties": {
++              "lod": {
++                "const": 0
++              }
++            }
++          }
++        ]
+       }
+     }
+   },
+-  "if": {"properties": {"status": {"const": "failed"}}},
+-  "then": {"properties": {"lods": {"maxItems": 0}}},
+-  "else": {"properties": {"lods": {"minItems": 1,
+-    "prefixItems": [{"properties": {"lod": {"const": 0}}}]}}}
++  "allOf": [
++    {
++      "if": {
++        "properties": {
++          "lods": {
++            "contains": {
++              "properties": {
++                "fallback": {
++                  "const": true
++                }
++              }
++            }
++          }
++        }
++      },
++      "then": {
++        "properties": {
++          "status": {
++            "const": "partial"
++          },
++          "lods": {
++            "maxItems": 1
++          }
++        }
++      }
++    },
++    {
++      "if": {
++        "properties": {
++          "status": {
++            "const": "success"
++          }
++        }
++      },
++      "then": {
++        "properties": {
++          "lods": {
++            "items": {
++              "properties": {
++                "verification": {
++                  "const": "sampled_visual"
++                },
++                "target_met": {
++                  "const": true
++                }
++              }
++            }
++          }
++        }
++      }
++    }
++  ]
+ }
+diff --git a/schemas/report.schema.json b/schemas/report.schema.json
+index 0a3d3a2..b1f08de 100644
+--- a/schemas/report.schema.json
++++ b/schemas/report.schema.json
+@@ -1,65 +1,441 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+-  "title": "Asset Optimizer prototype report 2.0",
++  "title": "Asset Optimizer prototype report 3.0",
+   "type": "object",
+   "required": [
+-    "schema_version", "status", "input", "classification", "resolved_config",
+-    "execution_environment", "compute_plan", "analysis", "repair", "quality", "lod_candidates",
+-    "accepted_lods", "export_validation", "warnings", "errors", "performance", "resource_accounting"
++    "schema_version",
++    "status",
++    "input",
++    "classification",
++    "resolved_config",
++    "execution_environment",
++    "compute_plan",
++    "analysis",
++    "repair",
++    "quality",
++    "lod_candidates",
++    "accepted_lods",
++    "export_validation",
++    "warnings",
++    "errors",
++    "performance",
++    "resource_accounting"
+   ],
+   "properties": {
+-    "schema_version": {"const": "2.0"},
+-    "status": {"enum": ["success", "partial", "failed"]},
++    "schema_version": {
++      "const": "3.0"
++    },
++    "status": {
++      "enum": [
++        "success",
++        "partial",
++        "failed"
++      ]
++    },
+     "input": {
+       "type": "object",
+-      "required": ["file", "bytes", "metrics", "pivots"],
++      "required": [
++        "file",
++        "bytes",
++        "metrics",
++        "pivots"
++      ],
+       "properties": {
+-        "file": {"type": "string"},
+-        "bytes": {"type": "integer", "minimum": 28},
+-        "metrics": {"$ref": "#/$defs/metrics"},
+-        "pivots": {"type": "array", "minItems": 1}
++        "file": {
++          "type": "string"
++        },
++        "bytes": {
++          "type": "integer",
++          "minimum": 28
++        },
++        "metrics": {
++          "$ref": "#/$defs/metrics"
++        },
++        "pivots": {
++          "type": "array",
++          "minItems": 1
++        }
++      }
++    },
++    "classification": {
++      "const": "static_glb"
++    },
++    "resolved_config": {
++      "type": "object",
++      "required": [
++        "levels",
++        "preset"
++      ]
++    },
++    "execution_environment": {
++      "type": "object",
++      "required": [
++        "sdk_version",
++        "os",
++        "architecture",
++        "dependencies"
++      ]
++    },
++    "compute_plan": {
++      "type": "object",
++      "required": [
++        "simplification",
++        "quality"
++      ]
++    },
++    "analysis": {
++      "type": "object",
++      "required": [
++        "original",
++        "repaired"
++      ]
++    },
++    "repair": {
++      "type": "object",
++      "required": [
++        "metrics",
++        "actions",
++        "source_original",
++        "source_repaired",
++        "mapping",
++        "mask"
++      ]
++    },
++    "quality": {
++      "type": "object",
++      "required": [
++        "distance",
++        "visual",
++        "visual_reason"
++      ],
++      "properties": {
++        "visual": {
++          "enum": [
++            "provider_required",
++            "unverified"
++          ]
++        }
+       }
+     },
+-    "classification": {"const": "static_glb"},
+-    "resolved_config": {"type": "object", "required": ["levels", "preset"]},
+-    "execution_environment": {"type": "object", "required": ["sdk_version", "os", "architecture", "dependencies"]},
+-    "compute_plan": {"type": "object", "required": ["simplification", "quality"]},
+-    "analysis": {"type": "object", "required": ["original", "repaired"]},
+-    "repair": {"type": "object", "required": ["metrics", "actions", "source_original", "source_repaired", "mapping", "mask"]},
+-    "quality": {"type": "object", "required": ["distance", "visual", "visual_reason"], "properties":{"visual":{"enum":["provider_required","unverified"]}}},
+     "lod_candidates": {
+-      "type": "array", "minItems": 1, "maxItems": 4,
++      "type": "array",
++      "minItems": 1,
++      "maxItems": 4,
+       "items": {
+         "type": "object",
+-        "required": ["lod", "status", "metrics", "primitives", "target_triangles", "triangle_reduction_fraction", "visual_attempts"],
++        "required": [
++          "lod",
++          "status",
++          "metrics",
++          "primitives",
++          "target_triangles",
++          "triangle_reduction_fraction",
++          "visual_attempts",
++          "ranked_candidates",
++          "candidate_ids_finalized_before_visual"
++        ],
+         "properties": {
+-          "lod": {"type": "integer", "minimum": 0, "maximum": 3},
+-          "status": {"enum": ["accepted", "skipped", "fallback"]},
+-          "metrics": {"$ref": "#/$defs/metrics"},
+-          "primitives": {"type": "array"},
+-          "visual_attempts": {"type":"array"},
+-          "target_triangles": {"type": "integer", "minimum": 1},
+-          "triangle_reduction_fraction": {"type": "number", "minimum": 0, "maximum": 1}
++          "lod": {
++            "type": "integer",
++            "minimum": 0,
++            "maximum": 3
++          },
++          "status": {
++            "enum": [
++              "accepted",
++              "skipped",
++              "fallback"
++            ]
++          },
++          "metrics": {
++            "$ref": "#/$defs/metrics"
++          },
++          "primitives": {
++            "type": "array"
++          },
++          "visual_attempts": {
++            "type": "array",
++            "items": {
++              "type": "object",
++              "required": [
++                "candidate_id",
++                "sha256",
++                "triangles",
++                "bytes",
++                "check"
++              ],
++              "properties": {
++                "candidate_id": {
++                  "type": "string",
++                  "minLength": 1
++                },
++                "sha256": {
++                  "type": "string",
++                  "pattern": "^[0-9a-f]{64}$"
++                },
++                "check": {
++                  "type": "object",
++                  "required": [
++                    "candidate_id",
++                    "sha256",
++                    "phase",
++                    "status"
++                  ],
++                  "properties": {
++                    "candidate_id": {
++                      "type": "string",
++                      "minLength": 1
++                    },
++                    "sha256": {
++                      "type": "string",
++                      "pattern": "^[0-9a-f]{64}$"
++                    },
++                    "phase": {
++                      "enum": [
++                        "selection",
++                        "final"
++                      ]
++                    },
++                    "status": {
++                      "enum": [
++                        "passed",
++                        "rejected",
++                        "provider_error"
++                      ]
++                    }
++                  }
++                }
++              }
++            }
++          },
++          "target_triangles": {
++            "type": "integer",
++            "minimum": 1
++          },
++          "triangle_reduction_fraction": {
++            "type": "number",
++            "minimum": 0,
++            "maximum": 1
++          },
++          "ranked_candidates": {
++            "type": "array",
++            "maxItems": 4
++          },
++          "candidate_ids_finalized_before_visual": {
++            "const": true
++          }
++        },
++        "if": {
++          "properties": {
++            "status": {
++              "enum": [
++                "accepted",
++                "fallback"
++              ]
++            }
++          }
++        },
++        "then": {
++          "required": [
++            "selected_candidate_id",
++            "decoded_quality"
++          ]
+         }
+       }
+     },
+-    "accepted_lods": {"type": "array", "maxItems": 4},
+-    "export_validation": {"type": "array", "maxItems": 4},
+-    "warnings": {"type": "array"},
+-    "errors": {"type": "array"},
+-    "performance": {"type": "object", "required": ["input_ms", "total_before_publish_ms"]},
+-    "resource_accounting": {"type": "object", "required": ["peak_rss_bytes"]}
++    "accepted_lods": {
++      "type": "array",
++      "maxItems": 4,
++      "items": {
++        "$ref": "#/$defs/lod"
++      }
++    },
++    "export_validation": {
++      "type": "array",
++      "maxItems": 4
++    },
++    "warnings": {
++      "type": "array"
++    },
++    "errors": {
++      "type": "array"
++    },
++    "performance": {
++      "type": "object",
++      "required": [
++        "input_ms",
++        "total_before_publish_ms"
++      ]
++    },
++    "resource_accounting": {
++      "type": "object",
++      "required": [
++        "peak_rss_bytes"
++      ]
++    }
+   },
+   "$defs": {
+     "metrics": {
+       "type": "object",
+-      "required": ["triangles", "primitive_count", "materials", "textures", "world_bounds_m"],
++      "required": [
++        "triangles",
++        "primitive_count",
++        "materials",
++        "textures",
++        "world_bounds_m"
++      ],
+       "properties": {
+-        "triangles": {"type": "integer", "minimum": 1},
+-        "primitive_count": {"type": "integer", "minimum": 1},
+-        "materials": {"type": "integer", "minimum": 0},
+-        "textures": {"type": "integer", "minimum": 0},
+-        "world_bounds_m": {"type": "object", "required": ["min", "max", "diagonal"]}
++        "triangles": {
++          "type": "integer",
++          "minimum": 1
++        },
++        "primitive_count": {
++          "type": "integer",
++          "minimum": 1
++        },
++        "materials": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "textures": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "world_bounds_m": {
++          "type": "object",
++          "required": [
++            "min",
++            "max",
++            "diagonal"
++          ]
++        }
+       }
++    },
++    "lod": {
++      "type": "object",
++      "required": [
++        "lod",
++        "file",
++        "triangles",
++        "bytes",
++        "target_met",
++        "fallback",
++        "verification",
++        "kind",
++        "candidate_id",
++        "sha256",
++        "triangle_reduction_fraction"
++      ],
++      "properties": {
++        "lod": {
++          "type": "integer",
++          "minimum": 0,
++          "maximum": 3
++        },
++        "file": {
++          "type": "string",
++          "pattern": "^LOD[0-3]\\.glb$"
++        },
++        "triangles": {
++          "type": "integer",
++          "minimum": 1
++        },
++        "bytes": {
++          "type": "integer",
++          "minimum": 28
++        },
++        "target_met": {
++          "type": "boolean"
++        },
++        "fallback": {
++          "type": "boolean"
++        },
++        "verification": {
++          "enum": [
++            "geometry_only",
++            "sampled_visual"
++          ]
++        },
++        "kind": {
++          "enum": [
++            "optimized",
++            "repaired_reference",
++            "original_compatible"
++          ]
++        },
++        "candidate_id": {
++          "type": "string",
++          "minLength": 1
++        },
++        "sha256": {
++          "type": "string",
++          "pattern": "^[0-9a-f]{64}$"
++        },
++        "triangle_reduction_fraction": {
++          "type": "number",
++          "minimum": 0,
++          "maximum": 1
++        },
++        "fallback_reason": {
++          "type": "string",
++          "minLength": 1
++        }
++      },
++      "allOf": [
++        {
++          "if": {
++            "properties": {
++              "fallback": {
++                "const": true
++              }
++            }
++          },
++          "then": {
++            "required": [
++              "fallback_reason"
++            ],
++            "properties": {
++              "lod": {
++                "const": 0
++              },
++              "target_met": {
++                "const": false
++              },
++              "kind": {
++                "enum": [
++                  "repaired_reference",
++                  "original_compatible"
++                ]
++              }
++            }
++          },
++          "else": {
++            "properties": {
++              "kind": {
++                "const": "optimized"
++              },
++              "triangle_reduction_fraction": {
++                "exclusiveMinimum": 0
++              }
++            }
++          }
++        },
++        {
++          "if": {
++            "properties": {
++              "kind": {
++                "const": "original_compatible"
++              }
++            }
++          },
++          "then": {
++            "properties": {
++              "triangle_reduction_fraction": {
++                "const": 0
++              }
++            }
++          }
++        }
++      ]
+     }
+   }
+diff --git a/tests/blender_test.py b/tests/blender_test.py
+index b2056e6..3a49cca 100644
+--- a/tests/blender_test.py
++++ b/tests/blender_test.py
+@@ -138,8 +138,37 @@ else:
+                 phase = "await-renderer"
+                 return 0.15
+-            assert wm.assetopt_stage == "Cancelled", wm.assetopt_stage
++            if phase == "cancel":
++                assert wm.assetopt_stage == "Cancelled", wm.assetopt_stage
++                tiny = output_directory/"fallback-input.glb"
++                grid(tiny, size=1)
++                bpy.ops.object.select_all(action="DESELECT")
++                bpy.ops.import_scene.gltf(filepath=str(tiny))
++                meshes = [obj for obj in bpy.context.selected_objects if obj.type == "MESH"]
++                assert len(meshes) == 1
++                bpy.ops.object.select_all(action="DESELECT")
++                meshes[0].select_set(True)
++                bpy.context.view_layer.objects.active = meshes[0]
++                assert bpy.ops.assetopt.optimize() == {"RUNNING_MODAL"}
++                phase = "fallback"
++                return 0.1
++            assert "Imported verified fallback LOD0" in wm.assetopt_stage, wm.assetopt_stage
++            directory = Path(wm.assetopt_report).parent
++            level, = extension.read_levels(directory)
++            assert level["kind"] == "original_compatible" and level["fallback"]
++            assert any(child.get("fallback_kind") == "original_compatible"
++                       for root in bpy.context.scene.collection.children for child in root.children)
++            glb = directory/"LOD0.glb"
++            data = bytearray(glb.read_bytes())
++            data[-1] ^= 1
++            glb.write_bytes(data)
++            try:
++                extension.read_levels(directory)
++            except ValueError:
++                pass
++            else:
++                raise AssertionError("Blender accepted a different GLB of the same length")
+             collection_count = sum("assetopt_report" in col for col in bpy.context.scene.collection.children)
+-            assert collection_count == 1
+-            data = f"ASSETOPT_BLENDER_MODAL_PASS {bpy.app.version_string} import and cancellation"
++            assert collection_count == 2
++            data = f"ASSETOPT_BLENDER_MODAL_PASS {bpy.app.version_string} import, cancellation, fallback warning and content verification"
+         except Exception as error:
+             data = f"FAIL {error!r}"
+diff --git a/tests/v3_regression.py b/tests/v3_regression.py
+index 1209cb8..3e054d6 100644
+--- a/tests/v3_regression.py
++++ b/tests/v3_regression.py
+@@ -102,5 +102,5 @@ def main(root,cli,worker):
+     manifest=out/"manifest.json"
+     data=json.loads(manifest.read_text())
+-    assert data["schema_version"]=="2.0" and data["lods"][0]["verification"]=="geometry_only"
++    assert data["schema_version"]=="3.0" and data["lods"][0]["verification"]=="geometry_only"
+     run([cli,"validate",manifest])
+     data["schema_version"]="1.0"
+@@ -115,4 +115,7 @@ def main(root,cli,worker):
+     data["schema_version"]="2.0"
+     manifest.write_text(json.dumps(data))
++    run([cli,"validate",manifest],3)
++    data["schema_version"]="3.0"
++    manifest.write_text(json.dumps(data))
+     report=out/"report.json"
+     data=json.loads(report.read_text())
+diff --git a/tests/v4_selection.py b/tests/v4_selection.py
+new file mode 100644
+index 0000000..0cef60f
+--- /dev/null
++++ b/tests/v4_selection.py
+@@ -0,0 +1,146 @@
++"""Drive the actual worker with deterministic visual responses at the IPC boundary."""
++import hashlib
++import json
++import subprocess
++import sys
++import tempfile
++import time
++from pathlib import Path
++
++from fixture import decode_glb, encode_glb, grid, position_mesh
++
++SELECTION = ["front", "rear", "left", "right", "above", "below"]
++FINAL = ["diagonal", "lower-diagonal"]
++
++
++def digest(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def response(request, accepted):
++    final = request["phase"] == "final"
++    rows = [{"view": name, "holdout": final, "reference_pixels": 8000,
++             "lost_pixels": 0 if accepted else 1000, "gained_pixels": 0,
++             "iou": 1 if accepted else .875, "masked_rgb_mae_linear": 0,
++             "new_enclosed_background_pixels": 0} for name in (FINAL if final else SELECTION)]
++    result = {key: request[key] for key in ("id", "candidate_id", "sha256", "protocol", "phase", "lod", "size")}
++    result["comparisons"] = {key: {"views": rows} for key in
++                             ("original_repaired", "repaired_candidate", "original_candidate")}
++    result["renderer"] = "test double"
++    return result
++
++
++def run_job(root, worker, source, mode, exit_code, levels=1):
++    out = root/mode
++    channel = root/(mode+"-channel")
++    channel.mkdir()
++    requests = []
++    original_digest = digest(source)
++    with subprocess.Popen([worker, "optimize", source, "--out", out, "--levels", str(levels),
++                           "--visual-channel", channel, "--visual-timeout", "10"],
++                          stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True) as p:
++        try:
++            deadline = time.monotonic() + 35
++            while p.poll() is None and time.monotonic() < deadline:
++                sequence = len(requests)+1
++                path = channel/f"request-{sequence}.json"
++                if not path.exists():
++                    time.sleep(.015)
++                    continue
++                req = json.loads(path.read_text())
++                requests.append(req)
++                candidate = Path(req["candidate"])
++                assert digest(candidate) == req["sha256"]
++                assert req["protocol"] == 2
++                fallback = "plan-" not in req["candidate_id"]
++                first = req["candidate_id"] == requests[0]["candidate_id"]
++                result = response(req, not (mode == "all-rejected" or (mode.startswith("fallback") and not fallback)
++                    or (mode == "alternative" and first and req["phase"] == "final")))
++                if mode in {"swap-evidence", "during-final"} and req["phase"] == "final":
++                    # Change a coordinate in place. The second GLB has the same indices,
++                    # byte count, and triangle count as the verified candidate.
++                    doc, binary = decode_glb(candidate)
++                    accessor = doc["accessors"][doc["meshes"][0]["primitives"][0]["attributes"]["POSITION"]]
++                    offset = doc["bufferViews"][accessor["bufferView"]].get("byteOffset", 0)
++                    binary = bytearray(binary)
++                    binary[offset] ^= 1
++                    alternate = root/"equal-size.glb"
++                    alternate.write_bytes(encode_glb(doc, binary))
++                    assert candidate.stat().st_size == alternate.stat().st_size
++                    assert digest(alternate) != req["sha256"]
++                    if mode == "swap-evidence":
++                        result["sha256"] = digest(alternate)
++                    else:
++                        candidate.write_bytes(alternate.read_bytes())
++                if mode == "unavailable":
++                    (channel/"unavailable").touch()
++                    (channel/"stopped").touch()
++                    continue
++                staged = channel/"response.tmp"
++                staged.write_text(json.dumps(result))
++                staged.replace(channel/f"response-{sequence}.json")
++            stdout, stderr = p.communicate(timeout=3)
++        finally:
++            if p.poll() is None:
++                p.kill()
++        assert p.returncode == exit_code, (mode, p.returncode, stdout, stderr)
++    assert digest(source) == original_digest
++    return out, json.loads((out/"report.json").read_text()), requests
++
++
++def main(root, cli, worker):
++    source = root/"checker.glb"
++    grid(source, size=32, curvature=.025)
++    out, report, requests = run_job(root, worker, source, "alternative", 2)
++    attempts = report["lod_candidates"][0]["visual_attempts"]
++    assert [v["check"]["status"] for v in attempts] == ["passed","rejected","passed","passed"]
++    ranked = report["lod_candidates"][0]["ranked_candidates"]
++    assert [req["candidate_id"] for req in requests[::2]] == [v["candidate_id"] for v in ranked[:2]]
++    assert report["accepted_lods"][0]["sha256"] == requests[-1]["sha256"] == digest(out/"LOD0.glb")
++    assert set(p.name for p in out.glob("LOD*.glb")) == {"LOD0.glb"}
++    assert subprocess.run([cli,"validate",out/"manifest.json"], capture_output=True).returncode == 0
++    published = out/"LOD0.glb"
++    data = bytearray(published.read_bytes())
++    data[-1] ^= 1
++    published.write_bytes(data)
++    assert subprocess.run([cli,"validate",out/"manifest.json"], capture_output=True).returncode == 3
++
++    for mode, kind in [("fallback", "original_compatible"), ("fallback-repaired","repaired_reference")]:
++        fixture = source
++        if kind == "repaired_reference":
++            fixture = root/"repair.glb"
++            grid(fixture, size=32, curvature=.025, defective=True)
++        out, report, requests = run_job(root, worker, fixture, mode, 2, levels=4)
++        lod, = report["accepted_lods"]
++        assert lod["fallback"] and lod["verification"] == "sampled_visual" and lod["kind"] == kind
++        assert bool(lod["triangle_reduction_fraction"]) == (kind == "repaired_reference")
++        assert len(report["lod_candidates"]) == 1
++        assert subprocess.run([cli,"validate",out/"manifest.json"], capture_output=True).returncode == 0
++
++    for mode in ("all-rejected", "unavailable", "swap-evidence", "during-final"):
++        out, report, requests = run_job(root, worker, source, mode, 4)
++        assert report["accepted_lods"] == [] and not list(out.glob("LOD*.glb"))
++        if mode == "unavailable":
++            assert len(requests) == 1
++            assert report["lod_candidates"][0]["visual_attempts"][0]["check"]["reason"] == "renderer_unavailable"
++        if mode != "all-rejected":
++            assert len(requests) in (1,2)
++            assert report["lod_candidates"][0]["reason"] == "VISUAL_PROVIDER_ERROR"
++
++    dirty = root/"nonmanifold.glb"
++    position_mesh(dirty, [(0,0,0),(1,0,0),(0,1,0),(0,-1,0),(0,0,1)], [(0,1,2),(1,0,3),(0,1,4)])
++    out, report, requests = run_job(root, worker, dirty, "residual-defects", 4)
++    assert not requests and not report["accepted_lods"]
++    assert all(c["status"] == "residual_topology_defects" for c in report["lod_candidates"][0]["fallback_checks"])
++
++    # Same count and close ratios on discrete topology cannot create additional package entries.
++    tiny = root/"tiny.glb"
++    grid(tiny,size=1)
++    out, report, requests = run_job(root, worker, tiny, "tiny-only", 2, levels=4)
++    assert len(report["accepted_lods"]) == 1 and len(requests) == 2
++    print("bounded alternative, fallback kinds, fault and identity checks, source integrity")
++
++
++if __name__ == "__main__":
++    with tempfile.TemporaryDirectory(prefix="assetopt-v4-") as temporary:
++        main(Path(temporary), *(Path(arg).resolve() for arg in sys.argv[1:]))
+diff --git a/tests/visual_regression.py b/tests/visual_regression.py
+index 35419e9..25a8736 100644
+--- a/tests/visual_regression.py
++++ b/tests/visual_regression.py
+@@ -30,9 +30,9 @@ def main():
+     attempts = report["lod_candidates"][0]["visual_attempts"]
+     assert [(v["triangles"],v["check"]["phase"],v["check"]["status"]) for v in attempts]==[
+-        (1280,"selection","rejected"),(2560,"selection","passed"),(2560,"holdout","passed")]
++        (1280,"selection","rejected"),(2560,"selection","passed"),(2560,"final","passed")]
+     assert len(report["accepted_lods"])==1 and report["accepted_lods"][0]["triangles"]==2560
+     assert report["accepted_lods"][0]["verification"]=="sampled_visual"
+     assert hashlib.sha256(source.read_bytes()).hexdigest()==digest
+-    print("WebP 1280 rejected; 2560 passed selection and holdout, source SHA-256 matched")
++    print("WebP 1280 rejected; 2560 passed selection and final validation, source SHA-256 matched")
+
+
+diff --git a/tools/visual_qa.py b/tools/visual_qa.py
+index 2719112..65f206c 100644
+--- a/tools/visual_qa.py
++++ b/tools/visual_qa.py
+@@ -15,4 +15,5 @@ def main():
+     parser.add_argument("--size", type=int, choices=(160, 256, 384, 512), default=256)
+     parser.add_argument("--gate", action="store_true", help="Exit 2 if any sampled comparison fails")
++    parser.add_argument("--regression-views", action="store_true")
+     args = parser.parse_args()
+     if not args.reference and not args.candidate:
+@@ -24,5 +25,5 @@ def main():
+     renderer = Path(__file__).resolve().parents[1] / "blender_headless" / "visual_qa.py"
+     command = [str(args.blender.resolve()), "--background", "--factory-startup", "--python-exit-code", "1",
+-               "--python", str(renderer), "--", str(args.out.resolve()), str(args.size), str(args.source.resolve()),
++               "--python", str(renderer), "--", * (["--regression"] if args.regression_views else []), str(args.out.resolve()), str(args.size), str(args.source.resolve()),
+                str(args.reference.resolve()) if args.reference else "-", *[str(p.resolve()) for p in args.candidate]]
+     with (args.out / "blender.log").open("wb") as log:

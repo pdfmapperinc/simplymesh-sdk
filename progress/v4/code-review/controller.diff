@@ -1,0 +1,448 @@
+diff --git a/sdk/src/pipeline/job.cpp b/sdk/src/pipeline/job.cpp
+index 13b2f55..e1cd025 100644
+--- a/sdk/src/pipeline/job.cpp
++++ b/sdk/src/pipeline/job.cpp
+@@ -2,4 +2,5 @@
+ #include "diagnostics.hpp"
+ #include "visual.hpp"
++#include "content_identity.hpp"
+
+ #include <map>
+@@ -358,6 +359,13 @@ struct RepairJob {
+     Json mask = Json::array();
+     bool has_remaining_defects{};
++    bool has_source_defects{};
+ };
+
++bool has_fallback_defects(const MeshAnalysis& a) {
++    return a.geometry.degenerate_triangles || a.geometry.degenerate_uv_triangles ||
++           a.geometry.nonmanifold_edges || a.geometry.inconsistent_winding_edges ||
++           !a.bow_ties.empty() || a.coincident_faces;
++}
++
+ RepairJob repair_scene(const SceneAsset& scene, const fs::path& cancel) {
+     RepairJob result{scene};
+@@ -371,7 +379,6 @@ RepairJob repair_scene(const SceneAsset& scene, const fs::path& cancel) {
+             const auto checked = analyze(changed.reference);
+             result.after.push_back(analysis_json(changed.reference, checked, i, j));
+-            result.has_remaining_defects |= checked.geometry.degenerate_triangles > 0 ||
+-                checked.geometry.nonmanifold_edges > 0 || checked.geometry.inconsistent_winding_edges > 0 ||
+-                !checked.bow_ties.empty() || !checked.equivalent_faces.empty();
++            result.has_source_defects |= has_fallback_defects(diagnosed);
++            result.has_remaining_defects |= has_fallback_defects(checked);
+             auto face_map = Json::array();
+             for (const auto face : changed.face_sources) {
+@@ -409,4 +416,13 @@ struct LevelCandidate {
+ };
+
++constexpr double min_inter_lod_reduction = 0.05;
++
++constexpr bool distinct_lod(std::size_t previous, std::size_t current) {
++    // Round the required saving up to the next whole triangle.
++    return current < previous && previous - current >= previous / 20 + (previous % 20 != 0);
++}
++static_assert(!distinct_lod(100, 101) && !distinct_lod(100, 100) && !distinct_lod(100, 96));
++static_assert(distinct_lod(100, 95) && !distinct_lod(101, 96));
++
+ struct TriedPlans {
+     std::set<std::tuple<std::size_t, std::size_t, std::size_t, bool>> keys;
+@@ -624,129 +640,199 @@ int optimize(const Arguments& args, Events& events) {
+                        {"visual_attempts", Json::array()}};
+         TriedPlans tried;
+-        std::optional<SceneAsset> rejected_visual;
+-        bool accepted = false;
+-        const bool fallback_allowed = !visual.enabled() && !repair.has_remaining_defects;
+-        std::string reason = "NO_DISTINCT_REDUCTION";
+-        for (unsigned pass = 0; pass < 2; ++pass) {
++        struct Prepared {
++            std::string id, digest, kind;
++            fs::path path;
++            SceneStats stats;
++            std::uintmax_t bytes;
++            Json geometry;
++        };
++        std::vector<Prepared> prepared;
++        std::set<std::string> digests;
++        const auto staging = transaction.staging();
++        std::string reason = "NO_GEOMETRY_CANDIDATE";
++        bool provider_error = false;
++
++        const auto prepare = [&](const SceneAsset& scene, const SceneAsset& reference,
++                                 const std::string& candidate_id, const std::string& kind,
++                                 std::optional<fs::path> copy_from = {}) -> std::optional<Prepared> {
+             checkpoint();
+-            if (pass) settings.ratio = 1 - (1 - requested_ratio) / 3;
+-            auto candidate = build_level(repair.scene, settings, backend, tried, checkpoint);
+-            for (auto& primitive : candidate.primitives) {
+-                primitive["pass"] = pass;
+-                record["primitives"].push_back(std::move(primitive));
+-            }
+-            const auto after = measure(candidate.scene);
+-            const auto triangles = after.geometry.triangles;
+-            if (triangles >= previous || (id && double(previous - triangles) / previous < 0.05)) {
+-                const bool geometry_accepted = std::ranges::any_of(
+-                    record.at("primitives"), [](const auto& p) { return p.at("status") == "accepted"; });
+-                reason = geometry_accepted ? "NO_DISTINCT_REDUCTION" : "NO_GEOMETRY_CANDIDATE";
+-                if (!pass && id == 0 && triangles == repaired.geometry.triangles) continue;
+-                break;
+-            }
+-            const auto delta = world_bounds_delta(before.world_bounds, after.world_bounds);
++            const auto metrics = measure(scene);
++            const auto delta = world_bounds_delta(before.world_bounds, metrics.world_bounds);
+             if (delta > settings.limits.maximum) {
+                 reason = "WORLD_BOUNDS_LIMIT";
+-                continue;
+-            }
+-            if (rejected_visual && equivalent_geometry(*rejected_visual, candidate.scene)) {
+-                reason = "DUPLICATE_VISUAL_CANDIDATE";
+-                break;
++                return {};
+             }
+-            events.send("progress", {{"stage","P14"},{"lod",id},{"job_fraction",0.18+0.8*(id+0.5)/count}});
+-            write_glb(asset, candidate.scene, package / file, PositionEncoding::preserve_exact_u16);
+-            const auto decoded = read_glb(package / file);
+-            if (!equivalent_geometry(candidate.scene, decoded.scene) || !equivalent_payload(asset, decoded)) {
+-                fs::remove(package / file);
++            const auto path = staging / (candidate_id + ".glb");
++            if (copy_from) fs::copy_file(*copy_from, path);
++            else write_glb(asset, scene, path, PositionEncoding::preserve_exact_u16);
++            const auto decoded = read_glb(path);
++            if (!equivalent_geometry(scene, decoded.scene) || !equivalent_payload(asset, decoded)) {
+                 reason = "DECODE_ROUNDTRIP_MISMATCH";
+-                continue;
++                fs::remove(path);
++                return {};
+             }
+-            auto decoded_metrics = Json::array();
+-            bool decoded_valid = true;
++            auto geometry = Json::array();
++            bool valid = true;
+             for (std::size_t m = 0; m < decoded.scene.meshes.size(); ++m) {
+                 const auto& parts = decoded.scene.meshes[m].primitives;
+                 for (std::size_t j = 0; j < parts.size(); ++j) {
+-                    const auto q = compare(repair.scene.meshes[m].primitives[j], parts[j], settings.limits);
+-                    decoded_valid &= q.violations.empty();
+-                    decoded_metrics.push_back(metrics_json(q, settings.limits));
++                    auto q = compare(reference.meshes[m].primitives[j], parts[j], settings.limits);
++                    if (kind == "repaired_reference") {
++                        // P03 verified these intentional topology edits while preserving
++                        // the surface. Keep the original findings in the evidence.
++                        for (const auto* edit : {"component_count_changed", "boundary_edges_changed"}) {
++                            if (std::erase(q.violations, edit)) {
++                                // The clean-reference check below also covers new defects.
++                                record["fallback_topology_edits"].push_back(edit);
++                            }
++                        }
++                    }
++                    valid &= q.violations.empty();
++                    geometry.push_back(metrics_json(q, settings.limits));
+                 }
+             }
+-            record["decoded_quality"] = std::move(decoded_metrics);
+-            if (!decoded_valid) {
+-                fs::remove(package / file);
++            if (!valid) {
+                 reason = "DECODED_GEOMETRY_REJECTED";
++                fs::remove(path);
++                return {};
++            }
++            auto digest = sha256_file(path);
++            if (!digests.insert(digest).second) {
++                fs::remove(path);
++                return {};
++            }
++            return Prepared{candidate_id, std::move(digest), kind, path, metrics, fs::file_size(path),
++                            std::move(geometry)};
++        };
++
++        // Plan all ratios and freeze their order before opening any final view.
++        // At most one full candidate is built in memory at a time.
++        const std::array ratios{requested_ratio, 1 - (1 - requested_ratio) / 3,
++                                1 - (1 - requested_ratio) / 6, (requested_ratio + 0.40) * 0.5};
++        events.send("progress", {{"stage", "P14"}, {"lod", id}, {"job_fraction", 0.18 + 0.8 * (id + 0.3) / count}});
++        const auto native_started = Clock::now();
++        for (std::size_t pass = 0; pass < (id == 1 ? ratios.size() : ratios.size() - 1); ++pass) {
++            settings.ratio = ratios[pass];
++            auto candidate = build_level(repair.scene, settings, backend, tried, checkpoint);
++            for (auto& primitive : candidate.primitives) {
++                primitive["pass"] = pass;
++                record["primitives"].push_back(std::move(primitive));
++            }
++            const auto triangles = measure(candidate.scene).geometry.triangles;
++            if (triangles >= previous || (id && !distinct_lod(previous, triangles))) {
++                if (triangles < repaired.geometry.triangles)
++                    reason = triangles >= previous ? "COST_NOT_LOWER" : "BELOW_DISTINCT_REDUCTION";
+                 continue;
+             }
+-            record["metrics"] = stats_json(after);
+-            record["world_bounds_delta_over_diagonal"] = delta;
+-            record["triangle_reduction_fraction"] = 1 - double(triangles) / before.geometry.triangles;
+-            if (visual.enabled()) {
+-                events.send("progress",
+-                            {{"stage", "P11"}, {"lod", id}, {"job_fraction", 0.18 + 0.8 * (id + 0.5) / count}});
+-                auto selection = visual.evaluate(id, false, file, checkpoint);
+-                const auto verdict = selection.at("status").get<std::string>();
+-                record["visual_attempts"].push_back(
+-                    {{"pass", pass}, {"triangles", triangles}, {"bytes",fs::file_size(package/file)}, {"check", std::move(selection)}});
+-                if (verdict != "passed") {
+-                    fs::remove(package / file);
+-                    reason = verdict == "rejected" ? "VISUAL_SELECTION_REJECTED" : "VISUAL_PROVIDER_ERROR";
+-                    if (verdict != "rejected") break;
+-                    rejected_visual = std::move(candidate.scene);
++            if (auto entry = prepare(candidate.scene, repair.scene, label + "-plan-" + std::to_string(pass), "optimized"))
++                prepared.push_back(std::move(*entry));
++        }
++        std::ranges::sort(prepared, [](const Prepared& a, const Prepared& b) {
++            return std::tie(a.stats.geometry.triangles, a.stats.geometry.render_vertices, a.bytes, a.id) <
++                   std::tie(b.stats.geometry.triangles, b.stats.geometry.render_vertices, b.bytes, b.id);
++        });
++        record["preparation_ms"] = milliseconds(native_started);
++        record["ranked_candidates"] = Json::array();
++        for (const auto& item : prepared) {
++            record["ranked_candidates"].push_back({{"candidate_id", item.id}, {"sha256", item.digest},
++                {"metrics", stats_json(item.stats)}, {"bytes", item.bytes}, {"decoded_quality", item.geometry}});
++        }
++        record["candidate_ids_finalized_before_visual"] = true;
++
++        const auto verify = [&](const Prepared& item) {
++            if (!visual.enabled()) return true;
++            events.send("progress",
++                        {{"stage", "P11"}, {"lod", id}, {"job_fraction", 0.18 + 0.8 * (id + 0.5) / count}});
++            for (bool final : {false, true}) {
++                auto check = visual.evaluate(id, final, item.path, item.id, item.digest, item.kind == "original_compatible",
++                                             checkpoint);
++                const auto verdict = check.at("status").get<std::string>();
++                record["visual_attempts"].push_back({{"candidate_id", item.id}, {"sha256", item.digest},
++                    {"triangles", item.stats.geometry.triangles}, {"bytes", item.bytes}, {"check", std::move(check)}});
++                if (verdict == "passed") continue;
++                provider_error = verdict != "rejected";
++                reason = provider_error ? "VISUAL_PROVIDER_ERROR" :
++                         final ? "VISUAL_FINAL_REJECTED" : "VISUAL_SELECTION_REJECTED";
++                return false;
++            }
++            return true;
++        };
++
++        std::optional<Prepared> selected;
++        for (auto& item : prepared) {
++            if (verify(item)) {
++                selected = std::move(item);
++                break;
++            }
++            if (provider_error) break;
++        }
++        if (!selected && !provider_error && id == 0) {
++            const auto search_failure = reason;
++            record["fallback_reason"] = search_failure;
++            const bool surface_repaired = !equivalent_geometry(asset.scene, repair.scene);
++            for (const auto* kind : {"repaired_reference", "original_compatible"}) {
++                const bool use_original = std::string_view(kind) == "original_compatible";
++                if (!use_original && !surface_repaired) continue;
++                const auto& fallback_scene = use_original ? asset.scene : repair.scene;
++                if (use_original ? repair.has_source_defects : repair.has_remaining_defects) {
++                    record["fallback_checks"].push_back({{"kind", kind}, {"status", "residual_topology_defects"}});
++                    if (prepared.empty()) reason = "FALLBACK_TOPOLOGY_DEFECTS";
+                     continue;
+                 }
+-                auto final = visual.evaluate(id, true, file, checkpoint);
+-                const auto final_verdict = final.at("status").get<std::string>();
+-                record["visual_attempts"].push_back(
+-                    {{"pass", pass}, {"triangles", triangles}, {"bytes",fs::file_size(package/file)}, {"check", std::move(final)}});
+-                if (final_verdict != "passed") {
+-                    reason = final_verdict == "rejected" ? "VISUAL_HOLDOUT_REJECTED" : "VISUAL_PROVIDER_ERROR";
+-                    fs::remove(package / file);
+-                    break; // Holdout is a final veto. Never tune this LOD with these observations.
++                auto fallback = prepare(fallback_scene, asset.scene, label + "-" + kind, kind,
++                    package / (use_original ? "source_original.glb" : "source_repaired.glb"));
++                const bool passed = fallback && verify(*fallback);
++                record["fallback_checks"].push_back({{"kind", kind}, {"status", passed ? "passed" :
++                    fallback ? reason : "geometry_rejected_or_duplicate"}});
++                if (passed) {
++                    selected = std::move(fallback);
++                    break;
+                 }
++                if (fallback) fs::remove(fallback->path);
++                if (provider_error) break;
+             }
+-            const bool target_met = triangles <= target;
+-            if (!target_met) {
+-                all_targets_met = false;
++        }
++        bool is_fallback = false;
++        if (selected) {
++            const auto& item = *selected;
++            const auto triangles = item.stats.geometry.triangles;
++            is_fallback = item.kind != "optimized";
++            const bool target_met = !is_fallback && triangles <= target;
++            all_targets_met &= target_met;
++            fs::rename(item.path, package / file);
++            if (sha256_file(package / file) != item.digest)
++                throw std::runtime_error("candidate content changed before publishing");
++            const double reduction = 1 - double(triangles) / before.geometry.triangles;
++            record["status"] = is_fallback ? "fallback" : "accepted";
++            record["selected_candidate_id"] = item.id;
++            record["decoded_quality"] = item.geometry;
++            record["metrics"] = stats_json(item.stats);
++            record["target_met"] = target_met;
++            record["world_bounds_delta_over_diagonal"] = world_bounds_delta(before.world_bounds, item.stats.world_bounds);
++            record["triangle_reduction_fraction"] = reduction;
++            accepted_lods.push_back({{"lod", id}, {"file", file}, {"triangles", triangles}, {"bytes", item.bytes},
++                {"target_met", target_met}, {"fallback", is_fallback}, {"kind", item.kind},
++                {"triangle_reduction_fraction", reduction}, {"candidate_id", item.id}, {"sha256", item.digest},
++                {"verification", visual.enabled() ? "sampled_visual" : "geometry_only"}});
++            if (is_fallback) {
++                accepted_lods.back()["fallback_reason"] = record.at("fallback_reason");
++                warnings.push_back({{"lod", id}, {"code", "LOD0_REFERENCE_FALLBACK"}, {"kind", item.kind}});
++            } else if (!target_met) {
+                 warnings.push_back({{"lod", id}, {"code", "LOD_BUDGET_UNMET"}});
+             }
+-            record["status"] = "accepted";
+-            record["target_met"] = target_met;
+-            accepted_lods.push_back({{"lod", id},
+-                                     {"file", file},
+-                                     {"triangles", triangles},
+-                                     {"bytes", fs::file_size(package / file)},
+-                                     {"target_met", target_met},
+-                                     {"fallback", false},
+-                                     {"verification", visual.enabled() ? "sampled_visual" : "geometry_only"}});
+-            validation.push_back({{"lod", id},
+-                                  {"geometry_and_corner_streams", "matched"},
+-                                  {"scene_transforms_materials_embedded_images", "matched"},
+-                                  {"decoder", "cgltf"},
+-                                  {"position_encoding", "exact per-accessor"}});
++            validation.push_back({{"lod", id}, {"candidate_id", item.id}, {"sha256", item.digest},
++                {"geometry_and_corner_streams", "matched"}, {"decoder", "cgltf"}});
+             previous = triangles;
+-            accepted = true;
+-            break;
+-        }
+-        if (!accepted) {
++        } else {
+             all_targets_met = false;
+             record["reason"] = reason;
+             warnings.push_back({{"lod", id}, {"code", reason}});
+-            if (id == 0 && fallback_allowed) {
+-                fs::copy_file(package / "source_repaired.glb", package / file);
+-                accepted_lods.push_back({{"lod", 0},
+-                                         {"file", file},
+-                                         {"triangles", previous},
+-                                         {"bytes", fs::file_size(package / file)},
+-                                         {"target_met", false},
+-                                         {"fallback", true},
+-                                         {"verification", "geometry_only"}});
+-                validation.push_back({{"lod", 0}, {"decoder", "cgltf"}, {"reference_roundtrip", "matched"}});
+-                record["status"] = "fallback";
+-                warnings.push_back({{"lod", 0}, {"code", "LOD0_REFERENCE_FALLBACK"}});
+-            }
++        }
++        for (const auto& item : prepared) {
++            if (!item.path.empty()) fs::remove(item.path);
+         }
+         record["duration_ms"] = milliseconds(lod_start);
+         candidates.push_back(std::move(record));
+-        if (id == 0 && accepted_lods.empty()) break;
++        if (is_fallback || provider_error || (id == 0 && accepted_lods.empty())) break;
+     }
+     const bool failed = accepted_lods.empty();
+@@ -758,5 +844,5 @@ int optimize(const Arguments& args, Events& events) {
+     if (failed) errors.push_back({{"code", "NO_VALID_LOD0"}, {"message", failure_message}});
+     const Json report = {
+-        {"schema_version", "2.0"},
++        {"schema_version", "3.0"},
+         {"status", status},
+         {"input",
+@@ -769,6 +855,8 @@ int optimize(const Arguments& args, Events& events) {
+          {{"preset", "quality"},
+           {"levels", count},
+-          {"attempts_per_primitive_per_level", 6},
+-          {"min_inter_lod_reduction", 0.05},
++          {"attempts_per_primitive_per_level", 12},
++          {"max_visual_requests_per_job", 30},
++          {"ranking", {"triangles", "render_vertices", "glb_bytes", "candidate_id"}},
++          {"min_inter_lod_reduction", min_inter_lod_reduction},
+           {"visual_timeout_seconds", timeout},
+           {"wall_time_seconds", 900},
+@@ -794,5 +882,5 @@ int optimize(const Arguments& args, Events& events) {
+           {"visual_reason",
+            visual.enabled()
+-               ? "six selection views and two independent final holdouts required for every published LOD"
++               ? "six selection views and two final validation views required for every published LOD"
+                : "standalone geometry-only verification"}}},
+         {"lod_candidates", std::move(candidates)},
+@@ -809,5 +897,5 @@ int optimize(const Arguments& args, Events& events) {
+         {"resource_accounting", resources()},
+         {"estimated_working_set_bytes", work_bytes}};
+-    const Json manifest = {{"schema_version", "2.0"},
++    const Json manifest = {{"schema_version", "3.0"},
+                            {"status", status},
+                            {"report", "report.json"},
+@@ -816,4 +904,8 @@ int optimize(const Arguments& args, Events& events) {
+     write_json(package / "report.json", report);
+     write_json(package / "manifest.json", manifest);
++    for (const auto& lod : accepted_lods) {
++        if (sha256_file(package / lod.at("file").get<std::string>()) != lod.at("sha256").get<std::string>())
++            throw std::runtime_error("verified output changed before package publication");
++    }
+     check_cancel(cancel);
+     transaction.publish(package);
+@@ -830,5 +922,5 @@ int optimize(const Arguments& args, Events& events) {
+ int resolve_manifest(const fs::path& path) {
+     const auto manifest = read_json(path);
+-    if (manifest.at("schema_version") != "2.0" || manifest.at("report") != "report.json" ||
++    if (manifest.at("schema_version") != "3.0" || manifest.at("report") != "report.json" ||
+         (manifest.at("status") != "success" && manifest.at("status") != "partial" &&
+          manifest.at("status") != "failed")) {
+@@ -853,26 +945,43 @@ int resolve_manifest(const fs::path& path) {
+         if (lod.at("file") != expected) throw InputError("invalid manifest filename");
+         const auto verification = lod.at("verification").get<std::string>();
++        const auto kind = lod.at("kind").get<std::string>();
++        const auto fallback = lod.at("fallback").get<bool>();
++        const auto target_met = lod.at("target_met").get<bool>();
++        const auto candidate_id = lod.at("candidate_id").get<std::string>();
++        const auto digest = lod.at("sha256").get<std::string>();
++        const auto reduction = lod.at("triangle_reduction_fraction").get<double>();
+         if ((verification != "sampled_visual" && verification != "geometry_only") ||
+-            (manifest.at("status") == "success" &&
+-             (verification != "sampled_visual" || lod.at("fallback") != false))) {
++            (verification == "sampled_visual") != (report.at("quality").at("visual") == "provider_required") ||
++            (!fallback && kind != "optimized") || (fallback &&
++                ((kind != "repaired_reference" && kind != "original_compatible") ||
++                 id != 0 || lods.size() != 1 || target_met || lod.at("fallback_reason").get<std::string>().empty())) ||
++            (manifest.at("status") == "success" && (verification != "sampled_visual" || fallback || !target_met)) ||
++            candidate_id.empty() || digest.size() != 64 || !std::isfinite(reduction) || reduction < 0 || reduction > 1 ||
++            (!fallback && reduction == 0) || (kind == "original_compatible" && reduction != 0)) {
+             throw InputError("invalid LOD verification status");
+         }
++        const auto& candidates = report.at("lod_candidates");
++        const auto entry = std::ranges::find_if(candidates, [&](const auto& c) { return c.at("lod") == id; });
++        if (entry == candidates.end() || entry->at("status") != (fallback ? "fallback" : "accepted") ||
++            entry->at("selected_candidate_id") != lod.at("candidate_id"))
++            throw InputError("selected LOD missing or different in report");
+         if (verification == "sampled_visual") {
+-            const auto& candidates = report.at("lod_candidates");
+-            const auto entry = std::ranges::find_if(candidates, [&](const auto& c) { return c.at("lod") == id; });
+-            if (entry == candidates.end() || entry->at("status") != "accepted")
+-                throw InputError("missing accepted visual candidate");
+             const auto& attempts = entry->at("visual_attempts");
+-            if (attempts.size() < 2) throw InputError("missing selection or holdout");
++            if (attempts.size() < 2) throw InputError("missing selection or final validation");
+             for (unsigned i = 0; i < 2; ++i) {
+                 const auto& attempt = attempts.at(attempts.size() - 2 + i);
+-                if (attempt.at("triangles") != lod.at("triangles") || attempt.at("check").at("status") != "passed" ||
+-                    attempt.at("check").at("phase") != (i ? "holdout" : "selection"))
++                const auto& check = attempt.at("check");
++                if (attempt.at("triangles") != lod.at("triangles") || attempt.at("bytes") != lod.at("bytes") ||
++                    attempt.at("candidate_id") != lod.at("candidate_id") || check.at("candidate_id") != lod.at("candidate_id") ||
++                    attempt.at("sha256") != lod.at("sha256") || check.at("sha256") != lod.at("sha256") ||
++                    check.at("status") != "passed" || check.at("phase") != (i ? "final" : "selection"))
+                     throw InputError("visual evidence mismatch");
+             }
+         }
+         const auto file = path.parent_path() / expected;
++        if (sha256_file(file) != digest) throw InputError("published GLB SHA-256 mismatch");
+         const auto stats = measure(read_glb(file).scene);
+-        if (stats.geometry.triangles >= previous_count || stats.geometry.triangles != lod.at("triangles") ||
++        if ((previous_id != -1 && !distinct_lod(previous_count, stats.geometry.triangles)) ||
++            stats.geometry.triangles != lod.at("triangles") ||
+             fs::file_size(file) != lod.at("bytes")) throw InputError("GLB size or triangle count does not match manifest");
+         previous_id = id;
