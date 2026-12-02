@@ -1,0 +1,16 @@
+M	CMakeLists.txt
+A	benchmarks/intersection_cost.py
+M	blender_addon/blender_manifest.toml
+M	blender_addon/import_result.py
+M	schemas/manifest.schema.json
+M	schemas/report.schema.json
+A	sdk/include/assetopt/intersections.hpp
+A	sdk/src/geometry/intersections.cpp
+A	sdk/src/geometry/predicates.cpp
+A	sdk/src/geometry/predicates.hpp
+M	sdk/src/geometry/topology.cpp
+M	sdk/src/pipeline/job.cpp
+M	tests/core.cpp
+A	tests/intersections_test.py
+M	tests/v3_regression.py
+M	vcpkg.json

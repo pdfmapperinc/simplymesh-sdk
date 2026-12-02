@@ -1,0 +1,15 @@
+Test project /Users/georgii/Desktop/Projects/Simplygon SDK/build/mac-arm64-cpu-debug
+    Start 1: core
+1/5 Test #1: core .............................   Passed    0.15 sec
+    Start 2: v5_intersections
+2/5 Test #2: v5_intersections .................   Passed    2.92 sec
+    Start 3: v3_topology_visual_contract
+3/5 Test #3: v3_topology_visual_contract ......   Passed    3.86 sec
+    Start 4: v4_bounded_selection
+4/5 Test #4: v4_bounded_selection .............   Passed    6.37 sec
+    Start 5: cli_roundtrip_lods
+5/5 Test #5: cli_roundtrip_lods ...............   Passed   17.31 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =  30.61 sec

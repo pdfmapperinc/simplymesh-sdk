@@ -1,0 +1,7 @@
+[1/7] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/geometry/intersections.cpp.o
+[2/7] Linking CXX static library libassetopt_core.a
+[3/7] Linking CXX executable assetopt_tests
+[4/7] Building CXX object CMakeFiles/assetopt_application.dir/sdk/src/pipeline/job.cpp.o
+[5/7] Linking CXX static library libassetopt_application.a
+[6/7] Linking CXX executable assetopt
+[7/7] Linking CXX executable assetopt_worker

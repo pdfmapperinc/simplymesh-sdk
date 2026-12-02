@@ -1,0 +1,99 @@
+{
+  "component_ids": [
+    17569,
+    17569
+  ],
+  "confidence": "exact_geometry",
+  "id": [
+    [
+      0,
+      0,
+      0,
+      1603
+    ],
+    [
+      0,
+      0,
+      0,
+      1898
+    ]
+  ],
+  "origin": "spatially_new",
+  "policy": "forbidden",
+  "reason": "outside_reference_finding_coverage",
+  "resolution": "unresolved",
+  "type": "proper_intersection",
+  "world_overlap_aabb": [
+    [
+      -0.4123628723973525,
+      -0.17063683018932352,
+      -0.0647158010469866
+    ],
+    [
+      -0.40500080218407675,
+      -0.15991255468179588,
+      -0.05932467876482406
+    ]
+  ],
+  "candidate_sha256": "72f2513ad06b8d31d0a19902c75df36dea66ea7e1145a0b958c498e5edc8f28e",
+  "quantized_points": [
+    [
+      1078,
+      1095,
+      1718
+    ],
+    [
+      1205,
+      910,
+      1811
+    ],
+    [
+      1078,
+      1019,
+      1727
+    ],
+    [
+      1205,
+      910,
+      1811
+    ],
+    [
+      1078,
+      1053,
+      1752
+    ],
+    [
+      1019,
+      1179,
+      1668
+    ]
+  ],
+  "indices": [
+    [
+      873,
+      868,
+      867
+    ],
+    [
+      868,
+      872,
+      912
+    ]
+  ],
+  "shared_vertex_ids": [
+    868
+  ],
+  "reference_pair_verdict": "intersection_segment",
+  "intersection_segment": [
+    [
+      "1205",
+      "910",
+      "1811"
+    ],
+    [
+      "1078",
+      "520156121/478127",
+      "821823982/478127"
+    ]
+  ]
+}

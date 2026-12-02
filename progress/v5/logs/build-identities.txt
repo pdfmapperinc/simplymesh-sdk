@@ -1,0 +1,4 @@
+72ba1ebb8713fea7d7ca67de4a5ec4b51c45518a1640ac7e23cf7b1d34b4c382  out/v5/baseline/assetopt
+318625d72cd600897564812bb9ce0fcd56085df56be312b1e2d72ba777136f49  out/v5/baseline/assetopt_worker
+f24ffa3af8b1032205cf4edd38e023e8258c73c51a565b132a8db1e97dd72dc8  out/dist/assetopt-0.4.0-macos_arm64.zip
+5911f82657f6e1ddf32fdd3af7355ddfe1bae400eab82df01156879a06477149  out/dist/assetopt-0.5.0-macos_arm64.zip

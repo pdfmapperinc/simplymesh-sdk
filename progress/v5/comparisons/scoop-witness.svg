@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420"><rect width="840" height="420" fill="#fff"/>
+<g font-family="Arial,sans-serif" fill="#1b2630"><text x="25" y="34" font-size="22">Scoop · пересечение граней 1603 и 1898</text>
+<text x="25" y="66" font-size="16">XY · локальная проекция</text>
+<polygon points="90.03,161.19 212.78,340.00 90.03,234.65" stroke="#245b99" stroke-width="2" fill="#245b99" fill-opacity=".14"/>
+<polygon points="212.78,340.00 90.03,201.78 33.00,80.00" stroke="#ad6c22" stroke-width="2" fill="#ad6c22" fill-opacity=".14"/>
+<polyline points="212.78,340.00 90.03,168.05" stroke="#b21e44" stroke-width="4" fill="none"/>
+<circle cx="212.78" cy="340.00" r="5" fill="#15191e"/>
+<text x="435" y="66" font-size="16">XZ · локальная проекция</text>
+<polygon points="550.27,249.09 781.18,80.00 550.27,232.73" stroke="#245b99" stroke-width="2" fill="#245b99" fill-opacity=".14"/>
+<polygon points="781.18,80.00 550.27,187.27 443.00,340.00" stroke="#ad6c22" stroke-width="2" fill="#ad6c22" fill-opacity=".14"/>
+<polyline points="781.18,80.00 550.27,247.56" stroke="#b21e44" stroke-width="4" fill="none"/>
+<circle cx="781.18" cy="80.00" r="5" fill="#15191e"/>
+<text x="25" y="390" font-size="15">Чёрная точка — общая вершина 868. Малиновая линия — точный отрезок пересечения.</text></g></svg>

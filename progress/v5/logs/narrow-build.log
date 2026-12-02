@@ -1,0 +1,9 @@
+[1/9] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/geometry/predicates.cpp.o
+[2/9] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/geometry/topology.cpp.o
+[3/9] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/geometry/intersections.cpp.o
+[4/9] Linking CXX static library libassetopt_core.a
+[5/9] Linking CXX executable assetopt_tests
+[6/9] Building CXX object CMakeFiles/assetopt_application.dir/sdk/src/pipeline/job.cpp.o
+[7/9] Linking CXX static library libassetopt_application.a
+[8/9] Linking CXX executable assetopt
+[9/9] Linking CXX executable assetopt_worker

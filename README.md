@@ -4,7 +4,7 @@
 
 ## Запуск в Blender на macOS ARM64
 
-1. Установите `out/dist/assetopt-0.4.0-macos_arm64.zip` через **Preferences → Get Extensions → Install from Disk**. Если ZIP ещё не собран, команды приведены ниже.
+1. Установите `out/dist/assetopt-0.5.0-macos_arm64.zip` через **Preferences → Get Extensions → Install from Disk**. Если ZIP ещё не собран, команды приведены ниже.
 2. Выделите статический меш в **Object Mode**. В 3D View нажмите **N → Asset Optimizer → Optimize Asset**.
 3. Расширение покажет прогресс и кнопку **Cancel**. Одна фоновая копия Blender автоматически проверит внешний вид через Cycles CPU. Принятые уровни появятся в **Asset Optimizer Result**. Если выбран проверенный резервный LOD0, расширение покажет предупреждение. Изначально виден первый принятый уровень. Кнопка **Open Report** открывает JSON с проверками и причинами пропусков.
 
@@ -32,7 +32,7 @@ python3 tools/package_extension.py \
   --platform macos-arm64 --out out/dist
 
 python3 tools/test_extension.py /Applications/Blender.app/Contents/MacOS/Blender \
-  out/dist/assetopt-0.4.0-macos_arm64.zip
+  out/dist/assetopt-0.5.0-macos_arm64.zip
 ```
 
 Тест устанавливает пакет в изолированный профиль Blender. Добавьте `--gui`, чтобы проверить модальный оператор в окне Blender.
@@ -44,6 +44,8 @@ assetopt=./build/mac-arm64-cpu-release/assetopt
 "$assetopt" version --json
 "$assetopt" capabilities --json
 "$assetopt" inspect input.glb
+"$assetopt" intersections input.glb
+"$assetopt" intersections input.glb previous-LOD0.glb
 "$assetopt" validate input.glb
 "$assetopt" roundtrip input.glb --out out/reference.glb
 "$assetopt" optimize input.glb --preset quality --levels 1 --out out/first-run
@@ -51,6 +53,8 @@ assetopt=./build/mac-arm64-cpu-release/assetopt
 "$assetopt" validate out/four-levels/manifest.json
 "$assetopt" quality input.glb out/first-run/LOD0.glb
 ```
+
+Команда `intersections` с одним GLB выводит инвентаризацию исходных контактов. Со вторым GLB она проверяет происхождение пересечений и возвращает 4 при отказе или неполном анализе. В Optimize проверка обязательна и для резерва. На Scoop старый LOD0 заблокирован. WebP сохранил 2 560 треугольников. [Отчёт v5](progress/v5/progress-v5.md)
 
 Подготовьте родительский каталог `out/` перед запуском. Для каждого задания нужен новый путь. `optimize` возвращает 0, если выполнены все запрошенные бюджеты и визуальные проверки, 2 для частичного результата, 3 для недопустимого или неподдерживаемого входа, 4 при сбое обработки, 5 при превышении лимита ресурсов, 130 при отмене. При статусе `partial` читайте `manifest.json` и `report.json`. Манифест частичного результата всегда содержит LOD0. Проверенный резервный LOD0 получает отметку `fallback: true`, тип поверхности и причину выбора. SHA-256 связывает опубликованный файл с проверками. При отсутствии валидного LOD0 worker завершает обработку со статусом `failed` и сохраняет доступную диагностику. Операции ремонта, защищённые участки и ограничения отражены в отчёте.
 

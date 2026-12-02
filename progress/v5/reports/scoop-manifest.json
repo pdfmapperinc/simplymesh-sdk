@@ -1,0 +1,11 @@
+{
+  "coordinate_frame": {
+    "handedness": "right",
+    "unit_scale_m": 1,
+    "up": "Y"
+  },
+  "lods": [],
+  "report": "report.json",
+  "schema_version": "4.0",
+  "status": "failed"
+}

@@ -1,0 +1,366 @@
+{
+  "scoop": {
+    "accepted_lods": [
+      {
+        "bytes": 194156,
+        "candidate_id": "LOD0-plan-0",
+        "fallback": false,
+        "file": "LOD0.glb",
+        "kind": "optimized",
+        "lod": 0,
+        "sha256": "72f2513ad06b8d31d0a19902c75df36dea66ea7e1145a0b958c498e5edc8f28e",
+        "target_met": false,
+        "triangle_reduction_fraction": 0.3950749464668094,
+        "triangles": 19210,
+        "verification": "sampled_visual"
+      }
+    ],
+    "resolved_config": {
+      "attempts_per_primitive_per_level": 12,
+      "estimated_working_set_limit_bytes": 1610612736,
+      "hole_pixel_floor": 4,
+      "hole_pixel_fraction": 0.0005,
+      "levels": 4,
+      "linear_rgb_mae_max": 0.04,
+      "max_visual_requests_per_job": 30,
+      "min_inter_lod_reduction": 0.05,
+      "preset": "quality",
+      "ranking": [
+        "triangles",
+        "render_vertices",
+        "glb_bytes",
+        "candidate_id"
+      ],
+      "visual_iou_limits": [
+        0.995,
+        0.985,
+        0.97,
+        0.94
+      ],
+      "visual_timeout_seconds": 180,
+      "wall_time_seconds": 900
+    },
+    "performance": {
+      "analyze_and_repair_ms": 197.783667,
+      "input_ms": 11.625125,
+      "native_ms": 3300.499084,
+      "total_before_publish_ms": 7083.866459,
+      "visual_wait_ms": 3783.3672500000002
+    },
+    "input": {
+      "bytes": 318180,
+      "file": "meshy-2026-11-30T16-09-31-033Z.glb",
+      "metrics": {
+        "boundary_edges": 472,
+        "components": 4,
+        "degenerate_triangles": 2,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 15848,
+        "textures": 0,
+        "topology_vertices": 15848,
+        "triangles": 31756,
+        "world_bounds_m": {
+          "diagonal": 1.0996351725904676,
+          "max": [
+            0.474853541887569,
+            0.2233788488629216,
+            0.16379822084854823
+          ],
+          "min": [
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625
+          ]
+        }
+      },
+      "pivots": [
+        {
+          "local_matrix_column_major": [
+            5.796905679744668e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.796905679744668e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.796905679744668e-05,
+            0.0,
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625,
+            1.0
+          ],
+          "mesh": 0,
+          "node": 0,
+          "world_pivot_m": [
+            -0.474853515625,
+            -0.223388671875,
+            -0.164306640625
+          ]
+        }
+      ]
+    }
+  },
+  "fish": {
+    "accepted_lods": [
+      {
+        "bytes": 280064,
+        "candidate_id": "LOD0-plan-2",
+        "fallback": false,
+        "file": "LOD0.glb",
+        "kind": "optimized",
+        "lod": 0,
+        "sha256": "9a2ccaabe98a3a92bfbd3fb506eb680fa8a84b580832f613c12484b6d8d689bc",
+        "target_met": false,
+        "triangle_reduction_fraction": 0.09346258188314693,
+        "triangles": 27401,
+        "verification": "sampled_visual"
+      }
+    ],
+    "resolved_config": {
+      "attempts_per_primitive_per_level": 12,
+      "estimated_working_set_limit_bytes": 1610612736,
+      "hole_pixel_floor": 4,
+      "hole_pixel_fraction": 0.0005,
+      "levels": 4,
+      "linear_rgb_mae_max": 0.04,
+      "max_visual_requests_per_job": 30,
+      "min_inter_lod_reduction": 0.05,
+      "preset": "quality",
+      "ranking": [
+        "triangles",
+        "render_vertices",
+        "glb_bytes",
+        "candidate_id"
+      ],
+      "visual_iou_limits": [
+        0.995,
+        0.985,
+        0.97,
+        0.94
+      ],
+      "visual_timeout_seconds": 180,
+      "wall_time_seconds": 900
+    },
+    "performance": {
+      "analyze_and_repair_ms": 194.842208,
+      "input_ms": 11.347833,
+      "native_ms": 4464.680291999999,
+      "total_before_publish_ms": 16130.895166,
+      "visual_wait_ms": 11666.214791
+    },
+    "input": {
+      "bytes": 307552,
+      "file": "meshy-2026-11-30T16-07-50-775Z.glb",
+      "metrics": {
+        "boundary_edges": 1136,
+        "components": 77,
+        "degenerate_triangles": 1,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 0,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 0,
+        "mesh_count": 1,
+        "nonmanifold_edges": 1,
+        "primitive_count": 1,
+        "render_vertices": 15667,
+        "textures": 0,
+        "topology_vertices": 15667,
+        "triangles": 30226,
+        "world_bounds_m": {
+          "diagonal": 1.1750375687106416,
+          "max": [
+            0.4748535120925226,
+            0.27513745165924774,
+            0.20970433718321146
+          ],
+          "min": [
+            -0.473388671875,
+            -0.278076171875,
+            -0.209228515625
+          ]
+        }
+      },
+      "pivots": [
+        {
+          "local_matrix_column_major": [
+            5.787964255432598e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.787964255432598e-05,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            5.787964255432598e-05,
+            0.0,
+            -0.473388671875,
+            -0.278076171875,
+            -0.209228515625,
+            1.0
+          ],
+          "mesh": 0,
+          "node": 0,
+          "world_pivot_m": [
+            -0.473388671875,
+            -0.278076171875,
+            -0.209228515625
+          ]
+        }
+      ]
+    }
+  },
+  "webp": {
+    "accepted_lods": [
+      {
+        "bytes": 60664,
+        "candidate_id": "LOD0-plan-1",
+        "fallback": false,
+        "file": "LOD0.glb",
+        "kind": "optimized",
+        "lod": 0,
+        "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+        "target_met": false,
+        "triangle_reduction_fraction": 0.19999999999999996,
+        "triangles": 2560,
+        "verification": "sampled_visual"
+      }
+    ],
+    "resolved_config": {
+      "attempts_per_primitive_per_level": 12,
+      "estimated_working_set_limit_bytes": 1610612736,
+      "hole_pixel_floor": 4,
+      "hole_pixel_fraction": 0.0005,
+      "levels": 1,
+      "linear_rgb_mae_max": 0.04,
+      "max_visual_requests_per_job": 30,
+      "min_inter_lod_reduction": 0.05,
+      "preset": "quality",
+      "ranking": [
+        "triangles",
+        "render_vertices",
+        "glb_bytes",
+        "candidate_id"
+      ],
+      "visual_iou_limits": [
+        0.995,
+        0.985,
+        0.97,
+        0.94
+      ],
+      "visual_timeout_seconds": 180,
+      "wall_time_seconds": 900
+    },
+    "performance": {
+      "analyze_and_repair_ms": 10.840542,
+      "input_ms": 1.278333,
+      "native_ms": 74.25429200000053,
+      "total_before_publish_ms": 5320.259291,
+      "visual_wait_ms": 5246.004916
+    },
+    "input": {
+      "bytes": 93944,
+      "file": "webp.glb",
+      "metrics": {
+        "boundary_edges": 160,
+        "components": 1,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 64,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 1,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 1681,
+        "textures": 1,
+        "topology_vertices": 1681,
+        "triangles": 3200,
+        "world_bounds_m": {
+          "diagonal": 1.4596660577569234,
+          "max": [
+            2.875,
+            -2.125,
+            4.9125000005587935
+          ],
+          "min": [
+            1.625,
+            -2.875,
+            4.8374999994412065
+          ]
+        }
+      },
+      "pivots": [
+        {
+          "local_matrix_column_major": [
+            1.25,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.75,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1.5,
+            0.0,
+            0.25,
+            0.5,
+            -0.125,
+            1.0
+          ],
+          "mesh": 0,
+          "node": 1,
+          "world_pivot_m": [
+            2.25,
+            -2.5,
+            4.875
+          ]
+        }
+      ]
+    }
+  },
+  "v4_geometry_lod_ratios_p95_max": [
+    [
+      0.4,
+      0.0005,
+      0.002
+    ],
+    [
+      0.25,
+      0.001,
+      0.005
+    ],
+    [
+      0.12,
+      0.003,
+      0.012
+    ],
+    [
+      0.05,
+      0.008,
+      0.03
+    ]
+  ],
+  "v4_decoded_lod0_limits": {
+    "normal_p95_degrees": 20.0,
+    "sampled_max_over_diagonal": 0.002,
+    "surface_p95_over_diagonal": 0.0005,
+    "uv_p95": 0.015
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "originals": {
+    "scoop": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+    "fish": "7d60f037732a40e42b42151fa1dbe1be31fb315e6b8636f622970c921bd99d52",
+    "webp": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990"
+  },
+  "all_match_v4": true,
+  "source_snapshots_match": true,
+  "zip": {
+    "file": "assetopt-0.5.0-macos_arm64.zip",
+    "bytes": 502683,
+    "sha256": "5911f82657f6e1ddf32fdd3af7355ddfe1bae400eab82df01156879a06477149"
+  },
+  "v4_zip_sha256": "f24ffa3af8b1032205cf4edd38e023e8258c73c51a565b132a8db1e97dd72dc8",
+  "v4_scoop_lod0_sha256": "72f2513ad06b8d31d0a19902c75df36dea66ea7e1145a0b958c498e5edc8f28e",
+  "v5_webp_lod0_sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+  "implementation": "1e98f44dd99b8c860cc6c1c6dd43fd816e589126"
+}

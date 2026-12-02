@@ -1,0 +1,2 @@
+15 pair goldens x 6 permutations, exact scale/affine, seam, parts, preserved/moved/new defects
+{"aabb_pairs": 176, "brute_pairs": 360, "intersecting_pairs": 67, "seeds": [7321, 9073, 12143]}

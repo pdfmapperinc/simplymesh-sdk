@@ -1,6 +1,6 @@
 # Матрица разработки и проверки
 
-Дата проверки 2 декабря 2026 года. Проверена версия прототипа 0.4.0. Рабочий стенд Apple M2 Max, 32 GiB, macOS 15.6.1 ARM64. Xcode 26.3 (17C529), Apple Clang 17.0.0, macOS SDK 26.2, CMake 4.5.1, Ninja 1.13.2, Git 2.50.1, системный Python 3.9.6. В Blender 5.2.0 LTS встроен Python 3.13.13.
+Дата проверки 2 декабря 2026 года. Проверена версия прототипа 0.5.0. Рабочий стенд Apple M2 Max, 32 GiB, macOS 15.6.1 ARM64. Xcode 26.3 (17C529), Apple Clang 17.0.0, macOS SDK 26.2, CMake 4.5.1, Ninja 1.13.2, Git 2.50.1, системный Python 3.9.6. В Blender 5.2.0 LTS встроен Python 3.13.13.
 
 | Платформа | Конфигурация | Статус |
 |---|---|---|
@@ -15,4 +15,4 @@
 
 `vcpkg.json` фиксирует baseline `9eec002df1cd109f8f104cd966a763daf9751489` и версии cgltf 1.15, meshoptimizer 1.3 и nlohmann-json 3.12.0#2. Хостовые порты сборки разрешаются из того же baseline. `otool -L` для worker показывает системные `libc++` и `libSystem`. Проверка локальной подписи через `codesign --verify` прошла. Пакет предназначен для локальной разработки. Подпись для распространения, notarization, чистая машина Windows и минимальная macOS остаются открытыми.
 
-Для 0.4.0 пройдены четыре CTest в Release, Debug и ASan/UBSan. Установочный ZIP проверен на обеих указанных версиях Blender, включая модальный импорт fallback с предупреждением. Windows, чистая macOS 14 и GPU backend сохраняют статус NOT_TESTED. [Отчёт v4](../progress/v4/progress-v4.md)
+Для 0.5.0 пройдены пять CTest в Release, Debug и ASan/UBSan. Установочный ZIP проверен на обеих указанных версиях Blender, включая модальный импорт fallback с предупреждением. Windows, чистая macOS 14 и GPU backend сохраняют статус NOT_TESTED. [Отчёт v5](../progress/v5/progress-v5.md)

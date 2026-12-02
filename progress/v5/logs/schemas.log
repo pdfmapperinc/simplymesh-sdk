@@ -1,0 +1,5 @@
+out/v5/release/scoop valid
+out/v5/release/shell valid
+out/v5/release/webp/result valid
+out/v5/release/no-renderer valid
+progress/v5/logs/scoop-events.jsonl valid

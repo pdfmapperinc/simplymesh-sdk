@@ -1,0 +1,844 @@
+diff --git a/benchmarks/intersection_cost.py b/benchmarks/intersection_cost.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..af65006bb404fb057cea64e22d22ea01368e5439
+--- /dev/null
++++ b/benchmarks/intersection_cost.py
+@@ -0,0 +1,46 @@
++"""Repeated Release measurements on explicitly supplied inputs, in fresh processes."""
++import argparse
++import json
++import subprocess
++import tempfile
++from pathlib import Path
++
++
++def run(args, acceptable):
++    process = subprocess.run(args, capture_output=True, text=True, timeout=120)
++    if process.returncode not in acceptable:
++        raise RuntimeError((args, process.returncode, process.stderr))
++    return process.stdout
++
++
++def main():
++    parser = argparse.ArgumentParser()
++    for name in ("cli", "baseline", "asset", "lod", "small", "out"):
++        parser.add_argument("--" + name, type=Path, required=True)
++    args = parser.parse_args()
++    result = {"scans": [], "optimize_small": []}
++    with tempfile.TemporaryDirectory() as scratch:
++        for trial in range(3):
++            for name, paths in [("scoop", [args.asset, args.lod]), ("small", [args.small])]:
++                data = json.loads(run([args.cli, "intersections", *paths], {0, 4}))
++                row = {"trial": trial + 1, "asset": name, "memory": data["process_memory"]}
++                for phase in ("original", "candidate"):
++                    if phase in data:
++                        row[phase] = {key: data[phase][key] for key in (
++                            "complete", "status", "prepare_ms", "build_ms", "broad_ms", "narrow_ms", "total_ms",
++                            "potential_pairs", "pair_tests", "index_capacity_bytes", "new_forbidden")}
++                result["scans"].append(row)
++            for cli in ([args.baseline, args.cli] if trial % 2 == 0 else [args.cli, args.baseline]):
++                version = run([cli, "version"], {0}).strip()
++                output = Path(scratch) / f"{version}-{trial}"
++                run([cli, "optimize", args.small, "--levels", "1", "--out", output], {2})
++                report = json.loads((output / "report.json").read_text())
++                lod, = report["accepted_lods"]
++                result["optimize_small"].append({
++                    "trial": trial + 1, "version": version, "triangles": lod["triangles"], "sha256": lod["sha256"],
++                    "performance": report["performance"], "memory": report["resource_accounting"]})
++    args.out.write_text(json.dumps(result, indent=2) + "\n")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/blender_addon/blender_manifest.toml b/blender_addon/blender_manifest.toml
+index 5cc48ee198831c60c92393117bb1ce4e22cc0d03..0940c88e69c5a8c1b8dcd35be2c68b72a6f563a2 100644
+--- a/blender_addon/blender_manifest.toml
++++ b/blender_addon/blender_manifest.toml
+@@ -1,6 +1,6 @@
+ schema_version = "1.0.0"
+ id = "assetopt"
+-version = "0.4.0"
++version = "0.5.0"
+ name = "AI Asset Optimizer"
+ tagline = "Optimize static assets with a local CPU worker"
+ maintainer = "AI Asset Optimizer project"
+diff --git a/blender_addon/import_result.py b/blender_addon/import_result.py
+index ba4640f3af70da7d0d2288e4983ccddc63bd978b..c7760f97da72e6b832ad90813edb6134c5bb935e 100644
+--- a/blender_addon/import_result.py
++++ b/blender_addon/import_result.py
+@@ -23,7 +23,7 @@ def read_levels(directory):
+     report = json.loads((directory / "report.json").read_text(encoding="utf-8"))
+     levels = manifest["lods"]
+     if (not isinstance(levels, list) or not 1 <= len(levels) <= 4 or levels[0].get("lod") != 0
+-            or manifest.get("schema_version") != "3.0" or report.get("schema_version") != "3.0"
++            or manifest.get("schema_version") != "4.0" or report.get("schema_version") != "4.0"
+             or manifest.get("report") != "report.json" or manifest.get("status") not in {"success", "partial"}
+             or report.get("status") != manifest["status"] or report.get("accepted_lods") != levels
+             or report["quality"]["visual"] != "provider_required"):
+@@ -50,6 +50,13 @@ def read_levels(directory):
+         if (candidate is None or candidate["status"] != ("fallback" if fallback else "accepted")
+                 or candidate["selected_candidate_id"] != level["candidate_id"]):
+             raise ValueError("Worker report refers to a different candidate")
++        gate = candidate["intersections"][level["candidate_id"]]
++        if (report["intersections"]["original"]["complete"] is not True
++                or report["intersections"]["repaired"]["complete"] is not True or gate["sha256"] != level["sha256"]
++                or kind != "original_compatible" and report["intersections"]["repaired"]["status"] != "passed"
++                or any(gate[phase]["status"] != "passed" or gate[phase]["complete"] is not True
++                       for phase in ("native", "decoded"))):
++            raise ValueError("Missing intersection verification for this GLB")
+         checks = candidate["visual_attempts"][-2:]
+         if (len(checks) != 2 or [v["check"]["phase"] for v in checks] != ["selection", "final"]
+                 or any(v["triangles"] != count or v["bytes"] != level["bytes"] or v["check"]["status"] != "passed"
+diff --git a/schemas/manifest.schema.json b/schemas/manifest.schema.json
+index 5280d1e451d70503ecb50d543b7b2e92e3050061..a05a1c33a379891f0f4b75dc7fb3a25b1f7af782 100644
+--- a/schemas/manifest.schema.json
++++ b/schemas/manifest.schema.json
+@@ -1,6 +1,6 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+-  "title": "Asset Optimizer package manifest 3.0",
++  "title": "Asset Optimizer package manifest 4.0",
+   "type": "object",
+   "required": [
+     "schema_version",
+@@ -11,7 +11,7 @@
+   ],
+   "properties": {
+     "schema_version": {
+-      "const": "3.0"
++      "const": "4.0"
+     },
+     "status": {
+       "enum": [
+diff --git a/schemas/report.schema.json b/schemas/report.schema.json
+index b1f08de10b65b784b0550a9d44037f43489bd071..fed2b114298817baf692aa83b4f4c1f54faa7170 100644
+--- a/schemas/report.schema.json
++++ b/schemas/report.schema.json
+@@ -1,6 +1,6 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+-  "title": "Asset Optimizer prototype report 3.0",
++  "title": "Asset Optimizer prototype report 4.0",
+   "type": "object",
+   "required": [
+     "schema_version",
+@@ -19,11 +19,12 @@
+     "warnings",
+     "errors",
+     "performance",
+-    "resource_accounting"
++    "resource_accounting",
++    "intersections"
+   ],
+   "properties": {
+     "schema_version": {
+-      "const": "3.0"
++      "const": "4.0"
+     },
+     "status": {
+       "enum": [
+@@ -223,6 +224,24 @@
+           },
+           "candidate_ids_finalized_before_visual": {
+             "const": true
++          },
++          "intersections": {
++            "type": "object",
++            "additionalProperties": {
++              "type": "object",
++              "properties": {
++                "native": {
++                  "$ref": "#/$defs/intersection_scan"
++                },
++                "decoded": {
++                  "$ref": "#/$defs/intersection_scan"
++                },
++                "sha256": {
++                  "type": "string",
++                  "pattern": "^[0-9a-f]{64}$"
++                }
++              }
++            }
+           }
+         },
+         "if": {
+@@ -272,6 +291,21 @@
+       "required": [
+         "peak_rss_bytes"
+       ]
++    },
++    "intersections": {
++      "type": "object",
++      "required": [
++        "original",
++        "repaired"
++      ],
++      "properties": {
++        "original": {
++          "$ref": "#/$defs/intersection_scan"
++        },
++        "repaired": {
++          "$ref": "#/$defs/intersection_scan"
++        }
++      }
+     }
+   },
+   "$defs": {
+@@ -437,6 +471,121 @@
+           }
+         }
+       ]
++    },
++    "intersection_scan": {
++      "type": "object",
++      "required": [
++        "potential_pairs",
++        "pair_tests",
++        "new_forbidden",
++        "unmatched_forbidden",
++        "new_uncertain",
++        "confirmed",
++        "allowed_contacts",
++        "remaining_source_forbidden",
++        "semantic_unknown",
++        "degenerate_faces",
++        "index_capacity_bytes",
++        "build_ms",
++        "broad_ms",
++        "narrow_ms",
++        "total_ms",
++        "complete",
++        "status",
++        "diagnostics_truncated",
++        "details",
++        "representatives",
++        "process_memory"
++      ],
++      "properties": {
++        "potential_pairs": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "pair_tests": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "new_forbidden": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "unmatched_forbidden": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "new_uncertain": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "confirmed": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "allowed_contacts": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "remaining_source_forbidden": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "semantic_unknown": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "degenerate_faces": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "index_capacity_bytes": {
++          "type": "integer",
++          "minimum": 0
++        },
++        "build_ms": {
++          "type": "number",
++          "minimum": 0
++        },
++        "broad_ms": {
++          "type": "number",
++          "minimum": 0
++        },
++        "narrow_ms": {
++          "type": "number",
++          "minimum": 0
++        },
++        "total_ms": {
++          "type": "number",
++          "minimum": 0
++        },
++        "complete": {
++          "type": "boolean"
++        },
++        "status": {
++          "enum": [
++            "inventory",
++            "passed",
++            "rejected",
++            "incomplete"
++          ]
++        },
++        "diagnostics_truncated": {
++          "type": "boolean"
++        },
++        "details": {
++          "type": "array",
++          "maxItems": 48
++        },
++        "representatives": {
++          "type": "object"
++        },
++        "process_memory": {
++          "type": "object",
++          "required": [
++            "peak_rss_bytes"
++          ]
++        }
++      }
+     }
+   }
+ }
+diff --git a/sdk/src/pipeline/job.cpp b/sdk/src/pipeline/job.cpp
+index e1cd025d66fc7af4ec06644190b1e1650214ea2e..a3784fb6fd38ff15cbf2d36391fbdf3533f92e88 100644
+--- a/sdk/src/pipeline/job.cpp
++++ b/sdk/src/pipeline/job.cpp
+@@ -11,6 +11,7 @@
+ #include "assetopt/glb.hpp"
+ #include "assetopt/quality.hpp"
+ #include "assetopt/repair.hpp"
++#include "assetopt/intersections.hpp"
+
+ #include <algorithm>
+ #include <chrono>
+@@ -192,6 +193,13 @@ Json resources() {
+     return {{"peak_rss_bytes", nullptr}, {"reason", "process peak RSS unavailable on this build"}};
+ }
+
++IntersectionAnalysis measured_intersections(const SceneAsset& scene, const SceneAsset* ref,
++        const IntersectionAnalysis* baseline, const FaceOrigins* origins, const std::function<void()>& checkpoint) {
++    auto analysis = intersections(scene, ref, baseline, origins, checkpoint);
++    analysis.report["process_memory"] = resources();
++    return analysis;
++}
++
+ Json bounds_json(const Bounds& bounds) {
+     return {{"min", bounds.min}, {"max", bounds.max}, {"diagonal", bounds.diagonal()}};
+ }
+@@ -356,6 +364,7 @@ struct RepairJob {
+     Json after = Json::array();
+     Json actions = Json::array();
+     Json mapping = Json::array();
++    FaceOrigins origins{};
+     Json mask = Json::array();
+     bool has_remaining_defects{};
+     bool has_source_defects{};
+@@ -370,6 +379,7 @@ bool has_fallback_defects(const MeshAnalysis& a) {
+ RepairJob repair_scene(const SceneAsset& scene, const fs::path& cancel) {
+     RepairJob result{scene};
+     for (std::size_t i = 0; i < scene.meshes.size(); ++i) {
++        result.origins.emplace_back();
+         const auto& source = scene.meshes[i].primitives;
+         for (std::size_t j = 0; j < source.size(); ++j) {
+             check_cancel(cancel);
+@@ -380,6 +390,7 @@ RepairJob repair_scene(const SceneAsset& scene, const fs::path& cancel) {
+             result.after.push_back(analysis_json(changed.reference, checked, i, j));
+             result.has_source_defects |= has_fallback_defects(diagnosed);
+             result.has_remaining_defects |= has_fallback_defects(checked);
++            result.origins.back().push_back(changed.face_sources);
+             auto face_map = Json::array();
+             for (const auto face : changed.face_sources) {
+                 face_map.push_back(face == generated_face ? Json() : Json(face));
+@@ -589,7 +600,10 @@ int optimize(const Arguments& args, Events& events) {
+     const auto before = measure(asset.scene);
+     const double input_ms = milliseconds(start);
+     events.send("progress", {{"stage", "P02"}, {"job_fraction", 0.04}});
++    const auto source_intersections = measured_intersections(asset.scene, nullptr, nullptr, nullptr, checkpoint);
+     auto repair = repair_scene(asset.scene, cancel);
++    const auto repaired_intersections = measured_intersections(repair.scene, &asset.scene, &source_intersections,
++                                                     &repair.origins, checkpoint);
+     events.send("progress", {{"stage", "P03"}, {"job_fraction", 0.1}});
+     const auto repaired = measure(repair.scene);
+     if (world_bounds_delta(before.world_bounds, repaired.world_bounds) != 0.0) {
+@@ -615,6 +629,12 @@ int optimize(const Arguments& args, Events& events) {
+     std::size_t previous = repaired.geometry.triangles;
+     bool all_targets_met = !repair.has_remaining_defects && visual.enabled();
+     if (!visual.enabled()) warnings.push_back({{"code", "VISUAL_QA_UNVERIFIED"}});
++    if (!repaired_intersections.findings.empty()) {
++        all_targets_met = false;
++        warnings.push_back({{"code","REFERENCE_INTERSECTION_FINDINGS"}});
++    }
++    if (!source_intersections.complete || !repaired_intersections.passed)
++        warnings.push_back({{"code","INTERSECTION_REFERENCE_UNVERIFIED"}});
+     if (repair.has_remaining_defects) warnings.push_back({{"code", "INPUT_TOPOLOGY_UNREPAIRED"}});
+     for (unsigned id = 0; id < count; ++id) {
+         check_cancel(cancel);
+@@ -662,6 +682,22 @@ int optimize(const Arguments& args, Events& events) {
+                 reason = "WORLD_BOUNDS_LIMIT";
+                 return {};
+             }
++            const bool original = kind == "original_compatible";
++            const auto& inventory = original ? source_intersections : repaired_intersections;
++            const auto& intersection_reference = original ? asset.scene : repair.scene;
++            auto& evidence = record["intersections"][candidate_id];
++            if (!inventory.complete || !repaired_intersections.complete || (!original && !repaired_intersections.passed)) {
++                reason = "INTERSECTION_REFERENCE_UNVERIFIED";
++                evidence = {{"status","reference_unverified"}};
++                return {};
++            }
++            const auto lineage = intersection_origins(intersection_reference, scene, true);
++            const auto native = measured_intersections(scene, &intersection_reference, &inventory, &lineage, checkpoint);
++            evidence["native"] = native.report;
++            if (!native.passed) {
++                reason = "INTERSECTION_NATIVE_REJECTED";
++                return {};
++            }
+             const auto path = staging / (candidate_id + ".glb");
+             if (copy_from) fs::copy_file(*copy_from, path);
+             else write_glb(asset, scene, path, PositionEncoding::preserve_exact_u16);
+@@ -671,6 +707,15 @@ int optimize(const Arguments& args, Events& events) {
+                 fs::remove(path);
+                 return {};
+             }
++            // equivalent_geometry above proves a bijection of corner topology,
++            // unchanged per-face corner order, attributes and instance transforms.
++            const auto decoded_scan = measured_intersections(decoded.scene, &intersection_reference, &inventory, &lineage, checkpoint);
++            evidence["decoded"] = decoded_scan.report;
++            if (!decoded_scan.passed) {
++                reason = "INTERSECTION_DECODED_REJECTED";
++                fs::remove(path);
++                return {};
++            }
+             auto geometry = Json::array();
+             bool valid = true;
+             for (std::size_t m = 0; m < decoded.scene.meshes.size(); ++m) {
+@@ -697,6 +742,7 @@ int optimize(const Arguments& args, Events& events) {
+                 return {};
+             }
+             auto digest = sha256_file(path);
++            evidence["sha256"] = digest;
+             if (!digests.insert(digest).second) {
+                 fs::remove(path);
+                 return {};
+@@ -843,7 +889,7 @@ int optimize(const Arguments& args, Events& events) {
+     auto errors = Json::array();
+     if (failed) errors.push_back({{"code", "NO_VALID_LOD0"}, {"message", failure_message}});
+     const Json report = {
+-        {"schema_version", "3.0"},
++        {"schema_version", "4.0"},
+         {"status", status},
+         {"input",
+          {{"file", utf8(input.filename())},
+@@ -867,6 +913,7 @@ int optimize(const Arguments& args, Events& events) {
+           {"hole_pixel_fraction", 0.0005}}},
+         {"execution_environment", environment()},
+         {"compute_plan", {{"simplification", backend.name()}, {"quality", "cpu/bidirectional_sampling"}}},
++        {"intersections", {{"original", source_intersections.report}, {"repaired", repaired_intersections.report}}},
+         {"analysis", {{"original", std::move(repair.before)}, {"repaired", std::move(repair.after)}}},
+         {"repair",
+          {{"metrics", stats_json(repaired)},
+@@ -896,7 +943,7 @@ int optimize(const Arguments& args, Events& events) {
+           {"total_before_publish_ms", milliseconds(start)}}},
+         {"resource_accounting", resources()},
+         {"estimated_working_set_bytes", work_bytes}};
+-    const Json manifest = {{"schema_version", "3.0"},
++    const Json manifest = {{"schema_version", "4.0"},
+                            {"status", status},
+                            {"report", "report.json"},
+                            {"coordinate_frame", {{"up", "Y"}, {"handedness", "right"}, {"unit_scale_m", 1}}},
+@@ -921,7 +968,7 @@ int optimize(const Arguments& args, Events& events) {
+
+ int resolve_manifest(const fs::path& path) {
+     const auto manifest = read_json(path);
+-    if (manifest.at("schema_version") != "3.0" || manifest.at("report") != "report.json" ||
++    if (manifest.at("schema_version") != "4.0" || manifest.at("report") != "report.json" ||
+         (manifest.at("status") != "success" && manifest.at("status") != "partial" &&
+          manifest.at("status") != "failed")) {
+         throw InputError("unsupported manifest contract");
+@@ -965,6 +1012,14 @@ int resolve_manifest(const fs::path& path) {
+         if (entry == candidates.end() || entry->at("status") != (fallback ? "fallback" : "accepted") ||
+             entry->at("selected_candidate_id") != lod.at("candidate_id"))
+             throw InputError("selected LOD missing or different in report");
++        const auto& scan = entry->at("intersections").at(candidate_id);
++        if (scan.at("sha256") != digest || report.at("intersections").at("original").at("complete") != true ||
++            report.at("intersections").at("repaired").at("complete") != true ||
++            (kind != "original_compatible" && report.at("intersections").at("repaired").at("status") != "passed"))
++            throw InputError("missing intersection reference or file binding");
++        for (const auto phase : {"native", "decoded"})
++            if (scan.at(phase).at("status") != "passed" || scan.at(phase).at("complete") != true)
++                throw InputError("missing complete intersection evidence");
+         if (verification == "sampled_visual") {
+             const auto& attempts = entry->at("visual_attempts");
+             if (attempts.size() < 2) throw InputError("missing selection or final validation");
+@@ -1062,6 +1117,7 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
+                   {"formats", {"glb"}},
+                   {"glb_input_extensions", {"KHR_mesh_quantization", "KHR_texture_transform", "EXT_texture_webp"}},
+                   {"max_lods", 4},
++                  {"intersection_qa","bounded_world_bvh_exact_signs"},
+                   {"gpu_backends", Json::array()},
+                   {"worker_events", "jsonl"},
+                   {"visual_qa", "optional_job_channel_v1"}});
+@@ -1086,6 +1142,26 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
+                 transaction.publish(staged);
+             }
+             emit(result);
++        } else if (command == "intersections") {
++            args.allow({});
++            if (args.positional.empty() || args.positional.size()>2) throw InputError("intersections source.glb [candidate.glb]");
++            const auto source=read_glb(path_from_utf8(args.positional[0]));
++            const auto poll=[] { check_cancel({}); };
++            const auto base=measured_intersections(source.scene,nullptr,nullptr,nullptr,poll);
++            Json report={{"original",base.report}};
++            bool passed=base.complete;
++            if (args.positional.size()==2) {
++                const auto file=path_from_utf8(args.positional[1]);
++                const auto candidate=read_glb(file);
++                const auto lineage=intersection_origins(source.scene,candidate.scene,false);
++                const auto scan=measured_intersections(candidate.scene,&source.scene,&base,&lineage,poll);
++                report["candidate"]=scan.report;
++                report["sha256"]=sha256_file(file);
++                passed=scan.passed;
++            }
++            report["process_memory"]=resources();
++            emit(report);
++            return passed ? 0 : 4;
+         } else if (command == "diagnose") {
+             args.allow({"--out", "--strategy", "--ratio", "--lod"});
+             if (args.positional.size() != 1 || args.get("--out").empty()) throw InputError("diagnose needs input and --out report.json");
+@@ -1115,7 +1191,7 @@ int run_application(const std::vector<std::string>& arguments, bool worker) {
+             if (args.positional.size() != 2) throw InputError("quality expects source and candidate GLB paths");
+             compare_paths(args.positional[0], args.positional[1]);
+         } else if (command == "--help") {
+-            std::cout << "assetopt <version|capabilities|inspect|validate|roundtrip|optimize|quality|diagnose>\n";
++            std::cout << "assetopt <version|capabilities|inspect|validate|roundtrip|optimize|quality|intersections|diagnose>\n";
+         } else {
+             throw InputError("unknown command: " + command);
+         }
+diff --git a/tests/core.cpp b/tests/core.cpp
+index 3ff6433d9c8adface5159953dc5dec7539d6a342..662eb24f64d4ed82435e39f003ce79f0ace5a187 100644
+--- a/tests/core.cpp
++++ b/tests/core.cpp
+@@ -3,6 +3,8 @@
+ #include "assetopt/repair.hpp"
+
+ #include <iostream>
++#include <cfenv>
++#include "assetopt/intersections.hpp"
+
+ namespace {
+
+@@ -73,6 +75,31 @@ void test_verified_gap() {
+     require(analyze(patched.reference).boundaries.size() == 1, "intentional outer opening was modified");
+ }
+
++void test_intersection_budgets() {
++    using namespace assetopt;
++    Matrix identity{1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1};
++    SceneAsset scene{{Mesh{{square()}}},{{0,0,identity,identity}},1};
++    for (int i=0;i<3;++i) {
++        IntersectionLimits limits;
++        if (i==0) limits.faces=1;
++        if (i==1) limits.pairs=0;
++        if (i==2) limits.seconds=0;
++        auto r=intersections(scene,nullptr,nullptr,nullptr,{},limits);
++        require(!r.complete && !r.passed && r.report["status"]=="incomplete","budget did not fail closed");
++    }
++    int previous=std::fegetround();
++    std::fesetround(FE_DOWNWARD);
++    auto numeric=intersections(scene);
++    std::fesetround(previous);
++    require(!numeric.complete && numeric.report["numerically_ambiguous"]==true,"unsupported rounding hidden");
++    int checkpoints=0;
++    struct Cancel {};
++    try {
++        intersections(scene,nullptr,nullptr,nullptr,[&]{ if (++checkpoints==3) throw Cancel{}; });
++    } catch (const Cancel&) { return; }
++    throw std::runtime_error("spatial cancellation ignored");
++}
++
+ void test_independent_checks() {
+     const auto source = square();
+     auto modified = source;
+@@ -99,6 +126,7 @@ void test_independent_checks() {
+ int main() {
+     try {
+         test_corner_seam();
++        test_intersection_budgets();
+         test_independent_checks();
+         test_conservative_repair();
+         test_verified_gap();
+diff --git a/tests/intersections_test.py b/tests/intersections_test.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0ef7d1bdc4eba76c7dcc2f615886886a8902f2b1
+--- /dev/null
++++ b/tests/intersections_test.py
+@@ -0,0 +1,228 @@
++"""Compare production BVH pairs with exhaustive exact rational clipping on tiny meshes."""
++import collections
++import itertools
++import json
++import hashlib
++import math
++import random
++import struct
++import subprocess
++import sys
++import tempfile
++from pathlib import Path
++
++from fixture import decode_glb, encode_glb, grid, position_mesh
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "benchmarks"))
++from intersection_oracle import intersection
++
++BASE = [(0,0,0), (4,0,0), (0,4,0)]
++GOLDENS = [
++    ("separated", [(0,0,1),(4,0,1),(0,4,1)], (3,4,5), "disjoint"),
++    ("one vertex", [(-1,0,1),(0,-1,2)], (0,3,4), "shared_vertex"),
++    ("one edge", [(0,1,1)], (0,1,3), "shared_edge"),
++    ("beyond vertex", [(1,2,-1),(2,1,1)], (0,3,4), "proper_intersection"),
++    ("fold past edge", [(2,1,0)], (0,1,3), "coplanar_overlap"),
++    ("overlap", [(1,1,0),(5,1,0),(1,5,0)], (3,4,5), "coplanar_overlap"),
++    ("coplanar separated", [(3,3,0),(5,3,0),(3,5,0)], (3,4,5), "disjoint"),
++    ("coincident", BASE, (3,4,5), "coincident_triangles"),
++    ("coincident with two shared IDs", [(0,4,0)], (1,0,3), "coincident_triangles"),
++    ("near plane", [(0,0,2**-100),(4,0,2**-100),(0,4,2**-100)], (3,4,5), "disjoint"),
++    ("near fold", [(2,1,2**-95)], (0,1,3), "shared_edge"),
++    ("independent point", [(0,0,0),(-1,0,1),(0,-1,2)], (3,4,5), "point_contact"),
++    ("independent crossing", [(1,-1,1),(1,2,-1),(1,2,1)], (3,4,5), "proper_intersection"),
++    ("independent opposite edges", [(4,0,0),(0,0,0),(0,-2,0)], (3,4,5), "boundary_contact"),
++    ("tangent edge tips", [(2,0,0),(1,-1,-1),(3,-1,1)], (3,4,5), "point_contact"),
++]
++
++
++def scan(cli, *paths, code=0):
++    p = subprocess.run([cli,"intersections",*paths],capture_output=True,text=True,timeout=30)
++    assert p.returncode == code, (p.returncode, p.stderr, p.stdout[:350])
++    return json.loads(p.stdout)
++
++
++def folded(path, n, gap):
++    """Two curved skins connected by a side wall; the narrow clearance is intentional."""
++    pts=[]
++    faces=[]
++    normals=[]
++    for layer in (0,1):
++        for y in range(n+1):
++            for x in range(n+1):
++                u=x/n
++                pts.append((u,y/n,.018*math.sin(math.tau*u)*math.sin(math.pi*y/n)+gap*layer))
++                dx=.018*math.tau*math.cos(math.tau*u)
++                norm=math.sqrt(1+dx**2)
++                normals.append(tuple(s*(1 if not layer else -1)/norm for s in (-dx,0,1)))
++        start=layer*(n+1)**2
++        for y in range(n):
++            for x in range(n):
++                a=start+y*(n+1)+x
++                b=a+1
++                c=a+n+1
++                d=c+1
++                faces.extend([(a,b,c),(b,d,c)] if not layer else [(a,c,b),(b,c,d)])
++    stride=(n+1)**2
++    for y in range(n):
++        a=y*(n+1)
++        b=a+n+1
++        faces.extend([(a,b,a+stride),(b,b+stride,a+stride)])
++    position_mesh(path,pts,faces)
++    doc,buf=decode_glb(path)
++    idx=len(buf)
++    buf+=b''.join(struct.pack('<3f',*v) for v in normals)
++    doc['bufferViews'].append(dict(buffer=0,byteOffset=idx,byteLength=12*len(pts),target=34962))
++    doc['accessors'].append(dict(bufferView=2,componentType=5126,type='VEC3',count=len(pts)))
++    doc['meshes'][0]['primitives'][0]['attributes']['NORMAL']=2
++    doc['buffers'][0]['byteLength']=len(buf)
++    path.write_bytes(encode_glb(doc,buf))
++
++def controller(cli, root):
++    file=root/"two_skin_shell.glb"
++    folded(file,20,.00025)
++    digest=hashlib.sha256(file.read_bytes()).digest()
++    out=root/"shell_result"
++    p=subprocess.run([cli,"optimize",file,"--out",out,"--levels","1"],capture_output=True)
++    assert p.returncode==2, p.stderr
++    report=json.loads((out/"report.json").read_text())
++    candidates=report["lod_candidates"][0]["intersections"]
++    assert candidates["LOD0-plan-0"]["native"]["new_forbidden"]>0
++    selected,=report["accepted_lods"]
++    assert selected["candidate_id"]!="LOD0-plan-0" and not selected["fallback"]
++    assert candidates[selected["candidate_id"]]["decoded"]["status"]=="passed"
++    assert hashlib.sha256(file.read_bytes()).digest()==digest
++    gate=candidates[selected["candidate_id"]]
++    gate["decoded"]["complete"]=False
++    (out/"report.json").write_text(json.dumps(report))
++    validation=subprocess.run([cli,"validate",out/"manifest.json"],capture_output=True)
++    assert validation.returncode==3
++    # Force the real production finding cap on one instanced triangle.
++    # Even an exact-original fallback must not bypass the incomplete inventory.
++    position_mesh(file,BASE,[(0,1,2)])
++    doc,binary=decode_glb(file)
++    doc["nodes"]=[{"mesh":0} for _ in range(365)]
++    doc["scenes"][0]["nodes"]=list(range(365))
++    file.write_bytes(encode_glb(doc,binary))
++    out=root/"exhausted"
++    p=subprocess.run([cli,"optimize",file,"--out",out,"--levels","1"],capture_output=True)
++    assert p.returncode==4, p.stderr
++    report=json.loads((out/"report.json").read_text())
++    assert report["intersections"]["original"]["stop_reason"]=="finding_memory_limit"
++    assert not report["accepted_lods"] and not list(out.glob("LOD*.glb"))
++    assert report["lod_candidates"][0]["intersections"]["LOD0-original_compatible"]["status"]=="reference_unverified"
++
++
++def main(cli, root):
++    file = root / "fixture.glb"
++    for name, extra, b, expected in GOLDENS:
++        for rotation in range(3):
++            for flip in [False, True]:
++                a = (0,1,2)
++                pair = [a[rotation:]+a[:rotation],b[::-1] if flip else b]
++                position_mesh(file, BASE+extra, pair[::-1] if flip else pair)
++                r = scan(cli,file)["original"]
++                actual = next(iter(r["types"]), "disjoint")
++                assert actual == expected, (name, expected, actual, rotation, flip)
++    # Combinatorially closed octahedron. Pulling its tip through the underside
++    # creates an intersection between faces 2 and 4 with no common vertex.
++    pts=[(1,0,0),(0,1,0),(-1,0,0),(0,-1,0),(2,2,-2),(0,0,-1)]
++    faces=[(i,(i+1)%4,4) for i in range(4)]+[((i+1)%4,i,5) for i in range(4)]
++    position_mesh(file,pts,faces)
++    closed=scan(cli,file)["original"]
++    assert closed["confirmed"]==3 and any(
++        row["type"]=="proper_intersection" and {row["id"][0][3],row["id"][1][3]}=={2,4}
++        for row in closed["details"])
++    for scale in [2**-80, 2**75]:
++        pos = [tuple(x*scale for x in v) for v in BASE+[(1,1,-1),(1,1,1),(2,1,0)]]
++        position_mesh(file,pos,[(0,1,2),(3,4,5)])
++        assert scan(cli,file)["original"]["types"] == {"proper_intersection":1}
++    position_mesh(file,BASE+[(1,1,-1),(1,1,1),(2,1,0)],[(0,1,2),(3,4,5)])
++    doc,binary=decode_glb(file)
++    doc["nodes"][0]["matrix"]=[-2,0,0,0, .25,.5,0,0, 0,.125,4,0, 32,-16,8,1]
++    file.write_bytes(encode_glb(doc,binary))
++    assert scan(cli,file)["original"]["types"]=={"proper_intersection":1}
++    separated=root/"separate.glb"
++    position_mesh(separated,BASE+[(1,1,2),(1,1,4),(2,1,3)],[(0,1,2),(3,4,5)])
++    position_mesh(file,BASE+[(1,1,-1),(1,1,1),(2,1,0)],[(0,1,2),(3,4,5)])
++    part_report=scan(cli,separated,file,code=4)["candidate"]
++    assert part_report["new_uncertain"]==1 and part_report["new_forbidden"]==0
++    position_mesh(file,BASE,[(0,1,1)])
++    assert scan(cli,file)["original"]["degenerate_faces"] == 1
++
++    # A topological disk folded across edge 0--1 is a manifold with boundary.
++    # One defect moves from the left patch to the right with equal total count.
++    clean, dirty, moved = [root/(s+".glb") for s in ["clean","dirty","moved"]]
++    def panels(path, flags):
++        points, faces = [], []
++        for j,fold in enumerate(flags):
++            pts = BASE+[(1,1 if fold else -1,0)]
++            points.extend((x+12*j,y,z) for x,y,z in pts)
++            faces.extend([tuple(i+4*j for i in f) for f in [(0,1,2),(1,0,3)]])
++        position_mesh(path,points,faces)
++    panels(clean,[False,False])
++    panels(dirty,[True,False])
++    panels(moved,[False,True])
++    assert scan(cli,clean,dirty,code=4)["candidate"]["new_forbidden"]==1
++    assert scan(cli,dirty,dirty)["candidate"]["remaining_source_forbidden"]==1
++    r=scan(cli,dirty,moved,code=4)["candidate"]
++    assert r["confirmed"]==1 and r["new_forbidden"]==1 and not r["remaining_source_forbidden"]
++
++    grid(file,size=4,seam=True)
++    seam=scan(cli,file)["original"]
++    assert seam["semantic_unknown"]==seam["confirmed"]==0
++    grid(file,size=4,two_materials=True)
++    r=scan(cli,file)["original"]
++    assert r["semantic_unknown"] and not r["confirmed"]
++    assert any(x["id"][0][2]!=x["id"][1][2] for x in r["details"])
++    # Same local triangles on two separate nodes. Their exact affine images
++    # differ at a huge translation below its double-precision ULP.
++    position_mesh(file,BASE,[(0,1,2)])
++    doc,binary=decode_glb(file)
++    doc["nodes"]=[{"mesh":0,"translation":[2**80,0,0]},
++                  {"mesh":0,"matrix":[1,0,0,0, 0,1,0,0, 0,0,1,0, 2**80,0,0,1]}]
++    doc["scenes"][0]["nodes"]=[0,1]
++    file.write_bytes(encode_glb(doc,binary))
++    assert scan(cli,file)["original"]["types"]=={"coincident_triangles":1}
++    doc["nodes"][1]["matrix"][14]=2**-90
++    file.write_bytes(encode_glb(doc,binary))
++    assert not scan(cli,file)["original"]["semantic_unknown"]
++
++    # Every nontrivial triangle pair checked by a different algorithm with
++    # Fraction arithmetic. Random open soup uses independent topology IDs.
++    counts=collections.Counter()
++    for seed in [7321,9073,12143]:
++        rng=random.Random(seed)
++        pos=[]
++        for i in range(16):
++            x=rng.randrange(-7,8)
++            pts=[(x+rng.randrange(-4,5),rng.randrange(-5,6),0 if seed==7321 else rng.randrange(-4,5)) for _ in range(3)]
++            while intersection(pts,(0,1,2),(0,1,2))=="degenerate":
++                pts[2]=(x+1,rng.randrange(-8,9),rng.randrange(1,4))
++            pos.extend(pts)
++        faces=[tuple(range(i,i+3)) for i in range(0,len(pos),3)]
++        expected={}
++        possible=0
++        for i,j in itertools.combinations(range(len(faces)),2):
++            points_a=[pos[k] for k in faces[i]]
++            points_b=[pos[k] for k in faces[j]]
++            possible+=all(max(min(a),min(b))<=min(max(a),max(b)) for a,b in zip(zip(*points_a),zip(*points_b)))
++            verdict=intersection(pos,faces[i],faces[j])
++            if verdict!="disjoint": expected[(i,j)]=verdict
++        position_mesh(file,pos,faces)
++        r=scan(cli,file)["original"]
++        assert r["potential_pairs"]==possible==r["pair_tests"]
++        assert not r["diagnostics_truncated"]
++        actual={(row["id"][0][3],row["id"][1][3]):row["type"] for row in r["details"]}
++        assert actual.keys()==expected.keys(), (seed, actual.keys() ^ expected.keys())
++        aliases={"boundary_contact":"intersection_segment","proper_intersection":"intersection_segment",
++                 "coincident_triangles":"coplanar_overlap"}
++        assert all(aliases.get(v,v)==expected[k] for k,v in actual.items()), (seed,actual,expected)
++        counts.update({"brute_pairs":120,"aabb_pairs":r["potential_pairs"],"intersecting_pairs":len(actual)})
++    controller(cli,root)
++    print("15 pair goldens x 6 permutations, exact scale/affine, seam, parts, preserved/moved/new defects")
++    print(json.dumps(dict(counts,seeds=[7321,9073,12143]),sort_keys=True))
++
++
++if __name__=="__main__":
++    with tempfile.TemporaryDirectory() as tmp:
++        main(Path(sys.argv[1]).resolve(),Path(tmp))
+diff --git a/tests/v3_regression.py b/tests/v3_regression.py
+index 3e054d6b66529fe2b61d72e8fd0d5413723e40de..50e57ec923c26d416b5513ae4880cbaa4cbd97f5 100644
+--- a/tests/v3_regression.py
++++ b/tests/v3_regression.py
+@@ -101,7 +101,7 @@ def main(root,cli,worker):
+     run([cli,"optimize",source,"--out",out,"--levels","1"],2)
+     manifest=out/"manifest.json"
+     data=json.loads(manifest.read_text())
+-    assert data["schema_version"]=="3.0" and data["lods"][0]["verification"]=="geometry_only"
++    assert data["schema_version"]=="4.0" and data["lods"][0]["verification"]=="geometry_only"
+     run([cli,"validate",manifest])
+     data["schema_version"]="1.0"
+     manifest.write_text(json.dumps(data))
+@@ -115,7 +115,7 @@ def main(root,cli,worker):
+     data["schema_version"]="2.0"
+     manifest.write_text(json.dumps(data))
+     run([cli,"validate",manifest],3)
+-    data["schema_version"]="3.0"
++    data["schema_version"]="4.0"
+     manifest.write_text(json.dumps(data))
+     report=out/"report.json"
+     data=json.loads(report.read_text())
+diff --git a/vcpkg.json b/vcpkg.json
+index 453a7f4601238f198011c3924724ee8f976ca9e3..b665474f812c0e0f017ae73686fb8da70af76ca6 100644
+--- a/vcpkg.json
++++ b/vcpkg.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "ai-asset-optimizer",
+-  "version-semver": "0.4.0",
++  "version-semver": "0.5.0",
+   "builtin-baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
+   "dependencies": ["cgltf", "meshoptimizer", "nlohmann-json"],
+   "overrides": [

@@ -38,3 +38,7 @@ python3 benchmarks/compare.py \
 ## Кандидаты и измерение силуэта в 0.4.0
 
 [Сравнение v3/v4](../progress/v4/progress-v4.md#13-benchmark-results) включает полезные LOD, фактические бюджеты, причины отклонений и время. Запуск `benchmarks/visual_sampling.py` через Blender Python указан в отчёте. Он использует синтетические проекции и сохранённый alpha исторического Fish.
+
+## Пересечения в 0.5.0
+
+`benchmarks/intersection_cost.py` запускает каждый вход в трёх отдельных процессах, измеряет время BVH, broad/narrow, память индекса и максимум RSS процесса. Сравнение native Optimize чередует два бинарника при одинаковом бюджете. [Числа, ограничения и команды](../progress/v5/progress-v5.md)

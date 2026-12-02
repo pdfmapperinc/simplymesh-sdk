@@ -1,0 +1,25 @@
+{
+  "coordinate_frame": {
+    "handedness": "right",
+    "unit_scale_m": 1,
+    "up": "Y"
+  },
+  "lods": [
+    {
+      "bytes": 60664,
+      "candidate_id": "LOD0-plan-1",
+      "fallback": false,
+      "file": "LOD0.glb",
+      "kind": "optimized",
+      "lod": 0,
+      "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+      "target_met": false,
+      "triangle_reduction_fraction": 0.19999999999999996,
+      "triangles": 2560,
+      "verification": "sampled_visual"
+    }
+  ],
+  "report": "report.json",
+  "schema_version": "4.0",
+  "status": "partial"
+}
