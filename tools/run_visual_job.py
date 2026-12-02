@@ -19,6 +19,8 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--levels", type=int, choices=range(1,5),default=4)
     parser.add_argument("--ratio", type=float)
+    parser.add_argument("--collapse-policy", choices=["combined","map-only","guard-only","halo"])
+    parser.add_argument("--lod-strategy", choices=["independent","staged"])
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="assetopt-visual-") as temporary:
         scratch = Path(temporary)
@@ -27,6 +29,10 @@ def main():
                "--visual-channel",host.channel,"--cancel-file",scratch/"cancel"]
         if args.ratio is not None:
             cmd += ["--ratio",str(args.ratio)]
+        if args.collapse_policy:
+            cmd += ["--collapse-policy", args.collapse_policy]
+        if args.lod_strategy:
+            cmd += ["--lod-strategy", args.lod_strategy]
         with subprocess.Popen(cmd,stdin=subprocess.DEVNULL) as worker:
             try:
                 while worker.poll() is None:

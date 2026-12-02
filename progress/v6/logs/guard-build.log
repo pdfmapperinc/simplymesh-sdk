@@ -1,0 +1,15 @@
+[1/15] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/geometry/replay_index.cpp.o
+[2/15] Building CXX object CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/simplify.cpp.o
+[3/15] Building CXX object CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/guarded.cpp.o
+[4/15] Building CXX object CMakeFiles/assetopt_tests.dir/tests/core.cpp.o
+[5/15] Building CXX object CMakeFiles/assetopt_replay_tests.dir/tests/replay_index.cpp.o
+[6/15] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/geometry/intersections.cpp.o
+[7/15] Linking CXX static library libassetopt_core.a
+[8/15] Linking CXX static library libassetopt_backend_cpu.a
+[9/15] Linking CXX executable assetopt_replay_tests
+[10/15] Linking CXX executable assetopt_tests
+[11/15] Building CXX object CMakeFiles/assetopt_application.dir/sdk/src/pipeline/diagnostics.cpp.o
+[12/15] Building CXX object CMakeFiles/assetopt_application.dir/sdk/src/pipeline/job.cpp.o
+[13/15] Linking CXX static library libassetopt_application.a
+[14/15] Linking CXX executable assetopt
+[15/15] Linking CXX executable assetopt_worker

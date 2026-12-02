@@ -5,6 +5,7 @@
 namespace assetopt {
 struct DefectProtection {
     std::vector<unsigned char> locked;
+    std::vector<unsigned char> provenance_vertices;
     nlohmann::json report;
 };
 // Face addresses refer to the repaired primitive. Vertex IDs survive all endpoint moves.

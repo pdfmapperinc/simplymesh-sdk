@@ -1,6 +1,7 @@
 #pragma once
 
 #include "assetopt/scene.hpp"
+#include "assetopt/replay_index.hpp"
 
 #include <span>
 #include <string_view>
@@ -13,6 +14,14 @@ struct SimplifierTrace {
     std::vector<unsigned char> explicit_locks;
 };
 
+struct ReplayOptions {
+    std::span<const unsigned char> fixed_vertices{};
+    std::span<const unsigned char> provenance_vertices{};
+    std::span<const Index> components{};
+    bool local_guard{};
+    std::function<void()> checkpoint{};
+};
+
 struct SimplificationTuning {
     std::span<const Index> additional_locks{};
     bool preserve_folds{};
@@ -20,6 +29,7 @@ struct SimplificationTuning {
     SimplifierTrace* trace{};
     bool guarded_replay{};
     bool permissive_with_protected_seams{}; // Diagnostic comparison only.
+    const ReplayOptions* replay_options{};
 };
 
 struct SimplificationLocks {
@@ -36,6 +46,8 @@ struct Simplification {
     SimplificationLocks locks;
     std::size_t guarded_collapses{};
     std::vector<unsigned char> locked_wedges;
+    ReplayCounters replay{};
+    std::vector<Index> face_origins{};
 };
 
 class SimplificationBackend {

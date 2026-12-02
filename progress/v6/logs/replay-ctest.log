@@ -1,0 +1,9 @@
+Test project /Users/georgii/Desktop/Projects/Simplygon SDK/build/mac-arm64-cpu-release
+    Start 1: core
+1/2 Test #1: core .............................   Passed    0.14 sec
+    Start 3: v3_topology_visual_contract
+2/2 Test #3: v3_topology_visual_contract ......   Passed    1.77 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   1.92 sec

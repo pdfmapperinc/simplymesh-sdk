@@ -123,7 +123,7 @@ public:
         }
         if (tuning.guarded_replay) {
             result.primitive = replay_safe_collapses(input, result.primitive, locks,
-                relative_error * diagonal, target_triangles, result.guarded_collapses);
+                relative_error * diagonal, target_triangles, result, tuning.replay_options);
         }
         result.locked_wedges = std::move(locks);
         return result;

@@ -1,0 +1,12 @@
+[1/12] Building CXX object CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/simplify.cpp.o
+[2/12] Building CXX object CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/guarded.cpp.o
+[3/12] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/geometry/protection.cpp.o
+[4/12] Linking CXX static library libassetopt_core.a
+[5/12] Linking CXX static library libassetopt_backend_cpu.a
+[6/12] Building CXX object CMakeFiles/assetopt_tests.dir/tests/core.cpp.o
+[7/12] Linking CXX executable assetopt_tests
+[8/12] Building CXX object CMakeFiles/assetopt_application.dir/sdk/src/pipeline/diagnostics.cpp.o
+[9/12] Building CXX object CMakeFiles/assetopt_application.dir/sdk/src/pipeline/job.cpp.o
+[10/12] Linking CXX static library libassetopt_application.a
+[11/12] Linking CXX executable assetopt
+[12/12] Linking CXX executable assetopt_worker

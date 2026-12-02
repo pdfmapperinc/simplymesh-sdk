@@ -1,0 +1,55 @@
+[0/1] Re-running CMake...
+-- Running vcpkg install
+Detecting compiler hash for triplet arm64-osx...
+Compiler found: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/c++
+The following packages are already installed:
+    cgltf:arm64-osx@1.15
+    meshoptimizer:arm64-osx@1.3
+    nlohmann-json:arm64-osx@3.12.0#2
+  * vcpkg-cmake:arm64-osx@2025-08-07
+  * vcpkg-cmake-config:arm64-osx@2026-07-21
+cgltf is header-only and can be used from CMake via:
+
+  find_path(CGLTF_INCLUDE_DIRS "cgltf.h")
+  target_include_directories(main PRIVATE ${CGLTF_INCLUDE_DIRS})
+
+meshoptimizer provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(meshoptimizer CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE meshoptimizer::meshoptimizer)
+
+The package nlohmann-json provides CMake targets:
+
+    find_package(nlohmann_json CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)
+
+The package nlohmann-json can be configured to not provide implicit conversions via a custom triplet file:
+
+    set(nlohmann-json_IMPLICIT_CONVERSIONS OFF)
+
+For more information, see the docs here:
+    
+    https://json.nlohmann.me/api/macros/json_use_implicit_conversions/
+
+All requested installations completed successfully in: 61.7 us
+-- Running vcpkg install - done
+-- Configuring done (1.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /Users/georgii/Desktop/Projects/Simplygon SDK/build/mac-arm64-cpu-release
+[1/17] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/geometry/replay_index.cpp.o
+[2/17] Building CXX object CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/simplify.cpp.o
+[3/17] Building CXX object CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/guarded.cpp.o
+[4/17] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/geometry/protection.cpp.o
+[5/17] Building CXX object CMakeFiles/assetopt_replay_tests.dir/tests/replay_index.cpp.o
+[6/17] Building CXX object CMakeFiles/assetopt_tests.dir/tests/core.cpp.o
+[7/17] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/geometry/intersections.cpp.o
+[8/17] Linking CXX static library libassetopt_core.a
+[9/17] Linking CXX static library libassetopt_backend_cpu.a
+[10/17] Linking CXX executable assetopt_replay_tests
+[11/17] Linking CXX executable assetopt_tests
+[12/17] Building CXX object CMakeFiles/assetopt_application.dir/sdk/src/pipeline/diagnostics.cpp.o
+[13/17] Building CXX object CMakeFiles/assetopt_application.dir/sdk/src/pipeline/job.cpp.o
+[14/17] Linking CXX static library libassetopt_application.a
+[15/17] Linking CXX executable assetopt
+[16/17] Linking CXX executable assetopt_worker

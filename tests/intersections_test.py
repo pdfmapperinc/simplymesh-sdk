@@ -167,6 +167,14 @@ def main(cli, root):
     r=scan(cli,dirty,moved,code=4)["candidate"]
     assert r["confirmed"]==1 and r["new_forbidden"]==1 and not r["remaining_source_forbidden"]
 
+    # Replace a folded triangle inside the exact same occupied AABB. Same
+    # face counts and shared edge, but the witness no longer has an exact origin.
+    position_mesh(dirty,BASE+[(1,1,0)],[(0,1,2),(1,0,3)])
+    position_mesh(moved,BASE+[(1,.875,0)],[(0,1,2),(1,0,3)])
+    r=scan(cli,dirty,moved,code=4)["candidate"]
+    assert r["confirmed"]==r["unmatched_forbidden"]==1 and r["new_forbidden"]==0
+    assert r["remaining_source_forbidden"]==0
+
     grid(file,size=4,seam=True)
     seam=scan(cli,file)["original"]
     assert seam["semantic_unknown"]==seam["confirmed"]==0
