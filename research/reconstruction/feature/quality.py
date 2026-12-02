@@ -40,7 +40,8 @@ def near_field(m,ids,outside,h):
 
 
 def clearance(before,after,row,origins,h):
-    kept={i:i for i in range(len(before.faces)) if i not in set(row["faces"])}
+    cut=set(row["faces"])
+    kept={i:i for i in range(len(before.faces)) if i not in cut}
     old,old_wall,n=near_field(before,row["faces"],kept,h)
     outside={i:g for i,g in enumerate(origins["faces"]) if g is not None}
     new,new_wall,k=near_field(after,origins["new_region_faces"],outside,h)
@@ -52,7 +53,7 @@ def clearance(before,after,row,origins,h):
     _,comp=connected_components(coo_matrix((np.ones(len(adj)),(adj[:,0],adj[:,1])),shape=(len(before.faces),)*2),directed=False)
     component=comp[row["faces"][0]]
     def nearby_sheets(all_faces,walls):
-        return {**{g:d for g,d in all_faces.items() if comp[g]!=component},**walls}
+        return {**walls,**{g:d for g,d in all_faces.items() if comp[g]!=component}}
     a=nearby_sheets(old,old_wall);b=nearby_sheets(new,new_wall)
     lost=[g for g,d in b.items() if d<min(.30*h,a.get(g,.8*h))-.015*h or d<a.get(g,.8*h)-.06*h]
     return dict(radius=.8*h,before_triangle_pairs=n,after_triangle_pairs=k,sheet_faces_before=len(a),

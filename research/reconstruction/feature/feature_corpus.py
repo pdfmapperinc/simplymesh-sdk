@@ -61,7 +61,7 @@ def generate(name,holdout=False,second_offset=None):
             changed.append(vertex)
             bad[vertex,1]+=(2.24 if not holdout else 2.46)*(v[row+1]-v[row])
     def placed(pts):
-        # A rigid quarter turn around two axes and a change of scale on holdout.
+        # Cyclic coordinate permutation preserves handedness on the scaled holdout.
         return (pts[:,[2,0,1]]*1.625+np.array([.375,-.25,.5])) if holdout else pts
     truth=mesh(placed(pos),faces);damaged=mesh(placed(bad),faces)
     mask=np.flatnonzero(np.any(np.isin(faces,changed),axis=1)).tolist()
