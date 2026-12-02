@@ -251,9 +251,9 @@ Core отделён от CLI/worker и Blender. Между Blender и worker л�
 | ships/2 LOD0 | 1.0881e-16 | 0.00016534 | 0 |
 | ships/2 LOD1 | 1.0956e-16 | 0.00016534 | 0 |
 
-P99, Silhouette IoU и визуальные измерения Meshy в версии 0.1.0 — NOT_MEASURED. Отклонения в таблице сгруппированы по частоте всех попыток; детальные найденные бюджетные попытки и причины по каждому уровню сохранены в [компактной выгрузке](assets/v1/reports/meshy-corpus.json).
+P99, Silhouette IoU и визуальные измерения Meshy в версии 0.1.0 — NOT_MEASURED. Отклонения в таблице сгруппированы по частоте всех попыток; детальные найденные бюджетные попытки и причины по каждому уровню сохранены в [компактной выгрузке](reports/meshy-corpus.json).
 
-Curved Checker — синтетический textured fixture с 8 192 треугольниками, выходы 3 276/2 048/984/410. Размеры GLB Curved Checker — 235 136 → 77 828/50 808/27 396/14 764 байт. Настоящий текстурированный glTF BoomBox — публичная контрольная модель Khronos с четырьмя текстурами, 6 036 → 4 226 в сравнении LOD0. Разрешения BoomBox не записаны в benchmark, NOT_RECORDED. Это не Meshy. [Curved Checker](assets/v1/reports/curved-checker-lods.json) · [Числа Decimate для BoomBox](assets/v1/benchmarks/boombox.json)
+Curved Checker — синтетический textured fixture с 8 192 треугольниками, выходы 3 276/2 048/984/410. Размеры GLB Curved Checker — 235 136 → 77 828/50 808/27 396/14 764 байт. Настоящий текстурированный glTF BoomBox — публичная контрольная модель Khronos с четырьмя текстурами, 6 036 → 4 226 в сравнении LOD0. Разрешения BoomBox не записаны в benchmark, NOT_RECORDED. Это не Meshy. [Curved Checker](reports/curved-checker-lods.json) · [Числа Decimate для BoomBox](benchmarks/boombox.json)
 
 ## 14. Сравнение с предыдущими версиями
 
@@ -272,7 +272,7 @@ Curved Checker — синтетический textured fixture с 8 192 тре
 | Curved Checker | 3 276 / 3 275 | 0,00003130 / 0,00001864 | 256 / 99 | Decimate изменил границы |
 | BoomBox | 4 226 / 4 226 | 0,00024620 / 0,00007309 | 194 / 526 | Decimate изменил границы и attribute layout |
 
-На одинаковых gates Curved Checker проходил скан Decimate при коэффициенте 1,0. Проверены 0,3999, 0,55, 0,70, 0,85, 0,95 и 1,0, перебор дискретный. Медиана времени native процесса 21,34 мс, Blender вычисление modifier — 7,12 мс. Эти времена охватывают разные части процесса. Simplygon и альтернативная реконструкция NOT_TESTED. [Три запуска Curved Checker](assets/v1/benchmarks/curved-checker.json)
+На одинаковых gates Curved Checker проходил скан Decimate при коэффициенте 1,0. Проверены 0,3999, 0,55, 0,70, 0,85, 0,95 и 1,0, перебор дискретный. Медиана времени native процесса 21,34 мс, Blender вычисление modifier — 7,12 мс. Эти времена охватывают разные части процесса. Simplygon и альтернативная реконструкция NOT_TESTED. [Три запуска Curved Checker](benchmarks/curved-checker.json)
 
 ## 16. Visual Quality Assurance
 
@@ -287,8 +287,8 @@ Curved Checker — синтетический textured fixture с 8 192 тре
 | `cmake --build --preset mac-arm64-cpu-release`, `ctest --preset mac-arm64-cpu-release` | Release | 2/2, 0 failures | core и cli_roundtrip_lods, контролируемые fixtures |
 | `cmake --build --preset mac-arm64-cpu-debug`, `ctest --preset mac-arm64-cpu-debug` | Debug | 2/2, 0 failures | Та же область |
 | `ctest --test-dir build/mac-arm64-cpu-sanitized` | Debug ASan+UBSan | 2/2, 0 failures | Целевые тесты, без полного fuzz |
-| `python3 tools/test_extension.py BLENDER ZIP` и `--gui` | Blender 4.5.17 и 5.2.0 LTS | 4 из 4 запусков: 2 фоновых и 2 GUI. Импорт 4 LOD и отмена | Изолированные профили macOS. [Маркеры](assets/v1/logs/blender-smoke.txt) |
-| `node tools/validate_glb.cjs .deps/glb-validator FILES...` | Khronos glTF Validator 2.0.0-dev.3.10 | 8/8 с нулём errors и warnings | Не проверяет форму и материалы рендером. [Сводка](assets/v1/reports/khronos-validation.json) |
+| `python3 tools/test_extension.py BLENDER ZIP` и `--gui` | Blender 4.5.17 и 5.2.0 LTS | 4 из 4 запусков: 2 фоновых и 2 GUI. Импорт 4 LOD и отмена | Изолированные профили macOS. [Маркеры](logs/blender-smoke.txt) |
+| `node tools/validate_glb.cjs .deps/glb-validator FILES...` | Khronos glTF Validator 2.0.0-dev.3.10 | 8/8 с нулём errors и warnings | Не проверяет форму и материалы рендером. [Сводка](reports/khronos-validation.json) |
 | `.deps/qa/bin/python tools/validate_reports.py PACKAGE... --events EVENTS` | JSON Schema 2020-12 | Четырёхуровневый пакет, три частичных Meshy и JSONL прошли | Исторический schema contract позже изменён |
 | `actionlint`, `otool -L`, `xcrun vtool -show-build`, `codesign --verify` | CPU worker | Валидация конфигурации и локального бинарника успешна | macOS 14 runtime, чистая установка и Win NOT_TESTED |
 | SHA-256 входов перед/после, native optimize | 12 Meshy | 12/12 hashes совпали | Корпус содержит исходные дефекты, строки в §13 |

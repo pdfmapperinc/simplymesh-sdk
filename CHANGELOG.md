@@ -12,10 +12,10 @@
 - LOD строятся от repaired reference. Введены adaptive locks, явный fallback и отказ при отсутствии пригодного LOD0.
 - Добавлен отдельный визуальный QA на Cycles CPU с фиксированными видами и holdout.
 - Добавлены KHR_texture_transform и EXT_texture_webp для поддержанного GLB. Проверена компактная фикстура.
-- Для Scoop проверены четыре принятых LOD. Выполнен один пилот Medium Level. Windows runtime остаётся неподтверждённым. [Progress Report v2](progress/progress-v2.md)
+- Для Scoop проверены четыре принятых LOD. Выполнен один пилот Medium Level. Windows runtime остаётся неподтверждённым. [Progress Report v2](progress/v2/progress-v2.md)
 
 ## 0.1.0 — 2026-12-02
 
 - Создан независимый CPU Core C++20, GLB roundtrip, CLI и worker. Добавлены четыре отдельных LOD и геометрическая QA.
 - Проверен пакет macOS ARM64 для Blender 4.5.17 и 5.2.0 LTS. Настроена native CI для Windows x64.
-- Проверены 12 Meshy GLB и выполнено сравнение с Blender Decimate. [Progress Report v1](progress/progress-v1.md)
+- Проверены 12 Meshy GLB и выполнено сравнение с Blender Decimate. [Progress Report v1](progress/v1/progress-v1.md)

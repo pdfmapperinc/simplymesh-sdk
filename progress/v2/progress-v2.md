@@ -15,7 +15,7 @@
 | Рабочая директория на закрытии | Отслеживаемые файлы зафиксированы; пользовательские модели остались вне Git |
 | ТЗ | AI Asset Optimizer SDK, редакция 1.1 |
 | Milestone | M2 Analyzer/repair и начальный M3 Quality engine |
-| Предыдущий отчёт | [v1](progress-v1.md), SDK 0.1.0 |
+| Предыдущий отчёт | [v1](../v1/progress-v1.md), SDK 0.1.0 |
 | Платформы | Mac Apple M2 Max, macOS 15.6.1 ARM64, Blender 4.5.17 и 5.2.0 LTS |
 | Сборки | Apple Clang 17.0.0, CMake 4.5.1/Ninja. Debug, Release и Debug с ASan/UBSan |
 
@@ -363,7 +363,7 @@ JSON schema/события расширены P02/P03, diagnostics, repair/prove
 | Scoop LOD3 | 0,00002528 | 0,00007646 | 0,00038907 | 1,285° | 0,99978 / 0 |
 | Fish LOD0 | <0,00000001 | 0,00002535 | 0,00032296 | 0° | 0,99942 / 0 |
 
-У принятых уровней non-manifold/degenerate и граничные показатели прошли gates относительно repaired reference. Для Scoop в 10 из 11 попыток на каждый уровень выявлялись новые non-manifold edges. Fish LOD1–3 отклонены из-за новых non-manifold рёбер во всех 15 попытках на уровень; также отмечены границы, изменение компонентов и превышение ошибок. Длительности — один фактический worker проход каждой модели, с I/O, без visual renderer, память — process peak RSS. Остальные 10 моделей старого корпуса в 0.2.0 — NOT_TESTED. [Scoop](assets/v2/reports/scoop-summary.json) · [Fish](assets/v2/reports/fish-summary.json)
+У принятых уровней non-manifold/degenerate и граничные показатели прошли gates относительно repaired reference. Для Scoop в 10 из 11 попыток на каждый уровень выявлялись новые non-manifold edges. Fish LOD1–3 отклонены из-за новых non-manifold рёбер во всех 15 попытках на уровень; также отмечены границы, изменение компонентов и превышение ошибок. Длительности — один фактический worker проход каждой модели, с I/O, без visual renderer, память — process peak RSS. Остальные 10 моделей старого корпуса в 0.2.0 — NOT_TESTED. [Scoop](reports/scoop-summary.json) · [Fish](reports/fish-summary.json)
 
 ## 14. Сравнение с предыдущими версиями
 
@@ -380,7 +380,7 @@ JSON schema/события расширены P02/P03, diagnostics, repair/prove
 
 ## 15. Сравнение с альтернативными алгоритмами
 
-На одном repaired reference Scoop, 31 754 треугольников, native LOD0 имел 30 610 треугольников и P95/D 0,00000781. Decimate имел 30 606 треугольников и P95/D 0,00000827. P99/D 0,00005430 против 0,00003395. Измеренный max/D 0,00014499 против 0,00071213. Decimate изменил открытые границы и состав attribute streams. Скан ставок 0,55/0,70/0,85/0,95/0,964/1,0 не прошёл те же строгие structural gates. Различия при ставке 1,0 показывают влияние сериализации Blender. При сравнении техник необходимо изолировать вклад экспортёра. Результат не следует экстраполировать на широкий corpus или Simplygon. [Бюджет и скан](assets/v2/benchmarks/scoop-matched-budget.json)
+На одном repaired reference Scoop, 31 754 треугольников, native LOD0 имел 30 610 треугольников и P95/D 0,00000781. Decimate имел 30 606 треугольников и P95/D 0,00000827. P99/D 0,00005430 против 0,00003395. Измеренный max/D 0,00014499 против 0,00071213. Decimate изменил открытые границы и состав attribute streams. Скан ставок 0,55/0,70/0,85/0,95/0,964/1,0 не прошёл те же строгие structural gates. Различия при ставке 1,0 показывают влияние сериализации Blender. При сравнении техник необходимо изолировать вклад экспортёра. Результат не следует экстраполировать на широкий corpus или Simplygon. [Бюджет и скан](benchmarks/scoop-matched-budget.json)
 
 ## 16. Visual Quality Assurance
 
@@ -396,7 +396,7 @@ Cycles CPU, 12 samples, seed 17, 256×256; один roundtrip 4.5.17 прове�
 | WebP fixture 40% | 0,99430 | 1,0 | 0 | Провал IoU при минимуме 0,995 |
 | WebP fixture 80% | 0,99772 | 1,0 | 0 | Прошёл, 2 560 из 3 200 треугольников |
 
-Худший линейный RGB MAE среди выбранных ракурсов — 0,00224 для Scoop, 0,00090 для Fish и 0,00088 для WebP 80%. WebP 40% сохранён как [ранний отрицательный эксперимент](assets/v2/reports/webp-rejected-visual.json). Линейные измерения приведены в [сводке WebP](assets/v2/reports/webp-visual.json) и реальных [Scoop](assets/v2/reports/scoop-visual.json) и [Fish](assets/v2/reports/fish-visual.json). Передача исходного WebP и texture transform metadata совпала в roundtrip. Ключевые данные выражены IoU и числом просветов выше. Рендеры Before/After/Difference фиксируют наблюдаемые направления, без вывода о скрытых поверхностях и полном отсутствии дефектов. Optimize Asset не запускает этот renderer автоматически. [Scoop LOD3](assets/v2/comparisons/scoop-lod3.png) · [Fish LOD0](assets/v2/comparisons/fish-lod0.png) · [WebP LOD0](assets/v2/comparisons/webp-lod0.png)
+Худший линейный RGB MAE среди выбранных ракурсов — 0,00224 для Scoop, 0,00090 для Fish и 0,00088 для WebP 80%. WebP 40% сохранён как [ранний отрицательный эксперимент](reports/webp-rejected-visual.json). Линейные измерения приведены в [сводке WebP](reports/webp-visual.json) и реальных [Scoop](reports/scoop-visual.json) и [Fish](reports/fish-visual.json). Передача исходного WebP и texture transform metadata совпала в roundtrip. Ключевые данные выражены IoU и числом просветов выше. Рендеры Before/After/Difference фиксируют наблюдаемые направления, без вывода о скрытых поверхностях и полном отсутствии дефектов. Optimize Asset не запускает этот renderer автоматически. [Scoop LOD3](comparisons/scoop-lod3.png) · [Fish LOD0](comparisons/fish-lod0.png) · [WebP LOD0](comparisons/webp-lod0.png)
 
 ## 17. Тестирование
 
@@ -405,13 +405,13 @@ Cycles CPU, 12 samples, seed 17, 256×256; один roundtrip 4.5.17 прове�
 | Проверка и команда | Конфигурация | Фактический результат и ограничение |
 |---|---|---|
 | `cmake --build --preset mac-arm64-cpu-release`, `ctest --preset mac-arm64-cpu-release` | Release | 2/2, 0 failures. Unit/CLI: seam, duplicate, degeneracy, flip, protected/verified hole, fallback/failed, malformed/WebP, cancellation |
-| `cmake --build --preset mac-arm64-cpu-debug`, `ctest --preset mac-arm64-cpu-debug` | Debug | 2/2, 0 failures. [Вывод CTest](assets/v2/logs/debug-tests.log) |
-| `cmake --build build/mac-arm64-cpu-sanitized`, `ctest --test-dir build/mac-arm64-cpu-sanitized --output-on-failure` | Debug ASan+UBSan | 2/2, 0 failures. Покрытие ограничено тестовыми сценариями. [Вывод CTest](assets/v2/logs/sanitized-tests.log) |
-| `python3 tools/test_extension.py BLENDER ZIP` и `--gui` | Blender 4.5.17 и 5.2.0 LTS | 4/4 запуска, импорт 4 LOD и отмена. [Маркеры](assets/v2/logs/blender-smoke.txt) |
+| `cmake --build --preset mac-arm64-cpu-debug`, `ctest --preset mac-arm64-cpu-debug` | Debug | 2/2, 0 failures. [Вывод CTest](logs/debug-tests.log) |
+| `cmake --build build/mac-arm64-cpu-sanitized`, `ctest --test-dir build/mac-arm64-cpu-sanitized --output-on-failure` | Debug ASan+UBSan | 2/2, 0 failures. Покрытие ограничено тестовыми сценариями. [Вывод CTest](logs/sanitized-tests.log) |
+| `python3 tools/test_extension.py BLENDER ZIP` и `--gui` | Blender 4.5.17 и 5.2.0 LTS | 4/4 запуска, импорт 4 LOD и отмена. [Маркеры](logs/blender-smoke.txt) |
 | `assetopt_worker optimize …`, `assetopt validate …`, `shasum -a 256 -c …`, `cmp …` | Native Release, 2 Meshy | Два валидных частичных пакета и 2/2 неизменных входа |
 | `python3 tools/visual_qa.py … --gate` | Cycles CPU | Scoop: 5/5 пар, Fish: 2/2 пар. WebP: 80%-кандидат и roundtrip прошли; первоначальный 40%-кандидат отклонён. |
 | `python3 benchmarks/compare.py … --scan-quality` | CPU Release, Blender 5.2.0 | Равный budget + дискретный quality scan на repaired Scoop |
-| `node tools/validate_glb.cjs …` и `.deps/qa/bin/python tools/validate_reports.py …` | External validators | 7 GLB, 0 errors, 0 warnings. JSON Schema/JSONL проверены на трёх пакетах и событийном потоке. [Validator summary](assets/v2/reports/khronos-validation.json) |
+| `node tools/validate_glb.cjs …` и `.deps/qa/bin/python tools/validate_reports.py …` | External validators | 7 GLB, 0 errors, 0 warnings. JSON Schema/JSONL проверены на трёх пакетах и событийном потоке. [Validator summary](reports/khronos-validation.json) |
 | `actionlint` | GitHub Actions | Workflow syntax прошёл. Это не запуск Windows |
 
 Полноценные fold/self-intersections, Windows, native macOS 14 runtime, stress/disk-full, текстурированный Meshy corpus, alcove и тяжёлые проекты — NOT_TESTED в 0.2.0. Остаточные риски GUI heavy paths и baseline raw measured throughput не исключены.

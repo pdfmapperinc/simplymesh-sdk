@@ -1,0 +1,31 @@
+diff --git a/sdk/src/quality/quality.cpp b/sdk/src/quality/quality.cpp
+index 55eed64..d3654c4 100644
+--- a/sdk/src/quality/quality.cpp
++++ b/sdk/src/quality/quality.cpp
+@@ -6,0 +7 @@
++#include <span>
+@@ -195,2 +196,2 @@ private:
+-double percentile95(std::vector<double>& values) {
+-    const auto index = static_cast<std::size_t>(std::ceil(0.95 * values.size())) - 1;
++double percentile(std::span<double> values, double fraction) {
++    const auto index = static_cast<std::size_t>(std::ceil(fraction * values.size())) - 1;
+@@ -235 +236,2 @@ void sample(const Surface& from, const Surface& to, double diagonal, Samples& sa
+-                max_uv = std::max(max_uv, std::hypot(delta[0], delta[1]));
++                const auto scale = std::max(a->uv_error_scale, b->uv_error_scale);
++                max_uv = std::max(max_uv, std::hypot(delta[0], delta[1]) * scale);
+@@ -304,0 +307 @@ QualityMetrics compare(const Primitive& reference, const Primitive& candidate, c
++    const auto directional_split = samples.distances.size();
+@@ -305,0 +309,3 @@ QualityMetrics compare(const Primitive& reference, const Primitive& candidate, c
++    const std::span distances(samples.distances);
++    result.directional_p95 = {percentile(distances.first(directional_split), 0.95),
++                              percentile(distances.subspan(directional_split), 0.95)};
+@@ -311 +317,2 @@ QualityMetrics compare(const Primitive& reference, const Primitive& candidate, c
+-    result.p95 = percentile95(samples.distances);
++    result.p95 = percentile(samples.distances, 0.95);
++    result.p99 = percentile(samples.distances, 0.99);
+@@ -313 +320 @@ QualityMetrics compare(const Primitive& reference, const Primitive& candidate, c
+-    if (result.has_uv) result.uv_p95 = percentile95(samples.uv);
++    if (result.has_uv) result.uv_p95 = percentile(samples.uv, 0.95);
+@@ -315 +322 @@ QualityMetrics compare(const Primitive& reference, const Primitive& candidate, c
+-    result.normal_p95_degrees = percentile95(samples.normals);
++    result.normal_p95_degrees = percentile(samples.normals, 0.95);
