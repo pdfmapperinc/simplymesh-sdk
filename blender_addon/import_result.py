@@ -9,7 +9,7 @@ def read_levels(directory):
     report = json.loads((directory / "report.json").read_text(encoding="utf-8"))
     levels = manifest["lods"]
     if (not isinstance(levels, list) or len(levels) > 4
-            or (manifest.get("status") == "success" and not levels)
+            or not levels or levels[0].get("lod") != 0
             or manifest.get("schema_version") != "1.0" or manifest.get("report") != "report.json"
             or manifest.get("status") not in {"success", "partial"}
             or report.get("status") != manifest["status"] or report.get("accepted_lods") != levels):
@@ -45,6 +45,7 @@ def import_levels(context, directory):
             children.append(collection)
             root.children.link(collection)
             collection["triangles"] = level["triangles"]
+            collection["reference_fallback"] = level.get("fallback", False)
             existing = set(bpy.data.objects)
             result = bpy.ops.import_scene.gltf(filepath=str(directory / level["file"]))
             created = set(bpy.data.objects) - existing

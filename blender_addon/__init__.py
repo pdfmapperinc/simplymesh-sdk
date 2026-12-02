@@ -9,7 +9,7 @@ from .process import WorkerJob
 from .snapshot import export_selection
 
 PACKAGE = __package__
-STAGES = {"P00": "Reading snapshot", "P06": "Simplifying and checking", "P14": "Validating exported GLB"}
+STAGES = {"P00": "Reading snapshot", "P02": "Analyzing mesh", "P03": "Repairing mesh", "P06": "Simplifying and checking", "P14": "Validating exported GLB"}
 ACTIVE = None
 
 
@@ -141,9 +141,11 @@ class ASSETOPT_OT_optimize(bpy.types.Operator):
                 run.close()
                 return {"CANCELLED"}
             final = job.finished or {}
+            destination = job.output
+            if (destination / "report.json").is_file():
+                wm.assetopt_report = str(destination / "report.json")
             if code not in {0, 2} or final.get("status") != ("success" if code == 0 else "partial"):
                 raise RuntimeError(final.get("message") or job.error() or f"Worker stopped with exit code {code}")
-            destination = job.output
             if not (destination / "report.json").is_file():
                 raise RuntimeError("Worker report is missing")
             wm.assetopt_report = str(destination / "report.json")
@@ -151,12 +153,13 @@ class ASSETOPT_OT_optimize(bpy.types.Operator):
             if context.scene == run.scene and levels:
                 if bpy.ops.assetopt.import_result(directory=str(destination)) != {"FINISHED"}:
                     raise RuntimeError("Result is saved on disk. Blender could not import it")
-            if not levels:
-                message = "No LOD passed with a smaller mesh. Review the report"
-            elif context.scene != run.scene:
+            if context.scene != run.scene:
                 message = "Result saved. Switch back to the original scene to import"
+            elif levels[0].get("fallback"):
+                reduced = sum(not level.get("fallback") for level in levels)
+                message = f"Imported reference LOD0 and {reduced} reduced LODs"
             elif code == 2:
-                message = f"Imported {len(levels)} validated LODs. Some targets were missed"
+                message = f"Imported {len(levels)} validated LODs. See report for limits"
             else:
                 message = f"Imported {len(levels)} validated LODs"
             wm.assetopt_stage = message

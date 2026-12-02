@@ -60,10 +60,11 @@ def main():
         run_json([cli, "optimize", source, "--out", package, "--levels", "1"], (0, 2))
         cpu_run_ms.append((time.perf_counter() - start) * 1000)
         report = json.loads((package / "report.json").read_text())
-        if not report["accepted_lods"]:
+        accepted = report["accepted_lods"]
+        if not accepted or accepted[0]["lod"] != 0 or accepted[0].get("fallback"):
             raise RuntimeError("The native backend did not publish a reduced LOD0 for this asset")
-        native = package / report["accepted_lods"][0]["file"]
-        target = report["accepted_lods"][0]["triangles"]
+        native = package / accepted[0]["file"]
+        target = accepted[0]["triangles"]
         baseline, blender_metrics, elapsed = decimate(args.blender.resolve(), folder, source, target / before, run)
         blender_run_ms.append(elapsed)
         evaluation_ms.append(blender_metrics["evaluation_ms"])
