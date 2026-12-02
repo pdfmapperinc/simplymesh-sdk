@@ -1,0 +1,217 @@
+{
+  "execution_environment": {
+    "architecture": "arm64",
+    "build": "Release",
+    "compiler": "AppleClang 17.0.0.17000604",
+    "dependencies": {
+      "cgltf": "1.15",
+      "meshoptimizer": "1.3",
+      "nlohmann-json": "3.12.0#2",
+      "vcpkg_baseline": "9eec002df1cd109f8f104cd966a763daf9751489"
+    },
+    "deployment_target": "14.0",
+    "logical_threads": 12,
+    "os": "Darwin",
+    "sdk_version": "0.1.0"
+  },
+  "compute_plan": {
+    "quality": "cpu/bidirectional_sampling",
+    "simplification": "cpu/meshoptimizer"
+  },
+  "resolved_config": {
+    "levels": 4,
+    "preset": "quality"
+  },
+  "input": {
+    "file": "curved-checker.glb",
+    "bytes": 235136,
+    "metrics": {
+      "boundary_edges": 256,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 210,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 1,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 4225,
+      "textures": 1,
+      "topology_vertices": 4225,
+      "triangles": 8192,
+      "world_bounds_m": {
+        "diagonal": 1.4596660577569234,
+        "max": [
+          2.875,
+          -2.125,
+          4.9125000005587935
+        ],
+        "min": [
+          1.625,
+          -2.875,
+          4.8374999994412065
+        ]
+      }
+    }
+  },
+  "status": "success",
+  "performance": {
+    "input_ms": 3.46975,
+    "total_before_publish_ms": 63.170625
+  },
+  "resource_accounting": {
+    "method": "getrusage/RUSAGE_SELF; process peak RSS",
+    "peak_rss_bytes": 20627456
+  },
+  "accepted_lods": [
+    {
+      "bytes": 77828,
+      "file": "LOD0.glb",
+      "lod": 0,
+      "target_met": true,
+      "triangles": 3276
+    },
+    {
+      "bytes": 50808,
+      "file": "LOD1.glb",
+      "lod": 1,
+      "target_met": true,
+      "triangles": 2048
+    },
+    {
+      "bytes": 27396,
+      "file": "LOD2.glb",
+      "lod": 2,
+      "target_met": true,
+      "triangles": 984
+    },
+    {
+      "bytes": 14764,
+      "file": "LOD3.glb",
+      "lod": 3,
+      "target_met": true,
+      "triangles": 410
+    }
+  ],
+  "warnings": [],
+  "lod_candidates": [
+    {
+      "lod": 0,
+      "target_triangles": 3277,
+      "status": "accepted",
+      "reason": null,
+      "attempts": 1,
+      "primitive_reasons": [
+        "passed_independent_checks"
+      ],
+      "rejections_by_gate": {},
+      "accepted_quality": [
+        {
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.002,
+            "surface_p95_over_diagonal": 0.0005,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.07653608830575154,
+          "rms_over_diagonal": 1.5099141591564546e-05,
+          "sampled_max_over_diagonal": 6.497328690559203e-05,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 3.130164049168214e-05,
+          "uv_p95": 2.5285540660534053e-06,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "lod": 1,
+      "target_triangles": 2048,
+      "status": "accepted",
+      "reason": null,
+      "attempts": 1,
+      "primitive_reasons": [
+        "passed_independent_checks"
+      ],
+      "rejections_by_gate": {},
+      "accepted_quality": [
+        {
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.005,
+            "surface_p95_over_diagonal": 0.001,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.13991907305662435,
+          "rms_over_diagonal": 2.8716455805918502e-05,
+          "sampled_max_over_diagonal": 0.00012670273566897075,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 5.832361750570001e-05,
+          "uv_p95": 4.293275559215478e-06,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "lod": 2,
+      "target_triangles": 984,
+      "status": "accepted",
+      "reason": null,
+      "attempts": 1,
+      "primitive_reasons": [
+        "passed_independent_checks"
+      ],
+      "rejections_by_gate": {},
+      "accepted_quality": [
+        {
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.012,
+            "surface_p95_over_diagonal": 0.003,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.24703691021525356,
+          "rms_over_diagonal": 7.05831311646827e-05,
+          "sampled_max_over_diagonal": 0.000264960267239459,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 0.00014179577244934205,
+          "uv_p95": 1.0167775015304936e-05,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "lod": 3,
+      "target_triangles": 410,
+      "status": "accepted",
+      "reason": null,
+      "attempts": 1,
+      "primitive_reasons": [
+        "passed_independent_checks"
+      ],
+      "rejections_by_gate": {},
+      "accepted_quality": [
+        {
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.03,
+            "surface_p95_over_diagonal": 0.008,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.700368130810839,
+          "rms_over_diagonal": 0.0003213347856123125,
+          "sampled_max_over_diagonal": 0.001216074436483008,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 0.0006423180363250795,
+          "uv_p95": 4.7207056392134456e-05,
+          "violations": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+Строки ASSETOPT_BLENDER_* из сохранённых логов. Полные пути тестовых профилей опущены.
+
+blender-4.5-background.log
+ASSETOPT_BLENDER_PASS 4.5.17 LTS 4 3276
+ASSETOPT_BLENDER_CANCEL_PASS 4.5.17 LTS
+blender-4.5-gui.log
+ASSETOPT_BLENDER_MODAL_PASS 4.5.17 LTS import and cancellation
+blender-5.2-background.log
+ASSETOPT_BLENDER_PASS 5.2.0 LTS 4 3276
+ASSETOPT_BLENDER_CANCEL_PASS 5.2.0 LTS
+blender-5.2-gui.log
+ASSETOPT_BLENDER_MODAL_PASS 5.2.0 LTS import and cancellation

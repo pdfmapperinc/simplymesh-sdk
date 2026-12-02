@@ -1,0 +1,107 @@
+{
+  "source": "webp-source.glb",
+  "blender": "4.5.17 LTS",
+  "renderer": "Cycles CPU",
+  "size": 160,
+  "samples": 12,
+  "seed": 17,
+  "camera_world_center": [
+    2.25,
+    -4.875,
+    -2.5
+  ],
+  "camera_ortho_scale": 1.6494226341117153,
+  "color_metric": "linear RGB converted from Standard sRGB PNG, on the common foreground mask",
+  "comparisons": {
+    "source_vs_repaired": {
+      "iou_limit": 0.995,
+      "worst_iou": 1.0,
+      "worst_holdout_iou": 1.0,
+      "worst_masked_rgb_mae_linear": 0.0,
+      "new_enclosed_background_pixels": 0,
+      "views": [
+        {
+          "iou": 1.0,
+          "reference_pixels": 8789,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0,
+          "view": "front",
+          "holdout": false
+        },
+        {
+          "iou": 1.0,
+          "reference_pixels": 8789,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0,
+          "view": "rear",
+          "holdout": false
+        },
+        {
+          "iou": 1.0,
+          "reference_pixels": 344,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0,
+          "view": "left",
+          "holdout": false
+        },
+        {
+          "iou": 1.0,
+          "reference_pixels": 344,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0,
+          "view": "right",
+          "holdout": false
+        },
+        {
+          "iou": 1.0,
+          "reference_pixels": 972,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0,
+          "view": "above",
+          "holdout": false
+        },
+        {
+          "iou": 1.0,
+          "reference_pixels": 973,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0,
+          "view": "below",
+          "holdout": false
+        },
+        {
+          "iou": 1.0,
+          "reference_pixels": 7177,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0,
+          "view": "diagonal",
+          "holdout": true
+        },
+        {
+          "iou": 1.0,
+          "reference_pixels": 3586,
+          "lost_pixels": 0,
+          "gained_pixels": 0,
+          "new_enclosed_background_pixels": 0,
+          "masked_rgb_mae_linear": 0.0,
+          "view": "lower-diagonal",
+          "holdout": true
+        }
+      ],
+      "passed_sampled_views": true
+    }
+  }
+}

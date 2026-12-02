@@ -1,0 +1,8 @@
+    Start 1: core
+1/2 Test #1: core .............................   Passed    0.08 sec
+    Start 2: cli_roundtrip_lods
+2/2 Test #2: cli_roundtrip_lods ...............   Passed   20.30 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =  20.38 sec

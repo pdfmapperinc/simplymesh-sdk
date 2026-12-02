@@ -1,0 +1,211 @@
+{
+  "input": "BoomBox.glb",
+  "input_triangles": 6036,
+  "runs": 3,
+  "runtime": {
+    "architecture": "arm64",
+    "build": "Release",
+    "compiler": "AppleClang 17.0.0.17000604",
+    "dependencies": {
+      "cgltf": "1.15",
+      "meshoptimizer": "1.3",
+      "nlohmann-json": "3.12.0#2",
+      "vcpkg_baseline": "9eec002df1cd109f8f104cd966a763daf9751489"
+    },
+    "deployment_target": "14.0",
+    "logical_threads": 12,
+    "os": "Darwin",
+    "sdk_version": "0.1.0"
+  },
+  "blender": "5.2.0 LTS",
+  "triangle_budget_matched_within_2_percent": true,
+  "native": {
+    "triangles": 4226,
+    "glb_bytes": 10559960,
+    "process_wall_ms_median": 63.682125000000006,
+    "quality": {
+      "input": {
+        "boundary_edges": 194,
+        "components": 14,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 10404597,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 1,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 3575,
+        "textures": 4,
+        "topology_vertices": 3133,
+        "triangles": 6036,
+        "world_bounds_m": {
+          "diagonal": 0.03437701395883097,
+          "max": [
+            0.009921154007315636,
+            0.00977163016796112,
+            0.010076245293021202
+          ],
+          "min": [
+            -0.009921154007315636,
+            -0.00977163016796112,
+            -0.010076245293021202
+          ]
+        }
+      },
+      "output": {
+        "boundary_edges": 194,
+        "components": 14,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 10404597,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 1,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 2669,
+        "textures": 4,
+        "topology_vertices": 2228,
+        "triangles": 4226,
+        "world_bounds_m": {
+          "diagonal": 0.03437701395883097,
+          "max": [
+            0.009921154007315636,
+            0.00977163016796112,
+            0.010076245293021202
+          ],
+          "min": [
+            -0.009921154007315636,
+            -0.00977163016796112,
+            -0.010076245293021202
+          ]
+        }
+      },
+      "primitives": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "quality": {
+            "limits": {
+              "normal_p95_degrees": 20.0,
+              "sampled_max_over_diagonal": 0.002,
+              "surface_p95_over_diagonal": 0.0005,
+              "uv_p95": 0.015
+            },
+            "local_bounds_delta_over_diagonal": 0.0,
+            "normal_p95_degrees": 1.1970145392396376,
+            "rms_over_diagonal": 0.0001191472130630666,
+            "sampled_max_over_diagonal": 0.001269462710316933,
+            "samples": 6144,
+            "surface_p95_over_diagonal": 0.00024620160934447135,
+            "uv_p95": 0.0005331078151842925,
+            "violations": []
+          }
+        }
+      ],
+      "same_payload": true,
+      "same_pivots": true,
+      "world_bounds_delta_over_diagonal": 0.0
+    }
+  },
+  "decimate": {
+    "triangles": 4226,
+    "glb_bytes": 10515800,
+    "blender_process_wall_ms_median": 901.4772499999997,
+    "modifier_evaluation_ms_median": 4.573708400130272,
+    "quality": {
+      "input": {
+        "boundary_edges": 194,
+        "components": 14,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 10404597,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 1,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 3575,
+        "textures": 4,
+        "topology_vertices": 3133,
+        "triangles": 6036,
+        "world_bounds_m": {
+          "diagonal": 0.03437701395883097,
+          "max": [
+            0.009921154007315636,
+            0.00977163016796112,
+            0.010076245293021202
+          ],
+          "min": [
+            -0.009921154007315636,
+            -0.00977163016796112,
+            -0.010076245293021202
+          ]
+        }
+      },
+      "output": {
+        "boundary_edges": 526,
+        "components": 14,
+        "degenerate_triangles": 0,
+        "degenerate_uv_triangles": 0,
+        "embedded_image_bytes": 10404597,
+        "inconsistent_winding_edges": 0,
+        "instances": 1,
+        "materials": 1,
+        "mesh_count": 1,
+        "nonmanifold_edges": 0,
+        "primitive_count": 1,
+        "render_vertices": 2622,
+        "textures": 4,
+        "topology_vertices": 2344,
+        "triangles": 4226,
+        "world_bounds_m": {
+          "diagonal": 0.03437723315463557,
+          "max": [
+            0.009921154007315636,
+            0.00977201759815216,
+            0.010076245293021202
+          ],
+          "min": [
+            -0.009921154007315636,
+            -0.009771628305315971,
+            -0.010076245293021202
+          ]
+        }
+      },
+      "primitives": [
+        {
+          "mesh": 0,
+          "primitive": 0,
+          "quality": {
+            "limits": {
+              "normal_p95_degrees": 20.0,
+              "sampled_max_over_diagonal": 0.002,
+              "surface_p95_over_diagonal": 0.0005,
+              "uv_p95": 0.015
+            },
+            "local_bounds_delta_over_diagonal": 1.1270036178942579e-05,
+            "normal_p95_degrees": 5.713292275961911,
+            "rms_over_diagonal": 3.242091933555197e-05,
+            "sampled_max_over_diagonal": 0.00044789547213831745,
+            "samples": 6144,
+            "surface_p95_over_diagonal": 7.309455245090027e-05,
+            "uv_p95": 0.0008628538002886537,
+            "violations": [
+              "boundary_edges_changed",
+              "attribute_layout_changed"
+            ]
+          }
+        }
+      ],
+      "same_payload": false,
+      "same_pivots": true,
+      "world_bounds_delta_over_diagonal": 1.1270036178942579e-05
+    }
+  },
+  "timing_notes": "Wall times include process startup. Native wall time includes QA and export reread; Blender wall time includes startup, import and export."
+}

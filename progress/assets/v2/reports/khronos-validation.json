@@ -1,0 +1,37 @@
+[
+  {
+    "file": "out/m2/final/scoop/source_repaired.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/m2/final/scoop/LOD0.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/m2/final/scoop/LOD1.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/m2/final/scoop/LOD2.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/m2/final/scoop/LOD3.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/m2/final/fish/LOD0.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/m2/fixture/webp-roundtrip.glb",
+    "errors": 0,
+    "warnings": 0
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "worst_iou": 0.9942987457240593,
+  "worst_holdout_iou": 1.0,
+  "new_enclosed_background_pixels": 0,
+  "iou_limit": 0.995,
+  "passed_sampled_views": false,
+  "configuration": "Blender 5.2.0 LTS Cycles CPU, 256 \u00d7 256, requested triangle fraction 0.40",
+  "note": "Early report computed RGB before the final sRGB correction. This extract preserves silhouette metrics only."
+}

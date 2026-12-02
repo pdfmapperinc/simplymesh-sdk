@@ -1,0 +1,42 @@
+[
+  {
+    "file": "out/benchmark-final/curved-checker.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/benchmark-final/native-2/LOD0.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/benchmark-final/decimate-2.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/verification/four-lods/LOD0.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/verification/four-lods/LOD1.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/verification/four-lods/LOD2.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/verification/four-lods/LOD3.glb",
+    "errors": 0,
+    "warnings": 0
+  },
+  {
+    "file": "out/benchmark-boombox/native-2/LOD0.glb",
+    "errors": 0,
+    "warnings": 0
+  }
+]

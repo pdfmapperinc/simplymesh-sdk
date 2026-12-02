@@ -1,0 +1,419 @@
+{
+  "execution_environment": {
+    "architecture": "arm64",
+    "build": "Release",
+    "compiler": "AppleClang 17.0.0.17000604",
+    "dependencies": {
+      "cgltf": "1.15",
+      "meshoptimizer": "1.3",
+      "nlohmann-json": "3.12.0#2",
+      "vcpkg_baseline": "9eec002df1cd109f8f104cd966a763daf9751489"
+    },
+    "deployment_target": "14.0",
+    "logical_threads": 12,
+    "os": "Darwin",
+    "sdk_version": "0.2.0"
+  },
+  "compute_plan": {
+    "quality": "cpu/bidirectional_sampling",
+    "simplification": "cpu/meshoptimizer"
+  },
+  "resolved_config": {
+    "levels": 4,
+    "preset": "quality"
+  },
+  "input": {
+    "file": "meshy-2026-11-30T16-09-31-033Z.glb",
+    "bytes": 318180,
+    "metrics": {
+      "boundary_edges": 472,
+      "components": 4,
+      "degenerate_triangles": 2,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 0,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 0,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 15848,
+      "textures": 0,
+      "topology_vertices": 15848,
+      "triangles": 31756,
+      "world_bounds_m": {
+        "diagonal": 1.0996351725904676,
+        "max": [
+          0.474853541887569,
+          0.2233788488629216,
+          0.16379822084854823
+        ],
+        "min": [
+          -0.474853515625,
+          -0.223388671875,
+          -0.164306640625
+        ]
+      }
+    },
+    "sha256": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c"
+  },
+  "status": "partial",
+  "performance": {
+    "analyze_and_repair_ms": 329.070208,
+    "input_ms": 13.945667,
+    "total_before_publish_ms": 4442.042292
+  },
+  "resource_accounting": {
+    "method": "getrusage/RUSAGE_SELF; process peak RSS",
+    "peak_rss_bytes": 177553408
+  },
+  "accepted_lods": [
+    {
+      "bytes": 369880,
+      "fallback": false,
+      "file": "LOD0.glb",
+      "lod": 0,
+      "target_met": false,
+      "triangles": 30610
+    },
+    {
+      "bytes": 366472,
+      "fallback": false,
+      "file": "LOD1.glb",
+      "lod": 1,
+      "target_met": false,
+      "triangles": 30326
+    },
+    {
+      "bytes": 363496,
+      "fallback": false,
+      "file": "LOD2.glb",
+      "lod": 2,
+      "target_met": false,
+      "triangles": 30078
+    },
+    {
+      "bytes": 361888,
+      "fallback": false,
+      "file": "LOD3.glb",
+      "lod": 3,
+      "target_met": false,
+      "triangles": 29944
+    }
+  ],
+  "warnings": [
+    {
+      "code": "LOD_BUDGET_UNMET",
+      "lod": 0
+    },
+    {
+      "code": "LOD_BUDGET_UNMET",
+      "lod": 1
+    },
+    {
+      "code": "LOD_BUDGET_UNMET",
+      "lod": 2
+    },
+    {
+      "code": "LOD_BUDGET_UNMET",
+      "lod": 3
+    }
+  ],
+  "lod_candidates": [
+    {
+      "lod": 0,
+      "target_triangles": 12702,
+      "status": "accepted",
+      "reason": null,
+      "attempts": 11,
+      "primitive_reasons": [
+        "passed_independent_checks"
+      ],
+      "rejections_by_gate": {
+        "nonmanifold_edges_added": 10,
+        "boundary_edges_changed": 3,
+        "surface_p95_budget_exceeded": 3,
+        "normal_p95_budget_exceeded": 3
+      },
+      "accepted_quality": [
+        {
+          "directional_p95_over_diagonal": [
+            7.051476388850926e-06,
+            8.205348880903271e-06
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.002,
+            "surface_p95_over_diagonal": 0.0005,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.5138221976492943,
+          "rms_over_diagonal": 9.680438109053774e-06,
+          "sampled_max_over_diagonal": 0.00014499111983453755,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 7.81207624373811e-06,
+          "surface_p99_over_diagonal": 5.429580687871096e-05,
+          "uv_p95": null,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "lod": 1,
+      "target_triangles": 7939,
+      "status": "accepted",
+      "reason": null,
+      "attempts": 11,
+      "primitive_reasons": [
+        "passed_independent_checks"
+      ],
+      "rejections_by_gate": {
+        "nonmanifold_edges_added": 10,
+        "boundary_edges_changed": 3,
+        "normal_p95_budget_exceeded": 3
+      },
+      "accepted_quality": [
+        {
+          "directional_p95_over_diagonal": [
+            1.241394738382365e-05,
+            8.987139080722166e-06
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.005,
+            "surface_p95_over_diagonal": 0.001,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 0.6923158663145825,
+          "rms_over_diagonal": 1.078666741517177e-05,
+          "sampled_max_over_diagonal": 0.0003890693063728989,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 1.1161700358596342e-05,
+          "surface_p99_over_diagonal": 5.951911134739569e-05,
+          "uv_p95": null,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "lod": 2,
+      "target_triangles": 3811,
+      "status": "accepted",
+      "reason": null,
+      "attempts": 11,
+      "primitive_reasons": [
+        "passed_independent_checks"
+      ],
+      "rejections_by_gate": {
+        "nonmanifold_edges_added": 10,
+        "boundary_edges_changed": 5,
+        "normal_p95_budget_exceeded": 4
+      },
+      "accepted_quality": [
+        {
+          "directional_p95_over_diagonal": [
+            1.9522166812541194e-05,
+            1.9949491308903735e-05
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.012,
+            "surface_p95_over_diagonal": 0.003,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 1.168115259428234,
+          "rms_over_diagonal": 1.3816687106587484e-05,
+          "sampled_max_over_diagonal": 0.0003890693063728989,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 1.977792685211633e-05,
+          "surface_p99_over_diagonal": 7.161422858147033e-05,
+          "uv_p95": null,
+          "violations": []
+        }
+      ]
+    },
+    {
+      "lod": 3,
+      "target_triangles": 1588,
+      "status": "accepted",
+      "reason": null,
+      "attempts": 11,
+      "primitive_reasons": [
+        "passed_independent_checks"
+      ],
+      "rejections_by_gate": {
+        "nonmanifold_edges_added": 10,
+        "boundary_edges_changed": 5,
+        "normal_p95_budget_exceeded": 6,
+        "surface_p95_budget_exceeded": 2,
+        "sampled_max_budget_exceeded": 2
+      },
+      "accepted_quality": [
+        {
+          "directional_p95_over_diagonal": [
+            2.3535753858079874e-05,
+            2.7330140055394725e-05
+          ],
+          "limits": {
+            "normal_p95_degrees": 20.0,
+            "sampled_max_over_diagonal": 0.03,
+            "surface_p95_over_diagonal": 0.008,
+            "uv_p95": 0.015
+          },
+          "local_bounds_delta_over_diagonal": 0.0,
+          "normal_p95_degrees": 1.2854670209206132,
+          "rms_over_diagonal": 1.5193025204405291e-05,
+          "sampled_max_over_diagonal": 0.0003890693063728989,
+          "samples": 6144,
+          "surface_p95_over_diagonal": 2.5284679610406997e-05,
+          "surface_p99_over_diagonal": 7.646089143484838e-05,
+          "uv_p95": null,
+          "violations": []
+        }
+      ]
+    }
+  ],
+  "repair": {
+    "metrics": {
+      "boundary_edges": 478,
+      "components": 11,
+      "degenerate_triangles": 0,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 0,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 0,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 16029,
+      "textures": 0,
+      "topology_vertices": 16029,
+      "triangles": 31754,
+      "world_bounds_m": {
+        "diagonal": 1.0996351725904676,
+        "max": [
+          0.474853541887569,
+          0.2233788488629216,
+          0.16379822084854823
+        ],
+        "min": [
+          -0.474853515625,
+          -0.223388671875,
+          -0.164306640625
+        ]
+      }
+    },
+    "actions": [
+      {
+        "mesh": 0,
+        "operations": [
+          {
+            "applied": true,
+            "count": 2,
+            "operation": "remove_redundant_zero_area_triangles",
+            "reason": "exactly_redundant_surface"
+          },
+          {
+            "applied": true,
+            "count": 177,
+            "operation": "split_disconnected_vertex_fans",
+            "reason": "split_changed_connectivity_only"
+          },
+          {
+            "applied": false,
+            "count": 57,
+            "operation": "fill_holes_or_bridge_cracks",
+            "reason": "no_independent_evidence_of_accidental_opening"
+          }
+        ],
+        "primitive": 0
+      }
+    ]
+  },
+  "analysis": {
+    "original": [
+      {
+        "attribute_seam_edges": 0,
+        "attribute_streams": [],
+        "boundary_chains": 0,
+        "boundary_edges": 472,
+        "boundary_loops": 45,
+        "bow_tie_vertices": 176,
+        "branched_boundaries": 6,
+        "coincident_faces": 3,
+        "degenerate_faces": 2,
+        "degenerate_uv_faces": 0,
+        "edge_components": 11,
+        "equivalent_duplicate_faces": 0,
+        "equivalent_render_wedges": 0,
+        "exact_zero_area_faces": 2,
+        "excess_render_vertices_at_shared_positions": 0,
+        "material": -1,
+        "mesh": 0,
+        "minimum_triangle_shape": 0.0,
+        "near_or_coincident_vertex_pairs": 0,
+        "nonmanifold_edges": 0,
+        "normal_seam_edges": 0,
+        "primitive": 0,
+        "protected_vertices": 534,
+        "render_vertices": 15848,
+        "short_edges": 0,
+        "sliver_faces": 2,
+        "spatial_search_truncated": false,
+        "spatial_tolerance_local": 0.0018969347326674155,
+        "suspicious_small_islands_preserved": 3,
+        "topology_vertices": 15848,
+        "triangles": 31756,
+        "unused_render_vertices": 0,
+        "unused_topology_entries": 0,
+        "uv_seam_edges": 0,
+        "vertex_components": 4,
+        "winding_conflicts": 0
+      }
+    ],
+    "repaired": [
+      {
+        "attribute_seam_edges": 0,
+        "attribute_streams": [],
+        "boundary_chains": 0,
+        "boundary_edges": 478,
+        "boundary_loops": 57,
+        "bow_tie_vertices": 0,
+        "branched_boundaries": 0,
+        "coincident_faces": 3,
+        "degenerate_faces": 0,
+        "degenerate_uv_faces": 0,
+        "edge_components": 11,
+        "equivalent_duplicate_faces": 0,
+        "equivalent_render_wedges": 0,
+        "exact_zero_area_faces": 0,
+        "excess_render_vertices_at_shared_positions": 0,
+        "material": -1,
+        "mesh": 0,
+        "minimum_triangle_shape": 0.001788570452509327,
+        "near_or_coincident_vertex_pairs": 185,
+        "nonmanifold_edges": 0,
+        "normal_seam_edges": 0,
+        "primitive": 0,
+        "protected_vertices": 478,
+        "render_vertices": 16029,
+        "short_edges": 0,
+        "sliver_faces": 0,
+        "spatial_search_truncated": false,
+        "spatial_tolerance_local": 0.0018969347326674155,
+        "suspicious_small_islands_preserved": 3,
+        "topology_vertices": 16029,
+        "triangles": 31754,
+        "unused_render_vertices": 0,
+        "unused_topology_entries": 0,
+        "uv_seam_edges": 0,
+        "vertex_components": 11,
+        "winding_conflicts": 0
+      }
+    ]
+  }
+}
