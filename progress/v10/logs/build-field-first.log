@@ -1,0 +1,33 @@
+In file included from research/reconstruction/volume/field.cpp:2:
+In file included from .deps/volume-v10/libigl-2.6.0/include/igl/marching_cubes.h:87:
+In file included from .deps/volume-v10/libigl-2.6.0/include/igl/marching_cubes.cpp:9:
+In file included from .deps/volume-v10/libigl-2.6.0/include/igl/march_cube.h:50:
+.deps/volume-v10/libigl-2.6.0/include/igl/march_cube.cpp:113:7: error: use of undeclared identifier 'assert'
+  113 |       assert(v >= 0);
+      |       ^
+.deps/volume-v10/libigl-2.6.0/include/igl/marching_cubes.cpp:85:5: note: in instantiation of function template specialization 'igl::march_cube<Eigen::MatrixBase<Eigen::Matrix<double, -1, -1>>, double, unsigned int, Eigen::Matrix<double, -1, -1>, Eigen::Matrix<int, -1, -1>>' requested here
+   85 |     march_cube(GV,cS,cI,isovalue,V,n,F,m,E2V);
+      |     ^
+.deps/volume-v10/libigl-2.6.0/include/igl/marching_cubes.cpp:30:10: note: in instantiation of function template specialization 'igl::marching_cubes<Eigen::Matrix<double, -1, 1>, Eigen::Matrix<double, -1, -1>, Eigen::Matrix<double, -1, -1>, Eigen::Matrix<int, -1, -1>>' requested here
+   30 |   return marching_cubes(S,GV,nx,ny,nz,isovalue,V,F,E2V);
+      |          ^
+research/reconstruction/volume/field.cpp:42:18: note: in instantiation of function template specialization 'igl::marching_cubes<Eigen::Matrix<double, -1, 1>, Eigen::Matrix<double, -1, -1>, Eigen::Matrix<double, -1, -1>, Eigen::Matrix<int, -1, -1>>' requested here
+   42 |             igl::marching_cubes(phi, grid, nx, ny, nz, 0., vertices, faces);
+      |                  ^
+In file included from research/reconstruction/volume/field.cpp:2:
+In file included from .deps/volume-v10/libigl-2.6.0/include/igl/marching_cubes.h:87:
+In file included from .deps/volume-v10/libigl-2.6.0/include/igl/marching_cubes.cpp:9:
+In file included from .deps/volume-v10/libigl-2.6.0/include/igl/march_cube.h:50:
+.deps/volume-v10/libigl-2.6.0/include/igl/march_cube.cpp:114:7: error: use of undeclared identifier 'assert'
+  114 |       assert(v < n);
+      |       ^
+.deps/volume-v10/libigl-2.6.0/include/igl/march_cube.cpp:122:5: error: use of undeclared identifier 'assert'
+  122 |     assert(edge_vertices[a2fConnectionTable[c_flags][3*f+0]]>=0);
+      |     ^
+.deps/volume-v10/libigl-2.6.0/include/igl/march_cube.cpp:123:5: error: use of undeclared identifier 'assert'
+  123 |     assert(edge_vertices[a2fConnectionTable[c_flags][3*f+1]]>=0);
+      |     ^
+.deps/volume-v10/libigl-2.6.0/include/igl/march_cube.cpp:124:5: error: use of undeclared identifier 'assert'
+  124 |     assert(edge_vertices[a2fConnectionTable[c_flags][3*f+2]]>=0);
+      |     ^
+5 errors generated.
