@@ -95,6 +95,9 @@ def generate(src, dest, method, probe, inventory=None):
         groups[key].append(i)
     # Freeze evidence before generating a candidate, including all hypotheses that may be edited.
     save(dest/"classification.json",dict(groups=groups,loops=loops,labels="diagnostic classes, not probabilities"))
+    parameters=WRAPS.get(method)
+    if method=="feature":
+        parameters=(float(np.clip(1.5*np.median(m.edges_unique_length)/m.scale,.006,.035)),.0005)
     added=[]
     with tempfile.TemporaryDirectory() as td:
         inp=Path(td)/"input.txt";out=Path(td)/"output.txt"
@@ -112,7 +115,7 @@ def generate(src, dest, method, probe, inventory=None):
             lineage=dict(exact_source_face_prefix=len(m.faces),new_face_regions=[r for r,_ in added],
                          new_face_source_id=None)
         else:
-            alpha,offset=WRAPS[method]
+            alpha,offset=parameters
             with inp.open("w") as fp:
                 print(len(m.vertices),len(m.faces),file=fp)
                 np.savetxt(fp,m.vertices);np.savetxt(fp,m.faces,fmt="%d")
@@ -125,7 +128,7 @@ def generate(src, dest, method, probe, inventory=None):
             result=mesh(vertices,faces)
             lineage=dict(exact_source_face_prefix=0,new_face_regions="whole_object_wrap",new_face_source_id=None)
     write(dest/"candidate.glb",result,src)
-    save(dest/"candidate.json",dict(method=method,normalized_parameters=WRAPS.get(method),lineage=lineage,
+    save(dest/"candidate.json",dict(method=method,normalized_parameters=parameters,lineage=lineage,
                                      seconds=time.monotonic()-start,triangles=len(result.faces),
                                      proposals=[r for r in loops if r["eligible"]]))
     return result
@@ -134,7 +137,7 @@ def generate(src, dest, method, probe, inventory=None):
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("input",type=Path);p.add_argument("destination",type=Path)
-    p.add_argument("method",choices=["patch",*WRAPS]);p.add_argument("--probe",type=Path,required=True)
+    p.add_argument("method",choices=["patch",*WRAPS,"feature"]);p.add_argument("--probe",type=Path,required=True)
     p.add_argument("--inventory",type=Path)
     a=p.parse_args()
     generate(a.input,a.destination,a.method,a.probe.resolve(),json.loads(a.inventory.read_text()) if a.inventory else None)

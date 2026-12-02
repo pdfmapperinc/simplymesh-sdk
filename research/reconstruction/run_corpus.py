@@ -3,7 +3,10 @@ import argparse
 import json
 import os
 from pathlib import Path
-import resource
+try:
+    import resource
+except ImportError:
+    resource = None  # RSS unavailable on this host
 import subprocess
 import sys
 import time
@@ -17,14 +20,14 @@ def run_case(directory, out, method, probe, cli):
     src=directory/"input.glb"
     start=time.monotonic()
     generate(src,out,method,probe)
-    child_peak=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+    child_peak=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss if resource else None
     elapsed=time.monotonic()-start
     qa=evaluate(src,directory/"oracle/truth.glb",json.loads((directory/"oracle/labels.json").read_text()),
                 out/"candidate.glb",cli)
     scale=1 if sys.platform=="darwin" else 1024
     qa.update(method=method,generation_seconds=elapsed,total_seconds=time.monotonic()-start,
-              parent_peak_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*scale,
-              native_generation_peak_bytes=child_peak*scale)
+              parent_peak_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*scale if resource else None,
+              native_generation_peak_bytes=child_peak*scale if child_peak is not None else None)
     save(out/"evaluation.json",qa)
 
 
