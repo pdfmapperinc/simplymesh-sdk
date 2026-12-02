@@ -156,8 +156,8 @@ class ASSETOPT_OT_optimize(bpy.types.Operator):
             if context.scene != run.scene:
                 message = "Result saved. Switch back to the original scene to import"
             elif levels[0].get("fallback"):
-                reduced = sum(not level.get("fallback") for level in levels)
-                message = f"Imported reference LOD0 and {reduced} reduced LODs"
+                source = "repaired reference" if levels[0]["kind"] == "repaired_reference" else "original-compatible mesh"
+                message = f"Imported verified fallback LOD0 ({source}). See report for reason"
             elif code == 2:
                 message = f"Imported {len(levels)} validated LODs. See report for limits"
             else:

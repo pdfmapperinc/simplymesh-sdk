@@ -13,7 +13,8 @@ class VisualProvider {
   public:
     VisualProvider(std::filesystem::path channel, std::filesystem::path package, std::chrono::seconds timeout);
     bool enabled() const { return !channel_.empty(); }
-    nlohmann::json evaluate(unsigned lod, bool holdout, const std::string& file,
+    nlohmann::json evaluate(unsigned lod, bool final, const std::filesystem::path& file,
+                            const std::string& candidate_id, const std::string& digest, bool original_fallback,
                             const std::function<void()>& checkpoint);
     double wait_ms() const { return wait_ms_; }
 

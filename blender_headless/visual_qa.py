@@ -1,4 +1,5 @@
 """Blender-side reference renderer. Invoked by tools/visual_qa.py."""
+import hashlib
 import json
 import math
 import sys
@@ -16,6 +17,11 @@ VIEWS = [
     ("left", (-1, 0, 0), False), ("right", (1, 0, 0), False),
     ("above", (0, -0.1, 1), False), ("below", (0, 0.1, -1), False),
     ("diagonal", (1, -2, 1), True), ("lower-diagonal", (-2, 1, -1), True),
+]
+# These cameras are reserved for offline regression and never served over IPC.
+REGRESSION_VIEWS = [
+    ("regression-upper-oblique", (-3, -1, 2), True),
+    ("regression-low-oblique", (2, 3, -0.6), True),
 ]
 IOU_LIMITS = (0.995, 0.985, 0.97, 0.94)
 
@@ -218,34 +224,39 @@ def compare_variant(out, label, originals, variant, iou_limit, views=VIEWS):
 
 
 def main():
-    out, size, original, reference, *candidate = sys.argv[sys.argv.index("--") + 1:]
+    args = sys.argv[sys.argv.index("--") + 1:]
+    regression = args[0] == "--regression"
+    if regression:
+        args = args[1:]
+    views = REGRESSION_VIEWS if regression else VIEWS
+    out, size, original, reference, *candidate = args
     out, size = Path(out), int(size)
     scene, camera = setup(size)
     objects, meshes = import_asset(original)
     center, width = reference_frame(meshes)
     add_lights(scene, center, width)
-    source_images = render(scene, camera, center, width, out / "before")
+    source_images = render(scene, camera, center, width, out / "before", views)
     clear_asset(objects)
     report = {"source": str(original), "blender": bpy.app.version_string, "renderer": "Cycles CPU",
-              "size": size, "samples": scene.cycles.samples, "seed": scene.cycles.seed,
+              "suite": "independent_regression" if regression else "standard", "size": size, "samples": scene.cycles.samples, "seed": scene.cycles.seed,
               "camera_world_center": list(center), "camera_ortho_scale": width * 1.13,
               "color_metric": "linear RGB converted from Standard sRGB PNG, on the common foreground mask",
               "comparisons": {}}
     reference_images = source_images
     if reference != "-":
         objects, _ = import_asset(reference)
-        reference_images = render(scene, camera, center, width, out / "repaired")
+        reference_images = render(scene, camera, center, width, out / "repaired", views)
         clear_asset(objects)
         report["comparisons"]["source_vs_repaired"] = compare_variant(
-            out, "repair", source_images, reference_images, IOU_LIMITS[0])
+            out, "repair", source_images, reference_images, IOU_LIMITS[0], views)
     for index, path in enumerate(candidate):
         filename = Path(path).stem
         lod = int(filename[-1]) if filename in {"LOD0", "LOD1", "LOD2", "LOD3"} else 0
         label = f"candidate-{index}-{filename}"
         objects, _ = import_asset(path)
-        images = render(scene, camera, center, width, out / label)
+        images = render(scene, camera, center, width, out / label, views)
         clear_asset(objects)
-        report["comparisons"][label] = compare_variant(out, label, reference_images, images, IOU_LIMITS[lod])
+        report["comparisons"][label] = compare_variant(out, label, reference_images, images, IOU_LIMITS[lod], views)
     (out / "visual_report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
     print("ASSETOPT_VISUAL_QA", out / "visual_report.json")
 
@@ -269,9 +280,9 @@ class Session:
 
     def check(self, request):
         phase, lod = request["phase"], request["lod"]
-        if request["protocol"] != 1 or request["size"] != 256 or phase not in {"selection","holdout"} or not 0 <= lod < 4:
+        if request["protocol"] != 2 or request["size"] != 256 or phase not in {"selection","final"} or not 0 <= lod < 4:
             raise ValueError("Unsupported visual request")
-        views = [v for v in VIEWS if v[2] == (phase == "holdout")]
+        views = [v for v in VIEWS if v[2] == (phase == "final")]
         out = Path(request["evidence"])
         if phase not in self.cache:
             original = self.images(request["original"],out/"original",views)
@@ -279,12 +290,25 @@ class Session:
             repair = compare_variant(out,"original_repaired",original,repaired,IOU_LIMITS[0],views)
             self.cache[phase] = original,repaired,repair
         original,repaired,repair = self.cache[phase]
-        after = self.images(request["candidate"],out/"candidate",views)
+        candidate = Path(request["candidate"])
+        def content_digest():
+            digest = hashlib.sha256()
+            with candidate.open("rb") as stream:
+                for block in iter(lambda: stream.read(65536), b""):
+                    digest.update(block)
+            return digest.hexdigest()
+
+        digest = content_digest()
+        if digest != request["sha256"]:
+            raise ValueError("Visual input SHA-256 mismatch")
+        after = self.images(candidate,out/"candidate",views)
+        if content_digest() != digest:
+            raise ValueError("Visual input changed during rendering")
         comparisons = {"original_repaired":repair,
                        "repaired_candidate":compare_variant(out,"repaired_candidate",repaired,after,IOU_LIMITS[lod],views),
                        "original_candidate":compare_variant(out,"original_candidate",original,after,IOU_LIMITS[lod],views)}
-        result = {key:request[key] for key in ("protocol","id","phase","size","lod")}
-        result.update(renderer="Cycles CPU / Blender "+bpy.app.version_string, comparisons=comparisons)
+        result = {key:request[key] for key in ("protocol","id","phase","size","lod","candidate_id")}
+        result.update(sha256=digest, renderer="Cycles CPU / Blender "+bpy.app.version_string, comparisons=comparisons)
         if sys.platform == "darwin":
             import resource
             result["renderer_peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
@@ -294,7 +318,7 @@ class Session:
 def serve(channel):
     session = Session()
     # A normal supervisor stops us at worker exit. Bound idle lifetime if it disappears.
-    for seq in range(1, 17):
+    for seq in range(1, 31):
         request = channel / f"request-{seq}.json"
         deadline = time.monotonic()+300
         while not request.is_file():

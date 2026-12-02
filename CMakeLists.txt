@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.25)
-project(assetopt VERSION 0.3.0 LANGUAGES CXX)
+project(assetopt VERSION 0.4.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -39,9 +39,15 @@ target_link_libraries(assetopt_core PUBLIC nlohmann_json::nlohmann_json)
 add_library(assetopt_backend_cpu STATIC sdk/src/backends/cpu/simplify.cpp sdk/src/backends/cpu/guarded.cpp)
 target_link_libraries(assetopt_backend_cpu PUBLIC assetopt_core PRIVATE meshoptimizer::meshoptimizer)
 
-add_library(assetopt_application STATIC sdk/src/pipeline/job.cpp sdk/src/pipeline/diagnostics.cpp sdk/src/pipeline/visual.cpp)
+add_library(assetopt_application STATIC sdk/src/pipeline/job.cpp sdk/src/pipeline/diagnostics.cpp sdk/src/pipeline/visual.cpp sdk/src/pipeline/content_identity.cpp)
 target_link_libraries(assetopt_application PUBLIC assetopt_core)
 target_link_libraries(assetopt_application PRIVATE assetopt_backend_cpu)
+if(WIN32)
+  target_link_libraries(assetopt_application PRIVATE bcrypt)
+elseif(NOT APPLE)
+  find_package(OpenSSL REQUIRED COMPONENTS Crypto)
+  target_link_libraries(assetopt_application PRIVATE OpenSSL::Crypto)
+endif()
 
 add_executable(assetopt_cli cli/main.cpp)
 set_target_properties(assetopt_cli PROPERTIES OUTPUT_NAME assetopt)
@@ -64,6 +70,9 @@ if(BUILD_TESTING)
   add_test(NAME core COMMAND assetopt_tests)
   add_test(NAME v3_topology_visual_contract COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/v3_regression.py"
+    "$<TARGET_FILE:assetopt_cli>" "$<TARGET_FILE:assetopt_worker>")
+  add_test(NAME v4_bounded_selection COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/v4_selection.py"
     "$<TARGET_FILE:assetopt_cli>" "$<TARGET_FILE:assetopt_worker>")
   add_test(NAME cli_roundtrip_lods COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/cli_test.py"

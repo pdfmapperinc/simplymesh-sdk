@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--size", type=int, choices=(160, 256, 384, 512), default=256)
     parser.add_argument("--gate", action="store_true", help="Exit 2 if any sampled comparison fails")
+    parser.add_argument("--regression-views", action="store_true")
     args = parser.parse_args()
     if not args.reference and not args.candidate:
         parser.error("provide --reference or --candidate")
@@ -23,7 +24,7 @@ def main():
     args.out.mkdir(parents=True)
     renderer = Path(__file__).resolve().parents[1] / "blender_headless" / "visual_qa.py"
     command = [str(args.blender.resolve()), "--background", "--factory-startup", "--python-exit-code", "1",
-               "--python", str(renderer), "--", str(args.out.resolve()), str(args.size), str(args.source.resolve()),
+               "--python", str(renderer), "--", * (["--regression"] if args.regression_views else []), str(args.out.resolve()), str(args.size), str(args.source.resolve()),
                str(args.reference.resolve()) if args.reference else "-", *[str(p.resolve()) for p in args.candidate]]
     with (args.out / "blender.log").open("wb") as log:
         subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, check=True, timeout=600)

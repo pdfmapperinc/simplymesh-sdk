@@ -1,4 +1,5 @@
 #include "visual.hpp"
+#include "content_identity.hpp"
 #include "assetopt/application.hpp"
 #include "assetopt/scene.hpp"
 
@@ -61,22 +62,26 @@ bool validate_rows(const Json& rows, bool holdout, double iou_limit) {
 }
 } // namespace
 
-Json VisualProvider::evaluate(unsigned lod, bool holdout, const std::string& file,
+Json VisualProvider::evaluate(unsigned lod, bool holdout, const fs::path& file,
+                              const std::string& candidate_id, const std::string& digest, bool original_fallback,
                               const std::function<void()>& checkpoint) {
     const auto start = Clock::now();
     const auto id = ++sequence_;
     const auto token = std::to_string(id);
-    const auto phase = holdout ? "holdout" : "selection";
+    const auto phase = holdout ? "final" : "selection";
     const auto evidence = fs::path("visual") / (token + "-" + phase);
     fs::create_directories(package_ / evidence);
-    const Json request = {{"protocol", 1},
+    if (sha256_file(file) != digest) throw std::runtime_error("candidate changed before visual request");
+    const Json request = {{"protocol", 2},
+                          {"candidate_id", candidate_id},
+                          {"sha256", digest},
                           {"id", id},
                           {"lod", lod},
                           {"phase", phase},
                           {"size", 256},
                           {"original", utf8(package_ / "source_original.glb")},
                           {"repaired", utf8(package_ / "source_repaired.glb")},
-                          {"candidate", utf8(package_ / file)},
+                          {"candidate", utf8(file)},
                           {"evidence", utf8(package_ / evidence)}};
     const auto pending = channel_ / ("request-" + token + ".tmp");
     {
@@ -86,7 +91,8 @@ Json VisualProvider::evaluate(unsigned lod, bool holdout, const std::string& fil
         if (!stream) throw std::runtime_error("could not write visual request");
     }
     fs::rename(pending, channel_ / ("request-" + token + ".json"));
-    Json result = {{"id", id}, {"phase", phase}, {"evidence", utf8(evidence)}, {"status", "provider_error"}};
+    Json result = {{"id", id}, {"phase", phase}, {"evidence", utf8(evidence)}, {"status", "provider_error"},
+                   {"candidate_id", candidate_id}, {"sha256", digest}};
     const auto response = channel_ / ("response-" + token + ".json");
     while (!fs::is_regular_file(response) && !fs::exists(channel_ / "stopped") && Clock::now() - start < timeout_) {
         checkpoint();
@@ -97,14 +103,16 @@ Json VisualProvider::evaluate(unsigned lod, bool holdout, const std::string& fil
         try {
             if (fs::file_size(response) > 128 * 1024) throw std::runtime_error("oversize visual response");
             const auto data = Json::parse(std::ifstream(response, std::ios::binary));
-            if (data.at("protocol") != 1 || data.at("id") != id || data.at("phase") != phase ||
+            if (data.at("protocol") != 2 || data.at("candidate_id") != candidate_id || data.at("sha256") != digest || data.at("id") != id || data.at("phase") != phase ||
                 data.at("lod") != lod || data.at("size") != 256)
                 throw std::runtime_error("visual protocol mismatch");
+            if (sha256_file(file) != digest) throw std::runtime_error("candidate changed during visual verification");
             bool passed = true;
             for (const auto* pair : {"original_repaired", "repaired_candidate", "original_candidate"}) {
                 const auto limit =
                     std::string_view(pair) == "original_repaired" ? silhouette_limits[0] : silhouette_limits.at(lod);
-                passed &= validate_rows(data.at("comparisons").at(pair).at("views"), holdout, limit);
+                const bool pair_passed = validate_rows(data.at("comparisons").at(pair).at("views"), holdout, limit);
+                if (!original_fallback || std::string_view(pair) == "original_candidate") passed &= pair_passed;
             }
             result["comparisons"] = data.at("comparisons");
             result["renderer"] = data.at("renderer");
@@ -115,7 +123,8 @@ Json VisualProvider::evaluate(unsigned lod, bool holdout, const std::string& fil
             result["reason"] = e.what();
         }
     } else {
-        result["reason"] = fs::exists(channel_ / "stopped") ? "renderer_exited_without_response" : "renderer_timeout";
+        result["reason"] = fs::exists(channel_ / "unavailable") ? "renderer_unavailable"
+                         : fs::exists(channel_ / "stopped") ? "renderer_exited_without_response" : "renderer_timeout";
     }
     result["duration_ms"] = std::chrono::duration<double, std::milli>(Clock::now() - start).count();
     wait_ms_ += result.at("duration_ms").get<double>();

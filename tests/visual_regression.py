@@ -29,11 +29,11 @@ def main():
     report = json.loads((package/"report.json").read_text(encoding="utf-8"))
     attempts = report["lod_candidates"][0]["visual_attempts"]
     assert [(v["triangles"],v["check"]["phase"],v["check"]["status"]) for v in attempts]==[
-        (1280,"selection","rejected"),(2560,"selection","passed"),(2560,"holdout","passed")]
+        (1280,"selection","rejected"),(2560,"selection","passed"),(2560,"final","passed")]
     assert len(report["accepted_lods"])==1 and report["accepted_lods"][0]["triangles"]==2560
     assert report["accepted_lods"][0]["verification"]=="sampled_visual"
     assert hashlib.sha256(source.read_bytes()).hexdigest()==digest
-    print("WebP 1280 rejected; 2560 passed selection and holdout, source SHA-256 matched")
+    print("WebP 1280 rejected; 2560 passed selection and final validation, source SHA-256 matched")
 
 
 if __name__=="__main__":

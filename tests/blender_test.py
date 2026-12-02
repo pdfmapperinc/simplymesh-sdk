@@ -137,10 +137,39 @@ else:
                 assert bpy.ops.assetopt.optimize() == {"RUNNING_MODAL"}
                 phase = "await-renderer"
                 return 0.15
-            assert wm.assetopt_stage == "Cancelled", wm.assetopt_stage
+            if phase == "cancel":
+                assert wm.assetopt_stage == "Cancelled", wm.assetopt_stage
+                tiny = output_directory/"fallback-input.glb"
+                grid(tiny, size=1)
+                bpy.ops.object.select_all(action="DESELECT")
+                bpy.ops.import_scene.gltf(filepath=str(tiny))
+                meshes = [obj for obj in bpy.context.selected_objects if obj.type == "MESH"]
+                assert len(meshes) == 1
+                bpy.ops.object.select_all(action="DESELECT")
+                meshes[0].select_set(True)
+                bpy.context.view_layer.objects.active = meshes[0]
+                assert bpy.ops.assetopt.optimize() == {"RUNNING_MODAL"}
+                phase = "fallback"
+                return 0.1
+            assert "Imported verified fallback LOD0" in wm.assetopt_stage, wm.assetopt_stage
+            directory = Path(wm.assetopt_report).parent
+            level, = extension.read_levels(directory)
+            assert level["kind"] == "original_compatible" and level["fallback"]
+            assert any(child.get("fallback_kind") == "original_compatible"
+                       for root in bpy.context.scene.collection.children for child in root.children)
+            glb = directory/"LOD0.glb"
+            data = bytearray(glb.read_bytes())
+            data[-1] ^= 1
+            glb.write_bytes(data)
+            try:
+                extension.read_levels(directory)
+            except ValueError:
+                pass
+            else:
+                raise AssertionError("Blender accepted a different GLB of the same length")
             collection_count = sum("assetopt_report" in col for col in bpy.context.scene.collection.children)
-            assert collection_count == 1
-            data = f"ASSETOPT_BLENDER_MODAL_PASS {bpy.app.version_string} import and cancellation"
+            assert collection_count == 2
+            data = f"ASSETOPT_BLENDER_MODAL_PASS {bpy.app.version_string} import, cancellation, fallback warning and content verification"
         except Exception as error:
             data = f"FAIL {error!r}"
         (output_directory / "gui-result.txt").write_text(data)

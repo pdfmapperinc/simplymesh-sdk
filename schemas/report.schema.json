@@ -1,66 +1,442 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Asset Optimizer prototype report 2.0",
+  "title": "Asset Optimizer prototype report 3.0",
   "type": "object",
   "required": [
-    "schema_version", "status", "input", "classification", "resolved_config",
-    "execution_environment", "compute_plan", "analysis", "repair", "quality", "lod_candidates",
-    "accepted_lods", "export_validation", "warnings", "errors", "performance", "resource_accounting"
+    "schema_version",
+    "status",
+    "input",
+    "classification",
+    "resolved_config",
+    "execution_environment",
+    "compute_plan",
+    "analysis",
+    "repair",
+    "quality",
+    "lod_candidates",
+    "accepted_lods",
+    "export_validation",
+    "warnings",
+    "errors",
+    "performance",
+    "resource_accounting"
   ],
   "properties": {
-    "schema_version": {"const": "2.0"},
-    "status": {"enum": ["success", "partial", "failed"]},
+    "schema_version": {
+      "const": "3.0"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "partial",
+        "failed"
+      ]
+    },
     "input": {
       "type": "object",
-      "required": ["file", "bytes", "metrics", "pivots"],
+      "required": [
+        "file",
+        "bytes",
+        "metrics",
+        "pivots"
+      ],
       "properties": {
-        "file": {"type": "string"},
-        "bytes": {"type": "integer", "minimum": 28},
-        "metrics": {"$ref": "#/$defs/metrics"},
-        "pivots": {"type": "array", "minItems": 1}
-      }
-    },
-    "classification": {"const": "static_glb"},
-    "resolved_config": {"type": "object", "required": ["levels", "preset"]},
-    "execution_environment": {"type": "object", "required": ["sdk_version", "os", "architecture", "dependencies"]},
-    "compute_plan": {"type": "object", "required": ["simplification", "quality"]},
-    "analysis": {"type": "object", "required": ["original", "repaired"]},
-    "repair": {"type": "object", "required": ["metrics", "actions", "source_original", "source_repaired", "mapping", "mask"]},
-    "quality": {"type": "object", "required": ["distance", "visual", "visual_reason"], "properties":{"visual":{"enum":["provider_required","unverified"]}}},
-    "lod_candidates": {
-      "type": "array", "minItems": 1, "maxItems": 4,
-      "items": {
-        "type": "object",
-        "required": ["lod", "status", "metrics", "primitives", "target_triangles", "triangle_reduction_fraction", "visual_attempts"],
-        "properties": {
-          "lod": {"type": "integer", "minimum": 0, "maximum": 3},
-          "status": {"enum": ["accepted", "skipped", "fallback"]},
-          "metrics": {"$ref": "#/$defs/metrics"},
-          "primitives": {"type": "array"},
-          "visual_attempts": {"type":"array"},
-          "target_triangles": {"type": "integer", "minimum": 1},
-          "triangle_reduction_fraction": {"type": "number", "minimum": 0, "maximum": 1}
+        "file": {
+          "type": "string"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 28
+        },
+        "metrics": {
+          "$ref": "#/$defs/metrics"
+        },
+        "pivots": {
+          "type": "array",
+          "minItems": 1
         }
       }
     },
-    "accepted_lods": {"type": "array", "maxItems": 4},
-    "export_validation": {"type": "array", "maxItems": 4},
-    "warnings": {"type": "array"},
-    "errors": {"type": "array"},
-    "performance": {"type": "object", "required": ["input_ms", "total_before_publish_ms"]},
-    "resource_accounting": {"type": "object", "required": ["peak_rss_bytes"]}
+    "classification": {
+      "const": "static_glb"
+    },
+    "resolved_config": {
+      "type": "object",
+      "required": [
+        "levels",
+        "preset"
+      ]
+    },
+    "execution_environment": {
+      "type": "object",
+      "required": [
+        "sdk_version",
+        "os",
+        "architecture",
+        "dependencies"
+      ]
+    },
+    "compute_plan": {
+      "type": "object",
+      "required": [
+        "simplification",
+        "quality"
+      ]
+    },
+    "analysis": {
+      "type": "object",
+      "required": [
+        "original",
+        "repaired"
+      ]
+    },
+    "repair": {
+      "type": "object",
+      "required": [
+        "metrics",
+        "actions",
+        "source_original",
+        "source_repaired",
+        "mapping",
+        "mask"
+      ]
+    },
+    "quality": {
+      "type": "object",
+      "required": [
+        "distance",
+        "visual",
+        "visual_reason"
+      ],
+      "properties": {
+        "visual": {
+          "enum": [
+            "provider_required",
+            "unverified"
+          ]
+        }
+      }
+    },
+    "lod_candidates": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": [
+          "lod",
+          "status",
+          "metrics",
+          "primitives",
+          "target_triangles",
+          "triangle_reduction_fraction",
+          "visual_attempts",
+          "ranked_candidates",
+          "candidate_ids_finalized_before_visual"
+        ],
+        "properties": {
+          "lod": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "status": {
+            "enum": [
+              "accepted",
+              "skipped",
+              "fallback"
+            ]
+          },
+          "metrics": {
+            "$ref": "#/$defs/metrics"
+          },
+          "primitives": {
+            "type": "array"
+          },
+          "visual_attempts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "candidate_id",
+                "sha256",
+                "triangles",
+                "bytes",
+                "check"
+              ],
+              "properties": {
+                "candidate_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "check": {
+                  "type": "object",
+                  "required": [
+                    "candidate_id",
+                    "sha256",
+                    "phase",
+                    "status"
+                  ],
+                  "properties": {
+                    "candidate_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "phase": {
+                      "enum": [
+                        "selection",
+                        "final"
+                      ]
+                    },
+                    "status": {
+                      "enum": [
+                        "passed",
+                        "rejected",
+                        "provider_error"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "target_triangles": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "triangle_reduction_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "ranked_candidates": {
+            "type": "array",
+            "maxItems": 4
+          },
+          "candidate_ids_finalized_before_visual": {
+            "const": true
+          }
+        },
+        "if": {
+          "properties": {
+            "status": {
+              "enum": [
+                "accepted",
+                "fallback"
+              ]
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "selected_candidate_id",
+            "decoded_quality"
+          ]
+        }
+      }
+    },
+    "accepted_lods": {
+      "type": "array",
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/lod"
+      }
+    },
+    "export_validation": {
+      "type": "array",
+      "maxItems": 4
+    },
+    "warnings": {
+      "type": "array"
+    },
+    "errors": {
+      "type": "array"
+    },
+    "performance": {
+      "type": "object",
+      "required": [
+        "input_ms",
+        "total_before_publish_ms"
+      ]
+    },
+    "resource_accounting": {
+      "type": "object",
+      "required": [
+        "peak_rss_bytes"
+      ]
+    }
   },
   "$defs": {
     "metrics": {
       "type": "object",
-      "required": ["triangles", "primitive_count", "materials", "textures", "world_bounds_m"],
+      "required": [
+        "triangles",
+        "primitive_count",
+        "materials",
+        "textures",
+        "world_bounds_m"
+      ],
       "properties": {
-        "triangles": {"type": "integer", "minimum": 1},
-        "primitive_count": {"type": "integer", "minimum": 1},
-        "materials": {"type": "integer", "minimum": 0},
-        "textures": {"type": "integer", "minimum": 0},
-        "world_bounds_m": {"type": "object", "required": ["min", "max", "diagonal"]}
+        "triangles": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "primitive_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "materials": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "textures": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "world_bounds_m": {
+          "type": "object",
+          "required": [
+            "min",
+            "max",
+            "diagonal"
+          ]
+        }
       }
+    },
+    "lod": {
+      "type": "object",
+      "required": [
+        "lod",
+        "file",
+        "triangles",
+        "bytes",
+        "target_met",
+        "fallback",
+        "verification",
+        "kind",
+        "candidate_id",
+        "sha256",
+        "triangle_reduction_fraction"
+      ],
+      "properties": {
+        "lod": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "file": {
+          "type": "string",
+          "pattern": "^LOD[0-3]\\.glb$"
+        },
+        "triangles": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 28
+        },
+        "target_met": {
+          "type": "boolean"
+        },
+        "fallback": {
+          "type": "boolean"
+        },
+        "verification": {
+          "enum": [
+            "geometry_only",
+            "sampled_visual"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "optimized",
+            "repaired_reference",
+            "original_compatible"
+          ]
+        },
+        "candidate_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "triangle_reduction_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "fallback_reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "fallback": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fallback_reason"
+            ],
+            "properties": {
+              "lod": {
+                "const": 0
+              },
+              "target_met": {
+                "const": false
+              },
+              "kind": {
+                "enum": [
+                  "repaired_reference",
+                  "original_compatible"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "kind": {
+                "const": "optimized"
+              },
+              "triangle_reduction_fraction": {
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "original_compatible"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "triangle_reduction_fraction": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

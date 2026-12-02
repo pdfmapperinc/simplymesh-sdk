@@ -31,6 +31,7 @@ class VisualHost:
                                                     stderr=subprocess.STDOUT, creationflags=(
                                                         subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0))
             except OSError:
+                (self.channel / "unavailable").touch()
                 self.failed = True
         elif self.process.poll() is not None:
             self.failed = True

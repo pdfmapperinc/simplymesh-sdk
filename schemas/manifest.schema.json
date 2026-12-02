@@ -1,35 +1,247 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Asset Optimizer package manifest 2.0",
+  "title": "Asset Optimizer package manifest 3.0",
   "type": "object",
-  "required": ["schema_version", "status", "report", "coordinate_frame", "lods"],
+  "required": [
+    "schema_version",
+    "status",
+    "report",
+    "coordinate_frame",
+    "lods"
+  ],
   "properties": {
-    "schema_version": {"const": "2.0"},
-    "status": {"enum": ["success", "partial", "failed"]},
-    "report": {"const": "report.json"},
+    "schema_version": {
+      "const": "3.0"
+    },
+    "status": {
+      "enum": [
+        "success",
+        "partial",
+        "failed"
+      ]
+    },
+    "report": {
+      "const": "report.json"
+    },
     "coordinate_frame": {
-      "const": {"up": "Y", "handedness": "right", "unit_scale_m": 1}
+      "const": {
+        "up": "Y",
+        "handedness": "right",
+        "unit_scale_m": 1
+      }
     },
     "lods": {
       "type": "array",
       "maxItems": 4,
       "items": {
         "type": "object",
-        "required": ["lod", "file", "triangles", "bytes", "target_met", "fallback", "verification"],
+        "required": [
+          "lod",
+          "file",
+          "triangles",
+          "bytes",
+          "target_met",
+          "fallback",
+          "verification",
+          "kind",
+          "candidate_id",
+          "sha256",
+          "triangle_reduction_fraction"
+        ],
         "properties": {
-          "lod": {"type": "integer", "minimum": 0, "maximum": 3},
-          "file": {"type": "string", "pattern": "^LOD[0-3]\\.glb$"},
-          "triangles": {"type": "integer", "minimum": 1},
-          "bytes": {"type": "integer", "minimum": 28},
-          "target_met": {"type": "boolean"},
-          "fallback": {"type": "boolean"},
-          "verification": {"enum": ["geometry_only", "sampled_visual"]}
-        }
+          "lod": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^LOD[0-3]\\.glb$"
+          },
+          "triangles": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 28
+          },
+          "target_met": {
+            "type": "boolean"
+          },
+          "fallback": {
+            "type": "boolean"
+          },
+          "verification": {
+            "enum": [
+              "geometry_only",
+              "sampled_visual"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "optimized",
+              "repaired_reference",
+              "original_compatible"
+            ]
+          },
+          "candidate_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "triangle_reduction_fraction": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "fallback_reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "fallback": {
+                  "const": true
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "fallback_reason"
+              ],
+              "properties": {
+                "lod": {
+                  "const": 0
+                },
+                "target_met": {
+                  "const": false
+                },
+                "kind": {
+                  "enum": [
+                    "repaired_reference",
+                    "original_compatible"
+                  ]
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "kind": {
+                  "const": "optimized"
+                },
+                "triangle_reduction_fraction": {
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "original_compatible"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "triangle_reduction_fraction": {
+                  "const": 0
+                }
+              }
+            }
+          }
+        ]
       }
     }
   },
-  "if": {"properties": {"status": {"const": "failed"}}},
-  "then": {"properties": {"lods": {"maxItems": 0}}},
-  "else": {"properties": {"lods": {"minItems": 1,
-    "prefixItems": [{"properties": {"lod": {"const": 0}}}]}}}
+  "if": {
+    "properties": {
+      "status": {
+        "const": "failed"
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "lods": {
+        "maxItems": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "lods": {
+        "minItems": 1,
+        "prefixItems": [
+          {
+            "properties": {
+              "lod": {
+                "const": 0
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "lods": {
+            "contains": {
+              "properties": {
+                "fallback": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "status": {
+            "const": "partial"
+          },
+          "lods": {
+            "maxItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "success"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lods": {
+            "items": {
+              "properties": {
+                "verification": {
+                  "const": "sampled_visual"
+                },
+                "target_met": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
