@@ -59,8 +59,11 @@ static void clean(const MeshAnalysis &a) {
               !a.coincident_faces,
           "defective_topology");
 }
-Primitive assetopt::place_component(const Primitive& p, const std::string& method, double ratio, Json& r) {
-  require(p.corners.size() >= 6 && ratio > 0 && ratio < 1, "invalid_placement_budget");
+Primitive assetopt::place_component(const Primitive &p,
+                                    const std::string &method, double ratio,
+                                    Json &r) {
+  require(p.corners.size() >= 6 && ratio > 0 && ratio < 1,
+          "invalid_placement_budget");
   auto t = Clock::now();
   auto topo = analyze(p);
   clean(topo);

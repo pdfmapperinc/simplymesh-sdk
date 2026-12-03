@@ -59,7 +59,8 @@ static void generate(const std::string &method, const char *source,
   t = Clock::now();
   auto decoded = read_glb(destination);
   require(equivalent_payload(asset, decoded), "payload_changed");
-  require(equivalent_geometry(scene, decoded.scene), "placement_readback_changed");
+  require(equivalent_geometry(scene, decoded.scene),
+          "placement_readback_changed");
   r["decoded_ms"] = ms(t);
   t = Clock::now();
   contacts(decoded.scene);

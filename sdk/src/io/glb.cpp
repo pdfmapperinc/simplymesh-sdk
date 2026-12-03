@@ -152,6 +152,11 @@ Json read_document(BytesView bytes, bool scalar_specular) {
     const auto used = document.value("extensionsUsed", Json::array());
     const auto required = document.value("extensionsRequired", Json::array());
     if (!used.is_array() || !required.is_array()) throw InputError("invalid GLB extension list");
+    if (scalar_specular && std::ranges::find(used, Json("KHR_materials_specular")) == used.end()) {
+        for (const auto& material : document.value("materials", Json::array()))
+            if (material.value("extensions", Json::object()).contains("KHR_materials_specular"))
+                throw InputError("undeclared specular material extension");
+    }
     for (const auto& extension : used) {
         if (scalar_specular && extension == "KHR_materials_specular") {
             for (const auto& material : document.value("materials", Json::array())) {
