@@ -1,0 +1,7 @@
+validation B True []
+validation 29 checks/groups passed
+render vertices 8 24 geometry 8 8 material/visual []
+Active cast interrupted after keys.json appeared. 4096 atlas rejected before allocation. Source and target hashes preserved.
+memory process_memory_budget
+timeout time_budget
+oversize invalid_resource_budget

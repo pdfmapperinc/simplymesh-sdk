@@ -7,3 +7,5 @@
 | [JSON for Modern C++](https://github.com/nlohmann/json/tree/v3.12.0) | 3.12.0 with vcpkg port revision 2 | MIT |
 
 The local extension ZIP includes the verbatim notices from the installed vcpkg ports. Blender is an external host and is distributed separately. The project manifest marks this ZIP for private development. Production distribution, project licensing and the full SBOM remain open decisions.
+
+The optional v13 renderer experiment uses Three.js 0.180.0 (MIT) and puppeteer-core 24.32.0 (Apache-2.0) outside the production package. Public reference renderings in the report derive from TextureTransformTest (© 2018 Microsoft, CC0) and TextureTransformMultiTest (© 2020 Analytical Graphics, Inc., Ed Mackey, CC BY 4.0). [Attribution, modifications and license links](progress/v13/code-review/reproduce.md)

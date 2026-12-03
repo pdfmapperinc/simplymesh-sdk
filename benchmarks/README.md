@@ -66,3 +66,7 @@ python3 benchmarks/compare.py \
 **UV/Material, v11.** Для двух procedural split измерены coverage, SHA, chart/material color errors, RSS и времена кастинга, Geometry/Intersection QA и Cycles. WebP сравнивается при одной и той же геометрии LOD0. [Серия](../progress/v11/benchmarks/validation.json) · [Отчёт](../progress/v11/progress-v11.md)
 
 **UV/Material, v12.** WebP 3200 → 2560 сравнивался на одной принятой геометрии, изображениях с идентичным декодированным RGBA и прежних порогах. 64/128/256² отклонены, 512² прошёл. Варианты A/B/C strict занимают 60 664 / 138 216 / 137 828 байт. [Разрешения](../progress/v12/benchmarks/strict-resolution.json) · [Память, время, материал и geometry](../progress/v12/reports/strict-512.json) · [Очистка](../progress/v12/reports/strict-cleanup.json)
+
+### v13 · Реальные текстуры
+
+Для 26 GLB выполнена инвентаризация, для четырёх — production baseline и ограниченные касты. В таблицах раздельно приведены native RSS, полное время, стоимость активных payloads и расчётная RGBA8. На одинаковой геометрии rock-3 исходная UV дала 513 264 байта, новый отклонённый 512² atlas — 921 980 байт. [Все варианты](../progress/v13/benchmarks/real-world.json) · [Разбивка времени](../progress/v13/benchmarks/phase-timing.json) · [PBR holdout](../progress/v13/benchmarks/pbr-validation.json)

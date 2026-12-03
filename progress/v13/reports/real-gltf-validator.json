@@ -1,0 +1,111 @@
+[
+ {
+  "model": "stump",
+  "variant": "source",
+  "sha": "a83b7765df5a7c799da9d287fd94194d56d38505f2f128fb2209e68be8a1e139",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {}
+ },
+ {
+  "model": "stump",
+  "variant": "diagnostic_only",
+  "sha": "c7f1490734054efc81092d264f0d3f536a375aa926b3d08578dc1702708e802e",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {
+   "UNUSED_OBJECT": 1
+  }
+ },
+ {
+  "model": "rock-3",
+  "variant": "source",
+  "sha": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {}
+ },
+ {
+  "model": "rock-3",
+  "variant": "production_LOD0",
+  "sha": "dcec7fc3b73a93232295bd71df0654acfa57bb5604b5a548ad3649c5fc015645",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {}
+ },
+ {
+  "model": "rock-3",
+  "variant": "diagnostic_only",
+  "sha": "e61bc2d2d6a4bb0fdb5335cb179e728acff0031aec1fbf726071fba838592768",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {
+   "UNUSED_OBJECT": 1
+  }
+ },
+ {
+  "model": "bottle-3",
+  "variant": "source",
+  "sha": "426e20f4c652071f0986543a40f13c309dbc7942b3bd9de4ae2314cf399dd8ad",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {}
+ },
+ {
+  "model": "bottle-3",
+  "variant": "production_LOD0",
+  "sha": "6db69f18fa3844a50e7c4ad19b3850d71d69ad801f1794e8ecb0bb9def4933ea",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {}
+ },
+ {
+  "model": "bottle-3",
+  "variant": "diagnostic_only",
+  "sha": "6d3c03a66c0793c6e994c51955a662aec100684084efc621fdaad81897d99690",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {
+   "UNUSED_OBJECT": 1
+  }
+ },
+ {
+  "model": "carpet-1",
+  "variant": "source",
+  "sha": "3b88dd06d40cd55cb16ebdde50b5713d39b0f77fabbcba1d5a2ae77d10920c78",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {}
+ },
+ {
+  "model": "carpet-1",
+  "variant": "diagnostic_only",
+  "sha": "1a31e42757f976698047b05b7b1df98ea267f9d86ab1d0b43cd34f8c02f1e664",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {
+   "UNUSED_OBJECT": 1
+  }
+ },
+ {
+  "model": "rock-3",
+  "variant": "optimized_diagnostic_only",
+  "sha": "3af30862256ced2b3ad600f957a538ad8dfbaea351b6d9c833e67a02b9f53d7f",
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "codes": {
+   "UNUSED_OBJECT": 1
+  }
+ }
+]

@@ -1,0 +1,470 @@
+{
+ "bottle-3": {
+  "plan": {
+   "tiers": [
+    256,
+    512
+   ],
+   "source_texel_area": 3310960.00415922,
+   "equivalent_square_before_padding": 1819.6043537426535,
+   "preview_range_rgb8": 232.0,
+   "linear_dimensions": [
+    2048,
+    2048
+   ]
+  },
+  "source_uv": {
+   "positive_overlap_pairs": 46,
+   "world_area_m2": 1.99661794176385,
+   "texels_per_m_pre_wrap": 1287.7438444671404,
+   "transformed_uv_bounds": [
+    [
+     0.000243999995,
+     0.0227049999
+    ],
+    [
+     0.9963379939982044,
+     0.9997559723193179
+    ]
+   ],
+   "effective_tiled": false
+  },
+  "observations": {
+   "identity256": {
+    "rgb": {
+     "max": 0.9890399059935118,
+     "p95": 0.43402965661885146,
+     "p99": 0.6812058640421338
+    },
+    "empty_charts": 208,
+    "subpixel_faces": 9916,
+    "stretch": 17.928822772278313,
+    "overlap": 0,
+    "states": [
+     65223,
+     216,
+     0,
+     0,
+     0,
+     97,
+     0
+    ],
+    "published": false
+   },
+   "identity512": {
+    "rgb": {
+     "max": 0.9883877548202561,
+     "p95": 0.3937390368609103,
+     "p99": 0.626100726264041
+    },
+    "empty_charts": 154,
+    "subpixel_faces": 9474,
+    "stretch": 17.928822772278313,
+    "overlap": 0,
+    "states": [
+     261095,
+     825,
+     0,
+     0,
+     0,
+     224,
+     0
+    ],
+    "published": false
+   },
+   "new256": {
+    "rgb": {
+     "max": 1.0,
+     "p95": 0.19246343843755875,
+     "p99": 0.4399119844682065
+    },
+    "empty_charts": 233,
+    "subpixel_faces": 4883,
+    "stretch": 19.422625982005773,
+    "overlap": 1,
+    "states": [
+     14887,
+     19527,
+     0,
+     0,
+     0,
+     31121,
+     1
+    ],
+    "published": false
+   },
+   "new512": {
+    "rgb": {
+     "max": 1.0,
+     "p95": 0.07290099372811668,
+     "p99": 0.19805905158738168
+    },
+    "empty_charts": 52,
+    "subpixel_faces": 995,
+    "stretch": 7.573129870868336,
+    "overlap": 3,
+    "states": [
+     53425,
+     127748,
+     0,
+     0,
+     0,
+     80968,
+     3
+    ],
+    "published": false
+   }
+  }
+ },
+ "carpet-1": {
+  "plan": {
+   "tiers": [
+    256,
+    512
+   ],
+   "source_texel_area": 2770404.7115800986,
+   "equivalent_square_before_padding": 1664.4532770793232,
+   "preview_range_rgb8": 168.0,
+   "linear_dimensions": [
+    2048,
+    2048
+   ]
+  },
+  "source_uv": {
+   "positive_overlap_pairs": 193,
+   "world_area_m2": 1.647039526214906,
+   "texels_per_m_pre_wrap": 1296.9391424901876,
+   "transformed_uv_bounds": [
+    [
+     0.000243999995,
+     0.00122099998
+    ],
+    [
+     0.9455569821877214,
+     0.9997559601539528
+    ]
+   ],
+   "effective_tiled": false
+  },
+  "observations": {
+   "identity256": {
+    "rgb": {
+     "max": 0.4910837885236138,
+     "p95": 0.1694379792347094,
+     "p99": 0.24719135907940795
+    },
+    "empty_charts": 239,
+    "subpixel_faces": 10559,
+    "stretch": 158279.06150193233,
+    "overlap": 0,
+    "states": [
+     65244,
+     176,
+     0,
+     0,
+     0,
+     116,
+     0
+    ],
+    "published": false
+   },
+   "new256": {
+    "rgb": {
+     "max": 0.5149696225114925,
+     "p95": 0.23446382408744612,
+     "p99": 0.2910580742086449
+    },
+    "empty_charts": 544,
+    "subpixel_faces": 4387,
+    "stretch": 52.46925806185374,
+    "overlap": 12,
+    "states": [
+     23290,
+     18307,
+     0,
+     0,
+     0,
+     23927,
+     12
+    ],
+    "published": false
+   },
+   "new512": {
+    "rgb": {
+     "max": 0.4123967804469865,
+     "p95": 0.06535990894443543,
+     "p99": 0.2494461456348404
+    },
+    "empty_charts": 171,
+    "subpixel_faces": 1609,
+    "stretch": 32.48941282069371,
+    "overlap": 81,
+    "states": [
+     63404,
+     126416,
+     0,
+     0,
+     0,
+     72243,
+     81
+    ],
+    "published": false
+   }
+  }
+ },
+ "rock-3": {
+  "plan": {
+   "tiers": [
+    256,
+    512
+   ],
+   "source_texel_area": 2568965.2507951953,
+   "equivalent_square_before_padding": 1602.7991922867927,
+   "preview_range_rgb8": 225.0,
+   "linear_dimensions": [
+    2048,
+    2048
+   ]
+  },
+  "source_uv": {
+   "positive_overlap_pairs": 0,
+   "world_area_m2": 2.229264940890876,
+   "texels_per_m_pre_wrap": 1073.4906642366132,
+   "transformed_uv_bounds": [
+    [
+     0.000243999995,
+     0.00366199994
+    ],
+    [
+     0.9973139768089162,
+     0.9997559939432045
+    ]
+   ],
+   "effective_tiled": false
+  },
+  "observations": {
+   "identity256": {
+    "rgb": {
+     "max": 0.9085358625421986,
+     "p95": 0.21673912485028105,
+     "p99": 0.3938386764584017
+    },
+    "empty_charts": 2,
+    "subpixel_faces": 10364,
+    "stretch": 8.151708777563703,
+    "overlap": 0,
+    "states": [
+     65266,
+     166,
+     0,
+     0,
+     0,
+     104,
+     0
+    ],
+    "published": false
+   },
+   "identity512": {
+    "rgb": {
+     "max": 0.8388837697249115,
+     "p95": 0.19214620878137914,
+     "p99": 0.3569200093942549
+    },
+    "empty_charts": 1,
+    "subpixel_faces": 9892,
+    "stretch": 8.151708777563703,
+    "overlap": 0,
+    "states": [
+     261147,
+     638,
+     0,
+     0,
+     0,
+     359,
+     0
+    ],
+    "published": false
+   },
+   "new256": {
+    "rgb": {
+     "max": 0.5415863882451032,
+     "p95": 0.06505836614096111,
+     "p99": 0.14505318755443705
+    },
+    "empty_charts": 2,
+    "subpixel_faces": 342,
+    "stretch": 17.637150342970244,
+    "overlap": 0,
+    "states": [
+     24206,
+     30291,
+     0,
+     0,
+     0,
+     11039,
+     0
+    ],
+    "published": false
+   },
+   "new512": {
+    "rgb": {
+     "max": 0.38082479787996104,
+     "p95": 0.027716940765139027,
+     "p99": 0.06398947129171052
+    },
+    "empty_charts": 1,
+    "subpixel_faces": 11,
+    "stretch": 9.00342770865658,
+    "overlap": 0,
+    "states": [
+     93741,
+     143609,
+     0,
+     0,
+     0,
+     24794,
+     0
+    ],
+    "published": false
+   },
+   "optimized256": {
+    "rgb": {
+     "max": 0.5625215177677433,
+     "p95": 0.0653343391050671,
+     "p99": 0.14580049981749593
+    },
+    "empty_charts": 4,
+    "subpixel_faces": 259,
+    "stretch": 16.486376642831594,
+    "overlap": 0,
+    "states": [
+     21654,
+     0,
+     32118,
+     0,
+     6,
+     11758,
+     0
+    ],
+    "published": false
+   },
+   "optimized512": {
+    "rgb": {
+     "max": 0.34606711832868475,
+     "p95": 0.027501817655199986,
+     "p99": 0.06458012265152056
+    },
+    "empty_charts": 0,
+    "subpixel_faces": 7,
+    "stretch": 10.23345605108756,
+    "overlap": 0,
+    "states": [
+     84854,
+     0,
+     151067,
+     6,
+     43,
+     26174,
+     0
+    ],
+    "published": false
+   }
+  }
+ },
+ "stump": {
+  "plan": {
+   "tiers": [
+    256,
+    512
+   ],
+   "source_texel_area": 3361504.1345163155,
+   "equivalent_square_before_padding": 1833.4405184014877,
+   "preview_range_rgb8": 219.0,
+   "linear_dimensions": [
+    2048,
+    2048
+   ]
+  },
+  "source_uv": {
+   "positive_overlap_pairs": 71,
+   "world_area_m2": 2.1438789771422417,
+   "texels_per_m_pre_wrap": 1252.1797958176078,
+   "transformed_uv_bounds": [
+    [
+     0.000243999995,
+     0.00366199994
+    ],
+    [
+     0.9958499994685638,
+     0.9997559939432045
+    ]
+   ],
+   "effective_tiled": false
+  },
+  "observations": {
+   "identity256": {
+    "rgb": {
+     "max": 0.8262317212631389,
+     "p95": 0.29510401700424155,
+     "p99": 0.41794906301902135
+    },
+    "empty_charts": 445,
+    "subpixel_faces": 7333,
+    "stretch": 16.834766315059976,
+    "overlap": 3,
+    "states": [
+     65224,
+     218,
+     0,
+     0,
+     0,
+     91,
+     3
+    ],
+    "published": false
+   },
+   "new256": {
+    "rgb": {
+     "max": 0.8177851191223866,
+     "p95": 0.3172578024901737,
+     "p99": 0.4583586284297971
+    },
+    "empty_charts": 324,
+    "subpixel_faces": 3072,
+    "stretch": 26.45058308046198,
+    "overlap": 110,
+    "states": [
+     15937,
+     14595,
+     0,
+     0,
+     0,
+     34894,
+     110
+    ],
+    "published": false
+   },
+   "new512": {
+    "rgb": {
+     "max": 0.7758222183174236,
+     "p95": 0.08819887060890869,
+     "p99": 0.4121982070789064
+    },
+    "empty_charts": 125,
+    "subpixel_faces": 1052,
+    "stretch": 9.44786766603191,
+    "overlap": 765,
+    "states": [
+     57458,
+     99048,
+     0,
+     0,
+     0,
+     104873,
+     765
+    ],
+    "published": false
+   }
+  }
+ }
+}

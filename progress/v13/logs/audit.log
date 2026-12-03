@@ -1,0 +1,5 @@
+OK: v13
+OK: v1, v10, v11, v12, v13, v2, v3, v4, v5, v6, v7, v8, v9
+OK: v13
+PASS: 80 digests, 26 source identities, 256 source probes, 16 real vetoes, 5 strategies, 3 PBR holdouts, 40 raw ORM landmarks, five decoded state masks, two WebGL framebuffer comparisons and regressions.
+PASS: swapped G/B with updated manifest rejected at the independent raw pixel landmark.

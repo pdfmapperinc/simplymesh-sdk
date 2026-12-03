@@ -1,6 +1,6 @@
 # Индекс отчётов AI Asset Optimizer SDK
 
-**Последний отчёт** — [Progress Report v12](progress/v12/progress-v12.md), SDK 0.6.0. Перенос Base Color на WebP прошёл независимые gates в 512². Проверенный pass-through остаётся дешевле.
+**Последний отчёт** — [Progress Report v13](progress/v13/progress-v13.md), SDK 0.6.0. Из четырёх реальных моделей получен один уменьшенный LOD с исходной текстурой. На новых UV все 16 реальных попыток отклонены. Линейный PBR прошёл три синтетических holdout.
 
 | Папка | Отчёт | SDK | Этап | Статус | Проверенный commit |
 |---|---|---|---|---|---|
@@ -16,6 +16,7 @@
 | [v10](progress/v10/) | [Отчёт v10](progress/v10/progress-v10.md) | 0.6.0 | M2/M6, локальное объёмное поле и реальное покрытие | COMPLETED | `e34264c` |
 | [v11](progress/v11/) | [Отчёт v11](progress/v11/progress-v11.md) | 0.6.0 | M5, UV и Base Color на CPU | COMPLETED | `c49b3f4` |
 | [v12](progress/v12/) | [Отчёт v12](progress/v12/progress-v12.md) | 0.6.0 | M5, координаты текстуры, безопасная проекция и очистка GLB | COMPLETED | `d750125` |
+| [v13](progress/v13/) | [Отчёт v13](progress/v13/progress-v13.md) | 0.6.0 | M5, реальная текстура, стратегия UV и линейный ORM | COMPLETED | `aa66407` |
 
 - [Обязательная структура и правила архива](progress/README.md)
 - [Точная копия предыдущего PROGRESS.md](progress/v1/archive/PROGRESS-before-migration.md)

@@ -1,0 +1,46 @@
+{
+ "bytes": {
+  "min": 416092,
+  "median": 560730.0,
+  "max": 787348
+ },
+ "triangles": {
+  "min": 7553,
+  "median": 10508.0,
+  "max": 16186
+ },
+ "render_vertices": {
+  "min": 6069,
+  "median": 8178.5,
+  "max": 13487
+ },
+ "geometry_vertices": {
+  "min": 5254,
+  "median": 5284.5,
+  "max": 8036
+ },
+ "components": {
+  "min": 1,
+  "median": 7.5,
+  "max": 224
+ },
+ "boundary_edges": {
+  "min": 5,
+  "median": 148.5,
+  "max": 2495
+ },
+ "nonmanifold_edges": {
+  "min": 0,
+  "median": 0.0,
+  "max": 14
+ },
+ "degenerate_triangles": {
+  "min": 0,
+  "median": 0.0,
+  "max": 0
+ },
+ "unique_active_image_sha": 26,
+ "material_layouts": {
+  "baseColorTexture / OPAQUE": 26
+ }
+}

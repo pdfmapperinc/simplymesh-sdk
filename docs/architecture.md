@@ -70,3 +70,7 @@ Source index адресует instance, primitive и ordered corner оригин
 ### Семплирование и проверка материала
 
 Кастер и декодирующий Python QA используют правую и нижнюю оси изображения glTF, положительный поворот UV против часовой стрелки в изображении и sRGB decode перед bilinear. Аналитические ориентиры, проверка фактических taps, imported material graph и unlit render независимо проверяют эти соглашения. Cleanup строит граф от всех материалов, допущенных textureInfo, fallback/extension images и accessors. В production Optimize Asset действует стратегия сохранения исходных материалов. [Контракт и правила выбора](../progress/v12/reports/material-contract.md)
+
+### Отдельный material runner v13
+
+Ограниченный CPU-кастер связывает единый SurfaceKey с отдельными glTF textureInfo и линейными выборками. Состояния mapping, границы и владельцы padding общие. Активные channels, transforms, samplers, factors и strength проверяются после записи GLB. На ветви отказа допускается только диагностический файл с отдельным именем и SHA. Политика выбора сравнивает кандидатов одного target после QA по GLB, payloads, RGBA8 и render vertices. Решение остаётся в исследовательском runner. [Контракт и ограничения](../progress/v13/reports/material-readiness.md)

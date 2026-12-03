@@ -30,3 +30,7 @@ CGAL 6.2.1, отдельный C++ probe, анализ Python и аудит на
 **v11.** Исследовательский CPU executable с xatlas, Eigen, libpng и libwebp собран на macOS 15.6.1 ARM64. Проверены native Release, Debug и ASan/UBSan и предыдущий ZIP в Blender 4.5.17/5.2.0. Windows x64, чистая macOS 14 и GPU — NOT_TESTED. [Платформы и пределы](../progress/v11/progress-v11.md)
 
 В v12 на том же Mac прошли CMake/Ninja Release лаборатории, Debug и ASan/UBSan, SDK CTest 6/6 в каждой из трёх конфигураций, Blender 4.5.17/5.2.0 GUI/background и unlit-контроли. После унификации FP-флагов xatlas четыре сборки кастера дали идентичный GLB. Переносимые пути CMake и ветвь Windows для peak working set ожидают нативной проверки. [Протокол v12](../progress/v12/progress-v12.md)
+
+### Проверка лаборатории материалов v13
+
+На текущем Mac прошли 6/6 CTest в Release, Debug и ASan/UBSan, тесты существующего пакета в фоне и GUI Blender 4.5.17/5.2.0, реальный пилот и три новых ORM holdout. Независимый GLTFLoader Three.js r180 работал в Chrome с программным WebGL2. Windows x64, реальный ORM, GPU backend и VRAM NOT_TESTED. [Отчёт v13](../progress/v13/progress-v13.md)

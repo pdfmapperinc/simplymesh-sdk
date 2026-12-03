@@ -1,0 +1,7 @@
+bottle-3 identity 256 False ['incomplete_surface_or_uv']
+bottle-3 identity 512 False ['incomplete_surface_or_uv']
+bottle-3 new 256 False ['incomplete_surface_or_uv']
+bottle-3 new 512 False ['incomplete_surface_or_uv']
+carpet-1 identity 256 False ['incomplete_surface_or_uv']
+carpet-1 new 256 False ['incomplete_surface_or_uv']
+carpet-1 new 512 False ['incomplete_surface_or_uv']

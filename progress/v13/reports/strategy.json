@@ -1,0 +1,331 @@
+{
+ "real": {
+  "bottle-3": {
+   "selected": "RETAIN_ORIGINAL",
+   "reference": {
+    "strategy": "RETAIN_ORIGINAL",
+    "target_sha": "6db69f18fa3844a50e7c4ad19b3850d71d69ad801f1794e8ecb0bb9def4933ea",
+    "all_channels": true,
+    "geometry_ok": true,
+    "mapping_ok": true,
+    "material_ok": true,
+    "visual_ok": true,
+    "cost": [
+     732748,
+     414386,
+     16777216,
+     8007
+    ]
+   },
+   "options": [
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "426e20f4c652071f0986543a40f13c309dbc7942b3bd9de4ae2314cf399dd8ad",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      734260,
+      1418,
+      262144,
+      8006
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "426e20f4c652071f0986543a40f13c309dbc7942b3bd9de4ae2314cf399dd8ad",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      737692,
+      4852,
+      1048576,
+      8006
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "426e20f4c652071f0986543a40f13c309dbc7942b3bd9de4ae2314cf399dd8ad",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      880080,
+      92168,
+      262144,
+      9727
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "426e20f4c652071f0986543a40f13c309dbc7942b3bd9de4ae2314cf399dd8ad",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": true,
+     "cost": [
+      1181884,
+      393968,
+      1048576,
+      9727
+     ]
+    }
+   ]
+  },
+  "carpet-1": {
+   "selected": "REJECT",
+   "reference": {
+    "strategy": "REUSE",
+    "target_sha": "3b88dd06d40cd55cb16ebdde50b5713d39b0f77fabbcba1d5a2ae77d10920c78",
+    "all_channels": false,
+    "geometry_ok": false,
+    "mapping_ok": false,
+    "material_ok": false,
+    "visual_ok": false,
+    "cost": [
+     416092,
+     218240,
+     16777216,
+     8232
+    ]
+   },
+   "options": [
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "3b88dd06d40cd55cb16ebdde50b5713d39b0f77fabbcba1d5a2ae77d10920c78",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      549092,
+      1344,
+      262144,
+      8232
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "3b88dd06d40cd55cb16ebdde50b5713d39b0f77fabbcba1d5a2ae77d10920c78",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      681012,
+      69927,
+      262144,
+      10211
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "3b88dd06d40cd55cb16ebdde50b5713d39b0f77fabbcba1d5a2ae77d10920c78",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": true,
+     "cost": [
+      909144,
+      298057,
+      1048576,
+      10211
+     ]
+    }
+   ]
+  },
+  "rock-3": {
+   "selected": "REUSE",
+   "reference": {
+    "strategy": "REUSE",
+    "target_sha": "dcec7fc3b73a93232295bd71df0654acfa57bb5604b5a548ad3649c5fc015645",
+    "all_channels": true,
+    "geometry_ok": true,
+    "mapping_ok": true,
+    "material_ok": true,
+    "visual_ok": true,
+    "cost": [
+     513264,
+     299638,
+     16777216,
+     5542
+    ]
+   },
+   "options": [
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      560116,
+      1434,
+      262144,
+      6069
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      563216,
+      4534,
+      1048576,
+      6069
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      661964,
+      101362,
+      262144,
+      6129
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": true,
+     "cost": [
+      927644,
+      367042,
+      1048576,
+      6129
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "dcec7fc3b73a93232295bd71df0654acfa57bb5604b5a548ad3649c5fc015645",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      645912,
+      107059,
+      262144,
+      5647
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "dcec7fc3b73a93232295bd71df0654acfa57bb5604b5a548ad3649c5fc015645",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": true,
+     "cost": [
+      921980,
+      383127,
+      1048576,
+      5647
+     ]
+    }
+   ]
+  },
+  "stump": {
+   "selected": "REJECT",
+   "reference": {
+    "strategy": "REUSE",
+    "target_sha": "a83b7765df5a7c799da9d287fd94194d56d38505f2f128fb2209e68be8a1e139",
+    "all_channels": false,
+    "geometry_ok": false,
+    "mapping_ok": false,
+    "material_ok": false,
+    "visual_ok": false,
+    "cost": [
+     606260,
+     442032,
+     16777216,
+     7325
+    ]
+   },
+   "options": [
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "a83b7765df5a7c799da9d287fd94194d56d38505f2f128fb2209e68be8a1e139",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      724920,
+      1515,
+      262144,
+      7325
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "a83b7765df5a7c799da9d287fd94194d56d38505f2f128fb2209e68be8a1e139",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": false,
+     "cost": [
+      859232,
+      93169,
+      262144,
+      8658
+     ]
+    },
+    {
+     "strategy": "REPROJECT",
+     "target_sha": "a83b7765df5a7c799da9d287fd94194d56d38505f2f128fb2209e68be8a1e139",
+     "all_channels": true,
+     "geometry_ok": true,
+     "mapping_ok": false,
+     "material_ok": false,
+     "visual_ok": true,
+     "cost": [
+      1138612,
+      372547,
+      1048576,
+      8658
+     ]
+    }
+   ]
+  }
+ },
+ "controls": {
+  "retain_working_uv": "REUSE",
+  "economical_repack": "REPACK",
+  "new_uv_required": "REPROJECT",
+  "missing_channel": "RETAIN_ORIGINAL",
+  "untrusted_geometry": "REJECT"
+ }
+}

@@ -1,0 +1,1180 @@
+{
+ "lods": {
+  "independent": {
+   "accepted": [
+    {
+     "bytes": 236596,
+     "candidate_id": "LOD0-plan-0",
+     "fallback": false,
+     "file": "LOD0.glb",
+     "kind": "optimized",
+     "lod": 0,
+     "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+     "target_met": false,
+     "triangle_reduction_fraction": 0.2614309106940421,
+     "triangles": 23454,
+     "verification": "sampled_visual"
+    }
+   ],
+   "source_sha": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+   "status": "partial"
+  },
+  "staged": {
+   "accepted": [
+    {
+     "bytes": 236596,
+     "candidate_id": "LOD0-plan-0",
+     "fallback": false,
+     "file": "LOD0.glb",
+     "kind": "optimized",
+     "lod": 0,
+     "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+     "target_met": false,
+     "triangle_reduction_fraction": 0.2614309106940421,
+     "triangles": 23454,
+     "verification": "sampled_visual"
+    },
+    {
+     "bytes": 209596,
+     "candidate_id": "LOD1-plan-0",
+     "fallback": false,
+     "file": "LOD1.glb",
+     "kind": "optimized",
+     "lod": 1,
+     "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d",
+     "target_met": false,
+     "triangle_reduction_fraction": 0.34645421337699966,
+     "triangles": 20754,
+     "verification": "sampled_visual"
+    }
+   ],
+   "source_sha": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+   "status": "partial"
+  },
+  "webp": {
+   "accepted": [
+    {
+     "bytes": 60664,
+     "candidate_id": "LOD0-plan-1",
+     "fallback": false,
+     "file": "LOD0.glb",
+     "kind": "optimized",
+     "lod": 0,
+     "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+     "target_met": false,
+     "triangle_reduction_fraction": 0.19999999999999996,
+     "triangles": 2560,
+     "verification": "sampled_visual"
+    }
+   ],
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "status": "partial"
+  }
+ },
+ "webp": {
+  "A": {
+   "file": 60664,
+   "sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "materials": 1,
+   "textures": 1,
+   "active_image_bytes": 64,
+   "inactive_image_bytes": 0,
+   "rgba8_estimate": 16384,
+   "render_vertices": 1361
+  },
+  "B": {
+   "file": 138216,
+   "sha": "bc413308bde3f841925f91bfa3e38b4cced2e78433a8a55e2dc887821c264921",
+   "materials": 1,
+   "textures": 2,
+   "active_image_bytes": 77437,
+   "inactive_image_bytes": 64,
+   "rgba8_estimate": 1048576,
+   "render_vertices": 1361
+  },
+  "C": {
+   "file": 137828,
+   "sha": "e6c72d5ef6d02fc0e4d9d1ca8fbb2fe2a84bdc92c119c0890498878dfa83f1dd",
+   "materials": 1,
+   "textures": 1,
+   "active_image_bytes": 77437,
+   "inactive_image_bytes": 0,
+   "rgba8_estimate": 1048576,
+   "render_vertices": 1361
+  }
+ },
+ "validator": {
+  "A": {
+   "version": "2.0.0-dev.3.10",
+   "errors": 0,
+   "warnings": 0,
+   "messages": []
+  },
+  "B": {
+   "version": "2.0.0-dev.3.10",
+   "errors": 0,
+   "warnings": 0,
+   "messages": [
+    {
+     "code": "UNUSED_OBJECT",
+     "message": "This object may be unused.",
+     "severity": 2,
+     "pointer": "/textures/0"
+    }
+   ]
+  },
+  "C": {
+   "version": "2.0.0-dev.3.10",
+   "errors": 0,
+   "warnings": 0,
+   "messages": []
+  }
+ },
+ "unknown_cleanup": "unknown resource consumer",
+ "secondary_binding": {
+  "textures": {
+   "0": 0,
+   "1": 1
+  },
+  "images": {
+   "0": 0,
+   "1": 1
+  },
+  "samplers": {
+   "0": 0,
+   "1": 1
+  },
+  "bufferViews": {
+   "0": 0,
+   "1": 1,
+   "2": 2,
+   "3": 3,
+   "4": 4,
+   "5": 5
+  },
+  "material_binding_targets": [
+   1,
+   0
+  ],
+  "image_digests": {
+   "0": "e3e0aa69977d5ba3e57d2fc459bd3c526ed7759c6c137630e0a42d5615f699ea",
+   "1": "0f8482c66e47b7906790b0d5d25b97a7fe58dbf549e942833eeb3116cc87c87b"
+  }
+ },
+ "nearest_override": {
+  "published": false,
+  "violations": [
+   "local_surface_color"
+  ],
+  "surface": {
+   "max": 0.7125558601878794,
+   "p95": 0.05212330311284741,
+   "p99": 0.5804693487728735
+  }
+ },
+ "closed_cube": {
+  "published": true,
+  "geometry": {
+   "input": {
+    "boundary_edges": 0,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 84,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 8,
+    "textures": 1,
+    "topology_vertices": 8,
+    "triangles": 12,
+    "world_bounds_m": {
+     "diagonal": 1.7320508075688772,
+     "max": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 0,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 1041,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 24,
+    "textures": 2,
+    "topology_vertices": 8,
+    "triangles": 12,
+    "world_bounds_m": {
+     "diagonal": 1.7320508075688772,
+     "max": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  }
+ },
+ "shell": [
+  {
+   "accepted_moves": 240,
+   "budget": 1148,
+   "guard": false,
+   "locally_blocked": 0,
+   "new_forbidden": 12,
+   "new_uncertain": 0,
+   "triangles": 1160
+  },
+  {
+   "accepted_moves": 235,
+   "budget": 1148,
+   "guard": true,
+   "locally_blocked": 33,
+   "new_forbidden": 0,
+   "new_uncertain": 0,
+   "triangles": 1170
+  }
+ ],
+ "sheets": {
+  "codirected": {
+   "states": [
+    960,
+    0,
+    0,
+    3136,
+    0,
+    0,
+    0
+   ],
+   "wrong_sheet_ids": 0,
+   "wrong_colors": 0,
+   "reasons": {
+    "independent_codirected_sheet": 1
+   }
+  },
+  "independent": {
+   "states": [
+    960,
+    0,
+    0,
+    3136,
+    0,
+    0,
+    0
+   ],
+   "wrong_sheet_ids": 0,
+   "wrong_colors": 0,
+   "reasons": {
+    "independent_codirected_sheet": 1
+   }
+  },
+  "opposite_near": {
+   "states": [
+    272,
+    0,
+    3136,
+    0,
+    0,
+    688,
+    0
+   ],
+   "wrong_sheet_ids": 0,
+   "wrong_colors": 0,
+   "reasons": {
+    "compatible_bounded_ray": 1
+   }
+  },
+  "opposite_far": {
+   "states": [
+    960,
+    0,
+    0,
+    3136,
+    0,
+    0,
+    0
+   ],
+   "wrong_sheet_ids": 0,
+   "wrong_colors": 0,
+   "reasons": {
+    "opposite_sheet_in_cage": 1
+   }
+  },
+  "tapered": {
+   "states": [
+    272,
+    0,
+    3136,
+    0,
+    0,
+    688,
+    0
+   ],
+   "wrong_sheet_ids": 0,
+   "wrong_colors": 0,
+   "reasons": {
+    "compatible_bounded_ray": 1
+   }
+  },
+  "curved": {
+   "states": [
+    272,
+    0,
+    3136,
+    0,
+    0,
+    688,
+    0
+   ],
+   "wrong_sheet_ids": 0,
+   "wrong_colors": 0,
+   "reasons": {
+    "compatible_bounded_ray": 1
+   }
+  },
+  "variable_gap": {
+   "states": [
+    272,
+    0,
+    3136,
+    0,
+    0,
+    688,
+    0
+   ],
+   "wrong_sheet_ids": 0,
+   "wrong_colors": 0,
+   "reasons": {
+    "compatible_bounded_ray": 1
+   }
+  },
+  "unknown": {
+   "states": [
+    960,
+    0,
+    0,
+    0,
+    3136,
+    0,
+    0
+   ],
+   "wrong_sheet_ids": 0,
+   "wrong_colors": 0,
+   "reasons": {
+    "no_compatible_ray": 1
+   }
+  },
+  "different_payload_same_material": {
+   "material": 0,
+   "veto": "incompatible_texture_resources",
+   "source": "e975061a12a69bc9e1bdec2b967d5cd555b615178cbb39e776baa6eb61640f1d",
+   "target": "237029e23b0729db98e240c5edef364e30989457592d45509cfb0b82ded0bbe1"
+  },
+  "boundaries": [
+   {
+    "edge": -0.4000000059604645,
+    "dx": -0.003,
+    "material": 0,
+    "status": "PROJECTED",
+    "selected": 0
+   },
+   {
+    "edge": -0.4000000059604645,
+    "dx": 0,
+    "material": 0,
+    "status": "AMBIGUOUS",
+    "selected": -1
+   },
+   {
+    "edge": -0.4000000059604645,
+    "dx": 0.003,
+    "material": 0,
+    "status": "PROJECTED",
+    "selected": 3
+   },
+   {
+    "edge": 0.20000000298023224,
+    "dx": -0.003,
+    "material": 0,
+    "status": "PROJECTED",
+    "selected": 2
+   },
+   {
+    "edge": 0.20000000298023224,
+    "dx": -0.003,
+    "material": 1,
+    "status": "UNMAPPED",
+    "selected": -1
+   },
+   {
+    "edge": 0.20000000298023224,
+    "dx": 0,
+    "material": 0,
+    "status": "AMBIGUOUS",
+    "selected": -1
+   },
+   {
+    "edge": 0.20000000298023224,
+    "dx": 0,
+    "material": 1,
+    "status": "AMBIGUOUS",
+    "selected": -1
+   },
+   {
+    "edge": 0.20000000298023224,
+    "dx": 0.003,
+    "material": 0,
+    "status": "UNMAPPED",
+    "selected": -1
+   },
+   {
+    "edge": 0.20000000298023224,
+    "dx": 0.003,
+    "material": 1,
+    "status": "PROJECTED",
+    "selected": 5
+   }
+  ]
+ },
+ "uv": [
+  {
+   "name": "identity",
+   "sha": "0429cf442d4f43e8a9c4af9ebe81d0fa18c17268b4b7ca4c26f5726c46e9b7ae",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.1875,
+    0.5625
+   ],
+   "observed_uv": [
+    0.1875,
+    0.5625
+   ],
+   "pixels": [
+    [
+     1,
+     4
+    ]
+   ],
+   "expected": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "native": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "oracle": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "translate",
+   "sha": "e4b771c64dac532f70ab576686ef7d34615067b5d6e56a7980519cffcbd424f2",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.4375,
+    0.4375
+   ],
+   "observed_uv": [
+    0.4375,
+    0.4375
+   ],
+   "pixels": [
+    [
+     3,
+     3
+    ]
+   ],
+   "expected": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "native": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "oracle": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "uniform",
+   "sha": "a1c6b546f3cd7355cac089422cf515b8b782dbd04cd06cf5419b6a8b70be25b5",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.09375,
+    0.28125
+   ],
+   "observed_uv": [
+    0.09375,
+    0.28125
+   ],
+   "pixels": [
+    [
+     0,
+     2
+    ]
+   ],
+   "expected": [
+    0.2195261997292692,
+    0.7230551289219693,
+    0.012983032342173012,
+    1.0
+   ],
+   "native": [
+    0.2195261997292692,
+    0.7230551289219693,
+    0.012983032342173012,
+    1.0
+   ],
+   "oracle": [
+    0.2195261997292692,
+    0.7230551289219693,
+    0.012983032342173012,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "anisotropic",
+   "sha": "fbf8e846de1d328b6503d8172365770b74acb21ad2335ff9f0a8f7325074348b",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.375,
+    0.28125
+   ],
+   "observed_uv": [
+    0.375,
+    0.28125
+   ],
+   "pixels": [
+    [
+     3,
+     2
+    ]
+   ],
+   "expected": [
+    0.06480326669290577,
+    0.03954623527673284,
+    0.5711248294648731,
+    1.0
+   ],
+   "native": [
+    0.06480326669290577,
+    0.03954623527673284,
+    0.5711248294648731,
+    1.0
+   ],
+   "oracle": [
+    0.06480326669290577,
+    0.03954623527673284,
+    0.5711248294648731,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "quarter",
+   "sha": "6873b6a7ec2d3ea0d2526dc10923864464e501e028d154ef9e54074fb3045757",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.5625,
+    0.8125
+   ],
+   "observed_uv": [
+    0.5625,
+    0.8125
+   ],
+   "pixels": [
+    [
+     4,
+     6
+    ]
+   ],
+   "expected": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "native": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "oracle": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "oblique",
+   "sha": "58d0f4607de15ba4c8924b0d35b3ebda359472f9030944222efe578564d63071",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.5625,
+    0.6875
+   ],
+   "observed_uv": [
+    0.5625,
+    0.6875
+   ],
+   "pixels": [
+    [
+     4,
+     5
+    ]
+   ],
+   "expected": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "native": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "oracle": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "negative",
+   "sha": "ca8df06cdd41b85985366a1372717affac39713a3e4cea9aab52daf11f96f129",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.8125,
+    0.5625
+   ],
+   "observed_uv": [
+    0.8125,
+    0.5625
+   ],
+   "pixels": [
+    [
+     6,
+     4
+    ]
+   ],
+   "expected": [
+    0.5583403896342679,
+    0.1651321945016676,
+    0.1119324278369056,
+    1.0
+   ],
+   "native": [
+    0.5583403896342679,
+    0.1651321945016676,
+    0.1119324278369056,
+    1.0
+   ],
+   "oracle": [
+    0.5583403896342679,
+    0.1651321945016676,
+    0.1119324278369056,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "combined",
+   "sha": "0d20cfa7994f6ac559818e5ddbd682b4ee977299e5f0830944ebca8a844d6636",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    1.0,
+    0.65625
+   ],
+   "observed_uv": [
+    1.0,
+    0.6562500000000001
+   ],
+   "pixels": [
+    [
+     7,
+     5
+    ]
+   ],
+   "expected": [
+    0.26635560480286247,
+    0.02217388479338738,
+    0.03954623527673284,
+    1.0
+   ],
+   "native": [
+    0.26635560480286247,
+    0.02217388479338738,
+    0.03954623527673284,
+    1.0
+   ],
+   "oracle": [
+    0.26635560480286247,
+    0.02217388479338738,
+    0.03954623527673284,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "uv1",
+   "sha": "f1acfffa4e6ba6d414cb691270111057767ccf51b2171fa42adbca87d811ae10",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.1875,
+    0.5625
+   ],
+   "observed_uv": [
+    0.1875,
+    0.5625
+   ],
+   "pixels": [
+    [
+     1,
+     4
+    ]
+   ],
+   "expected": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "native": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "oracle": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "override",
+   "sha": "6ac3c8a4b4833f2d7d09e20da2629b2c3362c005391285b0cd23dcdd82584d9d",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.1875,
+    0.5625
+   ],
+   "observed_uv": [
+    0.1875,
+    0.5625
+   ],
+   "pixels": [
+    [
+     1,
+     4
+    ]
+   ],
+   "expected": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "native": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "oracle": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "repeat",
+   "sha": "c613e081abd22d65cea8a8685a6b7f765dba667d3b9e12edc2da37d7e7d9e938",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    1.1875,
+    -0.4375
+   ],
+   "observed_uv": [
+    1.1875,
+    -0.4375
+   ],
+   "pixels": [
+    [
+     1,
+     4
+    ]
+   ],
+   "expected": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "native": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "oracle": [
+    0.017641954488384078,
+    0.23074004852434915,
+    0.8631572134541023,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "clamp",
+   "sha": "ea3cebbcb8e0184e6c9884c5bc3abdc1e288daa509bd9d2ef6b8016aadfa0157",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    1.1875,
+    -0.4375
+   ],
+   "observed_uv": [
+    1.1875,
+    -0.4375
+   ],
+   "pixels": [
+    [
+     7,
+     0
+    ]
+   ],
+   "expected": [
+    0.012983032342173012,
+    0.6795424696330938,
+    0.04518620438567554,
+    1.0
+   ],
+   "native": [
+    0.012983032342173012,
+    0.6795424696330938,
+    0.04518620438567554,
+    1.0
+   ],
+   "oracle": [
+    0.012983032342173012,
+    0.6795424696330938,
+    0.04518620438567554,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "mirror",
+   "sha": "a9d39b8e97d8f1c59d7074fa010fc9930efe40dc607308347d44c7c97ed1e6b2",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    1.1875,
+    -0.4375
+   ],
+   "observed_uv": [
+    1.1875,
+    -0.4375
+   ],
+   "pixels": [
+    [
+     6,
+     3
+    ]
+   ],
+   "expected": [
+    0.8227857543962835,
+    0.2232279573168085,
+    0.13563332965520566,
+    1.0
+   ],
+   "native": [
+    0.8227857543962835,
+    0.2232279573168085,
+    0.13563332965520566,
+    1.0
+   ],
+   "oracle": [
+    0.8227857543962835,
+    0.2232279573168085,
+    0.13563332965520566,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "bilinear",
+   "sha": "277432960002b545cd98e4d79719e0eff75f1776fefa9eb2a0ca42ed52dd6558",
+   "source_uv": [
+    0.25,
+    0.5
+   ],
+   "expected_uv": [
+    0.25,
+    0.5
+   ],
+   "observed_uv": [
+    0.25,
+    0.5
+   ],
+   "pixels": [
+    [
+     1,
+     3
+    ],
+    [
+     2,
+     3
+    ],
+    [
+     1,
+     4
+    ],
+    [
+     2,
+     4
+    ]
+   ],
+   "expected": [
+    0.03169068378936493,
+    0.1793574597892952,
+    0.7886746009435649,
+    1.0
+   ],
+   "native": [
+    0.03169068378936493,
+    0.1793574597892952,
+    0.7886746009435649,
+    1.0
+   ],
+   "oracle": [
+    0.03169068378936493,
+    0.1793574597892952,
+    0.7886746009435649,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "hold_reverse_quarter",
+   "sha": "f9767d3476fccb1f0153ec4e1f811d2f7877a325fb1fad93f378cb955ced4374",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.4375,
+    0.1875
+   ],
+   "observed_uv": [
+    0.4375,
+    0.18750000000000003
+   ],
+   "pixels": [
+    [
+     3,
+     1
+    ]
+   ],
+   "expected": [
+    0.15292615199615017,
+    0.06662593864377289,
+    0.6307571363461468,
+    1.0
+   ],
+   "native": [
+    0.15292615199615017,
+    0.06662593864377289,
+    0.6307571363461468,
+    1.0
+   ],
+   "oracle": [
+    0.15292615199615017,
+    0.06662593864377289,
+    0.6307571363461468,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "hold_5_12_13",
+   "sha": "11f5abafacb6773555e599c8e31add91eadf410f9ad400d5167994b00a3b12e7",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.5144230769230769,
+    0.6971153846153846
+   ],
+   "observed_uv": [
+    0.5144230769230769,
+    0.6971153846153847
+   ],
+   "pixels": [
+    [
+     4,
+     5
+    ]
+   ],
+   "expected": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "native": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "oracle": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "error": 0.0
+  },
+  {
+   "name": "hold_reflected_rotation",
+   "sha": "586810aeac93f74a6ef0b150dd95cb5a5906df40acc19983475fdd984bb22395",
+   "source_uv": [
+    0.1875,
+    0.5625
+   ],
+   "expected_uv": [
+    0.53125,
+    0.5
+   ],
+   "observed_uv": [
+    0.53125,
+    0.5
+   ],
+   "pixels": [
+    [
+     4,
+     4
+    ]
+   ],
+   "expected": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "native": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "oracle": [
+    0.9301108583754237,
+    0.5149176653765214,
+    0.008568125618069307,
+    1.0
+   ],
+   "error": 0.0
+  }
+ ]
+}
