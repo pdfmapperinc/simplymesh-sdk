@@ -59,9 +59,9 @@ static Layout layout(Primitive& p,bool unwrap,int n,Budget& budget){
 }
 struct Pixel {
     int32_t target=-1,source=-1,chart=-1,state=0; // outside, exact, projected, ambiguous, unmapped, padding, overlap
-    float tb=0,tc=0,sb=0,sc=0,distance=0,dot=0;int32_t alternatives=0,reason=0;
+    float tb=0,tc=0,sb=0,sc=0,distance=0,dot=0;int32_t alternatives=0,reason=0,first_hypothesis=-1,other_hypothesis=-1;
 };
-static_assert(sizeof(Pixel)==48&&std::endian::native==std::endian::little);
+static_assert(sizeof(Pixel)==56&&std::endian::native==std::endian::little);
 static bool included(UV a,UV b,double e){UV d=b-a;return e>0||(e==0&&(d.y()>0||(d.y()==0&&d.x()<0)));}
 static void store(J data,const fs::path& path){std::ofstream f(path);f.exceptions(std::ios::badbit|std::ios::failbit);f<<data.dump(1);}
 void bake(const fs::path& src,const fs::path& dst,const fs::path& dir,const J& plan){
@@ -121,7 +121,7 @@ void bake(const fs::path& src,const fs::path& dst,const fs::path& dir,const J& p
                 auto t0=Clock::now();
                 if(sha==revision){int id=index.lookup.at({f.node,mi,pi,int(t)});mapping={"EXACT","ordered_source_corners",{id,w,0,false},1};}
                 else mapping=index.map(f,point,plan.value("project",false),&ray_ms);
-                query_ms+=ms(t0);p.alternatives=mapping.alternatives;
+                query_ms+=ms(t0);p.alternatives=mapping.alternatives;p.first_hypothesis=mapping.hit.id;p.other_hypothesis=mapping.other;
                 p.reason=reasons.emplace(mapping.reason,int(reasons.size()+1)).first->second;
                 if(mapping.status=="AMBIGUOUS"){p.state=3;continue;}if(mapping.status=="UNMAPPED"){p.state=4;continue;}
                 auto hit=mapping.hit;p.state=sha==revision?1:2;p.source=hit.id;p.sb=hit.weights[1];p.sc=hit.weights[2];
@@ -131,6 +131,23 @@ void bake(const fs::path& src,const fs::path& dst,const fs::path& dir,const J& p
                 sample_ms+=ms(t0);
             }
             if(!count)++subpixel;
+        }
+        // Veto a projected discontinuity within a connected target chart.
+        std::set<int> uncertain;
+        for(int y=0;y<n;++y)for(int x=0;x<n;++x){
+            int i=x+n*y;
+            for(int j:{x+1<n?i+1:-1,y+1<n?i+n:-1}){
+                if(j<0||pixels[i].state!=2||pixels[j].state!=2||pixels[i].chart!=pixels[j].chart)continue;
+                if(index.faces[pixels[i].source].component!=index.faces[pixels[j].source].component){
+                    uncertain.insert(i);uncertain.insert(j);
+                    pixels[i].other_hypothesis=pixels[j].source;pixels[j].other_hypothesis=pixels[i].source;
+                }
+            }
+        }
+        for(int i:uncertain){
+            pixels[i].state=3;pixels[i].source=-1;
+            pixels[i].reason=reasons.emplace("adjacent_component_conflict",int(reasons.size()+1)).first->second;
+            std::fill_n(img.bytes.begin()+4*i,4,0);
         }
         double raster_ms=ms(start)-query_ms-sample_ms;tick=Clock::now();auto before=pixels;
         for(int y=0;y<n;++y)for(int x=0;x<n;++x){
@@ -160,7 +177,8 @@ void bake(const fs::path& src,const fs::path& dst,const fs::path& dir,const J& p
             {"raster_ms",raster_ms},{"correspondence_ms",query_ms},{"ray_ms_within_correspondence",ray_ms},{"cast_ms_including_sampling",sample_ms},{"sample_ms",sample_ms},{"padding_ms",padding_ms},{"ok",ok}});
         if(!ok)report["accepted_mapping"]=false;
         int image=int(out.images.size());out.images.push_back(std::move(bytes));doc["images"].push_back({{"mimeType","image/png"}});
-        int samp=int(doc["samplers"].size());doc["samplers"].push_back({{"wrapS",33071},{"wrapT",33071},{"magFilter",9729},{"minFilter",9729}});
+        int filter=doc["materials"][mat].value("alphaMode",std::string(""))=="MASK"&&texture.nearest?9728:9729;
+        int samp=int(doc["samplers"].size());doc["samplers"].push_back({{"wrapS",33071},{"wrapT",33071},{"magFilter",filter},{"minFilter",filter}});
         int binding=int(doc["textures"].size());doc["textures"].push_back({{"source",image},{"sampler",samp}});
         auto& pbr=doc["materials"][mat]["pbrMetallicRoughness"];pbr["baseColorFactor"]={1,1,1,1};pbr["baseColorTexture"]={{"index",binding},{"texCoord",0}};
         for(auto& a:pr.attributes)if(a.semantic=="COLOR_0")for(auto& v:a.values)v={1,1,1,1};

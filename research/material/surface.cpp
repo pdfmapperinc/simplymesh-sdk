@@ -2,7 +2,7 @@
 
 namespace material {
 J Face::key(const std::string& sha) const {
-    return {{"snapshot",sha},{"node",node},{"mesh",mesh},{"primitive",prim},{"triangle",tri},{"ordered_wedges",wedge}};
+    return {{"snapshot",sha},{"node",node},{"mesh",mesh},{"primitive",prim},{"triangle",tri},{"ordered_wedges",wedge},{"component",component},{"material",mat}};
 }
 Source::Source(const SceneAsset& scene) {
     for(const auto& instance:scene.instances) {
@@ -12,9 +12,19 @@ Source::Source(const SceneAsset& scene) {
         const auto& primitives=scene.meshes.at(instance.mesh).primitives;
         for(int k=0;k<int(primitives.size());++k) {
             const auto& pr=primitives[k];
+            std::vector<int> parents(pr.corners.size()/3);
+            std::iota(parents.begin(),parents.end(),0);
+            auto root=[&](int i){while(i!=parents[i]){parents[i]=parents[parents[i]];i=parents[i];}return i;};
+            std::map<std::pair<Index,Index>,int> edges;
+            need(parents.size()<=8192-faces.size(),"source_face_limit");
+            for(size_t i=0;i<pr.corners.size();++i){
+                auto key=std::minmax(pr.corners[i].vertex,pr.corners[i/3*3+(i+1)%3].vertex);
+                auto [it,inserted]=edges.emplace(key,int(i/3));
+                if(!inserted)parents[root(int(i/3))]=root(it->second);
+            }
             for(size_t c=0;c<pr.corners.size();c+=3) {
-                need(faces.size()<150000,"source_face_limit");
-                Face f{}; f.node=int(instance.node); f.mesh=int(instance.mesh); f.prim=k; f.tri=int(c/3); f.mat=pr.material;
+                need(faces.size()<8192,"source_face_limit");
+                Face f{}; f.component=root(int(c/3));f.node=int(instance.node); f.mesh=int(instance.mesh); f.prim=k; f.tri=int(c/3); f.mat=pr.material;
                 for(int j=0;j<3;++j) {
                     auto corner=pr.corners[c+j]; f.wedge[j]=corner.wedge; f.vertex[j]=corner.vertex;
                     auto v=pr.positions.at(corner.vertex);
@@ -28,7 +38,7 @@ Source::Source(const SceneAsset& scene) {
             }
         }
     }
-    need(!faces.empty()&&faces.size()<=150000,"source_face_limit");
+    need(!faces.empty()&&faces.size()<=8192,"source_face_limit");
     order.resize(faces.size());std::iota(order.begin(),order.end(),0);build(0,int(order.size()));
 }
 int Source::build(int begin,int end) {
@@ -88,23 +98,23 @@ Mapping Source::map(const Face& target,const V& p,bool allowed,double* ray_ms) c
     auto start=Clock::now();auto hits=query(p,target.normal,cage,true);
     if(ray_ms)*ray_ms+=ms(start);
     std::vector<Hit> compatible;
-    double opposite=std::numeric_limits<double>::infinity();
+    int opposite_id=-1;double opposite=std::numeric_limits<double>::infinity();
     for(auto hit:hits){
         const auto& f=faces[hit.id];double dot=f.normal.dot(target.normal);
-        if(dot<-.7)opposite=std::min(opposite,std::abs(hit.distance));
+        if(dot<-.7&&std::abs(hit.distance)<opposite){opposite=std::abs(hit.distance);opposite_id=hit.id;}
         if(f.node==target.node&&f.mesh==target.mesh&&f.prim==target.prim&&f.mat==target.mat&&dot>=.85)
             compatible.push_back(hit);
     }
     if(compatible.empty())return {"UNMAPPED","no_compatible_ray",{},int(hits.size())};
     Hit best=compatible.front();
-    if(std::abs(best.distance)>opposite*.8)return {"AMBIGUOUS","opposite_sheet_in_cage",best,int(hits.size())};
+    if(std::abs(best.distance)>opposite*.8)return {"AMBIGUOUS","opposite_sheet_in_cage",best,int(hits.size()),opposite_id};
     for(size_t i=1;i<compatible.size();++i){
         Hit other=compatible[i];if(std::abs(other.distance)-std::abs(best.distance)>.04*target.h)break;
         const auto& a=faces[best.id];const auto& b=faces[other.id];
         // Treat a shared edge as one hypothesis only on its same render wedges.
         bool same=std::abs(other.distance-best.distance)<1e-8*target.h;
         for(int c=0;c<3;++c)if(best.weights[c]>1e-7&&std::find(b.wedge.begin(),b.wedge.end(),a.wedge[c])==b.wedge.end())same=false;
-        if(!same)return {"AMBIGUOUS","competing_surface",best,int(hits.size())};
+        if(!same)return {"AMBIGUOUS","competing_surface",best,int(hits.size()),other.id};
     }
     return {"PROJECTED","compatible_bounded_ray",best,int(hits.size())};
 }

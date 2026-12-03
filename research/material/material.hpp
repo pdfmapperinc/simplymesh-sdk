@@ -25,7 +25,7 @@ inline double ms(Clock::time_point t) { return std::chrono::duration<double,std:
 inline void need(bool yes,const std::string& message) { if(!yes) throw InputError(message); }
 inline std::vector<double> vec(const auto& p) { return {p.data(),p.data()+p.size()}; }
 struct Face {
-    int node, mesh, prim, tri, mat;
+    int node, mesh, prim, tri, mat,component;
     std::array<Index,3> wedge, vertex;
     std::array<V,3> p;
     V normal;
@@ -33,7 +33,7 @@ struct Face {
     J key(const std::string& sha) const;
 };
 struct Hit { int id; V weights; double distance; bool ray; };
-struct Mapping { std::string status, reason; Hit hit{-1,V::Zero(),0,false}; int alternatives=0; };
+struct Mapping { std::string status, reason; Hit hit{-1,V::Zero(),0,false}; int alternatives=0,other=-1; };
 class Source {
     struct Node { Eigen::AlignedBox3d bounds; int begin,end,left=-1,right=-1; };
     std::vector<int> order;

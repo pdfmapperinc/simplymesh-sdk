@@ -5,7 +5,7 @@ from PIL import Image
 from oracle import Raw,read,save,digest,linear,encode,overlap_pairs,cross
 
 DT=np.dtype([(k,"<i4") for k in ("target","source","chart","state")]+
-            [(k,"<f4") for k in ("tb","tc","sb","sc","distance","dot")]+[(k,"<i4") for k in ("alternatives","reason")])
+            [(k,"<f4") for k in ("tb","tc","sb","sc","distance","dot")]+[(k,"<i4") for k in ("alternatives","reason","first_hypothesis","other_hypothesis")])
 MASK=np.uint8([[24,25,28],[42,166,102],[40,133,219],[240,140,30],[215,45,105],[120,118,150],[245,20,20]])
 LIMITS=dict(texel_rgb_bytes=1,texel_alpha_bytes=1,local_max_linear=.08,local_p95_linear=.028,alpha_max=.08,mask_flips=0,overlap=0)
 
@@ -49,7 +49,11 @@ def evaluate(src,dst,work):
         assert {k:v for k,v in oldmat["pbrMetallicRoughness"].items() if k not in skip}=={k:v for k,v in pbr.items() if k not in skip}
         binding=pbr["baseColorTexture"];assert binding==dict(index=binding["index"],texCoord=0) and pbr["baseColorFactor"]==[1]*4
         tex=out.d["textures"][binding["index"]];image=tex["source"]
-        assert out.d["images"][image]["mimeType"]=="image/png" and out.d["samplers"][tex["sampler"]]==dict(wrapS=33071,wrapT=33071,minFilter=9729,magFilter=9729)
+        original_binding=oldmat["pbrMetallicRoughness"].get("baseColorTexture",{})
+        original_tex=target.d["textures"][original_binding["index"]] if original_binding else {}
+        nearest=oldmat.get("alphaMode")=="MASK" and "sampler" in original_tex and target.d["samplers"][original_tex["sampler"]].get("magFilter")==9728
+        filt=9728 if nearest else 9729
+        assert out.d["images"][image]["mimeType"]=="image/png" and out.d["samplers"][tex["sampler"]]==dict(wrapS=33071,wrapT=33071,minFilter=filt,magFilter=filt)
         atlas,data=out.image(image);assert data==(work/(pr["stem"]+".png")).read_bytes()
         grid=np.fromfile(work/(pr["stem"]+".map"),DT).reshape(n,n);covered=np.isin(grid["state"],[1,2])
         yy,xx=np.where(covered);r=grid[covered];ti=r["target"];si=r["source"]
