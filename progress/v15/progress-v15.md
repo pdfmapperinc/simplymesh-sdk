@@ -2,7 +2,7 @@
 
 ## 0. Метаданные отчёта
 
-IN_PROGRESS. SDK 0.6.0, M2/M3, дополнительный M5. macOS ARM64, main, база fc238b9. Начало 2026-12-03. Codex на базе GPT-6; точная модель и reasoning effort NOT_RECORDED.
+**PARTIAL.** SDK 0.6.0. M2/M3 и дополнительный M5. Ветка main, база `fc238b9` (реализация v14 `d0a00a9`), план `84af25e`, промежуточные commits `a6ae1a3` и `05c4c7d`, проверенная реализация `0e01389`. Начало и завершение 2026-12-03, America/New_York. macOS 15.6.1 ARM64. Codex на базе GPT-6. Точный вариант модели, reasoning effort и смена модели — NOT_RECORDED.
 
 # ЧАСТЬ I. ПОСТАВЛЕННАЯ ЗАДАЧА
 
@@ -546,7 +546,7 @@ Provenance должна помогать находить правильный �
 
 ## 5. Executive Summary
 
-IN_PROGRESS
+**PARTIAL.** На трёх синтетических входах выполнены 60 сравнений с общей QA и 36 повторных запусков с измерением времени и памяти. При запросе 10% плоскость достигла 204/2048. На сфере при запросе 50% SDK принял 4694/5120, Blender Decimate прошёл с 2560/5120. На трёх AI-входах штатный Blender weld не увеличил достигнутое сокращение. На rock-3 corner lineage не повысил надёжность пространственной перепроекции. Профессиональная clean validation заблокирована отсутствием GLB во всех шести созданных локальных категориях. [Инвентарь](reports/inventory.json) · [Каркасы](comparisons/clean-wireframes.png)
 
 ## 6. Хронология выполнения задачи
 
@@ -554,82 +554,299 @@ IN_PROGRESS
 
 На 5120-треугольной сфере Decimate прошёл LOD0-QA при 2560 треугольниках; SDK при том же запросе принял 4694. На открытой плоскости SDK достиг 204/2048 с проверенным контуром. Blender B→C дал 801 и 2711 удалённых вершин на камне и бутылке; все пары в локальном радиусе точно совпадали. Данные сохранены до дальнейшего исследования размеров и перепроекции.
 
+После сравнения бюджетов повторены все 36 номинальных заданий с отдельным профилированием и сопоставлением SHA. В AO-026 инструментированный replay дал тот же GLB при побайтовом сравнении. Проверены три полные карты разрешений и 49 ветвей veto. Завершены регрессии, CMake-сборка исследовательских целей и автономная сверка чисел.
+
 ## 7. Выполнение поставленных требований
 
-IN_PROGRESS
+| Требования задания | Статус | Проверка или условие |
+|---|---|---|
+| §§1–2. Профессиональный корпус | BLOCKED | Инвентаризация 6 категорий, 0 GLB. Предварительная синтетическая серия выполнена. |
+| §§3–5, 11. Общие бюджеты, стратегии и стоимость на fixtures | VERIFIED | 3 входа × 4 бюджета, nominal и SDK-count, 6 independent/staged jobs. См. §§12–15. |
+| D/E. LOD владельца и Simplygon | BLOCKED / NOT_TESTED | Профессиональные LOD не предоставлены. Доступная рабочая установка Simplygon не найдена. |
+| §§6–9. Blender audit, негативы, downstream | VERIFIED | Реальные A–E, два отрицательных примера, два масштабных контроля, допуск P04 на Scoop. |
+| §10. Физическая раскладка GLB | VERIFIED | 3 originals и 60 вариантов, точная раскладка буферов. AO-006 открыт. |
+| §§12–13. Регрессии и границы итерации | VERIFIED | CTest в трёх конфигурациях, два Blender, проверки SHA и исследовательские регрессии. |
+| §§14–15. Выводы и материалы ревью | IMPLEMENTED | См. §§24–26, архив, воспроизведение, патч и автономная проверка. |
+| §16. AO-026 | PARTIALLY_TESTED | A/B/C при 512², состояния при 1024/2048², отрицательный результат. Истина на изменённых реальных гранях отсутствует. |
 
 ## 8. Реализованная функциональность
 
-IN_PROGRESS
+Добавлены исследовательские адаптеры для upstream meshoptimizer и Blender, генератор запусков, сравнение по исходным и фактическим бюджетам, стадийные снимки до/после weld, экспорт локальных свидетелей и воспроизводимый corner trace для принятой пары rock-3. У каждого отклонённого кандидата сохранены причины. SDK 0.6.0 продолжает использовать прежний Conservative Repair и выбор LOD. Каркасы и рендеры — диагностические артефакты. [Список изменений](code-review/implementation.patch)
 
 ## 9. Подробности реализации алгоритмов
 
-IN_PROGRESS
+Для clean-сравнения каждый метод получает одну геометрию. Raw вызывает meshopt_simplify с позициями, flags=0 и допустимой ошибкой 1. Blender collapse modifier работает от того же декодированного представления. При экспорте учитываются evaluated split normals, UV угла и material. После сериализации применяется общая независимая по отношению к генераторам оценка. Контур SDK сравнивается по множеству координат граничных сегментов. Порог на число треугольников отсутствует в финальном решении о качестве.
+
+Стадии Blender сняты в памяти и после отдельного GLB-экспорта. Пары вершин в диаграмме импортёра и пары render wedges подсчитаны раздельно. Для опознаваемых пар граней нормали сравниваются после восстановления перестановки углов. В QA общий world frame учитывает object transforms. Масштаб SDK нормирован диагональю primitive для соответствующих геометрических ошибок. Пары контактов и проценты защиты пересчитаны на каждой геометрии. [Результаты стадий](reports/repair-analysis.md)
+
+Для AO-026 использован контролируемый replay с проверкой всего LOD0 по SHA. У исходных углов восстановлены кандидаты, у однозначного ориентированного треугольника проверены обе системы координат и атрибуты. Для новой точки обязательно пространственное свидетельство. [Контракт восьми источников данных](reports/provenance-contract.md)
 
 ## 10. Архитектурные изменения
 
-IN_PROGRESS
+Публичный ABI, формат production-пакета и Blender-оператор сохраняют контракт 0.6.0. Оба C++ executable собираются из отдельного CMake-проекта лаборатории. Сторонний baseline разделяет reader/writer с SDK. Стоковые Blender import/export специально сохранены в отдельной серии ремонта, где исследуется их вклад. Для кастинга добавлен только внешний журнал u32 little-endian. Выводы о применимости исходной грани не попадают в опубликованный mesh.
 
 ## 11. Изменённые файлы проекта
 
-IN_PROGRESS
+В `research/geometry_benchmark/` добавлены CMakeLists, baselines.cpp, lineage.cpp и Python-скрипты для jobs, Decimate, стадий Blender, измерения и упаковки свидетельств. Правило Git исключает локальные профессиональные исходники. В archive входят JSON сравнений, карты решения и метрики, замеры, ориентированные координаты малых синтетических свидетелей, PNG, журналы и проверяющий Python. Обновлены AGENTS, README, ROADMAP, CHANGELOG, PROGRESS, architecture, support-matrix, known-issues, решения и benchmark index. [Патч реализации](code-review/implementation.patch) · [Команды](code-review/reproduce.md)
 
 ## 12. Эксперименты и исследования
 
-IN_PROGRESS
+**Корпус.** В Hard Surface, Organic, Thin Geometry, Multi Material, PBR и High Poly исходных GLB владельца нет. Планарная решётка и рельеф со швом созданы штатным генератором. Третий контроль, позиционная icosphere, добавлен после обнаружения доминирующего ограничения открытой границы. Он изолирует поиск на криволинейной замкнутой поверхности. Все три имеют один компонент и полную исходную проверку с 0 подтверждённых пересечений. У панелей по 128 граничных рёбер. UV/материал есть у панелей. У сферы отсутствуют. Природа тестовых объектов известна по генератору и проверена декодированием.
+
+**Repair.** Плоскость и сфера прошли без изменения поверхности. У relief безопасно удалены 33 неиспользуемые записи. Форма и corner payload сохранены. На двух панелях заполнение открытой границы пропущено из-за отсутствия независимого доказательства дырки. Defect Protection Map содержит 128 / 159 / 0 защищённых вершин, 0 защищённых граней по всем трём объектам. У сферического кандидата дополнительно зафиксированы 6 extrema. Телеметрия обычного meshoptimizer не раскрывает каждую внутреннюю причину остановки collapse, видны входные locks, число предложенных треугольников, результат геометрической проверки и выбор стратегии. [Защита и попытки](benchmarks/lod-strategies.json)
+
+**Аудит AI-ассетов.** У rock-3 и bottle-3 большинство совпадающих render vertices принадлежат разным наборам UV или normal. B→C у rock-3 убирает 801 Blender-вершину с неизменным результатом 9476. У bottle-3 удалено 2711, остаётся fallback 10101 и у 43 углов shading меняется больше 0,1°. У Scoop B→C убирает 0. После B/C/D штатный guarded replay перестаёт подходить для нового layout, остаётся fallback 31751. Исходный A и SDK E дают 23454. У C→D на Scoop перевернулись 2 уверенно сопоставленные грани. Новые structural/visual гарантии из этого не следуют. Для P04 на совпавшей SHA поверхности Scoop повторены 124 региональных решения, 0 допущено. Поступивший от Blender layout с нормалями вне position-only контракта P04. [Стадии и измерения](reports/repair-analysis.md) · [Приём регионов](reports/reconstruction-admission.json)
+
+**Единицы и отрицательные примеры.** При scene scale_length=1 объектная шкала трёх импортов около 5,8×10⁻⁵. Радиус 0,0001 в Edit Mode соответствует примерно 5,8×10⁻⁹ м в мире. На калибровочном зазоре 0,0002 м при object X scale 4 Blender объединил вершины. При зазоре 0,00005 м и X scale 0,25 — сохранил. На единичном масштабе weld закрыл конструктивный зазор 0,00005 м, соединил независимые детали, а на двух близких встречных листах сократил 4 грани до 2 и уничтожил все грани материала 0. Recalculate Outside развернул обе оставшиеся грани. SDK E сохранил геометрию обеих деталей. [Координаты и winding до/после](reports/weld-witnesses.json)
+
+**AO-026.** Полный A/B/C проведён на принятой паре 10 530 → 9476. Среди 49 отказов spatial A при 512² нет подтверждённых новых соответствий. Только ориентированная lineage B теряет ещё 40 767 отсчётов. У C сохраняются 6 AMBIGUOUS и 43 UNMAPPED, такая же local max 0,34607 при лимите 0,08. На 1024² у C 168 неопределённых, на 2048² — 712. На грани 4113 есть 16 гипотез и пустой bilinear tap. Стоимость записи составляет 113 712 байт. Измеримого улучшения нет. Условие повторной проверки на rock-4 не наступило. [Методы, время, RSS и приёмка](reports/provenance-contract.md)
 
 ## 13. Benchmark Results
 
-IN_PROGRESS
+Доля — запрошенный остаток от original для одного LOD0. В строках — фактические треугольники. ✓ означает прохождение общих geometry и visual gates, × означает отклонённый исследовательский результат.
+
+| Объект | Метод | 75% | 50% | 25% | 10% |
+|---|---|---:|---:|---:|---:|
+| plane | sdk | 1962 ✓ | 1962 ✓ | 1920 ✓ | 204 ✓ |
+| plane | decimate | 1535 × | 1023 × | 511 × | 203 × |
+| plane | raw | 1535 × | 1023 × | 511 × | 205 × |
+| relief | sdk | 1536 ✓ | 1706 ✓ | 1280 ✓ | 1434 ✓ |
+| relief | decimate | 1536 × | 1024 × | 512 × | 203 × |
+| relief | raw | 1536 × | 1023 × | 511 × | 204 × |
+| sphere | sdk | 4694 ✓ | 4694 ✓ | 4800 ✓ | 4736 ✓ |
+| sphere | decimate | 3840 ✓ | 2560 ✓ | 1280 × | 512 × |
+| sphere | raw | 3840 × | 2560 × | 1280 × | 512 × |
+
+При запросе 50% указаны исходные triangle/topology/render counts, достигнутые SDK render vertices, размер файла и стоимость измеренного полного повтора (генерация плюс отдельная общая проверка). Память — пик суммы RSS дерева, MiB. Native worker ms — отдельно из SDK-отчёта.
+
+| Объект | Original треуг./topol./render | SDK render | Исх. → SDK, байты | SDK native, мс | SDK c / MiB | Decimate c / MiB | Raw c / MiB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| plane | 2048/1089/1089 | 1046 | 61016 → 46836 | 93.0 | 5.92 / 551 | 2.94 / 520 | 2.26 / 524 |
+| relief | 2048/1089/1122 | 951 | 62104 → 42292 | 95.8 | 7.50 / 593 | 3.02 / 525 | 2.34 / 517 |
+| sphere | 5120/2562/2562 | 2349 | 92720 → 56900 | 284.3 | 6.65 / 593 | 3.21 / 526 | 2.44 / 520 |
+
+При запросе 10% на plane приняты 167 render vertices и 8148 байт вместо 1089 и 61016, embedded PNG сохранил 210 байт. Проверки strict LOD0 используют surface p95 ≤ 0,0005 диагонали, sampled max ≤ 0,002, normal p95 ≤ 20°, UV p95 ≤ 0,015, защиту границ, pivot, payload и пересечений. Графическая производительность NOT_MEASURED. Каждому из 36 полноценных повторов соответствуют его SHA, wall time и RSS. [Все сравнения](benchmarks/clean-comparison.json) · [Ресурсы](benchmarks/resources.json) · [GLB bytes](reports/size-analysis.md)
+
+### Штатный поиск нескольких LOD
+
+Поуровневые допуски SDK отличаются от фиксированного порога в таблице выше. Все принятые уровни сравнивались с общей repaired reference. Её поверхность на данных controls совпадает с original. Для independent и при заданном staged наборы принятых LOD одинаковы. У всех трёх отсутствие visually verified guarded LOD0 с exact lineage блокирует переход к staged seed. Этот опыт не измеряет накопление ошибки при реально последовательных коллапсах на чистых входах. На реальном Scoop условие выполнено, обе фазы и сравнение с общей reference пройдены.
+
+| Fixture | LOD0 | LOD1 | LOD2 | LOD3 |
+|---|---:|---|---|---|
+| plane | 1946 | BELOW_DISTINCT_REDUCTION | 246 | 128 |
+| relief | 1434 | 666 | COST_NOT_LOWER | COST_NOT_LOWER |
+| sphere | 4608 | 3840 | 2000 | COST_NOT_LOWER |
+
+При повторном decode опубликованных уровней render vertices для plane составили 1038/188/129 (LOD0/2/3), relief 815/431, sphere 2306/1922/1002. На sphere p95 относительно original вырос с 0,000410 до 0,000933 и 0,001396 диагонали. На relief — с 0,000196 до 0,000711. Payload и pivot сохранены, новых пар пересечений на этих уровнях нет. Для внешнего парного скана исходного Scoop без карты ремонта обнаружено отдельное ограничение: A→A даёт 8 неопределённых совпадений. [Сверка каждого декодированного уровня и пар A–E](reports/decoded.json)
+
+Версии public LOD проверены native, decoded и на двух фазах visual. В приложении — направленные и общие отклонения, метрики UV/нормалей, locks, причины отказов, новые контакты, время и RAM для отдельных шагов. [Стратегии](benchmarks/lod-strategies.json) · [Аудит стадий AI](reports/repair-analysis.md)
 
 ## 14. Сравнение с предыдущими версиями
 
-IN_PROGRESS
+Воспроизведены SHA production LOD0 rock-3, оригинального и LOD exact REPACK v14, штатных LOD Scoop и WebP. Рост rock-3 на 51 632 байта по-прежнему объясняется расширением compact NORMAL/UV. Он учитывается отдельно от изменения стоимости изображений. Новый результат v15 — на синтетике ширина индекса сама может существенно уменьшить размер файла. Для AO-006 зафиксирован критерий сравнения при одинаковом LOD. [Байтовый разбор](reports/size-analysis.md)
+
+В v14 было известно 49 неопределённых отсчётов. В v15 для всех отсчётов сохранены исходная причина, предполагаемые source faces и результаты сравнения с native лучами. При тесте на том же rock-3 улучшения относительно v14 нет. Exact REPACK с совпадающей геометрией остаётся проверенным частным случаем.
 
 ## 15. Сравнение с альтернативными алгоритмами
 
-IN_PROGRESS
+При равном **запросе** 50% на sphere Decimate достиг 2560 и прошёл обе проверки. SDK предложил 2560, 2978, 3840, 4266 и 4292, которые превысили p95 поверхности. Принятый 4694 имеет p95 0,000364 и худший MAE 0,00291. У Decimate p95 0,000383 и MAE 0,01515. Raw при 2560 имеет p95 0,001278 и MAE 0,01687. Набор предлагаемых коллапсов и возможность выбора позиции существенно меняют результат. Опыт не изолирует вклад каждого компонента backend.
+
+При **одинаковом фактическом бюджете** 4694 все три метода прошли на сфере. На relief при фактическом бюджете 1706 SDK прошёл, у обоих baseline изменился контур. На plane при запросе 50% даже одинаковый визуальный результат Decimate не устраняет расхождения в граничных сегментах. При фиксированном **качестве**, среди испытанных LOD0 SDK обеспечивает 90,04% на plane, 37,50% на relief и 8,32% на sphere. Для sphere среди проверенных Decimate достиг 50%, 75% и 90% сокращения нарушили gates. Это наблюдаемые границы конкретной серии. Отсутствует контроль D с профессиональным LOD. Simplygon E — NOT_TESTED. [Все строки с совпадающим и запрошенным бюджетом](benchmarks/clean-comparison.json)
 
 ## 16. Visual Quality Assurance
 
-IN_PROGRESS
+Общий renderer — Cycles CPU, шесть основных и два holdout ракурса, 256². Для строгой серии LOD0 silhouette IoU ≥ 0,995, худший masked mean linear RGB ≤ 0,04, новые enclosed pixels ≤ max(4, 0,0005 площади маски). Все методы сравниваются с тем же original. Для 512² casting отдельно применены local max ≤ 0,08, p95 ≤ 0,028. У C допустимый image MAE 0,007491 не компенсирует local max 0,346067. У B MAE 0,100144 также превышает предел. Отчёт хранит все восемь ракурсов в числах и репрезентативные кадры. Для сферы проверяющий скрипт заново декодирует пару PNG и считает IoU и linear RGB. [Геометрия](comparisons/clean-cycles.png) · [Стадии ремонта](comparisons/repair-cycles.png) · [A/B/C](comparisons/provenance-cycles.png)
 
 ## 17. Тестирование
 
-IN_PROGRESS
+macOS ARM64 Release 6/6, Debug 6/6, ASan+UBSan 6/6. Выполнены core, v6_replay_index, v5_intersections, v3_topology_visual_contract, v4_bounded_selection и cli_roundtrip_lods. Research baselines и lineage собраны CMake/Ninja, выход release-replay и журнал побайтно сверены. Выполнены четыре Blender-теста установленного расширения — background и modal GUI на 4.5.17 LTS и 5.2.0 LTS. Успешны импорт, отмена и путь предупреждения fallback. Нативный Windows тест отсутствует. [Журналы](logs/) · [Автономная проверка](code-review/verify-evidence.py) · [Воспроизведение](code-review/reproduce.md)
 
 ## 18. Регрессии
 
-IN_PROGRESS
+Scoop independent LOD0 23 454, staged LOD1 20 754. WebP pass-through 2560, исправленный atlas SHA начинается bc413308 и после очистки e6c72d5e. Rock-3 LOD0 9476, exact REPACK повторён на обеих геометриях, на LOD очищенный SHA fa0eabfb и 2 615 101 проверенный tap. ORM 5 development + 3 validation, контроль перестановки G/B обнаружил ошибки metallic и roughness. Thin-wall controls различают близкие противоположные, конфликтующие и неизвестные поверхности. На shell с guard 12 новых запрещённых пар превратились в 0, 33 локальных отказа. Пройден отрицательный seed/original provenance test. SHA всех 26 корпусных текстурированных исходников и Scoop совпали с прежними записями. Тяжёлые GLB обрабатывались только вычислением SHA-256 при сверке ранее зарегистрированных файлов. [Регрессии](reports/regressions.json) · [27 идентификаторов](reports/source-identities.json)
 
 ## 19. Текущее соответствие техническому заданию
 
-IN_PROGRESS
+Критерии оригинального ТЗ v1.1. Для неизменившихся требований сохранена предыдущая проверка. Частичное исследование не означает готовности соответствующего этапа к поставке.
+
+### Milestones M0–M14 (§15.1)
+
+| ID | Название или требование из ТЗ | Статус | Реализовано | Осталось | Фактическое подтверждение | Изменение |
+|---|---|---|---|---|---|---|
+| M0 | Research & setup | `PARTIALLY_TESTED` | Три конфигурации SDK, внешний исследовательский probe и аудит | Windows, SBOM и распространение | 6/6 × 3 на Mac, локальные бинарные хеши | Три сборки и CTest заново |
+| M1 | Vertical slice | `PARTIALLY_TESTED` | One-Click со встроенной spatial QA | Windows, разнообразие входов | Две версии Blender GUI/background | Повторены GUI/background на двух Blender |
+| M2 | Analyzer/repair | `PARTIALLY_TESTED` | Локальный знак, конфликтующие маски, ограниченная область замены | Безопасное восстановление сложной реальной геометрии | 124 реальных маски и свежий synthetic holdout | Три AI A–E и два отрицательных weld-контроля |
+| M3 | Quality engine | `PARTIALLY_TESTED` | Native, visual, граница, изменение знака и зазора, декодирование | Покрытие художественной геометрии и Windows | 46 → 0, независимые winding и 54 GLB-хеша | 60 сравнений, 36 повторов и общие gates |
+| M4 | Visibility | `NOT_STARTED` | — | AT07–AT08, holdout render regression; no aggressive deletion for unknown use | NOT_TESTED | Без изменения к v14 |
+| M5 | Materials & UV | `PARTIALLY_TESTED` | Раздельные xatlas, exact lattice, bounded Base Color и ORM | Несколько real materials, spatial correspondence, normals/tangents | Два связанных real GLB и новый rock-4 veto, 5+3 PBR | A/B/C на rock-3, max C 0,34607 |
+| M6 | Robust reconstruction | `PARTIALLY_TESTED` | Лаборатория локального SDF с фиксированным контуром | Допуск реальной reference, атрибуты, поставка | Одна synthetic validation-область принята, 0/124 Scoop | Без изменения к v14 |
+| M7 | Packaging/performance | `NOT_STARTED` | — | AT14–AT20; shared and compatibility packages; resource bounds | NOT_TESTED | Без изменения к v14 |
+| M8 | Production v1 | `NOT_STARTED` | — | AT01–AT20 и AT23–AT28 в применимом обязательном объёме, оба native CPU релиза, tested clean/moderate/severe categories, known limitations documented | NOT_TESTED | Без изменения к v14 |
+| M9 | HLOD | `NOT_STARTED` | — | AT21; measured runtime advantage on modular village | NOT_TESTED | Без изменения к v14 |
+| M10 | Impostors | `NOT_STARTED` | — | AT22, runtime integration and fidelity evidence | NOT_TESTED | Без изменения к v14 |
+| M11 | GPU profiling & CUDA | `DEFERRED` | — | AT29 on Windows, fallback, measured end-to-end speedup; no mandatory GPU dependency | Владелец перенёс GPU на более поздний этап | Без изменения к v14 |
+| M12 | Metal | `DEFERRED` | — | AT29 on macOS; same contracts and QA; no forced Vulkan layer | Владелец перенёс GPU на более поздний этап | Без изменения к v14 |
+| M13 | Linux server | `NOT_STARTED` | — | same CPU corpus, packaging and server resource tests | NOT_TESTED | Без изменения к v14 |
+| M14 | Advanced R&D | `NOT_STARTED` | — | only merge algorithms that beat baseline on holdout and pass license checks | NOT_TESTED | Без изменения к v14 |
+
+### Pipeline P00–P15 (§6–7)
+
+| ID | Название или требование из ТЗ | Статус | Реализовано | Осталось | Фактическое подтверждение | Изменение |
+|---|---|---|---|---|---|---|
+| P00 | Snapshot, transaction, preflight | `PARTIALLY_TESTED` | Снимок и staging, подмена выявляется до commit | Recovery, disk-full, hard caps | CLI и GUI | Без изменения к v14 |
+| P01 | Decode, canonicalize, normalize | `PARTIALLY_TESTED` | Seam inference по паре рёбер и разрыву атрибутов | Неявные сторонние PartID | UV seam и независимые совпадающие рёбра | Сопоставление импортированных и декодированных углов |
+| P02 | Analyze / classify | `PARTIALLY_TESTED` | Диагностика effective UV, плотности, distortion и спорных лучей | Намерения художника, разнообразие материалов | 12 вариантов по charts и 49 трасс | Отдельно учтены UV, shading и совпадающие позиции |
+| P03 | Conservative mesh repair | `PARTIALLY_TESTED` | Штатный conservative repair и исходное происхождение | Безопасный ремонт Fish и новых классов | Повтор Scoop и негативные проверки пакета | 801/2711 удалений Blender без выигрыша LOD |
+| P04 | Local / global reconstruction (ветвление, не обязательная операция) | `PARTIALLY_TESTED` | Локальный объёмный ориентир и фиксированный indexed rim | Production P04 и атрибуты | Полный допуск 0/124 на Scoop, одна принятая область на holdout | 0/124 допусков Scoop повторены |
+| P05 | Visibility analysis, hidden geometry removal, constraints | `NOT_STARTED` | — | Visibility masks и консервативный отбор скрытых граней | NOT_TESTED | Без изменения к v14 |
+| P06 | LOD geometry candidates | `PARTIALLY_TESTED` | Guarded replay с refit и независимый выбор, исследовательский staged LOD1 | Более широкое покрытие seams и нескольких примитивов | Scoop 23 454 → 20 754, независимый LOD1 пропущен | Бюджеты 75/50/25/10% и режим staged |
+| P07 | Geometry QC (до дорогого baking) | `PARTIALLY_TESTED` | После decode проверяются контакты, provenance, стенки, контур, occupancy и объём | Расширенный реальный корпус | Удалены 46 пар, обе стороны контрольной стенки и сквозной канал сохранены | Общая оценка всех 60 сравнений кандидатов |
+| P08 | UV / material plan | `PARTIALLY_TESTED` | REUSE и exact REPACK, ограниченный new-UV план | Разные bindings, mips, общее размещение | 2 615 101 taps, bounded refusal rock-4 | Перепроверен exact lattice |
+| P09 | Cast channels / bake | `PARTIALLY_TESTED` | EXACT, spatial PROJECTED, linear ORM, bilinear footprint | Реальная spatial перепроекция, normal/AO baking | 12 xatlas veto и 2 точных результата на одном камне | 113712 байт corner lineage, все 49 veto сохранены |
+| P10 | Textures / atlas / GPU data | `NOT_STARTED` | — | Atlas, mipmaps, GPU data и texture compression | NOT_TESTED | Без изменения к v14 |
+| P11 | Visual QA и candidate selection | `PARTIALLY_TESTED` | Targeted probes, финальная 8-view и проверка каждого chart | Расширить визуальную и material выборку | Два real outputs и отказ при проходящих renders | Восемь ракурсов на clean-серии |
+| P12 | Resolve LOD set | `PARTIALLY_TESTED` | Distinct >=5%, проверяемый fallback при прежних gates | Дополнительные профили и metadata | Scoop staged −11,51%, Fish failed без LOD | Без изменения к v14 |
+| P13 | Collision / HLOD / impostor | `NOT_STARTED` | — | Collision proxy и отдельно HLOD/impostors | NOT_TESTED | Без изменения к v14 |
+| P14 | Export / decode validation | `PARTIALLY_TESTED` | SHA публикации, decoded GLB, повтор QA после compact | Дополнительные форматы и реальные PBR bindings | Два clean GLB, Validator 0/0 | Раскладки accessor/GLB на трёх входах |
+| P15 | Commit, report, Blender import | `PARTIALLY_TESTED` | CLI и Blender проверяют evidence обеих стадий | Windows и аварийное восстановление | Два GUI, native validate | Без изменения к v14 |
+
+### Functional requirements F01–F14 (§1.2)
+
+| ID | Название или требование из ТЗ | Статус | Реализовано | Осталось | Фактическое подтверждение | Изменение |
+|---|---|---|---|---|---|---|
+| F01 | Импорт GLB/glTF и захват выбранной геометрии Blender; пакетный CLI без UI. | `PARTIALLY_TESTED` | Нативный снимок и обработка GLB, автоматический renderer | Полный glTF и batch | Фактические CLI/GUI | Без изменения к v14 |
+| F02 | Неизменяемый исходник, резервная копия, восстановление после сбоя. | `PARTIALLY_TESTED` | Snapshot источника, SHA, изолированный staging | Аварийный recovery и диск | 26/26 исходников, 4 снимка | Без изменения к v14 |
+| F03 | Диагностика сетки, материалов, UV, текстур, трансформаций и видимости. | `PARTIALLY_TESTED` | Диагностика свойств мировой поверхности и эффективной UV | Классы материалов вне single-baseColor | Худшие грани, seams и 49 контрпримеров | Измерены source layout, weld, ориентация |
+| F04 | Безопасный ремонт; локальная реконструкция дефектов; отдельный путь реконструкции тяжело повреждённых поверхностей. | `PARTIALLY_TESTED` | Один проверенный объёмный эксперимент при строгом контракте | Реальное исправление Scoop, атрибуты | 5 v9 crease и 1 новый volume holdout в разных классах | Новые отрицательные геометрические контроли |
+| F05 | Выявление скрытой геометрии с консервативной политикой удаления. | `NOT_STARTED` | — | Полное требование | NOT_TESTED | Без изменения к v14 |
+| F06 | Атрибутно-зависимое упрощение, сохранение силуэта и критических деталей, независимые кандидаты LOD0–LOD3. | `PARTIALLY_TESTED` | Независимое упрощение, происхождение и локальная проверка, staged LOD1 в эксперименте | Расширение классов допущенных сеток | Scoop independent и staged на общей reference | Измерены четыре бюджета и отдельно distinct LOD |
+| F07 | UV unwrap/packing, объединение совместимых материалов, перенос PBR-каналов, normal map, AO; сохранение исходных UV там, где это выгодно. | `PARTIALLY_TESTED` | Исследовательские CPU xatlas, lattice, Base Color и linear ORM | Mip levels, normal/AO и надёжный spatial перенос | Два real repack, 3 holdout PBR, отказ на новом камне | На 512² гибрид не улучшил цвет |
+| F08 | Оптимизация для GPU: индексные/вершинные буферы, компрессия текстур, mipmaps, экспорт с проверкой совместимости. | `PARTIALLY_TESTED` | Сохранение точного ненормализованного ushort POSITION | Полное GPU packing, текстуры и mip | GLB layout и восемь видов Float32 A/B | Без изменения к v14 |
+| F09 | Автоматический контроль геометрии и рендеров; откат или ослабление настроек при дефекте; отчёт о невозможности достигнуть бюджета. | `PARTIALLY_TESTED` | После decode сверка каждой оставшейся пары и exact outside | Production reconstruction QA | Подмена defect, изменение внешней вершины и ложный FaceID | Без изменения к v14 |
+| F10 | Выходные LOD, коллизии (для поддерживаемого класса объектов), манифест с ошибкой и правилами переключения, машиночитаемый отчёт. | `PARTIALLY_TESTED` | Manifest 4.0, бюджеты, SHA и проверяемые ссылки на исходные грани | Полные collision и runtime metadata | resolve_manifest, тест staged_package | Без изменения к v14 |
+| F11 | Асинхронный worker относительно интерфейса Blender, отмена, прогресс, ограничение RAM/VRAM, воспроизводимые задания. | `PARTIALLY_TESTED` | Остановка при лимите BVH и отмена внутри локальной проверки | Системные лимиты памяти, QA Windows | Тест лимитов, GUI cancel на двух Blender | Без изменения к v14 |
+| F12 | Стабильный SDK API, CLI, конфигурация, логирование, версионирование форматов и тесты. | `PARTIALLY_TESTED` | Report/manifest 4.0, IPC 2, CLI intersections | Стабильный публичный C ABI | Native validate и schema | Без изменения к v14 |
+| F13 | Полный обязательный CPU pipeline на Windows x64 и macOS ARM64 без CUDA, Metal, Vulkan, сети и установки SDK разработчика. Одинаковые обязательные функции и пороги качества, нативные пакеты для обеих ОС, проверенный CPU fallback. GPU-ускорение поэтапное и опциональное; отсутствие GPU не считается `partial`. | `BLOCKED` | CPU Mac runtime локально проверен | Полный CPU pipeline и нативный parity на Windows | Mac GUI/CLI; нет Win runner | Без изменения к v14 |
+| F14 | Определение возможностей системы и устройств до начала задания; лимиты и телеметрия для discrete/unified memory; автоматический выбор backend по этапам; подробный отчёт о реальном исполнении и fallback. Формат выходного ассета не зависит от ОС обработки. | `PARTIALLY_TESTED` | Оценка memory admission и RSS worker/renderer | GPU/VRAM и системный hard cap | Отчёты и стенд M2 Max | Без изменения к v14 |
+
+### Acceptance tests AT01–AT29 (§14.2)
+
+| ID | Название или требование из ТЗ | Статус | Реализовано | Осталось | Фактическое подтверждение | Изменение |
+|---|---|---|---|---|---|---|
+| AT01 | Один клик Blender | `PARTIALLY_TESTED` | One-click в Blender | Нативная Windows | GUI и background Blender 4.5.17 и 5.2.0 | Без изменения к v14 |
+| AT02 | GLB seam split | `PARTIALLY_TESTED` | Шов с разными wedge по проверенному парному ребру | Сложные material islands | UV grid и независимые противоположные рёбра | Без изменения к v14 |
+| AT03 | Дубли / degenerate triangles | `VERIFIED` | Контролируемые эквивалентные дубли и доказуемые zero-area удалены | Расширить разнообразие повреждённых meshes | core, CLI duplicate/degenerate; реальные 2/1 zero-area | Различены topology и Blender vertex count |
+| AT04 | Fold/self-intersection | `PARTIALLY_TESTED` | Отказ при неопределённости, положительный эффект, пересчёт контактов после замены | Реальная допустимая reference и разные поверхности | 46 пар устранены на аналитическом теле, реальные дефекты удержаны | Shell 12→0 и подтверждён отказ P04 |
+| AT05 | Малый hole vs intended portal | `PARTIALLY_TESTED` | Синтетические доверенные сигналы и воздержание | Реальный необязательный источник evidence | 8 сценариев на входах с одинаковым SHA | Без изменения к v14 |
+| AT06 | Thin fabric | `PARTIALLY_TESTED` | Отрицательный контроль тонкой оболочки и близких деталей | Реальная ткань и поддержка сложного тонкого ремонта | Оба входа сохранены | Без изменения к v14 |
+| AT07 | Скрытый куб в замкнутой коробке | `NOT_STARTED` | — | В static exterior profile безопасно удалён; при interior unknown политика conservative | NOT_TESTED | Без изменения к v14 |
+| AT08 | Кладка с видимыми швами | `NOT_STARTED` | — | Hard-delete не добавляет дыр из holdout ракурсов | NOT_TESTED | Без изменения к v14 |
+| AT09 | LOD generation | `PARTIALLY_TESTED` | Кандидаты LOD и fallback по действующим gates | Дальние LOD на разнообразных классах | Scoop 23 454/20 754, настоящий текстурированный rock-3 9476 | Сравнения SDK, raw и Decimate |
+| AT10 | UV repack | `PARTIALLY_TESTED` | Проверка bilinear taps с integer UV shifts | Несколько реальных материалов, mip bleed | 19 charts, 0 конфликтов в обоих принятых результатах | Повторены два exact REPACK |
+| AT11 | Normal transfer | `NOT_STARTED` | Детектор normal texture, mirrored UV, seams/tangent, план MikkTSpace | Работающий normal transfer на зеркальных UV и скользящем свете | Baker NOT_TESTED; unsupported normal veto | Без изменения к v14 |
+| AT12 | PBR | `PARTIALLY_TESTED` | Base Color, roughness, metallic и existing occlusion | Реальный ORM, normal и полный PBR | 5+3 синтетических случая, ORM при padding=6 | Повторены 5+3 PBR, swap veto |
+| AT13 | Texture reuse | `NOT_STARTED` | В пилоте измерена стоимость сохранения исходного texture binding | Проверка shared runtime profile между соседними LOD | Межуровневая дедупликация NOT_TESTED | Без изменения к v14 |
+| AT14 | Compression | `PARTIALLY_TESTED` | Один lossless способ упаковки POSITION и decode | Production codecs и target profiles | Scoop packed/float: geometry, visual и Khronos | Измерен вклад accessor widths |
+| AT15 | Export roundtrip | `PARTIALLY_TESTED` | Повторный scan GLB и SHA-256 | Больше форматов | WebP, shell, контроль подмены | Без изменения к v14 |
+| AT16 | Collision | `NOT_STARTED` | — | Примитив/convex/triangle proxy не перекрывает protected проходы; limits engine соблюдены | NOT_TESTED | Без изменения к v14 |
+| AT17 | Failure/retry | `VERIFIED` | Отказ, следующий безопасный кандидат, резерв с обязательной QA | Расширение корпуса | Shell, incomplete, provider failure, v4 selection | Повторены cancellation/fallback |
+| AT18 | Cancel / crash / disk full | `PARTIALLY_TESTED` | Отмена во время renderer, отказ процесса и timeout | Disk-full и восстановление всего задания | Worker/GUI и отказ супервизора | Без изменения к v14 |
+| AT19 | Malformed input | `PARTIALLY_TESTED` | Malformed/WebP/индексы и перезапуск sanitizer | Fuzz, OOM и hostile corpus | CTest Debug/Release/ASan+UBSan | Без изменения к v14 |
+| AT20 | Batch/CLI | `PARTIALLY_TESTED` | CLI и детерминированные fixtures | 100 jobs, утечки, reuse | CLI tests; stress NOT_TESTED | Без изменения к v14 |
+| AT21 | HLOD (v2) | `NOT_STARTED` | — | Parent/child selection, portal safety, measured draw calls/culling, shared textures | NOT_TESTED | Без изменения к v14 |
+| AT22 | Impostor (v2) | `NOT_STARTED` | — | Holdout views и lighting/alpha QA, shader + metadata совместимы с target | NOT_TESTED | Без изменения к v14 |
+| AT23 | Native CPU parity | `BLOCKED` | Проверены локальные macOS CPU fixtures | Обязательный объём AT01–AT20 на обеих ОС | Windows NOT_TESTED | Mac проверен, Windows NOT_TESTED |
+| AT24 | Packaging | `PARTIALLY_TESTED` | SDK ZIP 0.6.0 на двух версиях Blender | Windows и чистые установки | 2 background и 2 GUI | Без изменения к v14 |
+| AT25 | Backend failure | `NOT_STARTED` | — | Эмулировать driver/device lost, OOM, timeout, incompatible feature; bounded fallback на CPU из checkpoint или явная typed failure; не публиковать повреждённый output | NOT_TESTED | Без изменения к v14 |
+| AT26 | Cross-platform fidelity | `BLOCKED` | Тестовый corpus существует | Запустить идентичный набор и сравнить обе платформы | Windows runner отсутствует | Без изменения к v14 |
+| AT27 | Resource accounting | `PARTIALLY_TESTED` | Native time, memory preflight, sampled process-tree RSS | OS hard cap, VRAM, Windows | 24,92 с и 917 MB для полного D′ | 36 fresh jobs с sampled RSS и wall time |
+| AT28 | OS filesystem / IPC | `PARTIALLY_TESTED` | Фазовый IPC с hash, swap detection | Windows paths и filesystem faults | Контрактные тесты и GUI | Без изменения к v14 |
+| AT29 | GPU parity (при выпуске backend) | `DEFERRED` | — | CUDA/Metal сравниваются с CPU reference по operation-level fixtures и end-to-end QA; отсутствие ускорителя не ломает CPU pipeline; ускорение подтверждено полным временем с transfers | Владелец перенёс GPU на более поздний этап | Без изменения к v14 |
 
 ## 20. Текущая архитектура проекта
 
-IN_PROGRESS
+C++20 SDK содержит модель topology/corners/wedges и отделён от Python/bpy. CPU meshoptimizer связан с backend, Blender выполняет snapshot, управление worker и Cycles QA. Версии cgltf 1.15, meshoptimizer 1.3, nlohmann-json 3.12.0. Исследовательские C++ baseline и replay связываются только с нужными native targets. Структуры lineage, conservative repair и spatial safety рассмотрены по отдельности. Универсальный repair, GPU, новые production-зависимости и новый exporter в итерацию не вошли. [Технический контракт](reports/provenance-contract.md)
 
 ## 21. Platform Support Matrix
 
-IN_PROGRESS
+| Платформа | Доказательство v15 |
+|---|---|
+| macOS 15.6.1 ARM64, M2 Max, 32 GiB, Apple Clang 17.0.0, CMake 4.5.1, Ninja 1.13.2 | 3 native конфигурации и 18 прохождений CTest, CMake-стенд, замеры времени и RSS, QA. |
+| Blender 4.5.17 и 5.2.0 LTS, Mac | GUI/background на обеих версиях. Основной сравнительный прогон и ручной Edit Mode replay — 5.2.0. |
+| Windows x64 | NOT_TESTED. Нет нативной проверки в этой итерации, Windows benchmark/память отсутствуют. |
+| Чистая macOS 14, Linux, GPU | NOT_TESTED. FPS, VRAM, ускорение GPU и паритет платформ NOT_MEASURED. |
 
 ## 22. Известные проблемы и технический долг
 
-IN_PROGRESS
+Состояние реестра на 2026-12-03. У AO-003, AO-006, AO-012 и AO-026 появились дополнительные данные. AO-027 остаётся OPEN. Для отсутствующего clean corpus заведена AO-028.
+
+| ID | Первый отчёт | Приоритет | Проблема и свидетельство | Влияние и критерий решения | Статус |
+|---|---|---|---|---|---|
+| AO-001 | v1 | P1 | Windows x64 имеет presets/CI, native build/run NOT_TESTED. Доступного remote/runner не было. | Подтвердить нативную сборку, одинаковый corpus/QA и установку Blender ZIP на Windows. | BLOCKED |
+| AO-002 | v1 | P1 | Alcove отклонён в 0.1.0. Поддержка двух texture extensions проходит на фикстуре 0.2.0, полный asset не проверен. | Прогнать alcove на Windows с фиксацией лимитов, времени, GLB validation и визуального сходства. | OPEN |
+| AO-003 | v1 | P1 | На v1 0/12 полный успех. v2 дал два частичных выхода и сокращение до 5,71%/1,20% в новой ограниченной выборке. | В v4 Scoop достиг 39,51%, Fish 9,35%. В v5 старый Scoop LOD0 отклонён. В v6 новый Scoop дал 26,14% и staged LOD1, а Fish завершился без LOD. Широкий корпус и дальние LOD требуют проверки. На синтетической сфере при 50% Decimate прошёл с 2560, SDK с 4694. Проанализировать предложения и nonmonotonic budgets при неизменных gates. v15 | OPEN |
+| AO-005 | v1 | P1 | Visual QA 0.2.0 работает отдельной командой и не влияет на штатный Optimize Asset. | 0.3.0 worker требует selection и holdout, выполнены WebP E2E и модальный Optimize Asset на двух Blender. | RESOLVED |
+| AO-006 | v1 | P2 | GLB writer может преобразовать KHR_mesh_quantization в float32, увеличивая bytes при меньшем triangle count. Scoop LOD0 318 180 → 369 880 байт. | На исходной решётке UINT16 проверено точное кодирование с декодированием и восьмью ракурсами. Для других типов и material-heavy моделей остаётся OPEN. На rock-3 рост 51 632 байта полностью объяснён расширением NORMAL/UV и размерами прочих views. Проверить сохранение точности упакованных атрибутов, decode и размер. v14 В v15 разделены эффекты числа wedges и ширины индексов на трёх fixtures. Для NORMAL/TEXCOORD действует отдельный критерий decode и texel QA. v15 | OPEN |
+| AO-007 | v1 | P1 | AT04 требует диагностики и безопасного исправления пересечений. | v5 проверяет всю поддерживаемую статическую сцену и регистрирует происхождение пар. В v7 четыре оболочки Scoop устранили зарегистрированные контакты ценой объединения 11 компонентов в один. В v8 локальный fit исправил три складки на holdout. Для Scoop из 124 регионов допущено 0. В v9 устранены 288 пар на новом синтетическом holdout. Для выбранного R5363 две стороны не подтверждены. Открыты реальный безопасный ремонт и Windows. | OPEN |
+| AO-008 | v2 | P1 | Fish имеет одно защищённое non-manifold ребро. Причина неоднозначных дыр часто неизвестна из одной геометрии. | Fish сохранил защищённое ребро. В 0.4 менее агрессивный LOD0 прошёл финальный контроль. В v6 native intersection veto отклонил оба геометрически допустимых плана. В v7 на снимке обнаружены четыре грани 1004–1007 у ребра 530–541. Выбор соединения листов неоднозначен. | OPEN |
+| AO-009 | v1 | P2 | Неполная проверка RAM budgets, disk-full, crash/stale lock, OOM и восстановления. | Нагрузочные/инъекционные сценарии с измерением ресурсов и без corrupt output. | OPEN |
+| AO-010 | v1 | P2 | macOS 14 — deployment target; запуск на чистой 14.0 и distribution signing не подтверждены. | Установить deployment ZIP на чистой поддерживаемой системе, проверить update/uninstall и подпись. | OPEN |
+| AO-011 | v1 | P1 | В 0.1.0 worker мог вернуть partial без LOD. | В 0.2.0 отдельные CLI tests подтвердили failed/exit 4 без valid LOD0 и явную метку совместимого fallback. | RESOLVED |
+| AO-012 | v1 | P2 | v13 инвентаризировал 26 текстурированных GLB, у всех один класс OPAQUE Base Color. 4 пилота, один уменьшенный принятый LOD. | Для закрытия нужны реальные модели с другими материалами, alpha и UV с подтверждённой Visual QA. v13 На v14 один реальный материал принят при REPACK, другой ассет того же семейства отклонён. v14 В v15 повторены single Base Color и ORM controls, профессиональный PBR вход отсутствует. v15 | OPEN |
+| AO-013 | v2 | P2 | Операции repair/retries могут увеличить время/RSS. Сопоставимого A/B производительности нет. | Есть измерения 0.2/0.3 с отдельным временем worker/renderer на Scoop. Для устойчивых оценок нужны повторы и Windows. | OPEN |
+| AO-014 | v1 | P2 | Нет подтверждённых стабильного SDK API/ABI и batch stress. | Определить публичный контракт и выполнить long-run tests на обеих ОС. | OPEN |
+| AO-015 | v2 | P1 | На WebP-фикстуре 40% native pass имел IoU 0,99430 и провалил LOD0 visual threshold 0,995. | Зафиксирован реальный WebP E2E regression. 1280 отклонено, 2560 принято после двух фаз. | RESOLVED |
+| AO-016 | v1 | P1 | В раннем ZIP отсутствовал execute bit; первоначальная версия модального кода читала отсутствующий Event.timer. | Исправлены запуск копии worker и TIMER polling. GUI smoke и отмена прошли на Blender 4.5.17 и 5.2.0, повторены в v2. | RESOLVED |
+| AO-017 | v2 | P2 | Расширены обязательные поля и статусы JSON при том же `schema_version = "1.0"`. Клиенты 0.1.0 не проверены. | Новые manifest/report/events используют 2.0, старые и смешанные версии отвергаются. Контракт, схемы и тесты миграции включены в 0.3.0. | RESOLVED |
+| AO-018 | v3 | P2 | Дальние proposals оставляют мало доступных соседних surviving vertices. | Лучший geometry-допустимый дополнительный план v4 дал 19 848 треугольников. В v6 staged дал 20 754 после 23 454 на Scoop. Открыты переносимость на другие модели и дальние уровни. | OPEN |
+| AO-019 | v3 | P1 | Для Fish на диагональном holdout появилось 7 новых enclosed pixels. | На записанном снимке результат зависит от alpha threshold. Причина конкретного просвета в 3D остаётся неопределённой. Допустимая альтернатива прошла финальный контроль. | OPEN |
+| AO-020 | v4 | P2 | Подготовка резервов увеличивает native time Scoop в наблюдаемом прогоне. | В v6 измерены раздельные времена refit, narrow и полных проверок. Нужны серии на одном стенде и сокращение стоимости резервов. | OPEN |
+| AO-021 | v5 | P1 | Все три плана Scoop отклонены. При изменении контактирующих граней может потеряться доказательство наследования. | В 0.6.0 Scoop LOD0 23 454 прошёл исходные пороги, обе фазы Cycles и три проверки контактов. Расширение покрытия остаётся в AO-007. | RESOLVED |
+| AO-022 | v7 | P1 | Два побайтно идентичных входа сферы допускают противоположную авторскую разметку апертуры. Локальный метод предлагает одинаковое заполнение. | Лаборатория v8 одинаково воздерживается без свидетельства, проверяет конфликт и неподтверждённый источник. Достоверная декларация доступна лишь в синтетике. Для SDK нужен реальный источник данных и проверка допустимости. | OPEN |
+| AO-023 | v7 | P1 | Четыре оболочки Scoop сливают 11 компонентов в один, лучший IoU 0,97668. На контролях страдают зазоры и открытые листы. | Получить пригодную reference при сохранении компонентов, формы и конструктивных проёмов, проверить эффект перед упрощением. | OPEN |
+| AO-024 | v8 | P1 | Единый гладкий граф над локальной плоскостью не имеет подтверждённой опоры ни в одном из 124 регионов Scoop. На трёх лучших участках затрагиваются защищённые особенности, нормали расходятся. | В v9 сохранение обеих сторон, линии и внешней геометрии проверено на 5/5 отложенных синтетических повреждениях. На R5363, R6153 и R5206 две устойчивые стороны не выделены. Из семи структурно подходящих регионов четыре не исследованы. Для закрытия нужен принятый ремонт реального дефекта и проверка на нескольких ассетах. В v10 область применимости объёмного метода на Scoop также оказалась пустой. v9 | OPEN |
+| AO-025 | v10 | P1 | Устойчивый знак около внешнего пояса не гарантирует корректную замкнутую область или сохранение тонких стенок. У 8/124 регионов Scoop одновременно пригодны пояс и контур, 0 допустимы для объёмного ремонта. | Для закрытия нужен независимый реальный пример с подтверждённой внутренней стороной, сохранением стенок и корректным швом при тех же QA. Подтвердить покрытие на дополнительных Low-ассетах. | OPEN |
+| AO-026 | v11 | P1 | WebP reprojected atlas при 100% корректном interior mapping имеет local max linear RGB 0,22860 и худший Cycles MAE 0,34126. | В v12 исправлен общий знак UV-поворота native/oracle, выделены ошибка дискретизации и порядок фильтрации Blender. На 512² новый WebP atlas прошёл max 0,04179 и Cycles 0,02045. На новых fixtures есть обоснованный локальный veto. В v13 для четырёх реальных моделей 0 новых atlas прошли. Требуются покрытие мелких charts и подтверждение локальной точности на нескольких реальных материалах. v12 · v13 На v14 exact REPACK одного Base Color прошёл полный footprint; 12 xatlas-попыток и новый holdout не прошли. Пространственная надёжность и несколько реальных материалов открыты. v14 В v15 исходные углы подтвердили 8080 из 9476 граней. Гибрид не снял 49 spatial veto и сохранил local max 0,34607 при 512². v15 | OPEN |
+| AO-027 | v13 | P2 | На совместной rotation и неравномерном scale измерено расхождение порядка операций Three.js r180 с текущим контрактом. | Проверить ещё один независимый renderer на signed/positive и UV override при фиксированном образце. v13 Babylon.js 8.38.0 подтвердил нормативную композицию и UV1. Требуется переносимый результат на проблемном combined transform, включая Three.js. v14 | OPEN |
+| AO-028 | v15 | P1 | На 2026-12-03 во всех шести категориях локального clean corpus 0 GLB. | Снять инвентарь владельца, выбрать до шести компактных профессиональных моделей и проверить исходное качество и сравнение на одинаковых gates. | BLOCKED |
 
 ## 23. Максимальная автоматизация — One-Click Pipeline
 
-IN_PROGRESS
+| Компонент Optimize Asset | Режим 0.6.0 |
+|---|---|
+| Snapshot, preflight, classification | Автоматически снимает выделение, запускает отдельный CPU worker, читает GLB и original inventory. |
+| Repair | Консервативные изменения, карта граней и углов, repaired → original проверяется целиком. Семантически неопределённый контакт может остаться только с доказанным происхождением. |
+| Geometry / LOD | Независимый поиск по умолчанию. На поддерживаемой поверхности при наличии исключительных контактов автоматически применяется combined. Staged LOD1 используется по явному параметру visual host. |
+| QA | Native, decoded, SHA, geometry, topology, sampled Cycles, final veto. Без visual provider CLI явно помечает geometry_only. |
+| Отмена, результат и резерв | UI прогресса и отмены, транзакция, отдельная коллекция, fallback только при прохождении всех применимых проверок. При отсутствии допустимого LOD0 публикуется диагностика failed без выходного LOD. |
+| UV, materials, visibility, GPU | Действующие атрибуты передаются. Visibility removal, генерация атласов, casting и GPU ожидают своих этапов. |
+| Исследовательский P04 | Отдельный CPU-стенд, слепое построение, новый GLB и отчёт. Для Scoop публикации нет. В Blender действует conservative repair SDK 0.6.0. |
+| Material casting | Отдельный исследовательский executable и управляющий QA-runner. В лаборатории пилот сравнивает REUSE, необходимость новой UV, финальные gates и стоимость; ограниченные linear ORM и exact lattice включаются отдельными планами. Штатный Optimize Asset использует pass-through. |
+
+Обе версии Blender повторно прошли GUI и background. Новые baseline, аудит ремонта и corner trace доступны отдельными исследовательскими командами.
 
 ## 24. Итоговая оценка выполнения задачи
 
-IN_PROGRESS
+**PARTIAL.** Предварительная серия и сравнительный аудит завершены. Оценка профессиональных clean-моделей — BLOCKED (AO-028).
+
+1. **Насколько эффективен SDK на качественной геометрии?** Диапазон на трёх известных синтетических поверхностях при одинаково строгом LOD0 — 8,32–90,04% сокращения. На профессиональных объектах ответ пока не измерен.
+2. **Каков разрыв с Decimate?** На сфере при одинаковых gates Decimate достиг 2560, SDK 4694. На открытой плоскости и рельефе Decimate менял границу. Универсального ранжирования по этой выборке нет.
+3. **Что ограничивает simplifier?** На замкнутой сфере нет дефектов. Строгий p95 отклонил более редкие варианты SDK, хотя решение Decimate на 50% прошло. На плоскости принятый бюджет зависит от траектории поиска: запрос 10% дал 204, запрос 50% дал 1962. Причины отдельных upstream collapse недоступны.
+4. **Что обусловлено AI-дефектами?** На Scoop важны существующие пересечения и доказуемость наследования. После Blender roundtrip набор атрибутов нормалей меняет пригодность guarded пути. Bottle сохраняет fallback. У простых fixtures этих причин нет.
+5. **Помог ли Merge by Distance?** Удалил сотни и тысячи Blender-вершин на двух объектах при идентичных координатах и различных атрибутах. Ни один из трёх итоговых бюджетов не улучшился. На отрицательных примерах потеряны зазор и целый материал.
+6. **Где уже есть эффект?** На планарной панели с сохранённым контуром, в меньшей степени на relief с UV-швом. Для AI подтверждены конкретный guarded Scoop и ограниченный текстурированный rock-3. Профессиональный класс по этим примерам не подтверждается.
+7. **Что принесёт практическую пользу?** Проверить поиск альтернативных placement/кандидатов на реальных гладких поверхностях с таким же p95. Отдельно сохранить компактные NORMAL/UV там, где повторный decode проходит QA. Смысл обоих улучшений можно измерить в принятом бюджете и байтах.
+8. **Что развивать дальше?** Ограниченная независимая серия на заполненном clean corpus, затем targeted исследование по установленному типу ограничения. Для AO-026 нужен дополнительный проверенный пространственный источник, работающий на швах и у близких листов. Новая итерация не открывалась.
 
 ## 25. Independent Technical Review
 
-IN_PROGRESS
+Воспроизводится ли вывод о placement на независимом замкнутом объекте с UV и другими нормалями? Насколько сохраняется ранжирование при одинаковом числе render vertices, а не только треугольников? Текущий контурный gate чувствителен к иному разбиению коллинеарных граничных сегментов. Для изменения смысла этой проверки потребуются отдельные требования и отрицательные контроли. Ракурсы Cycles и сэмплированные расстояния покрывают ограниченное множество точек.
+
+Проверяющему доступны raw pixels для одного сравнения, координаты двух отрицательных геометрий и дополнительный масштабный контроль. Посчитать gap, winding и bilinear цвет можно без Blender. Для повторной полной геометрической проверки по каждой грани реальных моделей нужен доступ к локальным исходникам. Нельзя оценить частоту ошибочного source ID на всех изменённых реальных точках без разметки. Времена включают запуск процессов, дискретный RSS суммирует разделяемые страницы и может пропускать пики. [Команды и пределы](code-review/reproduce.md)
 
 ## 26. Рекомендуемые следующие этапы
 
-IN_PROGRESS
+1. **P1, AO-028.** При доступном clean corpus выбрать до 4–6 компактных объектов с исходной диагностикой. Зафиксировать выбор до измерения и повторить общие бюджеты. Результат — подтверждаемая таблица по классам, включая отказы.
+2. **P1, AO-003.** Проверить несколько консервативных предложений размещения на закрытых поверхностях, предварительно зафиксировать критерий улучшения относительно 4694/5120 и нулевые регрессии на границах. Собственный новый simplifier требует дополнительных свидетельств.
+3. **P2, AO-006.** Измерить исходные форматы нормалей/UV и их безопасную повторную запись с QA в texels и байтах. [Критерии](reports/size-analysis.md)
+4. **P1, AO-026.** Только по отдельному решению — расширить подсказки для spatial candidate search и проверить известную истину сначала на отрицательных контролях. Смена метода требует новой независимой модели. [Контракт](reports/provenance-contract.md)

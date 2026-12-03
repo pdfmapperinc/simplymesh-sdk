@@ -1,0 +1,8 @@
+Staged checkout, full historical archive: OK: v1, v10, v11, v12, v13, v14, v15, v2, v3, v4, v5, v6, v7, v8, v9
+Standalone v15: PASS: 60 comparisons, 36 timed repeats, raw Cycles pixels, weld/scale witnesses, 49 vetoes, 4113 bilinear, regressions, 27 source identities and archive digests
+Negative: removed-material assertion rejected a modified weld witness despite refreshed digest.
+Working checkout: OK: v15
+No tracked changes to v1-v14: PASS
+Final implementation 0e01389: fresh ignored corpus initialization PASS, Release rebuild and CTest 6/6 (5.96 s).
+Full code patch: forward check at fc238b9 and reverse check at 0e01389 PASS.
+Final staged standalone and full archive verification PASS.

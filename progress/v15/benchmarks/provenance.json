@@ -1,0 +1,1970 @@
+{
+ "A": {
+  "source": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+  "lod": "dcec7fc3b73a93232295bd71df0654acfa57bb5604b5a548ad3649c5fc015645",
+  "corner_bytes": 113712,
+  "corner_sha": "89947413c6eb553bff1c91956b38a7bb24ba6f1d11db42cb8bc815e6ed457154",
+  "certified_faces": 8080,
+  "changed_or_unproven": 1396,
+  "table_seconds": 0.44707924999999993,
+  "rows": [
+   {
+    "method": "A",
+    "resolution": 512,
+    "confirmed": 151067,
+    "counts": {
+     "ambiguous": 6,
+     "unmapped": 43,
+     "spatial_valid": 151067,
+     "verified_exact": 110300,
+     "different_spatial_id_on_certifiable_face": 0
+    },
+    "original_unknowns": [
+     {
+      "state": "ambiguous",
+      "face": 4965,
+      "topological_certificate": true,
+      "count": 2
+     },
+     {
+      "state": "ambiguous",
+      "face": 7894,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 9453,
+      "topological_certificate": true,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 852,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 927,
+      "topological_certificate": false,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 1414,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 2678,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 3999,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 4113,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 6064,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7434,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7480,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7528,
+      "topological_certificate": false,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 7617,
+      "topological_certificate": false,
+      "count": 4
+     },
+     {
+      "state": "unmapped",
+      "face": 8039,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 8913,
+      "topological_certificate": false,
+      "count": 2
+     }
+    ],
+    "false_promotions_of_spatial_veto": 0,
+    "wrong_sources_on_changed_real_faces": "NOT_MEASURED",
+    "published": false,
+    "rgb": {
+     "max": 0.34606711832868475,
+     "p95": 0.027501817655199986,
+     "p99": 0.06458012265152056
+    },
+    "alpha": {
+     "max": 1.0,
+     "p95": 0.0,
+     "p99": 1.1102230246251565e-16
+    },
+    "face4113": {
+     "source": -1,
+     "votes": [
+      4679,
+      4680,
+      4681,
+      4682,
+      4683,
+      4684,
+      4685,
+      4686,
+      4687,
+      4688,
+      4689,
+      4691,
+      4692,
+      4694,
+      4695,
+      4696
+     ],
+     "reference": [
+      0.5818089171650631,
+      0.34296935234398895,
+      0.1132174323379409,
+      1.0
+     ],
+     "actual": [
+      0.23574179883637833,
+      0.13476199540673495,
+      0.04334543235159549,
+      0.41138037822327456
+     ]
+    },
+    "atlas_equal_A": true,
+    "sha": "3af30862256ced2b3ad600f957a538ad8dfbaea351b6d9c833e67a02b9f53d7f",
+    "algorithm_seconds": 0.19609025000000002,
+    "render_timing": {
+     "command": [
+      "<PROJECT>/.deps/research-py/bin/python",
+      "<PROJECT>/tools/visual_qa.py",
+      "--blender",
+      "/Applications/Blender.app/Contents/MacOS/Blender",
+      "--source",
+      "<PROJECT>/Test AI glb models/Textures models/rock - 3/meshy-2026-11-28T18-58-23-840Z.glb",
+      "--candidate",
+      "<PROJECT>/out/v15/material/E-512/stage/diagnostic-only.glb",
+      "--out",
+      "<PROJECT>/out/v15/provenance/render-A",
+      "--size",
+      "256"
+     ],
+     "seconds": 2.5747945000000003,
+     "max_process_rss_bytes": 582500352,
+     "code": 0
+    },
+    "visual": {
+     "iou_limit": 0.995,
+     "worst_iou": 0.9998230401698814,
+     "worst_holdout_iou": 0.9998518299007261,
+     "worst_masked_rgb_mae_linear": 0.007491062395274639,
+     "new_enclosed_background_pixels": 0,
+     "views": [
+      {
+       "iou": 0.9999115044247787,
+       "reference_pixels": 11299,
+       "lost_pixels": 0,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.006221118848770857,
+       "view": "front",
+       "holdout": false
+      },
+      {
+       "iou": 0.9998230401698814,
+       "reference_pixels": 11301,
+       "lost_pixels": 1,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.0046829478815197945,
+       "view": "rear",
+       "holdout": false
+      },
+      {
+       "iou": 1.0,
+       "reference_pixels": 10652,
+       "lost_pixels": 0,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.0044974684715271,
+       "view": "left",
+       "holdout": false
+      },
+      {
+       "iou": 0.9999061649619968,
+       "reference_pixels": 10656,
+       "lost_pixels": 0,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.005696933250874281,
+       "view": "right",
+       "holdout": false
+      },
+      {
+       "iou": 1.0,
+       "reference_pixels": 15934,
+       "lost_pixels": 0,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.007491062395274639,
+       "view": "above",
+       "holdout": false
+      },
+      {
+       "iou": 0.9998745452264459,
+       "reference_pixels": 15942,
+       "lost_pixels": 2,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.0008699228637851775,
+       "view": "below",
+       "holdout": false
+      },
+      {
+       "iou": 1.0,
+       "reference_pixels": 14094,
+       "lost_pixels": 0,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.0072816526517271996,
+       "view": "diagonal",
+       "holdout": true
+      },
+      {
+       "iou": 0.9998518299007261,
+       "reference_pixels": 13497,
+       "lost_pixels": 1,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.0023225483018904924,
+       "view": "lower-diagonal",
+       "holdout": true
+      }
+     ],
+     "passed_sampled_views": true
+    },
+    "total_seconds": 2.771107875
+   },
+   {
+    "method": "A",
+    "resolution": 1024,
+    "confirmed": 604202,
+    "counts": {
+     "ambiguous": 28,
+     "unmapped": 140,
+     "spatial_valid": 604202,
+     "verified_exact": 441294,
+     "different_spatial_id_on_certifiable_face": 0
+    },
+    "original_unknowns": [
+     {
+      "state": "ambiguous",
+      "face": 2326,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 4965,
+      "topological_certificate": true,
+      "count": 10
+     },
+     {
+      "state": "ambiguous",
+      "face": 7415,
+      "topological_certificate": true,
+      "count": 5
+     },
+     {
+      "state": "ambiguous",
+      "face": 7894,
+      "topological_certificate": true,
+      "count": 4
+     },
+     {
+      "state": "ambiguous",
+      "face": 7895,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 9453,
+      "topological_certificate": true,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 47,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 852,
+      "topological_certificate": false,
+      "count": 5
+     },
+     {
+      "state": "unmapped",
+      "face": 927,
+      "topological_certificate": false,
+      "count": 20
+     },
+     {
+      "state": "unmapped",
+      "face": 1414,
+      "topological_certificate": false,
+      "count": 12
+     },
+     {
+      "state": "unmapped",
+      "face": 1558,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 1622,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 2043,
+      "topological_certificate": false,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 2678,
+      "topological_certificate": false,
+      "count": 15
+     },
+     {
+      "state": "unmapped",
+      "face": 3999,
+      "topological_certificate": false,
+      "count": 6
+     },
+     {
+      "state": "unmapped",
+      "face": 4113,
+      "topological_certificate": false,
+      "count": 10
+     },
+     {
+      "state": "unmapped",
+      "face": 6064,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 7428,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7434,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 7480,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 7528,
+      "topological_certificate": false,
+      "count": 28
+     },
+     {
+      "state": "unmapped",
+      "face": 7617,
+      "topological_certificate": false,
+      "count": 10
+     },
+     {
+      "state": "unmapped",
+      "face": 8039,
+      "topological_certificate": false,
+      "count": 6
+     },
+     {
+      "state": "unmapped",
+      "face": 8913,
+      "topological_certificate": false,
+      "count": 2
+     }
+    ],
+    "false_promotions_of_spatial_veto": 0,
+    "wrong_sources_on_changed_real_faces": "NOT_MEASURED",
+    "published": false,
+    "total_seconds": 0.07561874999999985
+   },
+   {
+    "method": "A",
+    "resolution": 2048,
+    "confirmed": 2416954,
+    "counts": {
+     "ambiguous": 105,
+     "unmapped": 607,
+     "spatial_valid": 2416954,
+     "verified_exact": 1765454,
+     "different_spatial_id_on_certifiable_face": 0
+    },
+    "original_unknowns": [
+     {
+      "state": "ambiguous",
+      "face": 75,
+      "topological_certificate": true,
+      "count": 4
+     },
+     {
+      "state": "ambiguous",
+      "face": 2326,
+      "topological_certificate": true,
+      "count": 4
+     },
+     {
+      "state": "ambiguous",
+      "face": 4965,
+      "topological_certificate": true,
+      "count": 30
+     },
+     {
+      "state": "ambiguous",
+      "face": 5385,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 6070,
+      "topological_certificate": true,
+      "count": 3
+     },
+     {
+      "state": "ambiguous",
+      "face": 7415,
+      "topological_certificate": true,
+      "count": 12
+     },
+     {
+      "state": "ambiguous",
+      "face": 7742,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 7894,
+      "topological_certificate": true,
+      "count": 18
+     },
+     {
+      "state": "ambiguous",
+      "face": 7895,
+      "topological_certificate": true,
+      "count": 2
+     },
+     {
+      "state": "ambiguous",
+      "face": 8620,
+      "topological_certificate": true,
+      "count": 2
+     },
+     {
+      "state": "ambiguous",
+      "face": 9453,
+      "topological_certificate": true,
+      "count": 28
+     },
+     {
+      "state": "unmapped",
+      "face": 47,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 852,
+      "topological_certificate": false,
+      "count": 19
+     },
+     {
+      "state": "unmapped",
+      "face": 927,
+      "topological_certificate": false,
+      "count": 86
+     },
+     {
+      "state": "unmapped",
+      "face": 1414,
+      "topological_certificate": false,
+      "count": 96
+     },
+     {
+      "state": "unmapped",
+      "face": 1557,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 1558,
+      "topological_certificate": false,
+      "count": 4
+     },
+     {
+      "state": "unmapped",
+      "face": 1622,
+      "topological_certificate": false,
+      "count": 6
+     },
+     {
+      "state": "unmapped",
+      "face": 2043,
+      "topological_certificate": false,
+      "count": 16
+     },
+     {
+      "state": "unmapped",
+      "face": 2678,
+      "topological_certificate": false,
+      "count": 114
+     },
+     {
+      "state": "unmapped",
+      "face": 3999,
+      "topological_certificate": false,
+      "count": 26
+     },
+     {
+      "state": "unmapped",
+      "face": 4113,
+      "topological_certificate": false,
+      "count": 38
+     },
+     {
+      "state": "unmapped",
+      "face": 4581,
+      "topological_certificate": false,
+      "count": 4
+     },
+     {
+      "state": "unmapped",
+      "face": 6064,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 7428,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 7434,
+      "topological_certificate": false,
+      "count": 34
+     },
+     {
+      "state": "unmapped",
+      "face": 7480,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 7528,
+      "topological_certificate": false,
+      "count": 65
+     },
+     {
+      "state": "unmapped",
+      "face": 7617,
+      "topological_certificate": false,
+      "count": 41
+     },
+     {
+      "state": "unmapped",
+      "face": 8039,
+      "topological_certificate": false,
+      "count": 24
+     },
+     {
+      "state": "unmapped",
+      "face": 8913,
+      "topological_certificate": false,
+      "count": 10
+     }
+    ],
+    "false_promotions_of_spatial_veto": 0,
+    "wrong_sources_on_changed_real_faces": "NOT_MEASURED",
+    "published": false,
+    "total_seconds": 0.22762737499999997
+   }
+  ],
+  "max_python_process_rss_bytes": 541671424,
+  "sampled_tree": {
+   "code": 0,
+   "elapsed": 3.86948225,
+   "sampled_tree_rss_bytes": 862339072,
+   "samples": 39,
+   "interval_s": 0.075
+  }
+ },
+ "B": {
+  "source": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+  "lod": "dcec7fc3b73a93232295bd71df0654acfa57bb5604b5a548ad3649c5fc015645",
+  "corner_bytes": 113712,
+  "corner_sha": "89947413c6eb553bff1c91956b38a7bb24ba6f1d11db42cb8bc815e6ed457154",
+  "certified_faces": 8080,
+  "changed_or_unproven": 1396,
+  "table_seconds": 0.43646066600000005,
+  "rows": [
+   {
+    "method": "B",
+    "resolution": 512,
+    "confirmed": 110300,
+    "counts": {
+     "ambiguous": 6,
+     "unmapped": 40810,
+     "spatial_valid": 151067,
+     "verified_exact": 110300,
+     "different_spatial_id_on_certifiable_face": 0
+    },
+    "original_unknowns": [
+     {
+      "state": "ambiguous",
+      "face": 4965,
+      "topological_certificate": true,
+      "count": 2
+     },
+     {
+      "state": "ambiguous",
+      "face": 7894,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 9453,
+      "topological_certificate": true,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 852,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 927,
+      "topological_certificate": false,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 1414,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 2678,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 3999,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 4113,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 6064,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7434,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7480,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7528,
+      "topological_certificate": false,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 7617,
+      "topological_certificate": false,
+      "count": 4
+     },
+     {
+      "state": "unmapped",
+      "face": 8039,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 8913,
+      "topological_certificate": false,
+      "count": 2
+     }
+    ],
+    "false_promotions_of_spatial_veto": 0,
+    "wrong_sources_on_changed_real_faces": "NOT_MEASURED",
+    "published": false,
+    "rgb": {
+     "max": 0.8836780699982137,
+     "p95": 0.11373875846563244,
+     "p99": 0.2423261258735062
+    },
+    "alpha": {
+     "max": 1.0,
+     "p95": 1.0,
+     "p99": 1.0
+    },
+    "face4113": {
+     "source": -1,
+     "votes": [
+      4679,
+      4680,
+      4681,
+      4682,
+      4683,
+      4684,
+      4685,
+      4686,
+      4687,
+      4688,
+      4689,
+      4691,
+      4692,
+      4694,
+      4695,
+      4696
+     ],
+     "reference": [
+      0.5818089171650631,
+      0.34296935234398895,
+      0.1132174323379409,
+      1.0
+     ],
+     "actual": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "atlas_equal_A": false,
+    "sha": "ac2fce7ad783b66eae866b60f55298d9921a69c4ecda99b9c8c99db21468d2d1",
+    "algorithm_seconds": 0.31069812499999994,
+    "render_timing": {
+     "command": [
+      "<PROJECT>/.deps/research-py/bin/python",
+      "<PROJECT>/tools/visual_qa.py",
+      "--blender",
+      "/Applications/Blender.app/Contents/MacOS/Blender",
+      "--source",
+      "<PROJECT>/Test AI glb models/Textures models/rock - 3/meshy-2026-11-28T18-58-23-840Z.glb",
+      "--candidate",
+      "<PROJECT>/out/v15/provenance/B-diagnostic.glb",
+      "--out",
+      "<PROJECT>/out/v15/provenance/render-B",
+      "--size",
+      "256"
+     ],
+     "seconds": 2.5684355839999995,
+     "max_process_rss_bytes": 586874880,
+     "code": 0
+    },
+    "visual": {
+     "iou_limit": 0.995,
+     "worst_iou": 0.9998230401698814,
+     "worst_holdout_iou": 0.9998518299007261,
+     "worst_masked_rgb_mae_linear": 0.10014405846595764,
+     "new_enclosed_background_pixels": 0,
+     "views": [
+      {
+       "iou": 0.9999115044247787,
+       "reference_pixels": 11299,
+       "lost_pixels": 0,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.09255478531122208,
+       "view": "front",
+       "holdout": false
+      },
+      {
+       "iou": 0.9998230401698814,
+       "reference_pixels": 11301,
+       "lost_pixels": 1,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.023363998159766197,
+       "view": "rear",
+       "holdout": false
+      },
+      {
+       "iou": 1.0,
+       "reference_pixels": 10652,
+       "lost_pixels": 0,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.049458712339401245,
+       "view": "left",
+       "holdout": false
+      },
+      {
+       "iou": 0.9999061649619968,
+       "reference_pixels": 10656,
+       "lost_pixels": 0,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.05136032775044441,
+       "view": "right",
+       "holdout": false
+      },
+      {
+       "iou": 1.0,
+       "reference_pixels": 15934,
+       "lost_pixels": 0,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.09486783295869827,
+       "view": "above",
+       "holdout": false
+      },
+      {
+       "iou": 0.9998745452264459,
+       "reference_pixels": 15942,
+       "lost_pixels": 2,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.007594370283186436,
+       "view": "below",
+       "holdout": false
+      },
+      {
+       "iou": 1.0,
+       "reference_pixels": 14094,
+       "lost_pixels": 0,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.10014405846595764,
+       "view": "diagonal",
+       "holdout": true
+      },
+      {
+       "iou": 0.9998518299007261,
+       "reference_pixels": 13497,
+       "lost_pixels": 1,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.016778819262981415,
+       "view": "lower-diagonal",
+       "holdout": true
+      }
+     ],
+     "passed_sampled_views": false
+    },
+    "total_seconds": 2.879367459
+   },
+   {
+    "method": "B",
+    "resolution": 1024,
+    "confirmed": 441294,
+    "counts": {
+     "ambiguous": 28,
+     "unmapped": 163048,
+     "spatial_valid": 604202,
+     "verified_exact": 441294,
+     "different_spatial_id_on_certifiable_face": 0
+    },
+    "original_unknowns": [
+     {
+      "state": "ambiguous",
+      "face": 2326,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 4965,
+      "topological_certificate": true,
+      "count": 10
+     },
+     {
+      "state": "ambiguous",
+      "face": 7415,
+      "topological_certificate": true,
+      "count": 5
+     },
+     {
+      "state": "ambiguous",
+      "face": 7894,
+      "topological_certificate": true,
+      "count": 4
+     },
+     {
+      "state": "ambiguous",
+      "face": 7895,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 9453,
+      "topological_certificate": true,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 47,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 852,
+      "topological_certificate": false,
+      "count": 5
+     },
+     {
+      "state": "unmapped",
+      "face": 927,
+      "topological_certificate": false,
+      "count": 20
+     },
+     {
+      "state": "unmapped",
+      "face": 1414,
+      "topological_certificate": false,
+      "count": 12
+     },
+     {
+      "state": "unmapped",
+      "face": 1558,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 1622,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 2043,
+      "topological_certificate": false,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 2678,
+      "topological_certificate": false,
+      "count": 15
+     },
+     {
+      "state": "unmapped",
+      "face": 3999,
+      "topological_certificate": false,
+      "count": 6
+     },
+     {
+      "state": "unmapped",
+      "face": 4113,
+      "topological_certificate": false,
+      "count": 10
+     },
+     {
+      "state": "unmapped",
+      "face": 6064,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 7428,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7434,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 7480,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 7528,
+      "topological_certificate": false,
+      "count": 28
+     },
+     {
+      "state": "unmapped",
+      "face": 7617,
+      "topological_certificate": false,
+      "count": 10
+     },
+     {
+      "state": "unmapped",
+      "face": 8039,
+      "topological_certificate": false,
+      "count": 6
+     },
+     {
+      "state": "unmapped",
+      "face": 8913,
+      "topological_certificate": false,
+      "count": 2
+     }
+    ],
+    "false_promotions_of_spatial_veto": 0,
+    "wrong_sources_on_changed_real_faces": "NOT_MEASURED",
+    "published": false,
+    "total_seconds": 0.06463854199999997
+   },
+   {
+    "method": "B",
+    "resolution": 2048,
+    "confirmed": 1765454,
+    "counts": {
+     "ambiguous": 105,
+     "unmapped": 652107,
+     "spatial_valid": 2416954,
+     "verified_exact": 1765454,
+     "different_spatial_id_on_certifiable_face": 0
+    },
+    "original_unknowns": [
+     {
+      "state": "ambiguous",
+      "face": 75,
+      "topological_certificate": true,
+      "count": 4
+     },
+     {
+      "state": "ambiguous",
+      "face": 2326,
+      "topological_certificate": true,
+      "count": 4
+     },
+     {
+      "state": "ambiguous",
+      "face": 4965,
+      "topological_certificate": true,
+      "count": 30
+     },
+     {
+      "state": "ambiguous",
+      "face": 5385,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 6070,
+      "topological_certificate": true,
+      "count": 3
+     },
+     {
+      "state": "ambiguous",
+      "face": 7415,
+      "topological_certificate": true,
+      "count": 12
+     },
+     {
+      "state": "ambiguous",
+      "face": 7742,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 7894,
+      "topological_certificate": true,
+      "count": 18
+     },
+     {
+      "state": "ambiguous",
+      "face": 7895,
+      "topological_certificate": true,
+      "count": 2
+     },
+     {
+      "state": "ambiguous",
+      "face": 8620,
+      "topological_certificate": true,
+      "count": 2
+     },
+     {
+      "state": "ambiguous",
+      "face": 9453,
+      "topological_certificate": true,
+      "count": 28
+     },
+     {
+      "state": "unmapped",
+      "face": 47,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 852,
+      "topological_certificate": false,
+      "count": 19
+     },
+     {
+      "state": "unmapped",
+      "face": 927,
+      "topological_certificate": false,
+      "count": 86
+     },
+     {
+      "state": "unmapped",
+      "face": 1414,
+      "topological_certificate": false,
+      "count": 96
+     },
+     {
+      "state": "unmapped",
+      "face": 1557,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 1558,
+      "topological_certificate": false,
+      "count": 4
+     },
+     {
+      "state": "unmapped",
+      "face": 1622,
+      "topological_certificate": false,
+      "count": 6
+     },
+     {
+      "state": "unmapped",
+      "face": 2043,
+      "topological_certificate": false,
+      "count": 16
+     },
+     {
+      "state": "unmapped",
+      "face": 2678,
+      "topological_certificate": false,
+      "count": 114
+     },
+     {
+      "state": "unmapped",
+      "face": 3999,
+      "topological_certificate": false,
+      "count": 26
+     },
+     {
+      "state": "unmapped",
+      "face": 4113,
+      "topological_certificate": false,
+      "count": 38
+     },
+     {
+      "state": "unmapped",
+      "face": 4581,
+      "topological_certificate": false,
+      "count": 4
+     },
+     {
+      "state": "unmapped",
+      "face": 6064,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 7428,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 7434,
+      "topological_certificate": false,
+      "count": 34
+     },
+     {
+      "state": "unmapped",
+      "face": 7480,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 7528,
+      "topological_certificate": false,
+      "count": 65
+     },
+     {
+      "state": "unmapped",
+      "face": 7617,
+      "topological_certificate": false,
+      "count": 41
+     },
+     {
+      "state": "unmapped",
+      "face": 8039,
+      "topological_certificate": false,
+      "count": 24
+     },
+     {
+      "state": "unmapped",
+      "face": 8913,
+      "topological_certificate": false,
+      "count": 10
+     }
+    ],
+    "false_promotions_of_spatial_veto": 0,
+    "wrong_sources_on_changed_real_faces": "NOT_MEASURED",
+    "published": false,
+    "total_seconds": 0.22541399999999978
+   }
+  ],
+  "max_python_process_rss_bytes": 567771136,
+  "sampled_tree": {
+   "code": 0,
+   "elapsed": 3.965963584,
+   "sampled_tree_rss_bytes": 925827072,
+   "samples": 40,
+   "interval_s": 0.075
+  }
+ },
+ "C": {
+  "source": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+  "lod": "dcec7fc3b73a93232295bd71df0654acfa57bb5604b5a548ad3649c5fc015645",
+  "corner_bytes": 113712,
+  "corner_sha": "89947413c6eb553bff1c91956b38a7bb24ba6f1d11db42cb8bc815e6ed457154",
+  "certified_faces": 8080,
+  "changed_or_unproven": 1396,
+  "table_seconds": 0.449202583,
+  "rows": [
+   {
+    "method": "C",
+    "resolution": 512,
+    "confirmed": 151067,
+    "counts": {
+     "ambiguous": 6,
+     "unmapped": 43,
+     "spatial_valid": 151067,
+     "verified_exact": 110300,
+     "different_spatial_id_on_certifiable_face": 0,
+     "supported_spatial": 39103,
+     "spatial_fallback": 1664
+    },
+    "original_unknowns": [
+     {
+      "state": "ambiguous",
+      "face": 4965,
+      "topological_certificate": true,
+      "count": 2
+     },
+     {
+      "state": "ambiguous",
+      "face": 7894,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 9453,
+      "topological_certificate": true,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 852,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 927,
+      "topological_certificate": false,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 1414,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 2678,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 3999,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 4113,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 6064,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7434,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7480,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7528,
+      "topological_certificate": false,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 7617,
+      "topological_certificate": false,
+      "count": 4
+     },
+     {
+      "state": "unmapped",
+      "face": 8039,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 8913,
+      "topological_certificate": false,
+      "count": 2
+     }
+    ],
+    "false_promotions_of_spatial_veto": 0,
+    "wrong_sources_on_changed_real_faces": "NOT_MEASURED",
+    "published": false,
+    "rgb": {
+     "max": 0.34606711832868475,
+     "p95": 0.027501817655199986,
+     "p99": 0.06458012265152056
+    },
+    "alpha": {
+     "max": 1.0,
+     "p95": 0.0,
+     "p99": 1.1102230246251565e-16
+    },
+    "face4113": {
+     "source": -1,
+     "votes": [
+      4679,
+      4680,
+      4681,
+      4682,
+      4683,
+      4684,
+      4685,
+      4686,
+      4687,
+      4688,
+      4689,
+      4691,
+      4692,
+      4694,
+      4695,
+      4696
+     ],
+     "reference": [
+      0.5818089171650631,
+      0.34296935234398895,
+      0.1132174323379409,
+      1.0
+     ],
+     "actual": [
+      0.23574179883637833,
+      0.13476199540673495,
+      0.04334543235159549,
+      0.41138037822327456
+     ]
+    },
+    "atlas_equal_A": false,
+    "sha": "0a28b080ea1d637b5a34430d17fd8788c2075fee2ff587ac16b956a6c50c0803",
+    "algorithm_seconds": 0.34119225,
+    "render_timing": {
+     "command": [
+      "<PROJECT>/.deps/research-py/bin/python",
+      "<PROJECT>/tools/visual_qa.py",
+      "--blender",
+      "/Applications/Blender.app/Contents/MacOS/Blender",
+      "--source",
+      "<PROJECT>/Test AI glb models/Textures models/rock - 3/meshy-2026-11-28T18-58-23-840Z.glb",
+      "--candidate",
+      "<PROJECT>/out/v15/provenance/C-diagnostic.glb",
+      "--out",
+      "<PROJECT>/out/v15/provenance/render-C",
+      "--size",
+      "256"
+     ],
+     "seconds": 2.565248708,
+     "max_process_rss_bytes": 580993024,
+     "code": 0
+    },
+    "visual": {
+     "iou_limit": 0.995,
+     "worst_iou": 0.9998230401698814,
+     "worst_holdout_iou": 0.9998518299007261,
+     "worst_masked_rgb_mae_linear": 0.007491068448871374,
+     "new_enclosed_background_pixels": 0,
+     "views": [
+      {
+       "iou": 0.9999115044247787,
+       "reference_pixels": 11299,
+       "lost_pixels": 0,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.006221017800271511,
+       "view": "front",
+       "holdout": false
+      },
+      {
+       "iou": 0.9998230401698814,
+       "reference_pixels": 11301,
+       "lost_pixels": 1,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.0046828435733914375,
+       "view": "rear",
+       "holdout": false
+      },
+      {
+       "iou": 1.0,
+       "reference_pixels": 10652,
+       "lost_pixels": 0,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.004497198387980461,
+       "view": "left",
+       "holdout": false
+      },
+      {
+       "iou": 0.9999061649619968,
+       "reference_pixels": 10656,
+       "lost_pixels": 0,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.005696933250874281,
+       "view": "right",
+       "holdout": false
+      },
+      {
+       "iou": 1.0,
+       "reference_pixels": 15934,
+       "lost_pixels": 0,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.007491068448871374,
+       "view": "above",
+       "holdout": false
+      },
+      {
+       "iou": 0.9998745452264459,
+       "reference_pixels": 15942,
+       "lost_pixels": 2,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.0008699228637851775,
+       "view": "below",
+       "holdout": false
+      },
+      {
+       "iou": 1.0,
+       "reference_pixels": 14094,
+       "lost_pixels": 0,
+       "gained_pixels": 0,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.0072816526517271996,
+       "view": "diagonal",
+       "holdout": true
+      },
+      {
+       "iou": 0.9998518299007261,
+       "reference_pixels": 13497,
+       "lost_pixels": 1,
+       "gained_pixels": 1,
+       "new_enclosed_background_pixels": 0,
+       "masked_rgb_mae_linear": 0.0023226242046803236,
+       "view": "lower-diagonal",
+       "holdout": true
+      }
+     ],
+     "passed_sampled_views": true
+    },
+    "total_seconds": 2.906633708
+   },
+   {
+    "method": "C",
+    "resolution": 1024,
+    "confirmed": 604202,
+    "counts": {
+     "ambiguous": 28,
+     "unmapped": 140,
+     "spatial_valid": 604202,
+     "verified_exact": 441294,
+     "different_spatial_id_on_certifiable_face": 0,
+     "supported_spatial": 156240,
+     "spatial_fallback": 6668
+    },
+    "original_unknowns": [
+     {
+      "state": "ambiguous",
+      "face": 2326,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 4965,
+      "topological_certificate": true,
+      "count": 10
+     },
+     {
+      "state": "ambiguous",
+      "face": 7415,
+      "topological_certificate": true,
+      "count": 5
+     },
+     {
+      "state": "ambiguous",
+      "face": 7894,
+      "topological_certificate": true,
+      "count": 4
+     },
+     {
+      "state": "ambiguous",
+      "face": 7895,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 9453,
+      "topological_certificate": true,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 47,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 852,
+      "topological_certificate": false,
+      "count": 5
+     },
+     {
+      "state": "unmapped",
+      "face": 927,
+      "topological_certificate": false,
+      "count": 20
+     },
+     {
+      "state": "unmapped",
+      "face": 1414,
+      "topological_certificate": false,
+      "count": 12
+     },
+     {
+      "state": "unmapped",
+      "face": 1558,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 1622,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 2043,
+      "topological_certificate": false,
+      "count": 7
+     },
+     {
+      "state": "unmapped",
+      "face": 2678,
+      "topological_certificate": false,
+      "count": 15
+     },
+     {
+      "state": "unmapped",
+      "face": 3999,
+      "topological_certificate": false,
+      "count": 6
+     },
+     {
+      "state": "unmapped",
+      "face": 4113,
+      "topological_certificate": false,
+      "count": 10
+     },
+     {
+      "state": "unmapped",
+      "face": 6064,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 7428,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 7434,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 7480,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 7528,
+      "topological_certificate": false,
+      "count": 28
+     },
+     {
+      "state": "unmapped",
+      "face": 7617,
+      "topological_certificate": false,
+      "count": 10
+     },
+     {
+      "state": "unmapped",
+      "face": 8039,
+      "topological_certificate": false,
+      "count": 6
+     },
+     {
+      "state": "unmapped",
+      "face": 8913,
+      "topological_certificate": false,
+      "count": 2
+     }
+    ],
+    "false_promotions_of_spatial_veto": 0,
+    "wrong_sources_on_changed_real_faces": "NOT_MEASURED",
+    "published": false,
+    "total_seconds": 0.1734512079999999
+   },
+   {
+    "method": "C",
+    "resolution": 2048,
+    "confirmed": 2416954,
+    "counts": {
+     "ambiguous": 105,
+     "unmapped": 607,
+     "spatial_valid": 2416954,
+     "verified_exact": 1765454,
+     "different_spatial_id_on_certifiable_face": 0,
+     "supported_spatial": 624812,
+     "spatial_fallback": 26688
+    },
+    "original_unknowns": [
+     {
+      "state": "ambiguous",
+      "face": 75,
+      "topological_certificate": true,
+      "count": 4
+     },
+     {
+      "state": "ambiguous",
+      "face": 2326,
+      "topological_certificate": true,
+      "count": 4
+     },
+     {
+      "state": "ambiguous",
+      "face": 4965,
+      "topological_certificate": true,
+      "count": 30
+     },
+     {
+      "state": "ambiguous",
+      "face": 5385,
+      "topological_certificate": true,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 6070,
+      "topological_certificate": true,
+      "count": 3
+     },
+     {
+      "state": "ambiguous",
+      "face": 7415,
+      "topological_certificate": true,
+      "count": 12
+     },
+     {
+      "state": "ambiguous",
+      "face": 7742,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "ambiguous",
+      "face": 7894,
+      "topological_certificate": true,
+      "count": 18
+     },
+     {
+      "state": "ambiguous",
+      "face": 7895,
+      "topological_certificate": true,
+      "count": 2
+     },
+     {
+      "state": "ambiguous",
+      "face": 8620,
+      "topological_certificate": true,
+      "count": 2
+     },
+     {
+      "state": "ambiguous",
+      "face": 9453,
+      "topological_certificate": true,
+      "count": 28
+     },
+     {
+      "state": "unmapped",
+      "face": 47,
+      "topological_certificate": false,
+      "count": 2
+     },
+     {
+      "state": "unmapped",
+      "face": 852,
+      "topological_certificate": false,
+      "count": 19
+     },
+     {
+      "state": "unmapped",
+      "face": 927,
+      "topological_certificate": false,
+      "count": 86
+     },
+     {
+      "state": "unmapped",
+      "face": 1414,
+      "topological_certificate": false,
+      "count": 96
+     },
+     {
+      "state": "unmapped",
+      "face": 1557,
+      "topological_certificate": false,
+      "count": 1
+     },
+     {
+      "state": "unmapped",
+      "face": 1558,
+      "topological_certificate": false,
+      "count": 4
+     },
+     {
+      "state": "unmapped",
+      "face": 1622,
+      "topological_certificate": false,
+      "count": 6
+     },
+     {
+      "state": "unmapped",
+      "face": 2043,
+      "topological_certificate": false,
+      "count": 16
+     },
+     {
+      "state": "unmapped",
+      "face": 2678,
+      "topological_certificate": false,
+      "count": 114
+     },
+     {
+      "state": "unmapped",
+      "face": 3999,
+      "topological_certificate": false,
+      "count": 26
+     },
+     {
+      "state": "unmapped",
+      "face": 4113,
+      "topological_certificate": false,
+      "count": 38
+     },
+     {
+      "state": "unmapped",
+      "face": 4581,
+      "topological_certificate": false,
+      "count": 4
+     },
+     {
+      "state": "unmapped",
+      "face": 6064,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 7428,
+      "topological_certificate": false,
+      "count": 3
+     },
+     {
+      "state": "unmapped",
+      "face": 7434,
+      "topological_certificate": false,
+      "count": 34
+     },
+     {
+      "state": "unmapped",
+      "face": 7480,
+      "topological_certificate": false,
+      "count": 9
+     },
+     {
+      "state": "unmapped",
+      "face": 7528,
+      "topological_certificate": false,
+      "count": 65
+     },
+     {
+      "state": "unmapped",
+      "face": 7617,
+      "topological_certificate": false,
+      "count": 41
+     },
+     {
+      "state": "unmapped",
+      "face": 8039,
+      "topological_certificate": false,
+      "count": 24
+     },
+     {
+      "state": "unmapped",
+      "face": 8913,
+      "topological_certificate": false,
+      "count": 10
+     }
+    ],
+    "false_promotions_of_spatial_veto": 0,
+    "wrong_sources_on_changed_real_faces": "NOT_MEASURED",
+    "published": false,
+    "total_seconds": 0.6500355420000004
+   }
+  ],
+  "max_python_process_rss_bytes": 580927488,
+  "sampled_tree": {
+   "code": 0,
+   "elapsed": 4.528795416,
+   "sampled_tree_rss_bytes": 932610048,
+   "samples": 46,
+   "interval_s": 0.075
+  }
+ }
+}

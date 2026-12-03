@@ -1,0 +1,1792 @@
+[
+ {
+  "pixel": [
+   463,
+   10
+  ],
+  "face": 2678,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   2997,
+   2998,
+   2999,
+   3008,
+   3009,
+   3010,
+   3011,
+   3081,
+   3368,
+   3369,
+   3370,
+   3371,
+   3440,
+   3441
+  ],
+  "ray_candidates": [
+   {
+    "face": 3010,
+    "dot": 0.21252227552714603,
+    "distance": 0.0005401486715875495,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   464,
+   10
+  ],
+  "face": 2678,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   2997,
+   2998,
+   2999,
+   3008,
+   3009,
+   3010,
+   3011,
+   3081,
+   3368,
+   3369,
+   3370,
+   3371,
+   3440,
+   3441
+  ],
+  "ray_candidates": [
+   {
+    "face": 3081,
+    "dot": 0.22591326375941984,
+    "distance": 0.0011194775624136831,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   465,
+   10
+  ],
+  "face": 2678,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   2997,
+   2998,
+   2999,
+   3008,
+   3009,
+   3010,
+   3011,
+   3081,
+   3368,
+   3369,
+   3370,
+   3371,
+   3440,
+   3441
+  ],
+  "ray_candidates": [
+   {
+    "face": 3370,
+    "dot": 0.18976625192417806,
+    "distance": 0.0004676931176689527,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   189,
+   13
+  ],
+  "face": 7528,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8410,
+   8411,
+   8412,
+   8413,
+   8418,
+   8419,
+   8420,
+   8552,
+   8553,
+   8554,
+   8555,
+   8556,
+   8566,
+   8567
+  ],
+  "ray_candidates": [
+   {
+    "face": 8419,
+    "dot": 0.40734209815075445,
+    "distance": -0.00023135530294896386,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   190,
+   13
+  ],
+  "face": 7528,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8410,
+   8411,
+   8412,
+   8413,
+   8418,
+   8419,
+   8420,
+   8552,
+   8553,
+   8554,
+   8555,
+   8556,
+   8566,
+   8567
+  ],
+  "ray_candidates": [
+   {
+    "face": 8419,
+    "dot": 0.40734209815075445,
+    "distance": -0.0005291409136686518,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   191,
+   13
+  ],
+  "face": 7528,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8410,
+   8411,
+   8412,
+   8413,
+   8418,
+   8419,
+   8420,
+   8552,
+   8553,
+   8554,
+   8555,
+   8556,
+   8566,
+   8567
+  ],
+  "ray_candidates": [
+   {
+    "face": 8419,
+    "dot": 0.40734209815075445,
+    "distance": -0.0008269265502896225,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   192,
+   13
+  ],
+  "face": 7528,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8410,
+   8411,
+   8412,
+   8413,
+   8418,
+   8419,
+   8420,
+   8552,
+   8553,
+   8554,
+   8555,
+   8556,
+   8566,
+   8567
+  ],
+  "ray_candidates": [
+   {
+    "face": 8412,
+    "dot": 0.38022087040148533,
+    "distance": -0.00113820104364397,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   193,
+   13
+  ],
+  "face": 7528,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8410,
+   8411,
+   8412,
+   8413,
+   8418,
+   8419,
+   8420,
+   8552,
+   8553,
+   8554,
+   8555,
+   8556,
+   8566,
+   8567
+  ],
+  "ray_candidates": [
+   {
+    "face": 8412,
+    "dot": 0.38022087040148533,
+    "distance": -0.0007959557464116416,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   194,
+   13
+  ],
+  "face": 7528,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8410,
+   8411,
+   8412,
+   8413,
+   8418,
+   8419,
+   8420,
+   8552,
+   8553,
+   8554,
+   8555,
+   8556,
+   8566,
+   8567
+  ],
+  "ray_candidates": [
+   {
+    "face": 8412,
+    "dot": 0.38022087040148533,
+    "distance": -0.0004537104491792417,
+    "material": 0,
+    "proposed": true
+   },
+   {
+    "face": 8554,
+    "dot": -0.03244778647759056,
+    "distance": 0.005745239568531495,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   195,
+   13
+  ],
+  "face": 7528,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8410,
+   8411,
+   8412,
+   8413,
+   8418,
+   8419,
+   8420,
+   8552,
+   8553,
+   8554,
+   8555,
+   8556,
+   8566,
+   8567
+  ],
+  "ray_candidates": [
+   {
+    "face": 8412,
+    "dot": 0.38022087040148533,
+    "distance": -0.0001114651519468533,
+    "material": 0,
+    "proposed": true
+   },
+   {
+    "face": 8554,
+    "dot": -0.03244778647759056,
+    "distance": 0.0014114596713294477,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   478,
+   15
+  ],
+  "face": 9453,
+  "state": "AMBIGUOUS",
+  "original_reason": "competing_surface",
+  "exact_source": 10503,
+  "candidate_faces": [
+   10503
+  ],
+  "ray_candidates": [
+   {
+    "face": 10503,
+    "dot": 1.0,
+    "distance": 6.938893903907228e-18,
+    "material": 0,
+    "proposed": true
+   },
+   {
+    "face": 8838,
+    "dot": 0.9927289428911523,
+    "distance": 0.0009251294706532793,
+    "material": 0,
+    "proposed": false
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   490,
+   15
+  ],
+  "face": 1414,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   1446,
+   1447,
+   1479,
+   1480,
+   1481,
+   1482,
+   1483,
+   1522,
+   1523,
+   1524,
+   1525,
+   1577,
+   1578,
+   1579
+  ],
+  "ray_candidates": [
+   {
+    "face": 1481,
+    "dot": 0.3564846533659356,
+    "distance": 0.00037131053437336963,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   491,
+   15
+  ],
+  "face": 1414,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   1446,
+   1447,
+   1479,
+   1480,
+   1481,
+   1482,
+   1483,
+   1522,
+   1523,
+   1524,
+   1525,
+   1577,
+   1578,
+   1579
+  ],
+  "ray_candidates": [
+   {
+    "face": 1481,
+    "dot": 0.3564846533659356,
+    "distance": 0.0009912691589768659,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   492,
+   15
+  ],
+  "face": 1414,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   1446,
+   1447,
+   1479,
+   1480,
+   1481,
+   1482,
+   1483,
+   1522,
+   1523,
+   1524,
+   1525,
+   1577,
+   1578,
+   1579
+  ],
+  "ray_candidates": [
+   {
+    "face": 1481,
+    "dot": 0.3564846533659356,
+    "distance": 0.0016112281841591208,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   493,
+   15
+  ],
+  "face": 1414,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   1446,
+   1447,
+   1479,
+   1480,
+   1481,
+   1482,
+   1483,
+   1522,
+   1523,
+   1524,
+   1525,
+   1577,
+   1578,
+   1579
+  ],
+  "ray_candidates": [
+   {
+    "face": 1481,
+    "dot": 0.3564846533659356,
+    "distance": 0.002231186808762664,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   494,
+   15
+  ],
+  "face": 1414,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   1446,
+   1447,
+   1479,
+   1480,
+   1481,
+   1482,
+   1483,
+   1522,
+   1523,
+   1524,
+   1525,
+   1577,
+   1578,
+   1579
+  ],
+  "ray_candidates": [
+   {
+    "face": 1525,
+    "dot": 0.37289037114827583,
+    "distance": 0.0027118098004647374,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   495,
+   15
+  ],
+  "face": 1414,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   1446,
+   1447,
+   1479,
+   1480,
+   1481,
+   1482,
+   1483,
+   1522,
+   1523,
+   1524,
+   1525,
+   1577,
+   1578,
+   1579
+  ],
+  "ray_candidates": [
+   {
+    "face": 1524,
+    "dot": 0.3335702111471769,
+    "distance": 0.002402417285070689,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   496,
+   15
+  ],
+  "face": 1414,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   1446,
+   1447,
+   1479,
+   1480,
+   1481,
+   1482,
+   1483,
+   1522,
+   1523,
+   1524,
+   1525,
+   1577,
+   1578,
+   1579
+  ],
+  "ray_candidates": [
+   {
+    "face": 1524,
+    "dot": 0.3335702111471769,
+    "distance": 0.0017312410774609067,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   497,
+   15
+  ],
+  "face": 1414,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   1446,
+   1447,
+   1479,
+   1480,
+   1481,
+   1482,
+   1483,
+   1522,
+   1523,
+   1524,
+   1525,
+   1577,
+   1578,
+   1579
+  ],
+  "ray_candidates": [
+   {
+    "face": 1524,
+    "dot": 0.3335702111471769,
+    "distance": 0.001060064653015016,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   498,
+   15
+  ],
+  "face": 1414,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   1446,
+   1447,
+   1479,
+   1480,
+   1481,
+   1482,
+   1483,
+   1522,
+   1523,
+   1524,
+   1525,
+   1577,
+   1578,
+   1579
+  ],
+  "ray_candidates": [
+   {
+    "face": 1524,
+    "dot": 0.3335702111471769,
+    "distance": 0.00038888836409156397,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   477,
+   16
+  ],
+  "face": 9453,
+  "state": "AMBIGUOUS",
+  "original_reason": "competing_surface",
+  "exact_source": 10503,
+  "candidate_faces": [
+   10503
+  ],
+  "ray_candidates": [
+   {
+    "face": 10503,
+    "dot": 1.0,
+    "distance": 1.5178830414797062e-17,
+    "material": 0,
+    "proposed": true
+   },
+   {
+    "face": 8838,
+    "dot": 0.9927289428911523,
+    "distance": 0.0003623376955414856,
+    "material": 0,
+    "proposed": false
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   478,
+   16
+  ],
+  "face": 9453,
+  "state": "AMBIGUOUS",
+  "original_reason": "competing_surface",
+  "exact_source": 10503,
+  "candidate_faces": [
+   10503
+  ],
+  "ray_candidates": [
+   {
+    "face": 10503,
+    "dot": 1.0,
+    "distance": 2.42861286636753e-17,
+    "material": 0,
+    "proposed": true
+   },
+   {
+    "face": 8838,
+    "dot": 0.9927289428911523,
+    "distance": 0.0007419621136394285,
+    "material": 0,
+    "proposed": false
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   107,
+   47
+  ],
+  "face": 7480,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   1556,
+   1557,
+   8342,
+   8343,
+   8345,
+   8346,
+   8347,
+   8353,
+   8354,
+   8355,
+   8356,
+   8357,
+   8358,
+   8359,
+   8443,
+   8444
+  ],
+  "ray_candidates": [
+   {
+    "face": 8345,
+    "dot": 0.8495409684910891,
+    "distance": -0.00025621883933372,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   92,
+   48
+  ],
+  "face": 7434,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8289,
+   8290,
+   8291,
+   8299,
+   8300,
+   8301,
+   8302,
+   8303,
+   8315,
+   8316,
+   8317,
+   8319,
+   8320,
+   8321
+  ],
+  "ray_candidates": [
+   {
+    "face": 8318,
+    "dot": 0.7714820934637391,
+    "distance": 0.0008011462981716093,
+    "material": 0,
+    "proposed": false
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   191,
+   83
+  ],
+  "face": 7617,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8049,
+   8050,
+   8051,
+   8109,
+   8110,
+   8111,
+   8112,
+   8517,
+   8518,
+   8519,
+   8520,
+   8521,
+   8522,
+   8523,
+   8524,
+   8623,
+   8624
+  ],
+  "ray_candidates": [
+   {
+    "face": 8109,
+    "dot": 0.7898361405757568,
+    "distance": 0.00023218086804456992,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   190,
+   84
+  ],
+  "face": 7617,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8049,
+   8050,
+   8051,
+   8109,
+   8110,
+   8111,
+   8112,
+   8517,
+   8518,
+   8519,
+   8520,
+   8521,
+   8522,
+   8523,
+   8524,
+   8623,
+   8624
+  ],
+  "ray_candidates": [
+   {
+    "face": 8109,
+    "dot": 0.7898361405757568,
+    "distance": 0.00013566445459388252,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   189,
+   85
+  ],
+  "face": 7617,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8049,
+   8050,
+   8051,
+   8109,
+   8110,
+   8111,
+   8112,
+   8517,
+   8518,
+   8519,
+   8520,
+   8521,
+   8522,
+   8523,
+   8524,
+   8623,
+   8624
+  ],
+  "ray_candidates": [
+   {
+    "face": 8109,
+    "dot": 0.7898361405757568,
+    "distance": 3.914830030826356e-05,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   188,
+   86
+  ],
+  "face": 7617,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8049,
+   8050,
+   8051,
+   8109,
+   8110,
+   8111,
+   8112,
+   8517,
+   8518,
+   8519,
+   8520,
+   8521,
+   8522,
+   8523,
+   8524,
+   8623,
+   8624
+  ],
+  "ray_candidates": [
+   {
+    "face": 8108,
+    "dot": 0.7890933281237075,
+    "distance": -5.882617925692221e-05,
+    "material": 0,
+    "proposed": false
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   464,
+   114
+  ],
+  "face": 8913,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   9829,
+   9830,
+   9831,
+   9892,
+   9893,
+   9894,
+   9926,
+   9927,
+   9928,
+   9929,
+   9930,
+   9931,
+   10046,
+   10047,
+   10048,
+   10049
+  ],
+  "ray_candidates": [
+   {
+    "face": 9930,
+    "dot": 0.5928661593029018,
+    "distance": -0.00020649037709959494,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   467,
+   115
+  ],
+  "face": 8913,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   9829,
+   9830,
+   9831,
+   9892,
+   9893,
+   9894,
+   9926,
+   9927,
+   9928,
+   9929,
+   9930,
+   9931,
+   10046,
+   10047,
+   10048,
+   10049
+  ],
+  "ray_candidates": [
+   {
+    "face": 9892,
+    "dot": 0.6003309001144619,
+    "distance": -0.0006176997200135303,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   363,
+   169
+  ],
+  "face": 4965,
+  "state": "AMBIGUOUS",
+  "original_reason": "competing_surface",
+  "exact_source": 5601,
+  "candidate_faces": [
+   5598,
+   5599,
+   5600,
+   5601,
+   5602,
+   5603
+  ],
+  "ray_candidates": [
+   {
+    "face": 5601,
+    "dot": 1.0,
+    "distance": 4.0657581468206416e-19,
+    "material": 0,
+    "proposed": true
+   },
+   {
+    "face": 8276,
+    "dot": 0.9958953260629642,
+    "distance": 0.00031170845046432427,
+    "material": 0,
+    "proposed": false
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   364,
+   169
+  ],
+  "face": 4965,
+  "state": "AMBIGUOUS",
+  "original_reason": "competing_surface",
+  "exact_source": 5601,
+  "candidate_faces": [
+   5598,
+   5599,
+   5600,
+   5601,
+   5602,
+   5603
+  ],
+  "ray_candidates": [
+   {
+    "face": 5601,
+    "dot": 1.0,
+    "distance": 1.0686167662560253e-17,
+    "material": 0,
+    "proposed": true
+   },
+   {
+    "face": 8276,
+    "dot": 0.9958953260629642,
+    "distance": 0.0006316227064224742,
+    "material": 0,
+    "proposed": false
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   96,
+   217
+  ],
+  "face": 3999,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   4405,
+   4406,
+   4407,
+   4408,
+   4409,
+   4550,
+   4551,
+   4552,
+   4553,
+   4554,
+   4555,
+   4556,
+   4624,
+   4625
+  ],
+  "ray_candidates": [
+   {
+    "face": 4552,
+    "dot": 0.8358722950566666,
+    "distance": 0.00011644907991085693,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   96,
+   218
+  ],
+  "face": 3999,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   4405,
+   4406,
+   4407,
+   4408,
+   4409,
+   4550,
+   4551,
+   4552,
+   4553,
+   4554,
+   4555,
+   4556,
+   4624,
+   4625
+  ],
+  "ray_candidates": [
+   {
+    "face": 4552,
+    "dot": 0.8358722950566666,
+    "distance": 0.0005351567669705565,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   130,
+   231
+  ],
+  "face": 4113,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   4679,
+   4680,
+   4681,
+   4682,
+   4683,
+   4684,
+   4685,
+   4686,
+   4687,
+   4688,
+   4689,
+   4691,
+   4692,
+   4694,
+   4695,
+   4696
+  ],
+  "ray_candidates": [
+   {
+    "face": 4692,
+    "dot": 0.6625330340479619,
+    "distance": -0.0003632981976284966,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   130,
+   232
+  ],
+  "face": 4113,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   4679,
+   4680,
+   4681,
+   4682,
+   4683,
+   4684,
+   4685,
+   4686,
+   4687,
+   4688,
+   4689,
+   4691,
+   4692,
+   4694,
+   4695,
+   4696
+  ],
+  "ray_candidates": [
+   {
+    "face": 4692,
+    "dot": 0.6625330340479619,
+    "distance": 0.0002614613950092225,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   131,
+   237
+  ],
+  "face": 4113,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   4679,
+   4680,
+   4681,
+   4682,
+   4683,
+   4684,
+   4685,
+   4686,
+   4687,
+   4688,
+   4689,
+   4691,
+   4692,
+   4694,
+   4695,
+   4696
+  ],
+  "ray_candidates": [
+   {
+    "face": 4694,
+    "dot": 0.681826176937766,
+    "distance": -0.00016542105107314104,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   301,
+   261
+  ],
+  "face": 852,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   838,
+   839,
+   840,
+   877,
+   878,
+   879,
+   880,
+   881,
+   882,
+   883,
+   909,
+   910,
+   911,
+   912,
+   914,
+   915
+  ],
+  "ray_candidates": [
+   {
+    "face": 882,
+    "dot": 0.8372666405534965,
+    "distance": -0.0005436797972031277,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   314,
+   286
+  ],
+  "face": 927,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   959,
+   960,
+   961,
+   992,
+   993,
+   994,
+   995,
+   1298,
+   1392,
+   1393,
+   1394,
+   1395,
+   1397,
+   1398
+  ],
+  "ray_candidates": [
+   {
+    "face": 993,
+    "dot": 0.8337882730956608,
+    "distance": -0.0003848224116898746,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   315,
+   286
+  ],
+  "face": 927,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   959,
+   960,
+   961,
+   992,
+   993,
+   994,
+   995,
+   1298,
+   1392,
+   1393,
+   1394,
+   1395,
+   1397,
+   1398
+  ],
+  "ray_candidates": [
+   {
+    "face": 993,
+    "dot": 0.8337882730956608,
+    "distance": 2.534356819899383e-05,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   316,
+   286
+  ],
+  "face": 927,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   959,
+   960,
+   961,
+   992,
+   993,
+   994,
+   995,
+   1298,
+   1392,
+   1393,
+   1394,
+   1395,
+   1397,
+   1398
+  ],
+  "ray_candidates": [
+   {
+    "face": 993,
+    "dot": 0.8337882730956608,
+    "distance": 0.0004355094309732836,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   317,
+   286
+  ],
+  "face": 927,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   959,
+   960,
+   961,
+   992,
+   993,
+   994,
+   995,
+   1298,
+   1392,
+   1393,
+   1394,
+   1395,
+   1397,
+   1398
+  ],
+  "ray_candidates": [
+   {
+    "face": 992,
+    "dot": 0.8162770764951514,
+    "distance": 0.0008643530505075223,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   318,
+   286
+  ],
+  "face": 927,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   959,
+   960,
+   961,
+   992,
+   993,
+   994,
+   995,
+   1298,
+   1392,
+   1393,
+   1394,
+   1395,
+   1397,
+   1398
+  ],
+  "ray_candidates": [
+   {
+    "face": 992,
+    "dot": 0.8162770764951514,
+    "distance": 0.0013375998088574939,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   319,
+   286
+  ],
+  "face": 927,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   959,
+   960,
+   961,
+   992,
+   993,
+   994,
+   995,
+   1298,
+   1392,
+   1393,
+   1394,
+   1395,
+   1397,
+   1398
+  ],
+  "ray_candidates": [
+   {
+    "face": 1394,
+    "dot": 0.8084030936862405,
+    "distance": 0.0011936571251623593,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   320,
+   286
+  ],
+  "face": 927,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   959,
+   960,
+   961,
+   992,
+   993,
+   994,
+   995,
+   1298,
+   1392,
+   1393,
+   1394,
+   1395,
+   1397,
+   1398
+  ],
+  "ray_candidates": [
+   {
+    "face": 1394,
+    "dot": 0.8084030936862405,
+    "distance": 0.0009561530992550313,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   100,
+   363
+  ],
+  "face": 7894,
+  "state": "AMBIGUOUS",
+  "original_reason": "competing_surface",
+  "exact_source": 8838,
+  "candidate_faces": [
+   384,
+   385,
+   386,
+   391,
+   8829,
+   8830,
+   8831,
+   8836,
+   8837,
+   8838,
+   8839,
+   8840,
+   8841,
+   8842
+  ],
+  "ray_candidates": [
+   {
+    "face": 8838,
+    "dot": 1.0000000000000002,
+    "distance": -1.1275702593849243e-17,
+    "material": 0,
+    "proposed": true
+   },
+   {
+    "face": 10503,
+    "dot": 0.9927289428911523,
+    "distance": -0.00035617558824625154,
+    "material": 0,
+    "proposed": false
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   461,
+   484
+  ],
+  "face": 8039,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8968,
+   8969,
+   8982,
+   8983,
+   8989,
+   8990,
+   8991,
+   8992,
+   8998,
+   8999,
+   9000,
+   9001,
+   9002,
+   10459,
+   10460,
+   10477
+  ],
+  "ray_candidates": [
+   {
+    "face": 8991,
+    "dot": 0.8493420406531751,
+    "distance": 0.00011103099856824982,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   39,
+   485
+  ],
+  "face": 6064,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   6446,
+   6765,
+   6766,
+   6767,
+   6768,
+   6769,
+   6770,
+   6783,
+   6784
+  ],
+  "ray_candidates": [
+   {
+    "face": 6784,
+    "dot": 0.8078718110528185,
+    "distance": 0.0004196466951152403,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ },
+ {
+  "pixel": [
+   460,
+   485
+  ],
+  "face": 8039,
+  "state": "UNMAPPED",
+  "original_reason": "no_compatible_ray",
+  "exact_source": -1,
+  "candidate_faces": [
+   8968,
+   8969,
+   8982,
+   8983,
+   8989,
+   8990,
+   8991,
+   8992,
+   8998,
+   8999,
+   9000,
+   9001,
+   9002,
+   10459,
+   10460,
+   10477
+  ],
+  "ray_candidates": [
+   {
+    "face": 8991,
+    "dot": 0.8493420406531751,
+    "distance": 7.1494398193099686e-06,
+    "material": 0,
+    "proposed": true
+   }
+  ],
+  "decision": "preserve_spatial_veto"
+ }
+]

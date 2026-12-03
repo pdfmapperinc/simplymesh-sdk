@@ -1,0 +1,1928 @@
+{
+ "plane": {
+  "sdk-75": {
+   "code": 0,
+   "elapsed": 5.822940708,
+   "sampled_tree_rss_bytes": 576798720,
+   "samples": 60,
+   "interval_s": 0.075,
+   "sha": "8eabc49a45b93227b1cfd558308a456065ecbc730239da92fdbac003f69ba204",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-sdk-75/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.75"
+    ],
+    "seconds": 3.7151016670000003,
+    "max_process_rss_bytes": 538689536,
+    "code": 2
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-sdk-75/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-sdk-75/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.0323161670000003,
+    "max_process_rss_bytes": 523845632,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-75": {
+   "code": 0,
+   "elapsed": 2.238926459,
+   "sampled_tree_rss_bytes": 547356672,
+   "samples": 23,
+   "interval_s": 0.075,
+   "sha": "6714b0b026f8148952b750b15f7416ad5a193362779f31ac7b41ad4ec8d2a864",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "<PROJECT>/out/v15/repeats/plane-raw-75/diagnostic.glb",
+     "0.75"
+    ],
+    "seconds": 0.010018790999999999,
+    "max_process_rss_bytes": 2293760,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-raw-75/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-raw-75/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.0770144580000003,
+    "max_process_rss_bytes": 523272192,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-75": {
+   "code": 0,
+   "elapsed": 2.920689708,
+   "sampled_tree_rss_bytes": 550977536,
+   "samples": 30,
+   "interval_s": 0.075,
+   "sha": "243c03cfb16c06b094febdd4044e0a6f7850cc375b56054cc0dfb137bff50865",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/plane-decimate-75/in.json",
+     "<PROJECT>/out/v15/repeats/plane-decimate-75/out.json",
+     "0.75"
+    ],
+    "seconds": 0.6698520410000001,
+    "max_process_rss_bytes": 245022720,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/plane/original.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-75/in.json"
+     ],
+     "seconds": 0.009932833000000002,
+     "max_process_rss_bytes": 2719744,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/plane/original.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-75/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-75/out.json"
+     ],
+     "seconds": 0.020065749999999993,
+     "max_process_rss_bytes": 3637248,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-decimate-75/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-decimate-75/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.083735333,
+    "max_process_rss_bytes": 526385152,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "sdk-50": {
+   "code": 0,
+   "elapsed": 5.917716834,
+   "sampled_tree_rss_bytes": 577454080,
+   "samples": 61,
+   "interval_s": 0.075,
+   "sha": "8eabc49a45b93227b1cfd558308a456065ecbc730239da92fdbac003f69ba204",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-sdk-50/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.5"
+    ],
+    "seconds": 3.707777875,
+    "max_process_rss_bytes": 541835264,
+    "code": 2
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-sdk-50/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-sdk-50/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.089095458,
+    "max_process_rss_bytes": 524615680,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-50": {
+   "code": 0,
+   "elapsed": 2.258324125,
+   "sampled_tree_rss_bytes": 549863424,
+   "samples": 23,
+   "interval_s": 0.075,
+   "sha": "9ef277985c3c66804a90cc98eaf799b3a1c6d19102db6982d0cc4c412884bd48",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "<PROJECT>/out/v15/repeats/plane-raw-50/diagnostic.glb",
+     "0.5"
+    ],
+    "seconds": 0.010049084,
+    "max_process_rss_bytes": 2293760,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-raw-50/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-raw-50/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.134981417,
+    "max_process_rss_bytes": 529481728,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-50": {
+   "code": 0,
+   "elapsed": 2.9350112090000002,
+   "sampled_tree_rss_bytes": 545210368,
+   "samples": 30,
+   "interval_s": 0.075,
+   "sha": "d11f4b9a35e595a53d15599be1190c2538822d2f46bb32c329ab84ef34983827",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/plane-decimate-50/in.json",
+     "<PROJECT>/out/v15/repeats/plane-decimate-50/out.json",
+     "0.5"
+    ],
+    "seconds": 0.6683051249999999,
+    "max_process_rss_bytes": 247431168,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/plane/original.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-50/in.json"
+     ],
+     "seconds": 0.009915792,
+     "max_process_rss_bytes": 2932736,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/plane/original.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-50/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-50/out.json"
+     ],
+     "seconds": 0.009846374999999963,
+     "max_process_rss_bytes": 3047424,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-decimate-50/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-decimate-50/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.1387647920000004,
+    "max_process_rss_bytes": 521125888,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "sdk-25": {
+   "code": 0,
+   "elapsed": 6.8935745,
+   "sampled_tree_rss_bytes": 603750400,
+   "samples": 67,
+   "interval_s": 0.075,
+   "sha": "048dbcdd146b588289acee5ef3f15526e4ba0670a78593b81df8bd7758b041ba",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-sdk-25/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.25"
+    ],
+    "seconds": 4.638334834,
+    "max_process_rss_bytes": 577650688,
+    "code": 2
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-sdk-25/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-sdk-25/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.139461709,
+    "max_process_rss_bytes": 516947968,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-25": {
+   "code": 0,
+   "elapsed": 2.149217875,
+   "sampled_tree_rss_bytes": 543096832,
+   "samples": 22,
+   "interval_s": 0.075,
+   "sha": "6255346b1f609b9ac304d26955eda1d696e2e691c1a77757f52041d17b8d7323",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "<PROJECT>/out/v15/repeats/plane-raw-25/diagnostic.glb",
+     "0.25"
+    ],
+    "seconds": 0.009915166000000003,
+    "max_process_rss_bytes": 2293760,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-raw-25/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-raw-25/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.07790525,
+    "max_process_rss_bytes": 518848512,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-25": {
+   "code": 0,
+   "elapsed": 2.912189833,
+   "sampled_tree_rss_bytes": 546586624,
+   "samples": 30,
+   "interval_s": 0.075,
+   "sha": "38606d303d507c6d89d2378349829a899613ca046c3a0010e8977bed3ef888c6",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/plane-decimate-25/in.json",
+     "<PROJECT>/out/v15/repeats/plane-decimate-25/out.json",
+     "0.25"
+    ],
+    "seconds": 0.6719908750000001,
+    "max_process_rss_bytes": 239992832,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/plane/original.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-25/in.json"
+     ],
+     "seconds": 0.009853958000000001,
+     "max_process_rss_bytes": 2719744,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/plane/original.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-25/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-25/out.json"
+     ],
+     "seconds": 0.009919917000000056,
+     "max_process_rss_bytes": 2441216,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-decimate-25/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-decimate-25/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.078609709,
+    "max_process_rss_bytes": 522403840,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "sdk-10": {
+   "code": 0,
+   "elapsed": 5.906037166,
+   "sampled_tree_rss_bytes": 576061440,
+   "samples": 61,
+   "interval_s": 0.075,
+   "sha": "bfda0a7159792205536b846258205acd5b1118e00ee6cd069544e48ac26bf555",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-sdk-10/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.1"
+    ],
+    "seconds": 3.701879,
+    "max_process_rss_bytes": 551256064,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-sdk-10/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-sdk-10/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.097411834,
+    "max_process_rss_bytes": 517816320,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-10": {
+   "code": 0,
+   "elapsed": 2.2406979579999997,
+   "sampled_tree_rss_bytes": 544964608,
+   "samples": 23,
+   "interval_s": 0.075,
+   "sha": "6029a36bee863ab97a9fb3b6f3ff732d349cbdd87a4123cc3f3c7be9ba68ea98",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "<PROJECT>/out/v15/repeats/plane-raw-10/diagnostic.glb",
+     "0.1"
+    ],
+    "seconds": 0.009839916999999998,
+    "max_process_rss_bytes": 2293760,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-raw-10/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-raw-10/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.079943542,
+    "max_process_rss_bytes": 520716288,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-10": {
+   "code": 0,
+   "elapsed": 2.9396017089999997,
+   "sampled_tree_rss_bytes": 549076992,
+   "samples": 30,
+   "interval_s": 0.075,
+   "sha": "ae127ea02a2707fa7aa1816756e3cab365bc54760e6fb28f680c03f352bc7a52",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/plane-decimate-10/in.json",
+     "<PROJECT>/out/v15/repeats/plane-decimate-10/out.json",
+     "0.1"
+    ],
+    "seconds": 0.6689047920000001,
+    "max_process_rss_bytes": 243793920,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/plane/original.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-10/in.json"
+     ],
+     "seconds": 0.010031541000000001,
+     "max_process_rss_bytes": 2965504,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/plane/original.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-10/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/plane-decimate-10/out.json"
+     ],
+     "seconds": 0.009787582999999933,
+     "max_process_rss_bytes": 2113536,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/plane/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/plane-decimate-10/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/plane-decimate-10/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.144219917,
+    "max_process_rss_bytes": 524222464,
+    "code": 0
+   },
+   "visual_views": 8
+  }
+ },
+ "relief": {
+  "sdk-75": {
+   "code": 0,
+   "elapsed": 6.225709625,
+   "sampled_tree_rss_bytes": 564805632,
+   "samples": 64,
+   "interval_s": 0.075,
+   "sha": "16807a3d666c178a77d823939a832c9209e143e3165ffb3e23c15fcce66bacd1",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-sdk-75/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.75"
+    ],
+    "seconds": 3.924247042,
+    "max_process_rss_bytes": 538198016,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-sdk-75/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-sdk-75/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.186910042,
+    "max_process_rss_bytes": 520159232,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-75": {
+   "code": 0,
+   "elapsed": 2.3446531250000002,
+   "sampled_tree_rss_bytes": 543752192,
+   "samples": 24,
+   "interval_s": 0.075,
+   "sha": "fc844d957e81fc3374bf62cf9df1ea433dd947496e913b647880b9118269936b",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "<PROJECT>/out/v15/repeats/relief-raw-75/diagnostic.glb",
+     "0.75"
+    ],
+    "seconds": 0.00992525,
+    "max_process_rss_bytes": 2506752,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-raw-75/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-raw-75/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.1967351670000004,
+    "max_process_rss_bytes": 519225344,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-75": {
+   "code": 0,
+   "elapsed": 3.0215794160000002,
+   "sampled_tree_rss_bytes": 502349824,
+   "samples": 31,
+   "interval_s": 0.075,
+   "sha": "346ab3cb5db88336c5cdb79420a887a88b061a3994f2f436fd9d1a8f23f9eccf",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/relief-decimate-75/in.json",
+     "<PROJECT>/out/v15/repeats/relief-decimate-75/out.json",
+     "0.75"
+    ],
+    "seconds": 0.673422959,
+    "max_process_rss_bytes": 244514816,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/relief/original.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-75/in.json"
+     ],
+     "seconds": 0.009920374999999999,
+     "max_process_rss_bytes": 2719744,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/relief/original.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-75/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-75/out.json"
+     ],
+     "seconds": 0.019919291999999977,
+     "max_process_rss_bytes": 3686400,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-decimate-75/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-decimate-75/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.182277166,
+    "max_process_rss_bytes": 521797632,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "sdk-50": {
+   "code": 0,
+   "elapsed": 7.49920725,
+   "sampled_tree_rss_bytes": 621953024,
+   "samples": 77,
+   "interval_s": 0.075,
+   "sha": "9a978641f8395c5cd87134d6b963a030b015a1c7429ca4b5ad781499a7177278",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-sdk-50/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.5"
+    ],
+    "seconds": 5.23112075,
+    "max_process_rss_bytes": 585449472,
+    "code": 2
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-sdk-50/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-sdk-50/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.1906549170000007,
+    "max_process_rss_bytes": 518782976,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-50": {
+   "code": 0,
+   "elapsed": 2.336586583,
+   "sampled_tree_rss_bytes": 541999104,
+   "samples": 24,
+   "interval_s": 0.075,
+   "sha": "c3166aeee7735db72516f3736d78d6414431a83ded1acc978f379997bebfcc09",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "<PROJECT>/out/v15/repeats/relief-raw-50/diagnostic.glb",
+     "0.5"
+    ],
+    "seconds": 0.009897749999999997,
+    "max_process_rss_bytes": 2506752,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-raw-50/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-raw-50/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.178755125,
+    "max_process_rss_bytes": 517619712,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-50": {
+   "code": 0,
+   "elapsed": 3.015999667,
+   "sampled_tree_rss_bytes": 550223872,
+   "samples": 31,
+   "interval_s": 0.075,
+   "sha": "e97a82667b599d2a872da17f766983e99e30229ddbd0491f6af9791347f7c63a",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/relief-decimate-50/in.json",
+     "<PROJECT>/out/v15/repeats/relief-decimate-50/out.json",
+     "0.5"
+    ],
+    "seconds": 0.671409375,
+    "max_process_rss_bytes": 242270208,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/relief/original.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-50/in.json"
+     ],
+     "seconds": 0.009887584000000001,
+     "max_process_rss_bytes": 2719744,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/relief/original.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-50/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-50/out.json"
+     ],
+     "seconds": 0.020194040999999996,
+     "max_process_rss_bytes": 3194880,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-decimate-50/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-decimate-50/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.189362375,
+    "max_process_rss_bytes": 525303808,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "sdk-25": {
+   "code": 0,
+   "elapsed": 6.370728916,
+   "sampled_tree_rss_bytes": 617627648,
+   "samples": 65,
+   "interval_s": 0.075,
+   "sha": "ae3621b8cc5d4b41f2b4a74906201bedc2a9bed6f9284dc8b95d89e69cd59fdc",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-sdk-25/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.25"
+    ],
+    "seconds": 4.025305916,
+    "max_process_rss_bytes": 593641472,
+    "code": 2
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-sdk-25/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-sdk-25/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.242715584,
+    "max_process_rss_bytes": 534806528,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-25": {
+   "code": 0,
+   "elapsed": 2.351174542,
+   "sampled_tree_rss_bytes": 511967232,
+   "samples": 24,
+   "interval_s": 0.075,
+   "sha": "a54a093146a15e6b46f8e52f9c0dc3d985d0981e32f2a204493ab5f5b9a7edd9",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "<PROJECT>/out/v15/repeats/relief-raw-25/diagnostic.glb",
+     "0.25"
+    ],
+    "seconds": 0.009916167,
+    "max_process_rss_bytes": 2506752,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-raw-25/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-raw-25/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.245914375,
+    "max_process_rss_bytes": 531202048,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-25": {
+   "code": 0,
+   "elapsed": 3.025220916,
+   "sampled_tree_rss_bytes": 546226176,
+   "samples": 31,
+   "interval_s": 0.075,
+   "sha": "37773285578d76d29f0fd7be1d282e47c8fa18b2a59ede5061784d77423748fd",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/relief-decimate-25/in.json",
+     "<PROJECT>/out/v15/repeats/relief-decimate-25/out.json",
+     "0.25"
+    ],
+    "seconds": 0.677384334,
+    "max_process_rss_bytes": 246464512,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/relief/original.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-25/in.json"
+     ],
+     "seconds": 0.009926250000000001,
+     "max_process_rss_bytes": 2719744,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/relief/original.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-25/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-25/out.json"
+     ],
+     "seconds": 0.010141124999999973,
+     "max_process_rss_bytes": 2801664,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-decimate-25/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-decimate-25/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.2441765410000003,
+    "max_process_rss_bytes": 521666560,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "sdk-10": {
+   "code": 0,
+   "elapsed": 7.477522667000001,
+   "sampled_tree_rss_bytes": 634945536,
+   "samples": 77,
+   "interval_s": 0.075,
+   "sha": "bf695ce38a17dfb86d6a7a79155fc0cf7205c768dc6169808c954bd566066c6d",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-sdk-10/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.1"
+    ],
+    "seconds": 5.148074208000001,
+    "max_process_rss_bytes": 598212608,
+    "code": 2
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-sdk-10/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-sdk-10/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.252442125,
+    "max_process_rss_bytes": 527204352,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-10": {
+   "code": 0,
+   "elapsed": 2.333328666,
+   "sampled_tree_rss_bytes": 537362432,
+   "samples": 24,
+   "interval_s": 0.075,
+   "sha": "680d4101cf75dd0850de588ba7876743a4fc15586b741c6c9cb39b06dfd4302c",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "<PROJECT>/out/v15/repeats/relief-raw-10/diagnostic.glb",
+     "0.1"
+    ],
+    "seconds": 0.009825125,
+    "max_process_rss_bytes": 2506752,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-raw-10/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-raw-10/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.195494334,
+    "max_process_rss_bytes": 513441792,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-10": {
+   "code": 0,
+   "elapsed": 2.937096458,
+   "sampled_tree_rss_bytes": 544096256,
+   "samples": 30,
+   "interval_s": 0.075,
+   "sha": "76db47c895084da53a80f7afc1e3420111bb10e1d89d5b79a540b44d81c2178e",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/relief-decimate-10/in.json",
+     "<PROJECT>/out/v15/repeats/relief-decimate-10/out.json",
+     "0.1"
+    ],
+    "seconds": 0.665272083,
+    "max_process_rss_bytes": 243122176,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/relief/original.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-10/in.json"
+     ],
+     "seconds": 0.009873125,
+     "max_process_rss_bytes": 2719744,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/relief/original.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-10/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/relief-decimate-10/out.json"
+     ],
+     "seconds": 0.01027441699999998,
+     "max_process_rss_bytes": 2736128,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/relief/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/relief-decimate-10/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/relief-decimate-10/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.192867333,
+    "max_process_rss_bytes": 520110080,
+    "code": 0
+   },
+   "visual_views": 8
+  }
+ },
+ "sphere": {
+  "sdk-75": {
+   "code": 0,
+   "elapsed": 6.661658500000001,
+   "sampled_tree_rss_bytes": 614825984,
+   "samples": 68,
+   "interval_s": 0.075,
+   "sha": "fb08f8c2aaa4bda06b2e1980da444ed986619b3e37dfd77644cec346d3a194d5",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-75/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.75"
+    ],
+    "seconds": 4.247588416,
+    "max_process_rss_bytes": 592117760,
+    "code": 2
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-75/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-75/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.3012995830000005,
+    "max_process_rss_bytes": 521961472,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-75": {
+   "code": 0,
+   "elapsed": 2.533810333,
+   "sampled_tree_rss_bytes": 496975872,
+   "samples": 26,
+   "interval_s": 0.075,
+   "sha": "010cde3cdea44036fa8de542a9e51884ceabd18cf9ff572fc1f4e191462619bf",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "<PROJECT>/out/v15/repeats/sphere-raw-75/diagnostic.glb",
+     "0.75"
+    ],
+    "seconds": 0.009913667000000001,
+    "max_process_rss_bytes": 2916352,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-raw-75/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-raw-75/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.3606059999999998,
+    "max_process_rss_bytes": 527187968,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-75": {
+   "code": 0,
+   "elapsed": 3.110505375,
+   "sampled_tree_rss_bytes": 506265600,
+   "samples": 32,
+   "interval_s": 0.075,
+   "sha": "88e760db9ec0cafafceafafe61e696b7254a3412b56eb7206826f8a760a6876b",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-75/in.json",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-75/out.json",
+     "0.75"
+    ],
+    "seconds": 0.666881667,
+    "max_process_rss_bytes": 251248640,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/sphere/original.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-75/in.json"
+     ],
+     "seconds": 0.010194249999999998,
+     "max_process_rss_bytes": 3375104,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/sphere/original.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-75/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-75/out.json"
+     ],
+     "seconds": 0.009898916000000035,
+     "max_process_rss_bytes": 3768320,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-75/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-75/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.297786875,
+    "max_process_rss_bytes": 525287424,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "sdk-50": {
+   "code": 0,
+   "elapsed": 6.651802084,
+   "sampled_tree_rss_bytes": 622198784,
+   "samples": 68,
+   "interval_s": 0.075,
+   "sha": "fb08f8c2aaa4bda06b2e1980da444ed986619b3e37dfd77644cec346d3a194d5",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-50/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.5"
+    ],
+    "seconds": 4.175738125,
+    "max_process_rss_bytes": 582565888,
+    "code": 2
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-50/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-50/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.3420998749999997,
+    "max_process_rss_bytes": 528023552,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-50": {
+   "code": 0,
+   "elapsed": 2.4422345830000003,
+   "sampled_tree_rss_bytes": 545488896,
+   "samples": 25,
+   "interval_s": 0.075,
+   "sha": "b7914dfa41aff607ac54c3ccbfa22cfa432ebc5b53a10dc8bc54a2490676ecf3",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "<PROJECT>/out/v15/repeats/sphere-raw-50/diagnostic.glb",
+     "0.5"
+    ],
+    "seconds": 0.009995375,
+    "max_process_rss_bytes": 2981888,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-raw-50/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-raw-50/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.2966812919999997,
+    "max_process_rss_bytes": 521158656,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-50": {
+   "code": 0,
+   "elapsed": 3.214472167,
+   "sampled_tree_rss_bytes": 551141376,
+   "samples": 33,
+   "interval_s": 0.075,
+   "sha": "9811b4f942d8053ea2af1ebae9d9b15f8da5c5ec22202f1279c83d1914ec58a1",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-50/in.json",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-50/out.json",
+     "0.5"
+    ],
+    "seconds": 0.724902166,
+    "max_process_rss_bytes": 248659968,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/sphere/original.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-50/in.json"
+     ],
+     "seconds": 0.010006167,
+     "max_process_rss_bytes": 3375104,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/sphere/original.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-50/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-50/out.json"
+     ],
+     "seconds": 0.01005729100000008,
+     "max_process_rss_bytes": 2785280,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-50/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-50/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.30590425,
+    "max_process_rss_bytes": 526499840,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "sdk-25": {
+   "code": 0,
+   "elapsed": 6.731505542,
+   "sampled_tree_rss_bytes": 584876032,
+   "samples": 69,
+   "interval_s": 0.075,
+   "sha": "1cc01738f0d634e45ef26047d35feec25935d283bab715ed179e1b653e6d3681",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-25/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.25"
+    ],
+    "seconds": 4.213303291,
+    "max_process_rss_bytes": 556695552,
+    "code": 2
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-25/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-25/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.356149416,
+    "max_process_rss_bytes": 525484032,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-25": {
+   "code": 0,
+   "elapsed": 2.4447282919999997,
+   "sampled_tree_rss_bytes": 550797312,
+   "samples": 25,
+   "interval_s": 0.075,
+   "sha": "8a16c14bbb0a68d62cba31ccb8526e3b6ccb5dec201c888262a135d1ad00d4b6",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "<PROJECT>/out/v15/repeats/sphere-raw-25/diagnostic.glb",
+     "0.25"
+    ],
+    "seconds": 0.009856625,
+    "max_process_rss_bytes": 2916352,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-raw-25/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-raw-25/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.300428333,
+    "max_process_rss_bytes": 526532608,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-25": {
+   "code": 0,
+   "elapsed": 3.118806458,
+   "sampled_tree_rss_bytes": 524812288,
+   "samples": 32,
+   "interval_s": 0.075,
+   "sha": "5bb184d2add8e12dda1d0356ada6c1f2f6a6ba3be81ba2454c80bf067df2c378",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-25/in.json",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-25/out.json",
+     "0.25"
+    ],
+    "seconds": 0.6731935419999999,
+    "max_process_rss_bytes": 248856576,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/sphere/original.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-25/in.json"
+     ],
+     "seconds": 0.009342791,
+     "max_process_rss_bytes": 3375104,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/sphere/original.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-25/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-25/out.json"
+     ],
+     "seconds": 0.010165624999999956,
+     "max_process_rss_bytes": 2539520,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-25/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-25/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.296702209,
+    "max_process_rss_bytes": 525975552,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "sdk-10": {
+   "code": 0,
+   "elapsed": 6.748866041,
+   "sampled_tree_rss_bytes": 597868544,
+   "samples": 69,
+   "interval_s": 0.075,
+   "sha": "22d402ca1b72caab787e766503270ac7cad0ed764486cea74f00ef58af78327e",
+   "common_gate": true,
+   "generator": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/run_visual_job.py",
+     "--worker",
+     "<PROJECT>/build/mac-arm64-cpu-release/assetopt_worker",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-10/sdk",
+     "--levels",
+     "1",
+     "--ratio",
+     "0.1"
+    ],
+    "seconds": 4.252439667,
+    "max_process_rss_bytes": 562544640,
+    "code": 2
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-10/sdk/LOD0.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-sdk-10/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.347725958,
+    "max_process_rss_bytes": 527663104,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "raw-10": {
+   "code": 0,
+   "elapsed": 2.4551200840000003,
+   "sampled_tree_rss_bytes": 548257792,
+   "samples": 25,
+   "interval_s": 0.075,
+   "sha": "99be9217bec058681709ca67ce8ca01acd82ea9fdcd7e2ed8783d5e7ee8458fe",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "<PROJECT>/out/v15/baselines",
+     "raw",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "<PROJECT>/out/v15/repeats/sphere-raw-10/diagnostic.glb",
+     "0.1"
+    ],
+    "seconds": 0.009878333,
+    "max_process_rss_bytes": 2916352,
+    "code": 0
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-raw-10/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-raw-10/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.3610400830000002,
+    "max_process_rss_bytes": 524140544,
+    "code": 0
+   },
+   "visual_views": 8
+  },
+  "decimate-10": {
+   "code": 0,
+   "elapsed": 3.126946791,
+   "sampled_tree_rss_bytes": 542195712,
+   "samples": 32,
+   "interval_s": 0.075,
+   "sha": "f57beb877a07470fe24ddb4f5a397eafe706f2b289ce045363f158d77d0274c3",
+   "common_gate": false,
+   "generator": {
+    "command": [
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "-b",
+     "--factory-startup",
+     "--python-exit-code",
+     "1",
+     "--python",
+     "<PROJECT>/research/geometry_benchmark/decimate.py",
+     "--",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-10/in.json",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-10/out.json",
+     "0.1"
+    ],
+    "seconds": 0.669855042,
+    "max_process_rss_bytes": 248938496,
+    "code": 0,
+    "decode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "dump",
+      "<PROJECT>/out/v15/clean/sphere/original.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-10/in.json"
+     ],
+     "seconds": 0.009909208000000003,
+     "max_process_rss_bytes": 3375104,
+     "code": 0
+    },
+    "encode": {
+     "command": [
+      "<PROJECT>/out/v15/baselines",
+      "encode",
+      "<PROJECT>/out/v15/clean/sphere/original.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-10/diagnostic.glb",
+      "<PROJECT>/out/v15/repeats/sphere-decimate-10/out.json"
+     ],
+     "seconds": 0.009833874999999992,
+     "max_process_rss_bytes": 2457600,
+     "code": 0
+    }
+   },
+   "visual_process": {
+    "command": [
+     "<PROJECT>/.deps/research-py/bin/python",
+     "<PROJECT>/tools/visual_qa.py",
+     "--blender",
+     "/Applications/Blender.app/Contents/MacOS/Blender",
+     "--source",
+     "<PROJECT>/out/v15/clean/sphere/original.glb",
+     "--candidate",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-10/diagnostic.glb",
+     "--out",
+     "<PROJECT>/out/v15/repeats/sphere-decimate-10/visual",
+     "--size",
+     "256"
+    ],
+    "seconds": 2.3010093329999997,
+    "max_process_rss_bytes": 517832704,
+    "code": 0
+   },
+   "visual_views": 8
+  }
+ }
+}

@@ -1,0 +1,27 @@
+-- The CXX compiler identification is AppleClang 17.0.0.17000604
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found nlohmann_json: <PROJECT>/build/mac-arm64-cpu-release/vcpkg_installed/arm64-osx/share/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.12.0")
+-- Configuring done (0.6s)
+-- Generating done (0.0s)
+-- Build files have been written to: <PROJECT>/out/v15/build
+[1/17] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/predicates.cpp.o
+[2/17] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/scene/scene.cpp.o
+[3/17] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/replay_index.cpp.o
+[4/17] Building CXX object sdk/CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/simplify.cpp.o
+[5/17] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/quality/quality.cpp.o
+[6/17] Building CXX object CMakeFiles/lineage.dir/lineage.cpp.o
+[7/17] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/topology.cpp.o
+[8/17] Building CXX object sdk/CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/guarded.cpp.o
+[9/17] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/repair/repair.cpp.o
+[10/17] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/protection.cpp.o
+[11/17] Building CXX object CMakeFiles/baselines.dir/baselines.cpp.o
+[12/17] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/intersections.cpp.o
+[13/17] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/io/glb.cpp.o
+[14/17] Linking CXX static library sdk/libassetopt_core.a
+[15/17] Linking CXX static library sdk/libassetopt_backend_cpu.a
+[16/17] Linking CXX executable baselines
+[17/17] Linking CXX executable lineage

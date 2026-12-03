@@ -1,0 +1,19 @@
+plane 75 partial
+plane 50 partial
+plane 25 partial
+plane 10 success
+plane independent partial
+plane staged partial
+relief 75 success
+relief 50 partial
+relief 25 partial
+relief 10 partial
+relief independent partial
+relief staged partial
+sphere 75 partial
+sphere 50 partial
+sphere 25 partial
+sphere 10 partial
+sphere independent partial
+sphere staged partial
+sphere [('sdk-75', 4694, True), ('raw-75-requested', 3840, False), ('decimate-75-requested', 3840, True), ('raw-75-sdk-count', 4694, True), ('decimate-75-sdk-count', 4694, True), ('sdk-50', 4694, True), ('raw-50-requested', 2560, False), ('decimate-50-requested', 2560, True), ('raw-50-sdk-count', 4694, True), ('decimate-50-sdk-count', 4694, True), ('sdk-25', 4800, True), ('raw-25-requested', 1280, False), ('decimate-25-requested', 1280, False), ('raw-25-sdk-count', 4800, True), ('decimate-25-sdk-count', 4800, True), ('sdk-10', 4736, True), ('raw-10-requested', 512, False), ('decimate-10-requested', 512, False), ('raw-10-sdk-count', 4736, True), ('decimate-10-sdk-count', 4736, True)]

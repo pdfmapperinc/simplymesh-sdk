@@ -38,3 +38,7 @@ CGAL 6.2.1, отдельный C++ probe, анализ Python и аудит на
 ### Проверка v14
 
 macOS 15.6.1 ARM64 — Release, Debug, ASan/UBSan SDK по 6/6, отдельный native material cast в каждой сборке, background и GUI Blender 4.5.17 и 5.2.0. Третий glTF renderer — Babylon.js 8.38.0 в Chrome/SwiftShader. Лабораторное покрытие Base Color до 2048² и linear ORM до 128². Для Windows x64 нативная проверка по-прежнему NOT_TESTED. [Журнал платформ](../progress/v14/progress-v14.md)
+
+### Проверка v15
+
+macOS 15.6.1 ARM64, M2 Max. Проверены Release, Debug и ASan/UBSan (6/6 в каждой), Blender 4.5.17 и 5.2.0 в GUI и background. Сравнительный стенд с Decimate и meshoptimizer работал на CPU, повторены 36 отдельных заданий с замером дерева процессов. Валидация профессиональных clean GLB — BLOCKED, Windows x64 — NOT_TESTED. [Результаты](../progress/v15/progress-v15.md)

@@ -113,3 +113,7 @@ sh progress/v14/code-review/reproduce-rock.sh "путь/к/rock-3.glb" out/v13/b
 ```
 
 [Сборка и запуск](progress/v14/code-review/reproduce.md) · [Сравнение исходника и обоих принятых результатов](progress/v14/comparisons/accepted-repacks.png)
+
+### Сравнение упрощения и первоначального ремонта
+
+Лаборатория сравнивает SDK, Blender Decimate и upstream meshoptimizer на одном входе при бюджетах 75/50/25/10% и одинаковой QA. На синтетической плоскости SDK принял 204 из 2048 треугольников, на сфере при запросе 50% принял 4694 из 5120, Decimate прошёл с 2560. Для проверки профессиональных моделей предусмотрен локальный каталог `Test Clean glb models/`. В v15 он пуст. [Отчёт и измерения](progress/v15/progress-v15.md) · [Команды запуска](progress/v15/code-review/reproduce.md)

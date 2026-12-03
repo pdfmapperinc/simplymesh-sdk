@@ -1,6 +1,6 @@
 # Индекс отчётов AI Asset Optimizer SDK
 
-**Последний отчёт** — [Progress Report v14](progress/v14/progress-v14.md), SDK 0.6.0. Два проверенных варианта rock-3 с новыми UV, отказ spatial original→LOD и отказ на новом rock-4.
+**Последний отчёт** — [Отчёт v15](progress/v15/progress-v15.md), SDK 0.6.0. Три синтетических clean-контроля, аудит трёх AI-входов и A/B/C на rock-3. Профессиональный корпус пуст.
 
 | Папка | Отчёт | SDK | Этап | Статус | Проверенный commit |
 |---|---|---|---|---|---|
@@ -18,6 +18,7 @@
 | [v12](progress/v12/) | [Отчёт v12](progress/v12/progress-v12.md) | 0.6.0 | M5, координаты текстуры, безопасная проекция и очистка GLB | COMPLETED | `d750125` |
 | [v13](progress/v13/) | [Отчёт v13](progress/v13/progress-v13.md) | 0.6.0 | M5, реальная текстура, стратегия UV и линейный ORM | COMPLETED | `aa66407` |
 | [v14](progress/v14/) | [Отчёт v14](progress/v14/progress-v14.md) | 0.6.0 | M5, плотность атласа и exact REPACK | COMPLETED | `d0a00a9` |
+| [v15](progress/v15/) | [Отчёт v15](progress/v15/progress-v15.md) | 0.6.0 | M2/M3, clean benchmark и аудит ремонта, дополнительный M5 | PARTIAL | `0e01389` |
 
 - [Обязательная структура и правила архива](progress/README.md)
 - [Точная копия предыдущего PROGRESS.md](progress/v1/archive/PROGRESS-before-migration.md)

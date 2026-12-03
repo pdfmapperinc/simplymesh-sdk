@@ -1,0 +1,2560 @@
+diff --git a/.gitignore b/.gitignore
+index 5f859ced355ccd88e6c5427d1736535ece71656c..054cad3190076c103637b9b7a38df4024447dd5c 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -5,3 +5,4 @@ __pycache__/
+ *.pyc
+ .DS_Store
+ /Test AI glb models/
++/Test Clean glb models/
+diff --git a/progress/v15/progress-v15.md b/progress/v15/progress-v15.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..a146ab3fee1a89f492ceed03515f6bc9191bd7ab
+--- /dev/null
++++ b/progress/v15/progress-v15.md
+@@ -0,0 +1,635 @@
++# AI Asset Optimizer SDK — Progress Report v15
++
++## 0. Метаданные отчёта
++
++IN_PROGRESS. SDK 0.6.0, M2/M3, дополнительный M5. macOS ARM64, main, база fc238b9. Начало 2026-12-03. Codex на базе GPT-6; точная модель и reasoning effort NOT_RECORDED.
++
++# ЧАСТЬ I. ПОСТАВЛЕННАЯ ЗАДАЧА
++
++## 1. Оригинальный текст задания
++
++~~~~text
++# SimplyMesh SDK — Iteration v15
++## Clean Geometry Benchmark & Initial Repair Audit
++
++Продолжай разработку существующего SimplyMesh SDK согласно оригинальному техническому заданию v1.1.
++
++Production-версия: SDK 0.6.0.
++
++Коммит реализации v14: `d0a00a9`.
++
++Коммит отчёта: `fc238b9`.
++
++Изучи AGENTS.md, ROADMAP.md, оригинальное ТЗ и progress/v14/progress-v14.md.
++
++Создай progress/v15/ со всеми ранее утверждёнными поддиректориями, сохрани полный оригинальный текст задания и соблюдай существующие правила отчётности.
++
++## 1. Стратегическая цель
++
++До настоящего момента SDK преимущественно исследовался на повреждённых AI-моделях и синтетических fixtures.
++
++Необходимо объективно установить эффективность существующего simplifier на изначально качественной геометрии.
++
++Разделяй проблемы:
++
++- Первоначальной связности.
++- Консервативного ремонта.
++- Реконструкции.
++- Самого алгоритма упрощения.
++- Сохранения атрибутов.
++- Geometry и Visual QA.
++- Экспорта и упаковки данных.
++
++Не продолжай бесконечную настройку Material Casting на одном rock-3.
++
++AO-026 остаётся открытой. Результаты v14 необходимо сохранить.
++
++## 2. Новый корпус качественных моделей
++
++Используй отдельную директорию:
++
++`Test Clean glb models/`
++
++Рекомендуемая структура:
++
++- Hard Surface.
++- Organic.
++- Thin Geometry.
++- Multi Material.
++- PBR.
++- High Poly.
++
++Найди добавленные владельцем модели.
++
++Не изменяй и не перемещай исходные файлы.
++
++Если корпус ещё не заполнен, создай необходимую структуру и выполни предварительные тесты на существующих корректных fixtures. Реальную clean validation в этом случае обозначь BLOCKED.
++
++Не выдавай синтетические данные за профессиональные модели.
++
++Проинвентаризируй доступные входы. Для полной проверки на Mac выбери до 4–6 компактных репрезентативных объектов с учётом действующих ресурсных ограничений.
++
++Классифицируй каждую модель по фактическому качеству, а не только по названию папки.
++
++## 3. Baseline Clean Geometry Benchmark
++
++На качественных моделях проверь существующий SDK без изменения его алгоритмов.
++
++Для каждого входа фиксируй:
++
++- Geometry и render vertices.
++- Triangle count.
++- Connected components.
++- Boundary edges.
++- Non-manifold topology.
++- Self-intersections.
++- UV и material bindings.
++- Размер GLB.
++- Результат Conservative Repair.
++- Количество защищённых вершин и граней.
++- Причины блокировки collapse operations.
++- Достигнутые LOD.
++- Geometry QA.
++- Visual QA.
++- Native time, total time и peak RAM.
++
++На корректных моделях Conservative Repair не должен создавать ненужные изменения.
++
++Проверь, может ли SDK автоматически пропускать операции ремонта, если они не требуются.
++
++## 4. Сравнение алгоритмов упрощения
++
++Сравни на одинаковых входах:
++
++A. Действующий SimplyMesh SDK.
++
++B. Blender Decimate.
++
++C. Исходный meshoptimizer без наших дополнительных ограничений, только как исследовательский baseline.
++
++D. Профессиональные LOD владельца, если доступны.
++
++E. Simplygon, если уже имеется законно доступная рабочая установка и возможность выполнить сопоставимый эксперимент. При отсутствии используй NOT_TESTED.
++
++Используй несколько заранее зафиксированных целевых бюджетов:
++
++- 75% исходных треугольников.
++- 50%.
++- 25%.
++- 10%.
++
++Это исследовательские цели, а не обязательство публиковать результат при любом качестве.
++
++Для сравнения применяй одинаковые Geometry и Visual Quality Gates.
++
++Сравнивай как качество при одинаковом triangle budget, так и достижимый triangle budget при одинаковом качестве.
++
++Не утверждай преимущество алгоритма исключительно на основании числа треугольников.
++
++Не публикуй небезопасные исследовательские результаты.
++
++## 5. Independent и Staged LOD
++
++Проверь обе существующие стратегии на корректных моделях.
++
++Исследуй:
++
++- Достижимое количество distinct LOD.
++- Сохранение формы.
++- Накопление геометрической ошибки.
++- Новые пересечения.
++- Сохранение UV и материалов.
++- Render vertex count.
++- Причины пропуска дальних LOD.
++
++Каждый итоговый LOD проверяй относительно общей reference-поверхности.
++
++Не ослабляй существующие Quality Gates.
++
++## 6. Важное наблюдение владельца проекта
++
++При ручной подготовке AI-моделей Meshy владелец обычно выполняет:
++
++1. Blender Merge by Distance со стандартным значением `0.0001 m`.
++2. Recalculate Normals.
++3. Ручной ремонт оставшихся дефектов.
++
++При первом действии часто удаляются несколько тысяч вершин.
++
++Необходимо установить, связано ли это с:
++
++- Дублирующимися позициями.
++- Почти совпадающими вершинами.
++- UV seams.
++- Разрывами нормалей.
++- Избыточными render vertices.
++- Реальными топологическими разрывами.
++- Особенностями Blender GLB importer.
++
++Не предполагай заранее, что удалённые вершины представляют именно геометрические дефекты.
++
++## 7. Сравнительный аудит первоначального ремонта
++
++Выбери Scoop, rock-3 и одну или две компактные AI-модели из ранее исследованного корпуса.
++
++Сравни:
++
++A. Original GLB после штатного decode.
++
++B. Blender import без дополнительных операций.
++
++C. Blender Merge by Distance с distance 0.0001.
++
++D. Blender Merge by Distance + Recalculate Outside.
++
++E. Текущий SimplyMesh Conservative Repair.
++
++Раздельно фиксируй эффекты каждой операции.
++
++Обязательно учитывай object transforms, unit scale, local coordinates, world coordinates и нормализацию SDK.
++
++Сначала воспроизведи именно ручной процесс владельца.
++
++Дополнительно допускается ограниченное исследование точного совпадения и дистанций 0.000001, 0.00001 и 0.001 в сопоставимой системе координат.
++
++Не выбирай один мировой epsilon как универсальное production-решение.
++
++## 8. Безопасность объединения вершин
++
++Проверяй сохранность:
++
++- Corner UV.
++- Material boundaries.
++- Hard-normal seams.
++- Тонких стенок.
++- Независимых деталей.
++- Конструктивных отверстий.
++- Геометрических границ.
++
++Не считай дублирование render vertices дефектом.
++
++Различай ориентацию геометрических граней, shading normals и custom split normals.
++
++Не считай Recalculate Outside универсально корректным для открытых или неоднозначных поверхностей.
++
++Добавь отрицательные fixtures, на которых агрессивное объединение создаёт новые пересечения, уничтожает зазор или изменяет материал.
++
++## 9. Влияние ремонта на последующие этапы
++
++Для каждого варианта предварительной очистки сравни:
++
++- Количество геометрических вершин.
++- Открытые границы.
++- Non-manifold edges.
++- Bow-tie vertices.
++- Degenerate triangles.
++- Запрещённые пары пересечений.
++- Неопределённые контакты.
++- Связанные компоненты.
++- Защищённую площадь.
++- Сохранность UV.
++- Геометрическую ошибку.
++- Visual QA.
++
++Исследуй, изменяет ли первоначальная очистка условия допуска guarded simplifier и существующих исследовательских методов реконструкции.
++
++Для Scoop допускается повторная диагностика регионов без запуска полного реконструкционного исследования.
++
++Если стандартная операция Blender даёт преимущество, установи его точную причину.
++
++При подтверждении простого безопасного улучшения допускается ограниченное расширение Conservative Repair C++.
++
++Не делай Blender обязательной зависимостью SDK.
++
++## 10. Диагностика роста GLB
++
++В v14 полностью установлена причина увеличения rock-3 GLB после упрощения:
++
++- NORMAL: +42228 байт.
++- TEXCOORD_0: +20060 байт.
++- POSITION: −4216 байт.
++- Indices: −6324 байта.
++- JSON: −116 байт.
++
++Итог: +51632 байта.
++
++Причина — расширение компактных исходных атрибутов до Float32.
++
++Сохрани эту диагностику и проверь аналогичные изменения на clean corpus.
++
++Подготовь следующую задачу по AO-006: сохранение или повторная безопасная квантизация атрибутов.
++
++Не переписывай весь exporter в данной итерации.
++
++## 11. Практические критерии эффективности
++
++Для корректных моделей исследуй достижимость сокращения на:
++
++- 50%.
++- 75%.
++- 90%.
++
++Эти значения являются ориентирами.
++
++Если сокращение невозможно без неприемлемых ошибок, документируй причину.
++
++Не ослабляй пороги ради красивой статистики.
++
++Отдельно оцени:
++
++- Уменьшение треугольников.
++- Уменьшение render vertices.
++- Уменьшение GLB bytes.
++- Изменение texture resource cost.
++- Геометрическую ошибку.
++- Визуальную ошибку.
++- Производительность.
++
++Не выдавай уменьшение triangle count за доказанное ускорение GPU.
++
++## 12. Сохранение предыдущих результатов
++
++Обязательные регрессии:
++
++- Scoop independent LOD0: 23454.
++- Scoop staged LOD1: 20754.
++- WebP pass-through: 2560.
++- WebP corrected atlas.
++- rock-3 production LOD0: 9476.
++- rock-3 exact REPACK v14.
++- PBR ORM controls.
++- Thin-wall protection.
++- Intersection Guard.
++- Provenance.
++- Safe fallback.
++- Cancellation.
++- SHA-256 identity.
++
++Исходные модели должны оставаться неизменными.
++
++AO-012, AO-026, AO-027 не закрывай без достаточных свидетельств.
++
++Windows остаётся NOT_TESTED до нативной проверки.
++
++## 13. Ограничения
++
++Не реализовывай в данной итерации:
++
++- Новый универсальный reconstruction engine.
++- Normal Map Baker.
++- Полный PBR pipeline.
++- Texture compression.
++- Visibility culling.
++- Collision.
++- HLOD.
++- Impostors.
++- CUDA.
++- Metal.
++
++Не начинай разработку собственного simplifier до измеримого установления ограничений текущего.
++
++Не запускай весь пользовательский корпус.
++
++Не повышай production-версию только ради завершения исследования.
++
++## 14. Главный результат итерации
++
++Подготовь доказательный ответ на вопросы:
++
++1. Насколько хорошо SimplyMesh оптимизирует качественные модели?
++2. Насколько он уступает Blender Decimate при сопоставимом качестве?
++3. Какие ограничения связаны непосредственно с simplifier?
++4. Какие ограничения вызваны повреждениями AI-геометрии?
++5. Даёт ли стандартный Merge by Distance преимущество перед нашим Conservative Repair?
++6. Какие классы объектов уже можно эффективно оптимизировать?
++7. Какие изменения принесут максимальную практическую пользу?
++8. Какие направления необходимо развивать дальше?
++
++Не требуй заранее положительных ответов.
++
++## 15. Материалы ревью
++
++В progress/v15/ сохрани:
++
++- Clean corpus inventory.
++- Сравнительные таблицы алгоритмов.
++- Original / LOD wireframes.
++- Сравнительные рендеры.
++- Merge by Distance diagnostics.
++- Normal orientation diagnostics.
++- Geometry и Material QA.
++- Причины отказов.
++- GLB size breakdown.
++- Runtime и memory measurements.
++- Git diff.
++- Regression tests.
++- Reproduction instructions.
++- Автономный verify-evidence.py.
++
++Обнови все обязательные таблицы соответствия ТЗ, реестр AO-XXX и One-Click Pipeline.
++
++Выполни применимые Release, Debug, ASan/UBSan и Blender regression tests.
++
++Сохраняй промежуточные проверенные Git-коммиты и актуальный progress-v15.md.
++
++Создай коммит реализации и отдельный коммит отчёта. Не изменяй исторические отчёты.
++
++Не переходи самостоятельно к v16.
++
++Приступай непосредственно к исследованию.
++
++## 16. Дополнительный эксперимент — Provenance-assisted Material Casting (AO-026)
++
++Принято к рассмотрению предложение разработчика по итогам v14:
++
++
++
++Исследовать возможность использования данных, накопленных при упрощении геометрии, для повышения надёжности пространственной перепроекции Base Color с original на принятый LOD0.
++
++
++
++Это дополнительное направление v15. Основными приоритетами остаются Clean Geometry Benchmark и сравнительный аудит первоначального ремонта.
++
++### Аудит существующих данных
++
++Изучи доступные структуры:
++
++- Vertex Collapse History.
++- Triangle Provenance.
++- Guarded Simplification Replay.
++- Source Surface Identity.
++- Geometry Lineage.
++- Corner Attributes.
++- Defect Protection Map.
++- Surface Correspondence Engine.
++
++Установи, какие данные уже сохраняются во время упрощения и какие можно безопасно использовать для Material Casting.
++
++
++
++Различай топологическое происхождение грани и пространственное соответствие конкретной точки поверхности.
++
++
++
++Не присваивай изменённому треугольнику исходный FaceID без достаточных оснований.
++
++### Исследовательский эксперимент
++
++Используй ранее проверенную пару:
++
++- rock-3 Original: 10 530 треугольников.
++- rock-3 LOD0: 9 476 треугольников.
++
++Сравни:
++
++
++
++A. Существующий spatial correspondence.
++
++
++
++B. Correspondence с использованием данных упрощения.
++
++
++
++C. Гибридный подход: provenance-assisted candidate selection с независимой пространственной проверкой.
++
++
++
++Если ранее сохранённых данных недостаточно, допускается контролируемое повторение simplification с дополнительным логированием. Геометрическая идентичность полученного LOD0 должна быть проверена.
++
++
++
++Не переписывай весь simplifier ради данного эксперимента.
++
++### Безопасность соответствий
++
++Проверяй:
++
++- UV seams.
++- Material boundaries.
++- Thin-wall protection.
++- Source triangle identity.
++- Barycentric coordinates.
++- Distance.
++- Normal orientation.
++- Конкурирующие соответствия.
++- AMBIGUOUS.
++- UNMAPPED.
++
++Provenance должна помогать находить правильный источник, но не отменять независимые проверки.
++
++
++
++Не заполняй неопределённые области произвольным цветом.
++
++### Критерии сравнения
++
++Измеряй:
++
++- Количество подтверждённых соответствий.
++- Количество AMBIGUOUS и UNMAPPED.
++- Ошибочные соответствия.
++- Local max RGB.
++- Local p95 и p99.
++- Cycles MAE.
++- Runtime.
++- Peak RSS.
++- Дополнительную стоимость хранения provenance.
++
++Сохрани действующие пороги:
++
++- Local max linear RGB ≤ 0,08.
++- Local p95 linear RGB ≤ 0,028.
++- Cycles masked mean linear RGB ≤ 0,04.
++
++Особое внимание удели проблемной грани 4113 и ранее обнаруженным 49 неопределённым соответствиям rock-3 при 512².
++
++
++
++Проверяй также новые неопределённые соответствия при других разрешениях.
++
++### Проверка на rock-4
++
++Если эксперимент на rock-3 показывает измеримое улучшение, заморозь реализацию и параметры, после чего проверь подход на rock-4.
++
++
++
++Поскольку rock-4 уже исследовался в v14, считать его повторной сравнительной проверкой, а не новым независимым holdout.
++
++
++
++При возможности последующую независимую проверку выполнить на ранее не исследованной модели.
++
++### Ограничения
++
++Не превращай этот эксперимент в основное направление v15.
++
++
++
++Если для полноценной реализации требуется существенное изменение архитектуры, подготовь отдельный технический контракт для будущей итерации.
++
++
++
++При недостатке ресурсов допустим статус DEFERRED.
++
++
++
++Не ослабляй Quality Gates.
++
++
++
++Не закрывай AO-026 преждевременно.
++
++
++
++Сохрани результаты внутри progress/v15/ и включи выводы в общий отчёт.
++
++
++
++Все остальные требования исходного задания v15 остаются без изменений.
++~~~~
++
++## 2. Интерпретация задачи
++
++Проверить SDK на чистой геометрии при общих бюджетах и порогах. Пустой корпус означает BLOCKED для реальных профессиональных входов. Отдельно изолировать import, weld и orientation на AI-ассетах.
++
++## 3. Первоначальный план
++
++До измерений зафиксированы бюджеты 75/50/25/10%, стратегии independent/staged, Decimate и upstream meshoptimizer. При пустом корпусе использовать воспроизводимые ранее существующие planar и relief fixtures. Аудит — Scoop, rock-3, bottle-3. Для rock-3 проверить таблицу происхождения и независимый пространственный veto при 512/1024/2048; на rock-4 только при улучшении.
++
++## 4. Критерии приёмки
++
++Те же геометрические/визуальные gates и одна исходная reference. Отдельно показать achieved budget, стоимость, причины veto и реальные швы. Ни один исследовательский результат не становится production. Сохранить исходные SHA, регрессии, автономный архив и два commit.
++
++# ЧАСТЬ II. ФАКТИЧЕСКИЙ ПРОГРЕСС
++
++## 5. Executive Summary
++
++IN_PROGRESS
++
++## 6. Хронология выполнения задачи
++
++Корпус владельца пуст. После первых двух чистых панелей добавлен третий диагностический контроль — замкнутая icosphere из существующего генератора. У обеих панелей свободный simplifier менял количество рёбер открытой границы. Замкнутый контроль отделяет это условие от ограничения на кривизну; его метрики приводятся отдельно как дополнительный опыт. Исходный план и бюджеты сохранены.
++
++На 5120-треугольной сфере Decimate прошёл LOD0-QA при 2560 треугольниках; SDK при том же запросе принял 4694. На открытой плоскости SDK достиг 204/2048 с проверенным контуром. Blender B→C дал 801 и 2711 удалённых вершин на камне и бутылке; все пары в локальном радиусе точно совпадали. Данные сохранены до дальнейшего исследования размеров и перепроекции.
++
++## 7. Выполнение поставленных требований
++
++IN_PROGRESS
++
++## 8. Реализованная функциональность
++
++IN_PROGRESS
++
++## 9. Подробности реализации алгоритмов
++
++IN_PROGRESS
++
++## 10. Архитектурные изменения
++
++IN_PROGRESS
++
++## 11. Изменённые файлы проекта
++
++IN_PROGRESS
++
++## 12. Эксперименты и исследования
++
++IN_PROGRESS
++
++## 13. Benchmark Results
++
++IN_PROGRESS
++
++## 14. Сравнение с предыдущими версиями
++
++IN_PROGRESS
++
++## 15. Сравнение с альтернативными алгоритмами
++
++IN_PROGRESS
++
++## 16. Visual Quality Assurance
++
++IN_PROGRESS
++
++## 17. Тестирование
++
++IN_PROGRESS
++
++## 18. Регрессии
++
++IN_PROGRESS
++
++## 19. Текущее соответствие техническому заданию
++
++IN_PROGRESS
++
++## 20. Текущая архитектура проекта
++
++IN_PROGRESS
++
++## 21. Platform Support Matrix
++
++IN_PROGRESS
++
++## 22. Известные проблемы и технический долг
++
++IN_PROGRESS
++
++## 23. Максимальная автоматизация — One-Click Pipeline
++
++IN_PROGRESS
++
++## 24. Итоговая оценка выполнения задачи
++
++IN_PROGRESS
++
++## 25. Independent Technical Review
++
++IN_PROGRESS
++
++## 26. Рекомендуемые следующие этапы
++
++IN_PROGRESS
+diff --git a/research/geometry_benchmark/CMakeLists.txt b/research/geometry_benchmark/CMakeLists.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..8d066b3c2ee1befec2415e02ee39944aedf3b02b
+--- /dev/null
++++ b/research/geometry_benchmark/CMakeLists.txt
+@@ -0,0 +1,11 @@
++cmake_minimum_required(VERSION 3.25)
++project(clean_geometry_study LANGUAGES CXX)
++set(CMAKE_CXX_STANDARD 20)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++set(CMAKE_CXX_EXTENSIONS OFF)
++find_package(meshoptimizer CONFIG REQUIRED)
++add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../.." sdk EXCLUDE_FROM_ALL)
++add_executable(baselines baselines.cpp)
++target_link_libraries(baselines PRIVATE assetopt_core meshoptimizer::meshoptimizer)
++add_executable(lineage lineage.cpp)
++target_link_libraries(lineage PRIVATE assetopt_backend_cpu)
+diff --git a/research/geometry_benchmark/admission.py b/research/geometry_benchmark/admission.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1f02eef9f0c577ca1433bc9ea9032dcc9e2260d8
+--- /dev/null
++++ b/research/geometry_benchmark/admission.py
+@@ -0,0 +1,37 @@
++"""Re-evaluate Scoop's existing reconstruction admission, without proposing a new surface."""
++
++import sys
++from collections import Counter
++from common import BASE, ROOT, read, save, digest
++
++sys.path.insert(0, str(ROOT / "research/reconstruction/volume"))
++from volume_field import admissions
++from run import analyze
++from mesh_io import read as position_only
++
++if __name__ == "__main__":
++    package = BASE / "ai/Scoop/independent"
++    src = package / "source_repaired.glb"
++    assert digest(src) == read(ROOT / "progress/v8/benchmarks/scoop.json")["sha"]
++    surf, raw, rows = analyze(
++        src, read(package / "protection.json"), read(ROOT / "progress/v7/reports/scoop-confidence.json")
++    )
++    decisions = admissions(surf, rows)
++    result = {
++        "reference": digest(src),
++        "regions": len(rows),
++        "admitted": sum(not r["reasons"] for r in decisions),
++        "reasons": dict(Counter(reason for r in decisions for reason in r["reasons"])),
++        "blender": {},
++    }
++    for label in "BCD":
++        path = BASE / "repair/Scoop" / (label + ".glb")
++        try:
++            position_only(path)
++        except ValueError as e:
++            result["blender"][label] = dict(sha=digest(path), reason=str(e), tested_region_count=None)
++        else:
++            raise RuntimeError(
++                "Newly supported post-Blender layout requires separate face-indexed confidence evidence."
++            )
++    save(BASE / "reconstruction-admission.json", result)
+diff --git a/research/geometry_benchmark/baselines.cpp b/research/geometry_benchmark/baselines.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..aba8df63fc11ec6f2c922a13148a7b246cf60233
+--- /dev/null
++++ b/research/geometry_benchmark/baselines.cpp
+@@ -0,0 +1,109 @@
++// Research-only adapters. All methods keep the same glTF envelope and
++// per-primitive material.
++#include "assetopt/glb.hpp"
++#include <algorithm>
++#include <cmath>
++#include <fstream>
++#include <iostream>
++#include <map>
++#include <meshoptimizer.h>
++
++using namespace assetopt;
++using Json = nlohmann::json;
++
++int main(int argc, char **argv) {
++  try {
++    if (argc < 4)
++      throw InputError("raw INPUT OUTPUT RATIO | dump INPUT JSON | encode "
++                       "INPUT OUTPUT JSON");
++    const std::string mode = argv[1];
++    const auto input = read_glb(argv[2]);
++    auto scene = input.scene;
++    if (mode == "dump") {
++      Json rows = Json::array();
++      for (const auto &m : scene.meshes)
++        for (const auto &p : m.primitives) {
++          Json row = {{"positions", p.positions},
++                      {"vertices", Json::array()},
++                      {"wedge", Json::array()},
++                      {"attributes", Json::object()},
++                      {"material", p.material}};
++          for (const auto &c : p.corners) {
++            row["vertices"].push_back(c.vertex);
++            row["wedge"].push_back(c.wedge);
++          }
++          for (const auto &a : p.attributes)
++            row["attributes"][a.semantic] = a.values;
++          rows.push_back(std::move(row));
++        }
++      std::ofstream(argv[3]) << rows;
++    } else if (mode == "raw" && argc == 5) {
++      const double ratio = std::stod(argv[4]);
++      if (!(ratio > 0 && ratio < 1))
++        throw InputError("invalid budget");
++      for (auto &m : scene.meshes)
++        for (auto &p : m.primitives) {
++          std::vector<Vec3> pos(p.wedge_count);
++          std::vector<Corner> refs(p.wedge_count);
++          std::vector<Index> indices;
++          for (const auto &c : p.corners) {
++            pos[c.wedge] = p.positions.at(c.vertex);
++            refs[c.wedge] = c;
++            indices.push_back(c.wedge);
++          }
++          std::vector<Index> output(indices.size());
++          const auto target =
++              std::max<size_t>(1, std::llround(indices.size() / 3 * ratio)) * 3;
++          auto size = meshopt_simplify(
++              output.data(), indices.data(), indices.size(), pos.front().data(),
++              pos.size(), sizeof(Vec3), target, 1.f, 0, nullptr);
++          if (size < 3 || size % 3)
++            throw InputError("raw simplification returned empty mesh");
++          p.corners.clear();
++          for (size_t i = 0; i < size; ++i)
++            p.corners.push_back(refs.at(output[i]));
++        }
++      write_glb(input, scene, argv[3], PositionEncoding::preserve_exact_u16);
++    } else if (mode == "encode" && argc == 5) {
++      std::ifstream stream(argv[4]);
++      const auto rows = Json::parse(stream);
++      size_t index = 0;
++      for (auto &m : scene.meshes)
++        for (auto &p : m.primitives) {
++          const auto &row = rows.at(index++);
++          p.positions = row.at("positions").get<std::vector<Vec3>>();
++          p.corners.clear();
++          std::map<std::pair<Index, std::vector<std::array<float, 4>>>, Index>
++              unique;
++          for (auto &a : p.attributes)
++            a.values.clear();
++          for (size_t i = 0; i < row.at("vertices").size(); ++i) {
++            const auto v = row.at("vertices").at(i).get<Index>();
++            if (v >= p.positions.size())
++              throw InputError("invalid Blender vertex");
++            std::vector<std::array<float, 4>> attrs;
++            for (const auto &a : p.attributes)
++              attrs.push_back(row.at("attributes")
++                                  .at(a.semantic)
++                                  .at(i)
++                                  .get<std::array<float, 4>>());
++            auto [it, fresh] =
++                unique.try_emplace({v, attrs}, Index(unique.size()));
++            if (fresh)
++              for (size_t j = 0; j < attrs.size(); ++j)
++                p.attributes[j].values.push_back(attrs[j]);
++            p.corners.push_back({v, it->second});
++          }
++          p.wedge_count = unique.size();
++        }
++      if (index != rows.size())
++        throw InputError("primitive count changed");
++      write_glb(input, scene, argv[3], PositionEncoding::preserve_exact_u16);
++    } else
++      throw InputError("unsupported operation");
++    return 0;
++  } catch (const std::exception &e) {
++    std::cerr << e.what() << '\n';
++    return 2;
++  }
++}
+diff --git a/research/geometry_benchmark/blender_repair.py b/research/geometry_benchmark/blender_repair.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..655eb88e0ecdb690c5d8a6fed317a40bf46c3bda
+--- /dev/null
++++ b/research/geometry_benchmark/blender_repair.py
+@@ -0,0 +1,92 @@
++"""Replay the owner's Blender workflow and capture actual evaluated corner data at each stage."""
++
++import bpy
++import json
++import numpy as np
++from pathlib import Path
++import sys
++
++src, dest = map(Path, sys.argv[-2:])
++bpy.ops.wm.read_factory_settings(use_empty=True)
++bpy.ops.import_scene.gltf(filepath=str(src))
++objects = [o for o in bpy.context.scene.objects if o.type == "MESH"]
++if not objects or len({o.data.as_pointer() for o in objects}) != len(objects):
++    raise ValueError("requires unshared mesh objects")
++info = {
++    "blender": bpy.app.version_string,
++    "scene_units": bpy.context.scene.unit_settings.system,
++    "scale_length": bpy.context.scene.unit_settings.scale_length,
++    "objects": [{"name": o.name, "matrix_world": [list(r) for r in o.matrix_world]} for o in objects],
++    "stages": {},
++}
++
++
++def snapshot(tag):
++    stats = []
++    for i, o in enumerate(objects):
++        m = o.data
++        m.calc_loop_triangles()
++        tris = list(m.loop_triangles)
++        loops = np.array([t.loops[:] for t in tris], dtype=int)
++        xyz = np.array([v.co[:] for v in m.vertices])
++        matrix = np.array(o.matrix_world)
++        world = xyz @ matrix[:3, :3].T + matrix[:3, 3]
++        faces = np.array([t.vertices[:] for t in tris], dtype=int)
++        ns = np.array([list(n.vector) for n in m.corner_normals])[loops]
++        uv = (
++            np.stack([np.array([u.uv[:] for u in layer.data])[loops] for layer in m.uv_layers])
++            if m.uv_layers
++            else np.empty((0, *faces.shape, 2))
++        )
++        mats = [slot.name if slot else "" for slot in m.materials]
++        slots = np.array([t.material_index for t in tris])
++        np.savez_compressed(
++            dest / f"{tag}-{i}.npz",
++            local=xyz,
++            world=world,
++            triangles=faces,
++            uv=uv,
++            normal=ns,
++            material=slots,
++        )
++        stats.append(
++            dict(
++                vertices=len(xyz),
++                edges=len(m.edges),
++                faces=len(m.polygons),
++                triangles=len(tris),
++                uv_layers=[u.name for u in m.uv_layers],
++                custom_normals=m.has_custom_normals,
++                material_slots=mats,
++            )
++        )
++    info["stages"][tag] = stats
++    bpy.ops.export_scene.gltf(
++        filepath=str(dest / (tag + ".glb")),
++        export_format="GLB",
++        export_animations=False,
++        export_skins=False,
++        export_morph=False,
++    )
++
++
++def edit(operation):
++    for o in objects:
++        bpy.ops.object.select_all(action="DESELECT")
++        o.select_set(True)
++        bpy.context.view_layer.objects.active = o
++        bpy.ops.object.mode_set(mode="EDIT")
++        bpy.ops.mesh.select_all(action="SELECT")
++        if operation == "weld":
++            bpy.ops.mesh.remove_doubles(threshold=0.0001)
++        else:
++            bpy.ops.mesh.normals_make_consistent(inside=False)
++        bpy.ops.object.mode_set(mode="OBJECT")
++
++
++snapshot("B")
++edit("weld")
++snapshot("C")
++edit("normals")
++snapshot("D")
++(dest / "blender.json").write_text(json.dumps(info, indent=1))
+diff --git a/research/geometry_benchmark/common.py b/research/geometry_benchmark/common.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..4b8ceade120ea79dbc8f6f1b42449a2a45daefdc
+--- /dev/null
++++ b/research/geometry_benchmark/common.py
+@@ -0,0 +1,88 @@
++"""Shared measurements for the v15 offline CPU research bench."""
++
++from pathlib import Path
++import hashlib
++import json
++import os
++import re
++import subprocess
++import sys
++import time
++
++ROOT = Path(__file__).resolve().parents[2]
++CLI = Path(os.environ.get("ASSETOPT_CLI", ROOT / "build/mac-arm64-cpu-release/assetopt"))
++WORKER = CLI.with_name("assetopt_worker")
++BLENDER = Path(os.environ.get("ASSETOPT_BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender"))
++BASE = Path(os.environ.get("ASSETOPT_STUDY", ROOT / "out/v15")).resolve()
++LAB = Path(__file__).resolve().parent
++
++
++def read(path):
++    return json.loads(path.read_text())
++
++
++def save(path, value):
++    path.parent.mkdir(parents=True, exist_ok=True)
++    path.write_text(json.dumps(value, indent=1, ensure_ascii=False) + "\n")
++
++
++def digest(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++
++def run(cmd, log, codes=(0,), timeout=360):
++    log.parent.mkdir(parents=True, exist_ok=True)
++    cmd = list(map(str, cmd))
++    timed = ["/usr/bin/time", "-l"] if sys.platform == "darwin" else []
++    start = time.monotonic()
++    with log.open("w") as stream:
++        p = subprocess.run([*timed, *cmd], stdout=stream, stderr=subprocess.STDOUT, timeout=timeout)
++    txt = log.read_text(errors="replace")
++    if p.returncode not in codes:
++        raise RuntimeError(f"{cmd[0]} exit {p.returncode} at {log}: {txt[-1400:]}")
++    rss = re.search(r"(\d+)\s+maximum resident set size", txt)
++    return dict(
++        command=cmd,
++        seconds=time.monotonic() - start,
++        max_process_rss_bytes=int(rss[1]) if rss else None,
++        code=p.returncode,
++    )
++
++
++def native(op, *paths):
++    p = subprocess.run([CLI, op, *paths], capture_output=True, text=True, timeout=120)
++    if p.returncode not in (0, 4) or not p.stdout.strip():
++        raise ValueError(p.stderr.strip() or p.stdout[:500])
++    return json.loads(p.stdout)
++
++
++def visual_job(source, dest, *options):
++    return run(
++        [
++            sys.executable,
++            ROOT / "tools/run_visual_job.py",
++            "--worker",
++            WORKER,
++            "--blender",
++            BLENDER,
++            source,
++            "--out",
++            dest,
++            *options,
++        ],
++        dest.with_suffix(".log"),
++        codes=(0, 2, 4),
++        timeout=600,
++    )
++
++
++def ai_sources():
++    base = ROOT / "Test AI glb models"
++    return {
++        name: next((base / folder).glob("*.glb"))
++        for name, folder in (
++            ("Scoop", "Low level/Scoop"),
++            ("rock-3", "Textures models/rock - 3"),
++            ("bottle-3", "Textures models/bottle - 3"),
++        )
++    }
+diff --git a/research/geometry_benchmark/compare.py b/research/geometry_benchmark/compare.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b2af00b81fc0a6c17d126ce1dac35665c63e46f5
+--- /dev/null
++++ b/research/geometry_benchmark/compare.py
+@@ -0,0 +1,152 @@
++"""Compare nominal budgets and actual SDK budgets with identical independent LOD0 gates."""
++
++import sys
++import time
++from common import ROOT, BASE, LAB, BLENDER, digest, native, read, run, save
++
++
++def geometry(src, out):
++    q = native("quality", src, out)
++    b = native("inspect", src)["analysis"]
++    a = native("inspect", out)["analysis"]
++    scan = native("intersections", src, out)["candidate"]
++    failures = [v for p in q["primitives"] for v in p["quality"]["violations"]]
++    for p, r in zip(a, b):
++        for k in ("bow_tie_vertices", "coincident_faces", "nonmanifold_edges"):
++            if p[k] > r[k]:
++                failures.append(k)
++        if p["edge_components"] != r["edge_components"]:
++            failures.append("edge_components")
++    if not q["same_payload"]:
++        failures.append("material_payload")
++    if not q["same_pivots"]:
++        failures.append("pivots")
++    if q["world_bounds_delta_over_diagonal"] > 0.002:
++        failures.append("world_bounds")
++    if scan["status"] != "passed" or scan["new_forbidden"] or scan["new_uncertain"]:
++        failures.append("intersection")
++    return dict(
++        quality=q,
++        analysis=a,
++        scan={
++            k: scan[k]
++            for k in ("status", "new_forbidden", "new_uncertain", "confirmed", "numerically_ambiguous")
++        },
++        violations=sorted(set(failures)),
++    )
++
++
++def bench(folder):
++    source = folder / "original.glb"
++    adapter = BASE / "baselines"
++    original = native("inspect", source)
++    count = original["metrics"]["triangles"]
++    output = folder / "compare"
++    output.mkdir(exist_ok=True)
++    run([adapter, "dump", source, output / "input.json"], output / "dump.log")
++    rows = {}
++    stages = {}
++    candidates = {}
++    for pct in (75, 50, 25, 10):
++        d = folder / ("sdk-" + str(pct))
++        entry = read(d / "manifest.json")["lods"][0]
++        name = "sdk-" + str(pct)
++        rows[name] = dict(
++            method="SDK",
++            budget=pct / 100,
++            track="requested",
++            generator=read(d.with_suffix(".timing.json")),
++            fallback=entry["fallback"],
++        )
++        candidates[name] = d / entry["file"]
++        targets = [("requested", pct / 100), ("sdk-count", entry["triangles"] / count)]
++        for track, ratio in targets:
++            for method in ("raw", "decimate"):
++                key = f"{method}-{ratio:.9f}"
++                name = f"{method}-{pct}-{track}"
++                if key not in stages:
++                    glb = output / (key + ".glb")
++                    if method == "raw":
++                        time_info = run([adapter, "raw", source, glb, ratio], output / (key + ".log"))
++                    else:
++                        dump = output / (key + ".json")
++                        time_info = run(
++                            [
++                                BLENDER,
++                                "-b",
++                                "--factory-startup",
++                                "--python-exit-code",
++                                "1",
++                                "--python",
++                                LAB / "decimate.py",
++                                "--",
++                                output / "input.json",
++                                dump,
++                                ratio,
++                            ],
++                            output / (key + ".log"),
++                        )
++                        time_info["encoding"] = run(
++                            [adapter, "encode", source, glb, dump], output / (key + "-encode.log")
++                        )
++                    stages[key] = (glb, time_info)
++                glb, t = stages[key]
++                rows[name] = dict(method=method, budget=ratio, track=track, generator=t, fallback=False)
++                candidates[name] = glb
++    # Batch the reference renders once. Every candidate is evaluated with the LOD0 limits.
++    files = list(dict.fromkeys(candidates.values()))
++    rendered = output / "visual"
++    rt = run(
++        [
++            sys.executable,
++            ROOT / "tools/visual_qa.py",
++            "--blender",
++            BLENDER,
++            "--source",
++            source,
++            "--out",
++            rendered,
++            "--size",
++            256,
++            *[arg for f in files for arg in ("--candidate", f)],
++        ],
++        output / "render.log",
++        timeout=900,
++    )
++    visuals = read(rendered / "visual_report.json")["comparisons"]
++    byfile = {}
++    for i, f in enumerate(files):
++        start = time.monotonic()
++        g = geometry(source, f)
++        v = visuals[f"candidate-{i}-{f.stem}"]
++        byfile[f] = dict(
++            path=str(f.relative_to(BASE)),
++            sha=digest(f),
++            bytes=f.stat().st_size,
++            geometry=g,
++            visual=v,
++            geometry_scan_seconds=time.monotonic() - start,
++            pass_common=not g["violations"] and v["passed_sampled_views"],
++        )
++    for key, f in candidates.items():
++        rows[key].update(byfile[f])
++    save(
++        output / "result.json",
++        dict(
++            source_sha=digest(source),
++            original=original,
++            original_bytes=source.stat().st_size,
++            render_batch=rt,
++            rows=rows,
++        ),
++    )
++    print(
++        folder.name,
++        [(k, v["geometry"]["quality"]["output"]["triangles"], v["pass_common"]) for k, v in rows.items()],
++        flush=True,
++    )
++
++
++if __name__ == "__main__":
++    for name in sys.argv[1:] or ("plane", "relief", "sphere"):
++        bench(BASE / "clean" / name)
+diff --git a/research/geometry_benchmark/decimate.py b/research/geometry_benchmark/decimate.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..a53eb570c61b6e522811ed708706205c5e6d608b
+--- /dev/null
++++ b/research/geometry_benchmark/decimate.py
+@@ -0,0 +1,51 @@
++"""Evaluate Blender's native Decimate modifier on decoded geometry, retaining its loop attributes."""
++
++import bpy
++import json
++from pathlib import Path
++import sys
++import time
++
++source, destination, ratio = sys.argv[-3:]
++result = []
++start = time.monotonic()
++for row in json.loads(Path(source).read_text()):
++    mesh = bpy.data.meshes.new("Input primitive")
++    v = row["vertices"]
++    mesh.from_pydata(row["positions"], [], [v[i : i + 3] for i in range(0, len(v), 3)])
++    attrs = row["attributes"]
++    if set(attrs) - {"NORMAL", "TEXCOORD_0"}:
++        raise ValueError("Benchmark adapter supports only measured normal/UV0 fixtures")
++    if "TEXCOORD_0" in attrs:
++        uv = mesh.uv_layers.new(name="UV0")
++        for loop, w in zip(uv.data, row["wedge"]):
++            loop.uv = attrs["TEXCOORD_0"][w][:2]
++    if "NORMAL" in attrs:
++        for poly in mesh.polygons:
++            poly.use_smooth = True
++        mesh.normals_split_custom_set([attrs["NORMAL"][w][:3] for w in row["wedge"]])
++    mesh.update()
++    obj = bpy.data.objects.new("Benchmark", mesh)
++    bpy.context.collection.objects.link(obj)
++    modifier = obj.modifiers.new("Decimate", "DECIMATE")
++    modifier.ratio = float(ratio)
++    modifier.use_collapse_triangulate = True
++    bpy.context.view_layer.update()
++    evaluated = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
++    dst = evaluated.to_mesh(preserve_all_data_layers=True, depsgraph=bpy.context.evaluated_depsgraph_get())
++    dst.calc_loop_triangles()
++    loops = [i for t in dst.loop_triangles for i in t.loops]
++    out = {
++        "positions": [list(v.co) for v in dst.vertices],
++        "vertices": [dst.loops[i].vertex_index for i in loops],
++        "attributes": {},
++    }
++    if "NORMAL" in attrs:
++        out["attributes"]["NORMAL"] = [[*dst.corner_normals[i].vector, 0.0] for i in loops]
++    if "TEXCOORD_0" in attrs:
++        out["attributes"]["TEXCOORD_0"] = [[*dst.uv_layers["UV0"].data[i].uv, 0.0, 0.0] for i in loops]
++    result.append(out)
++    evaluated.to_mesh_clear()
++    bpy.data.objects.remove(obj, do_unlink=True)
++Path(destination).write_text(json.dumps(result, separators=(",", ":")))
++print("Blender Decimate wall seconds", time.monotonic() - start)
+diff --git a/research/geometry_benchmark/downstream.py b/research/geometry_benchmark/downstream.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..70e081c2db941bf4f2367673793233bc35a62a6a
+--- /dev/null
++++ b/research/geometry_benchmark/downstream.py
+@@ -0,0 +1,43 @@
++"""Re-evaluate SDK admission following Blender import, weld, normals, and untouched repair."""
++
++import sys
++from common import ROOT, BASE, BLENDER, read, save, run, ai_sources, visual_job
++
++if __name__ == "__main__":
++    for name, src in ai_sources().items():
++        folder = BASE / "repair" / name
++        ref = BASE / "ai" / name / "independent" / "source_repaired.glb"
++        for label, path in [
++            ("B", folder / "B.glb"),
++            ("C", folder / "C.glb"),
++            ("D", folder / "D.glb"),
++            ("E", ref),
++        ]:
++            d = folder / ("sdk-" + label)
++            if not (d / "manifest.json").exists():
++                timing = visual_job(path, d, "--levels", "1")
++                save(d.with_suffix(".timing.json"), timing)
++            print(name, label, read(d / "manifest.json")["status"], flush=True)
++        if not (folder / "visual/visual_report.json").exists():
++            t = run(
++                [
++                    sys.executable,
++                    ROOT / "tools/visual_qa.py",
++                    "--blender",
++                    BLENDER,
++                    "--source",
++                    src,
++                    "--out",
++                    folder / "visual",
++                    "--size",
++                    "256",
++                    *[
++                        z
++                        for f in [folder / "B.glb", folder / "C.glb", folder / "D.glb", ref]
++                        for z in ["--candidate", f]
++                    ],
++                ],
++                folder / "visual.log",
++                timeout=600,
++            )
++            save(folder / "visual-timing.json", t)
+diff --git a/research/geometry_benchmark/evidence.py b/research/geometry_benchmark/evidence.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ee67a1925cb79644bab89ca22e6badad8bc061c0
+--- /dev/null
++++ b/research/geometry_benchmark/evidence.py
+@@ -0,0 +1,383 @@
++"""Export compact, portable evidence. Inputs remain in the owner's local directories."""
++
++from pathlib import Path
++import shutil
++import sys
++import struct
++import numpy as np
++from PIL import Image, ImageDraw
++from common import ROOT, BASE, ai_sources, read, save, digest
++
++sys.path.insert(0, str(ROOT / "research/material"))
++from fixtures import decode_glb
++from repair_metrics import surface
++from reliability.evidence import plate
++
++
++def layout(path):
++    d, b = decode_glb(path)
++    sizes = {}
++    views = d["bufferViews"]
++    groups = {}
++    for p in [q for mesh in d["meshes"] for q in mesh["primitives"]]:
++        for key, access in {**p["attributes"], "indices": p["indices"]}.items():
++            a = d["accessors"][access]
++            v = a["bufferView"]
++            groups.setdefault(v, []).append(key)
++            sizes[key] = dict(
++                component=a["componentType"],
++                normalized=a.get("normalized", False),
++                count=a["count"],
++                width=a["type"],
++                stride=views[v].get("byteStride"),
++                bytes=views[v]["byteLength"],
++            )
++    for im in d.get("images", []):
++        groups.setdefault(im["bufferView"], []).append("image")
++    physical = path.stat().st_size
++    js = struct.unpack_from("<I", path.read_bytes(), 12)[0]
++    return dict(
++        sha=digest(path),
++        bytes=physical,
++        json=js,
++        bin=physical - 28 - js,
++        views=[dict(names=groups.get(i, []), size=v["byteLength"]) for i, v in enumerate(views)],
++        access=sizes,
++        alignment=physical - 28 - js - sum(v["byteLength"] for v in views),
++        image_bytes=sum(views[q["bufferView"]]["byteLength"] for q in d.get("images", [])),
++    )
++
++
++def wire(f):
++    xyz = surface(f)[0][0]
++    xyz = xyz - xyz.reshape(-1, 3).mean(axis=0)
++    axis = np.array([[1.0, -0.25, 0.1], [0.18, 0.75, -0.68], [0.15, 0.65, 0.75]])
++    xy = xyz @ axis.T
++    points = xy[:, :, :2]
++    bounds = points.reshape(-1, 2)
++    points = (points - (bounds.max(0) + bounds.min(0)) / 2) * 310 / np.ptp(bounds, axis=0).max()
++    points[:, :, 0] += 180
++    points[:, :, 1] = 180 - points[:, :, 1]
++    im = Image.new("RGB", (360, 360), (249, 249, 246))
++    draw = ImageDraw.Draw(im)
++    for i in np.argsort(xy[:, :, 2].mean(1)):
++        draw.polygon(list(map(tuple, points[i])), fill=(228, 231, 228), outline=(66, 83, 94))
++    return im
++
++
++def suite(archive):
++    b = archive / "benchmarks"
++    r = archive / "reports"
++    c = archive / "comparisons"
++    log = archive / "logs"
++    models = {}
++    strategies = {}
++    layouts = {}
++    wireframes = []
++    renders = []
++    compares = {}
++    timings = {}
++    for name in ("plane", "relief", "sphere"):
++        folder = BASE / "clean" / name
++        src = folder / "original.glb"
++        study = read(folder / "compare/result.json")
++        rows = study["rows"]
++        compares[name] = {}
++        layouts[name] = {"original": layout(src)}
++        visuals = folder / "compare/visual"
++        for label, x in rows.items():
++            path = BASE / x["path"]
++            counts = x["geometry"]["quality"]["output"]
++            v = x["visual"]
++            compares[name][label] = {
++                **{k: x[k] for k in ("track", "budget", "method", "sha", "bytes", "fallback", "pass_common")},
++                "triangles": counts["triangles"],
++                "render_vertices": counts["render_vertices"],
++                "image_bytes": counts["embedded_image_bytes"],
++                "geometry": x["geometry"],
++                "visual": {
++                    k: v[k]
++                    for k in ("worst_iou", "worst_masked_rgb_mae_linear", "passed_sampled_views", "views")
++                },
++                "generator": x["generator"],
++                "geometry_scan_seconds": x["geometry_scan_seconds"],
++            }
++            layouts[name][label] = layout(path)
++        for prefix, f in [
++            ("Original", src),
++            *(
++                (key, BASE / rows[key]["path"])
++                for key in ("sdk-50", "decimate-50-requested", "raw-50-requested")
++            ),
++        ]:
++            count = (
++                study["original"]["metrics"]["triangles"]
++                if prefix == "Original"
++                else compares[name][prefix]["triangles"]
++            )
++            caption = f"{name} | {prefix.split('-')[0]} | {count}"
++            wireframes.append((caption, wire(f)))
++            if prefix == "Original":
++                img = visuals / "before/diagonal.png"
++            else:
++                files = list(dict.fromkeys(x["path"] for x in rows.values()))
++                ii = files.index(rows[prefix]["path"])
++                img = visuals / f"candidate-{ii}-{f.stem}" / "diagonal.png"
++            renders.append((caption, Image.open(img).convert("RGB")))
++        strategies[name] = {}
++        for job in ("75", "50", "25", "10", "independent", "staged"):
++            d = folder / ("sdk-" + job)
++            report = read(d / "report.json")
++            p = read(d / "protection.json") if (d / "protection.json").exists() else {}
++            candidates = []
++            for z in report["lod_candidates"]:
++                entry = {
++                    k: z[k]
++                    for k in (
++                        "lod",
++                        "reason",
++                        "staged_skip_reason",
++                        "working_surface",
++                        "quality_reference",
++                        "target_triangles",
++                        "target_ratio",
++                        "status",
++                        "target_met",
++                        "decoded_quality",
++                        "selected_candidate_id",
++                        "duration_ms",
++                    )
++                    if k in z
++                }
++                entry["attempts"] = [
++                    {
++                        k: v
++                        for k, v in a.items()
++                        if k
++                        in (
++                            "strategy",
++                            "target_triangles",
++                            "triangles",
++                            "locks",
++                            "quality",
++                            "stop_reason",
++                            "guarded_collapses",
++                            "selection_reason",
++                            "status",
++                            "duration_ms",
++                            "replay",
++                        )
++                    }
++                    for group in z["primitives"]
++                    for a in group["attempts"]
++                ]
++                if "selected_candidate_id" in z:
++                    choice = z["selected_candidate_id"]
++                    entry["visual"] = [
++                        {k: a[k] for k in ("sha256", "triangles", "check")}
++                        for a in z["visual_attempts"]
++                        if a["candidate_id"] == choice
++                    ]
++                candidates.append(entry)
++            strategies[name][job] = dict(
++                status=report["status"],
++                lods=report["accepted_lods"],
++                performance=report["performance"],
++                peak=report["resource_accounting"],
++                repair=report["repair"]["actions"],
++                candidates=candidates,
++                protection={
++                    k: p.get(k)
++                    for k in (
++                        "protected_vertices",
++                        "protected_faces",
++                        "protected_area_fraction",
++                        "fully_locked_faces",
++                        "replay_supported",
++                    )
++                },
++                wall=read(d.with_suffix(".timing.json")),
++            )
++        x = read(folder / "sdk-independent/report.json")["intersections"]["original"]
++        models[name] = dict(
++            kind="synthetic",
++            bytes=src.stat().st_size,
++            sha=digest(src),
++            analysis=study["original"],
++            original_scan={
++                k: x[k] for k in ("confirmed", "semantic_unknown", "degenerate_faces", "complete")
++            },
++            unchanged_surface_after_repair=not any(
++                any(
++                    act["applied"] and act["operation"] != "remove_unused_positions_and_wedges"
++                    for act in item["operations"]
++                )
++                for item in strategies[name]["independent"]["repair"]
++            ),
++            payload=decode_glb(src)[0].get("materials", []),
++        )
++        timings[name] = {}
++        for pct in (75, 50, 25, 10):
++            for method in ("sdk", "raw", "decimate"):
++                key = f"{name}-{method}-{pct}"
++                tree = read(BASE / "resources" / (key + ".json"))
++                assert tree["code"] == 0
++                timings[name][f"{method}-{pct}"] = {**tree, **read(BASE / "repeats" / key / "result.json")}
++    save(b / "clean-comparison.json", compares)
++    save(b / "lod-strategies.json", strategies)
++    save(b / "glb-layout.json", layouts)
++    save(b / "resources.json", timings)
++    save(
++        r / "inventory.json",
++        dict(owner=read(BASE / "inventory-clean.json"), professional_validation="BLOCKED", synthetic=models),
++    )
++    plate(c / "clean-wireframes.png", wireframes, 4)
++    plate(c / "clean-cycles.png", renders, 4)
++    repair = read(BASE / "repair-results.json")
++    save(r / "repair.json", repair)
++    pictures = []
++    for name in ai_sources():
++        p = BASE / "repair" / name / "visual"
++        for label, sub in (
++            ("original", "before"),
++            ("import", "candidate-0-B"),
++            ("merged", "candidate-1-C"),
++            ("normals", "candidate-2-D"),
++            ("SDK repair", "candidate-3-source_repaired"),
++        ):
++            pictures.append((name + " | " + label, Image.open(p / sub / "diagonal.png")))
++    plate(c / "repair-cycles.png", pictures, 5)
++    samples = BASE / "clean/sphere/compare/visual"
++    for name, path in (
++        ("sphere-source", samples / "before/diagonal.png"),
++        ("sphere-decimate", samples / "candidate-7-decimate-0.500000000/diagonal.png"),
++    ):
++        shutil.copyfile(path, c / (name + ".png"))
++    regression = {}
++    for name, folder in (
++        ("Scoop-independent", BASE / "ai/Scoop/independent"),
++        ("Scoop-staged", BASE / "ai/Scoop/staged"),
++        ("rock-3", BASE / "ai/rock-3/independent"),
++        ("webp", BASE / "regress/webp/result"),
++    ):
++        entries = read(folder / "manifest.json")["lods"]
++        assert all(digest(folder / v["file"]) == v["sha256"] for v in entries)
++        regression[name] = entries
++    for name in ("original", "LOD0"):
++        clean = BASE / f"material/repack-{name}/cleanup"
++        rec = read(clean / "accepted.json")
++        assert rec["sha"] == digest(clean / "verified.glb")
++        regression["repack-" + name] = dict(
++            sha=rec["sha"], required_taps=rec["certificate"]["required_taps"], mae=rec["visual"]["mae"]
++        )
++    regression["webp-atlas"] = read(BASE / "variants/projected512/result.json")["verified_sha"]
++    regression["webp-clean"] = digest(BASE / "cleanup/verified.glb")
++    regression["pbr"] = {}
++    for split, types in (
++        ("dev", ("constant", "packed", "split", "panel", "mask")),
++        ("validation", ("packed", "split", "mask")),
++    ):
++        summary = read(BASE / f"pbr-{split}/summary.json")
++        regression["pbr"][split] = {
++            key: {f: summary[key][f] for f in ("published", "lighting", "sha", "violations")} for key in types
++        }
++    regression["swap"] = read(BASE / "pbr-cleanup/result.json")["swapped"]
++    regression["sheets"] = {
++        k: v["states"]
++        for k, v in read(BASE / "sheets/results.json").items()
++        if isinstance(v, dict) and "states" in v
++    }
++    regression["shell"] = [
++        __import__("json").loads(line) for line in (log / "shell.log").read_text().splitlines()
++    ]
++    regression["ctest"] = {
++        p.stem: ("100% tests passed out of 6" in p.read_text()) for p in log.glob("sdk-*.log")
++    }
++    regression["blender"] = {
++        p.stem: [s for s in p.read_text().splitlines() if s.startswith("ASSETOPT_BLENDER_")]
++        for p in log.glob("blender*.log")
++    }
++    save(r / "regressions.json", regression)
++    witness = {}
++    for kind in ("gap", "layers", "scale-check/large", "scale-check/small"):
++        d = BASE / "repair" / kind
++        records = {}
++        for k in "BCD":
++            a = np.load(d / (k + "-0.npz"))
++            records[k] = {n: a[n].tolist() for n in ("world", "triangles", "material", "normal", "uv")}
++        witness[kind] = records
++    save(r / "weld-witnesses.json", witness)
++    for a, name in (
++        (BASE / "reconstruction-admission.json", "reconstruction-admission"),
++        (BASE / "provenance/veto-audit.json", "provenance-vetoes"),
++    ):
++        save(r / (name + ".json"), read(a))
++    abcs = {}
++    imgs = []
++    for label in "ABC":
++        d = BASE / "provenance"
++        x = read(d / (label + ".json"))
++        abcs[label] = {**x, "sampled_tree": read(d / (label + "-tree.json"))}
++        folder = d / ("render-" + label)
++        imgs.append((label + " | rock-3 original", Image.open(folder / "before/diagonal.png")))
++        imgs.append(
++            (label + " | diagnostic", Image.open(next(folder.glob("candidate-0-*")) / "diagonal.png"))
++        )
++        imgs.append((label + " | difference", Image.open(next(folder.glob("difference-*")) / "diagonal.png")))
++    plate(c / "provenance-cycles.png", imgs, 3)
++    save(b / "provenance.json", abcs)
++    source = read(ROOT / "progress/v14/reports/source-identity.json")
++    for row in source:
++        assert (
++            row["before"] == row["after"] == digest(ROOT / "Test AI glb models/Textures models" / row["path"])
++        )
++    scoop = ai_sources()["Scoop"]
++    before = read(ROOT / "progress/v8/benchmarks/scoop.json")["original_sha"]
++    assert before == digest(scoop)
++    source.append(dict(path=str(scoop.relative_to(ROOT / "Test AI glb models")), before=before, after=before))
++    save(r / "source-identities.json", source)
++    original_jobs = {}
++    for name in ai_sources():
++        folder = BASE / "ai" / name / "independent"
++        rep = read(folder / "report.json")
++        protection = read(folder / "protection.json")
++        original_jobs[name] = dict(
++            lods=rep["accepted_lods"],
++            performance=rep["performance"],
++            peak=rep["resource_accounting"],
++            actions=rep["repair"]["actions"],
++            protection={
++                k: protection[k]
++                for k in (
++                    "protected_area_fraction",
++                    "protected_vertices",
++                    "protected_faces",
++                    "replay_supported",
++                    "fully_locked_faces",
++                    "eligible_edges_before_link_and_cost",
++                    "region_face_counts",
++                )
++            },
++            quality=rep["quality"],
++        )
++    save(r / "ai-baseline.json", original_jobs)
++    shutil.copyfile(BASE / "material/reports/sample-4113.json", r / "sample-4113.json")
++    with Image.open(BASE / "material/E-512/stage/p0.png") as raw:
++        raw.crop((125, 231, 137, 244)).save(c / "sample-4113-raw.png")
++    assert set(witness) == {"layers", "gap", "scale-check/large", "scale-check/small"}
++
++    shutil.copyfile(BASE / "operator-rna.log", log / "operator-rna.log")
++    for name in (
++        "ai-jobs",
++        "clean-jobs",
++        "clean-sphere",
++        "repair-jobs",
++        "repair-metrics",
++        "downstream",
++        "compare",
++    ):
++        shutil.copyfile(BASE / (name + ".log"), log / (name + ".log"))
++
++
++if __name__ == "__main__":
++    suite(Path(sys.argv[1]))
+diff --git a/research/geometry_benchmark/lineage.cpp b/research/geometry_benchmark/lineage.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..7fabbb12a43ac9c6abb4764336e07e4ce7ec3e46
+--- /dev/null
++++ b/research/geometry_benchmark/lineage.cpp
+@@ -0,0 +1,63 @@
++// Re-run the selected attribute_default call. Capture source corner
++// representatives independently of its output GLB.
++#include "assetopt/backend.hpp"
++#include "assetopt/glb.hpp"
++#include "assetopt/repair.hpp"
++#include <fstream>
++#include <iostream>
++using namespace assetopt;
++int main(int argc, char **argv) {
++  try {
++    if (argc != 5)
++      throw InputError(
++          "lineage SOURCE TARGET_FACE_BUDGET REPLAY_GLB CORNERS_U32LE");
++    auto input = read_glb(argv[1]);
++    if (input.scene.meshes.size() != 1 ||
++        input.scene.meshes[0].primitives.size() != 1)
++      throw InputError("single primitive required");
++    auto &p = input.scene.meshes[0].primitives[0];
++    auto repair = repair_conservatively(p, analyze(p));
++    const auto &ref = repair.reference;
++    auto stats = measure(ref);
++    if (stats.nonmanifold_edges || stats.degenerate_triangles ||
++        stats.inconsistent_winding_edges)
++      throw InputError("benchmark requires unpartitioned source");
++    std::vector<Index> representative(ref.wedge_count, generated_face);
++    for (size_t i = 0; i < ref.corners.size(); ++i) {
++      const auto c = repair.corner_sources.at(i);
++      if (c == generated_face)
++        throw InputError("synthetic corner");
++      auto &old = representative.at(ref.corners[i].wedge);
++      if (old != generated_face &&
++          p.corners.at(old).wedge != p.corners.at(c).wedge)
++        throw InputError("inconsistent corner lineage");
++      old = c;
++    }
++    SimplifierTrace trace;
++    SimplificationTuning tuning{};
++    tuning.trace = &trace;
++    auto result =
++        cpu_backend().simplify(ref, std::stoul(argv[2]), .002f, tuning);
++    if (trace.output_indices.size() != result.primitive.corners.size())
++      throw InputError("trace length mismatch");
++    std::ofstream log(argv[4], std::ios::binary);
++    for (size_t i = 0; i < trace.output_indices.size(); ++i) {
++      if (trace.output_indices[i] != result.primitive.corners[i].wedge)
++        throw InputError("trace wedge mismatch");
++      const auto v = representative.at(trace.output_indices[i]);
++      if (v == generated_face)
++        throw InputError("missing origin");
++      for (int j = 0; j < 4; ++j)
++        log.put(char((v >> (8 * j)) & 255));
++    }
++    log.close();
++    if (!log)
++      throw InputError("write failed");
++    p = std::move(result.primitive);
++    write_glb(input, input.scene, argv[3],
++              PositionEncoding::preserve_exact_u16);
++  } catch (const std::exception &e) {
++    std::cerr << e.what() << '\n';
++    return 2;
++  }
++}
+diff --git a/research/geometry_benchmark/provenance.py b/research/geometry_benchmark/provenance.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ef9364afab91dbbcff1799b3a02dbb8544b171ac
+--- /dev/null
++++ b/research/geometry_benchmark/provenance.py
+@@ -0,0 +1,277 @@
++"""A/B/C shadow experiment. Replayed corner lineage may propose, never override, a spatial veto."""
++
++from collections import defaultdict
++import sys
++import time
++import numpy as np
++from common import ROOT, BASE, ai_sources, read, save, digest, run, BLENDER
++
++sys.path[:0] = [
++    str(ROOT / "research/material/density"),
++    str(ROOT / "research/material"),
++    str(ROOT / "research/material/real"),
++    str(ROOT / "research/material/reliability"),
++]
++from analyze import effective, world
++from check import DT, bary, metrics
++from real.assessment import PROBES
++from fixtures import decode_glb, view, png_bytes, save as write
++from oracle import Raw, encode
++
++
++def table(src, lod, path):
++    s, t = Raw(src), Raw(lod)
++    ix = s.primitive(0, 0)[0]
++    c = np.fromfile(path, "<u4").reshape(-1, 3)
++    wedges = ix.reshape(-1)[c]
++    oriented = defaultdict(list)
++    incident = defaultdict(set)
++    for i, face in enumerate(ix):
++        for j in range(3):
++            incident[int(face[j])].add(i)
++            oriented[tuple(np.roll(face, -j))].append((i, j))
++    sw, tw = world(s), world(t)
++    suv, tuv = effective(s)[1], effective(t)[1]
++    normals = []
++    for obj in (s, t):
++        data = obj.primitive(0, 0)[1]["NORMAL"]
++        normals.append(data / np.linalg.norm(data, axis=2, keepdims=True))
++    assert (
++        s.d["materials"] == t.d["materials"]
++        and s.d.get("samplers", []) == t.d.get("samplers", [])
++        and s.d["textures"] == t.d["textures"]
++    )
++    assert s.image(effective(s)[2])[1] == t.image(effective(t)[2])[1]
++    code = np.full(len(c), -1, int)
++    rot = np.zeros(len(c), int)
++    support = []
++    assert len(c) == len(tw)
++    for i, key in enumerate(wedges):
++        support.append(set.union(*(incident[int(v)] for v in key)))
++        matches = oriented[tuple(key)]
++        if len(matches) != 1:
++            continue
++        f, j = matches[0]
++        # Same oriented triangle, same bound material and texture verified by the byte-identical production replay.
++        # Check positions and all three effective corner UVs independently of the simplifier IDs.
++        if (
++            np.max(np.abs(np.roll(sw[f], -j, axis=0) - tw[i])) <= 1e-8
++            and np.max(np.abs(np.roll(normals[0][f], -j, axis=0) - normals[1][i])) <= 2e-6
++            and np.max(np.abs(np.roll(suv[f], -j, axis=0) - tuv[i])) * 2048 < 0.001
++        ):
++            code[i] = f
++            rot[i] = j
++    return code, rot, support
++
++
++def pad(states, charts, pixels):
++    n = len(states)
++    valid = np.isin(states, [1, 2])
++    best = np.full(states.shape, 10, np.int8)
++    owner = np.full(states.shape, -1, np.int32)
++    tie = np.zeros(states.shape, bool)
++    for dy in range(-3, 4):
++        for dx in range(-3, 4):
++            d = dx * dx + dy * dy
++            if not (0 < d <= 9):
++                continue
++            dst = (slice(max(0, -dy), min(n, n - dy)), slice(max(0, -dx), min(n, n - dx)))
++            src = (slice(max(0, dy), min(n, n + dy)), slice(max(0, dx), min(n, n + dx)))
++            ok = (states[dst] == 0) & valid[src]
++            replace = ok & (d < best[dst])
++            same = ok & (d == best[dst])
++            tie[dst] |= same & (owner[dst] != charts[src])
++            best[dst][replace] = d
++            owner[dst][replace] = charts[src][replace]
++            tie[dst][replace] = False
++            pixels[dst][replace] = pixels[src][replace]
++    good = (states == 0) & (best <= 9) & ~tie
++    states[good] = 5
++    charts[good] = owner[good]
++    pixels[(states == 0)] = 0
++
++
++def method(label, folder, src, lod, out, code, rot, support, n):
++    start = time.monotonic()
++    stage = folder / "stage"
++    native = read(stage / "cast.json")
++    assert native["source_sha"] == digest(src) and native["target_sha"] == digest(lod)
++    model = Raw(src)
++    reference = Raw(lod)
++    original = stage / "diagnostic-only.glb"
++    g = np.memmap(stage / "p0.map", DT, mode="r", shape=(n, n))
++    make = n == 512
++    if make:
++        obj = Raw(original)
++        idx = effective(obj)[2]
++        image = obj.image(idx)[0]
++        pixels = image.copy()
++        states = g["state"].copy()
++        charts = g["chart"].copy()
++        outside = states == 5
++        states[outside] = 0
++        charts[outside] = -1
++        pixels[outside] = 0
++    stats = defaultdict(int)
++    unknown = defaultdict(int)
++    for y in range(0, n, 16):
++        band = g[y : y + 16]
++        for where, state in (("ambiguous", 3), ("unmapped", 4)):
++            faces = band["target"][band["state"] == state]
++            stats[where] += len(faces)
++            for f in faces:
++                unknown[(where, int(f), bool(code[f] >= 0))] += 1
++        yy, xx = np.where(band["state"] == 2)
++        records = band[yy, xx]
++        gy = y + yy
++        faces = records["target"]
++        sources = records["source"]
++        agree = (code[faces] >= 0) & (code[faces] == sources)
++        stats["spatial_valid"] += len(faces)
++        stats["verified_exact"] += int(agree.sum())
++        stats["different_spatial_id_on_certifiable_face"] += int(((code[faces] >= 0) & ~agree).sum())
++        if label == "C":
++            supported = np.fromiter(
++                (int(f) in support[int(t)] for t, f in zip(faces, sources)), bool, count=len(faces)
++            )
++            stats["supported_spatial"] += int((supported & ~agree).sum())
++            stats["spatial_fallback"] += int((~supported & ~agree).sum())
++        if make and label == "B":
++            states[gy[~agree], xx[~agree]] = 4
++            pixels[gy[~agree], xx[~agree]] = 0
++        if make and label != "A" and agree.any():
++            actual = bary(records[agree], "tb", "tc")
++            tr = faces[agree]
++            shifted = np.take_along_axis(actual, (np.arange(3)[None, :] - rot[tr, None]) % 3, axis=1)
++            vals = model.color(0, 0, code[tr], shifted)
++            pixels[gy[agree], xx[agree]] = np.column_stack([encode(vals[:, :3]), np.rint(vals[:, 3] * 255)])
++            states[gy[agree], xx[agree]] = 1
++    confirmed = stats["verified_exact"] if label == "B" else stats["spatial_valid"]
++    if label == "B":
++        stats["unmapped"] += stats["spatial_valid"] - confirmed
++    result = dict(
++        method=label,
++        resolution=n,
++        confirmed=confirmed,
++        counts=dict(stats),
++        original_unknowns=[
++            dict(state=k[0], face=k[1], topological_certificate=k[2], count=v)
++            for k, v in sorted(unknown.items())
++        ],
++        false_promotions_of_spatial_veto=0,
++        wrong_sources_on_changed_real_faces="NOT_MEASURED",
++        published=False,
++    )
++    if make:
++        pad(states, charts, pixels)
++        if label == "A":
++            assert np.array_equal(image, pixels) and np.array_equal(states, g["state"])
++            candidate = original
++        else:
++            d, b = decode_glb(original)
++            b = bytearray(b)
++            d["images"][idx]["bufferView"] = view(d, b, png_bytes(pixels))
++            candidate = out / (label + "-diagnostic.glb")
++            write(candidate, d, b)
++        obj = Raw(candidate)
++        ids = np.repeat(np.arange(len(code)), 7)
++        w = np.tile(PROBES, (len(code), 1))
++        errors = abs(reference.color(0, 0, ids, w) - obj.color(0, 0, ids, w))
++        focus = np.array([[0.1, 0.15, 0.75]])
++        result.update(
++            rgb=metrics(errors[:, :3]),
++            alpha=metrics(errors[:, 3]),
++            face4113=dict(
++                source=int(code[4113]),
++                votes=sorted(support[4113]),
++                reference=reference.color(0, 0, [4113], focus)[0].tolist(),
++                actual=obj.color(0, 0, [4113], focus)[0].tolist(),
++            ),
++            atlas_equal_A=bool(np.array_equal(pixels, image)),
++            sha=digest(candidate),
++        )
++        assert sum(np.isin(states, [1, 2]).ravel()) == confirmed
++        render = out / ("render-" + label)
++        result["algorithm_seconds"] = time.monotonic() - start
++        result["render_timing"] = run(
++            [
++                sys.executable,
++                ROOT / "tools/visual_qa.py",
++                "--blender",
++                BLENDER,
++                "--source",
++                src,
++                "--candidate",
++                candidate,
++                "--out",
++                render,
++                "--size",
++                256,
++            ],
++            out / (label + "-render.log"),
++        )
++        result["visual"] = next(iter(read(render / "visual_report.json")["comparisons"].values()))
++    result["total_seconds"] = time.monotonic() - start
++    return result
++
++
++if __name__ == "__main__":
++    import resource
++
++    src = ai_sources()["rock-3"]
++    lod = BASE / "ai/rock-3/independent/LOD0.glb"
++    out = BASE / "provenance"
++    assert (
++        digest(out / "replay.glb")
++        == digest(lod)
++        == "dcec7fc3b73a93232295bd71df0654acfa57bb5604b5a548ad3649c5fc015645"
++    )
++    start = time.monotonic()
++    code, rot, support = table(src, lod, out / "corners.u32")
++    label = sys.argv[1]
++    if label == "C":
++        traces = read(BASE / "material/reports/spatial-vetoes.json")
++        save(
++            out / "veto-audit.json",
++            [
++                dict(
++                    pixel=r["pixel"],
++                    face=r["target"],
++                    state=r["status"],
++                    original_reason=r["reason"],
++                    exact_source=int(code[r["target"]]),
++                    candidate_faces=sorted(support[r["target"]]),
++                    ray_candidates=[
++                        dict(
++                            face=x["triangle"],
++                            dot=x["dot"],
++                            distance=x["distance"],
++                            material=x["material"],
++                            proposed=x["triangle"] in support[r["target"]],
++                        )
++                        for x in r["rays"]
++                    ],
++                    decision="preserve_spatial_veto",
++                )
++                for r in traces
++            ],
++        )
++
++    report = dict(
++        source=digest(src),
++        lod=digest(lod),
++        corner_bytes=(out / "corners.u32").stat().st_size,
++        corner_sha=digest(out / "corners.u32"),
++        certified_faces=int(sum(code >= 0)),
++        changed_or_unproven=int(sum(code < 0)),
++        table_seconds=time.monotonic() - start,
++        rows=[],
++    )
++    for n in (512, 1024, 2048):
++        report["rows"].append(
++            method(label, BASE / "material" / f"E-{n}", src, lod, out, code, rot, support, n)
++        )
++    report["max_python_process_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * (
++        1 if sys.platform == "darwin" else 1024
++    )
++    save(out / (label + ".json"), report)
+diff --git a/research/geometry_benchmark/repair_jobs.py b/research/geometry_benchmark/repair_jobs.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..482d7a32ca095ca02c2911c7ea7eea025137a380
+--- /dev/null
++++ b/research/geometry_benchmark/repair_jobs.py
+@@ -0,0 +1,70 @@
++"""Generate two counterexamples, then run the actual Blender operations without touching inputs."""
++
++import sys
++from common import BASE, LAB, ROOT, BLENDER, ai_sources, save, digest, run
++
++sys.path.insert(0, str(ROOT / "research/material"))
++from fixtures import fixture, decode_glb, accessor, quad, UV, save as write
++
++
++def negative(path, kind):
++    fixture(path, "panel", False)
++    d, b = decode_glb(path)
++    b = bytearray(b)
++    for material in d["materials"]:
++        material["pbrMetallicRoughness"]["baseColorTexture"].pop("extensions", None)
++    d.pop("extensionsUsed", None)
++    p = d["meshes"][0]["primitives"]
++    p = p[:2]
++    d["meshes"][0]["primitives"] = p
++    assert len(p) == 2 and p[0]["material"] != p[1]["material"]
++    for i, m in enumerate(p):
++        points = (
++            quad(-0.5, 0.5, i * 0.00005)
++            if kind == "layers"
++            else quad(-0.5, -0.000025)
++            if i == 0
++            else quad(0.000025, 0.5)
++        )
++        idx = [0, 1, 2, 0, 2, 3]
++        if i and kind == "layers":
++            idx = [0, 2, 1, 0, 3, 2]
++        m["attributes"] = {
++            "POSITION": accessor(d, b, points, position=True),
++            "TEXCOORD_0": accessor(d, b, UV),
++            "NORMAL": accessor(d, b, [[0, 0, -1 if i and kind == "layers" else 1]] * 4),
++        }
++        m["indices"] = accessor(d, b, idx, indices=True)
++    write(path, d, b)
++
++
++if __name__ == "__main__":
++    sources = ai_sources()
++    inputs = BASE / "negative"
++    inputs.mkdir(exist_ok=True)
++    for name in ("gap", "layers"):
++        path = inputs / (name + ".glb")
++        negative(path, name)
++        sources[name] = path
++    for name, src in sources.items():
++        d = BASE / "repair" / name
++        d.mkdir(parents=True, exist_ok=True)
++        before = digest(src)
++        t = run(
++            [
++                BLENDER,
++                "-b",
++                "--factory-startup",
++                "--python-exit-code",
++                "1",
++                "--python",
++                LAB / "blender_repair.py",
++                "--",
++                src.resolve(),
++                d,
++            ],
++            d / "blender.log",
++        )
++        assert before == digest(src)
++        save(d / "timing.json", dict(blender=t, source=before))
++        print(name, flush=True)
+diff --git a/research/geometry_benchmark/repair_metrics.py b/research/geometry_benchmark/repair_metrics.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..0cd3283cce49426c24cc14e3aa3760dde5a55a53
+--- /dev/null
++++ b/research/geometry_benchmark/repair_metrics.py
+@@ -0,0 +1,249 @@
++"""Compare world-space faces and per-corner attributes independently of Blender or SDK vertex IDs."""
++
++from collections import Counter
++from itertools import permutations
++import sys
++import numpy as np
++from scipy.spatial import cKDTree
++from scipy.sparse import coo_matrix
++from scipy.sparse.csgraph import connected_components
++from common import BASE, ROOT, ai_sources, native, read, save, digest
++
++sys.path.insert(0, str(ROOT / "research/material"))
++from oracle import Raw
++
++
++def surface(path):
++    model = Raw(path)
++    xyz = []
++    norm = []
++    uv = []
++    material = []
++    for node, world in model.world.items():
++        if "mesh" not in model.d["nodes"][node]:
++            continue
++        m = model.d["nodes"][node]["mesh"]
++        for j, p in enumerate(model.d["meshes"][m]["primitives"]):
++            p.setdefault("material", -1)
++            _, a, mi = model.primitive(m, j)
++            t = a["POSITION"]
++            xyz.append(t @ world[:3, :3].T + world[:3, 3])
++            normals = a.get("NORMAL", np.full_like(t, np.nan)) @ np.linalg.inv(world[:3, :3])
++            norm.append(normals / np.maximum(1e-30, np.linalg.norm(normals, axis=-1, keepdims=True)))
++            uv.append(a.get("TEXCOORD_0", np.full((*t.shape[:2], 2), np.nan)))
++            material.extend([mi] * len(t))
++    return tuple(map(np.concatenate, (xyz, uv, norm))), np.array(material)
++
++
++def changes(first, second, tol):
++    (old, uv, norm), m = surface(first)
++    (new, v, n), mm = surface(second)
++    d, idx = cKDTree(new.mean(1)).query(old.mean(1), k=2)
++    reverse, source_for = cKDTree(old.mean(1)).query(new.mean(1), k=2)
++    unique = (
++        (d[:, 0] <= tol)
++        & (d[:, 1] > tol)
++        & (reverse[idx[:, 0], 1] > tol)
++        & (source_for[idx[:, 0], 0] == np.arange(len(old)))
++    )
++    sid = np.where(unique)[0]
++    dst = idx[sid, 0]
++    if not len(sid):
++        return dict(source=len(old), target=len(new), unique=0, unresolved=len(old))
++    orders = np.array(list(permutations(range(3))))
++    err = np.stack([np.linalg.norm(old[sid] - new[dst][:, perm], axis=2).max(1) for perm in orders], axis=1)
++    which = np.argmin(err, axis=1)
++    used = err[np.arange(len(sid)), which] <= tol
++    sid, dst, which = sid[used], dst[used], which[used]
++    perm = orders[which]
++
++    def reordered(a):
++        return a[dst[:, None], perm]
++
++    uv_dist = np.linalg.norm(uv[sid] - reordered(v), axis=2)
++    normal_dist = np.arccos(np.clip((norm[sid] * reordered(n)).sum(2), -1, 1)) * 180 / np.pi
++
++    def measured(a, threshold):
++        valid = a[np.isfinite(a)]
++        return dict(
++            count=len(valid),
++            above=int(sum(valid > threshold)),
++            max=float(valid.max()) if len(valid) else None,
++            p95=float(np.quantile(valid, 0.95)) if len(valid) else None,
++        )
++
++    return dict(
++        source=len(old),
++        target=len(new),
++        unique=len(sid),
++        unresolved=len(old) - len(sid),
++        tolerance_world=tol,
++        world_corner=measured(np.linalg.norm(old[sid] - reordered(new), axis=2), 1e-6),
++        uv0_corner=measured(uv_dist, 1e-5),
++        shading_angle_deg=measured(normal_dist, 0.1),
++        orientation_flips=int(np.isin(which, [1, 2, 5]).sum()),
++        material_index_changes=int(sum(m[sid] != mm[dst])),
++        missing_normals_before=bool(np.isnan(norm).all()),
++        missing_normals_after=bool(np.isnan(n).all()),
++    )
++
++
++def clusters(a):
++    xyz = a["local"]
++    faces = a["triangles"]
++    n = len(xyz)
++    edges = np.column_stack((faces.ravel(), faces[:, [1, 2, 0]].ravel()))
++    graph = coo_matrix((np.ones(len(edges)), edges.T), shape=(n, n)).tocsr()
++    nc, label = connected_components(graph, directed=False)
++    pairs = cKDTree(xyz).query_pairs(1e-4, output_type="ndarray")
++    idx = np.unique(xyz, axis=0, return_inverse=True)[1]
++    signatures = [set() for _ in xyz]
++    norms = [set() for _ in xyz]
++    mats = [set() for _ in xyz]
++    uv = a["uv"]
++    split = a["normal"]
++    slots = a["material"]
++    for f, tri in enumerate(faces):
++        for j, v in enumerate(tri):
++            signatures[v].add(tuple(uv[:, f, j].ravel()))
++            norms[v].add(tuple(np.round(split[f, j], 5)))
++            mats[v].add(int(slots[f]))
++    equal = idx[pairs[:, 0]] == idx[pairs[:, 1]]
++
++    def different(seq):
++        return sum(seq[x] != seq[y] for x, y in pairs)
++
++    return dict(
++        components=nc,
++        vertices=n,
++        unique_exact_positions=len(set(idx)),
++        candidate_pairs=len(pairs),
++        exact_pairs=int(sum(equal)),
++        near_nonexact_pairs=int(sum(~equal)),
++        across_import_components=int(sum(label[pairs[:, 0]] != label[pairs[:, 1]])),
++        differing_uv_sets=different(signatures),
++        differing_shading_sets=different(norms),
++        differing_material_sets=different(mats),
++    )
++
++
++def compact_scan(s):
++    return {
++        k: s[k]
++        for k in (
++            "status",
++            "complete",
++            "confirmed",
++            "semantic_unknown",
++            "degenerate_faces",
++            "remaining_source_forbidden",
++            "numerically_ambiguous",
++            "new_forbidden",
++            "new_uncertain",
++            "types",
++        )
++    }
++
++
++def diagnostic(source, variant):
++    ins = native("inspect", variant)
++    scan = native("intersections", variant)["original"]
++    try:
++        q = native("quality", source, variant)
++    except ValueError as e:
++        q = {"unavailable": str(e)}
++    return dict(
++        sha=digest(variant),
++        size=variant.stat().st_size,
++        stats=ins["metrics"],
++        analysis=[{k: v for k, v in p.items() if k != "boundary_regions"} for p in ins["analysis"]],
++        intersections=compact_scan(scan),
++        native_quality=q,
++    )
++
++
++def collect():
++    sources = ai_sources()
++    sources.update({n: BASE / "negative" / (n + ".glb") for n in ("gap", "layers")})
++    results = {}
++    for name, src in sources.items():
++        d = BASE / "repair" / name
++        meta = read(d / "blender.json")
++        paths = {"A": src, **{k: d / (k + ".glb") for k in "BCD"}}
++        e = BASE / "ai" / name / "independent/source_repaired.glb"
++        if not e.exists():
++            from common import CLI, run
++
++            if not (d / "negative-sdk/report.json").exists():
++                run(
++                    [CLI, "optimize", src, "--levels", "1", "--out", d / "negative-sdk"],
++                    d / "negative-sdk.log",
++                    codes=(0, 2, 4),
++                )
++            e = d / "negative-sdk/source_repaired.glb"
++        paths["E"] = e
++        local = np.load(d / "B-0.npz")
++        scale = np.linalg.svd(np.array(meta["objects"][0]["matrix_world"])[:3, :3], compute_uv=False)
++        tol = max(1e-6, 0.00011 * max(scale))
++        job = dict(
++            blender=meta,
++            world_distance_range_m=(0.0001 * scale[[2, 0]] * meta["scale_length"]).tolist(),
++            pairs=clusters(local),
++            stages={k: diagnostic(src, v) for k, v in paths.items()},
++            transitions={x + y: changes(paths[x], paths[y], tol) for x, y in ("AB", "BC", "CD", "AE")},
++            downstream={},
++        )
++        job["memory_topology"] = {}
++        for tag in "BCD":
++            a = np.load(d / f"{tag}-0.npz")
++            tri = a["triangles"]
++            pos = a["world"]
++            slots = a["material"]
++            edges = np.sort(np.column_stack([tri.ravel(), tri[:, [1, 2, 0]].ravel()]), axis=1)
++            unique_edges, occ = np.unique(edges, axis=0, return_counts=True)
++            graph = coo_matrix((np.ones(len(edges)), edges.T), shape=(len(pos), len(pos))).tocsr()
++            classes = np.unique(slots)
++            gap = None
++            if len(classes) == 2:
++                left = pos[np.unique(tri[slots == classes[0]])]
++                right = pos[np.unique(tri[slots == classes[1]])]
++                gap = float(cKDTree(left).query(right)[0].min())
++            job["memory_topology"][tag] = dict(
++                connected=connected_components(graph, directed=False, return_labels=False),
++                boundary=int(sum(occ == 1)),
++                nonmanifold=int(sum(occ > 2)),
++                material_faces={str(k): int(sum(slots == k)) for k in classes},
++                nearest_vertices_across_material_m=gap,
++            )
++        for k in "BCDE":
++            pack = d / ("sdk-" + k)
++            if not (pack / "report.json").is_file():
++                continue
++            r = read(pack / "report.json")
++            pr = read(pack / "protection.json") if (pack / "protection.json").exists() else {}
++            job["downstream"][k] = dict(
++                status=r["status"],
++                lods=r["accepted_lods"],
++                repair=r["repair"]["actions"],
++                protection={
++                    f: pr.get(f)
++                    for f in (
++                        "replay_supported",
++                        "protected_area_fraction",
++                        "protected_faces",
++                        "protected_vertices",
++                        "fully_locked_faces",
++                    )
++                },
++                warnings=r["warnings"],
++                timing=read(pack.with_suffix(".timing.json")),
++            )
++        if (d / "visual/visual_report.json").exists():
++            job["visual"] = read(d / "visual/visual_report.json")["comparisons"]
++        results[name] = job
++        print(name, job["pairs"], flush=True)
++    save(BASE / "repair-results.json", results)
++
++
++if __name__ == "__main__":
++    collect()
+diff --git a/research/geometry_benchmark/repeat.py b/research/geometry_benchmark/repeat.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..54d64d9ad3f6681d103d401e73bea2a49aa4b280
+--- /dev/null
++++ b/research/geometry_benchmark/repeat.py
+@@ -0,0 +1,78 @@
++"""Measure one complete nominal budget in a fresh directory, including the common verification pass."""
++
++import sys
++from common import ROOT, BASE, LAB, BLENDER, read, save, run, visual_job, digest
++from compare import geometry
++
++
++def repeat(name, method, pct):
++    src = BASE / "clean" / name / "original.glb"
++    d = BASE / "repeats" / f"{name}-{method}-{pct}"
++    d.mkdir(parents=True)
++    r = pct / 100
++    if method == "sdk":
++        t = visual_job(src, d / "sdk", "--levels", "1", "--ratio", r)
++        candidate = d / "sdk/LOD0.glb"
++    else:
++        adapter = BASE / "baselines"
++        candidate = d / "diagnostic.glb"
++        if method == "raw":
++            t = run([adapter, "raw", src, candidate, r], d / "raw.log")
++        else:
++            a = run([adapter, "dump", src, d / "in.json"], d / "dump.log")
++            t = run(
++                [
++                    BLENDER,
++                    "-b",
++                    "--factory-startup",
++                    "--python-exit-code",
++                    "1",
++                    "--python",
++                    LAB / "decimate.py",
++                    "--",
++                    d / "in.json",
++                    d / "out.json",
++                    r,
++                ],
++                d / "blender.log",
++            )
++            t["decode"] = a
++            t["encode"] = run([adapter, "encode", src, candidate, d / "out.json"], d / "encode.log")
++    baseline = read(src.parent / "compare/result.json")["rows"]
++    prior = baseline[f"sdk-{pct}" if method == "sdk" else f"{method}-{pct}-requested"]
++    assert digest(candidate) == prior["sha"]
++    g = geometry(src, candidate)
++    visual = run(
++        [
++            sys.executable,
++            ROOT / "tools/visual_qa.py",
++            "--blender",
++            BLENDER,
++            "--source",
++            src,
++            "--candidate",
++            candidate,
++            "--out",
++            d / "visual",
++            "--size",
++            256,
++        ],
++        d / "visual.log",
++    )
++    v = next(iter(read(d / "visual/visual_report.json")["comparisons"].values()))
++    passed = not g["violations"] and v["passed_sampled_views"]
++    assert passed == prior["pass_common"]
++    save(
++        d / "result.json",
++        dict(
++            sha=digest(candidate),
++            common_gate=passed,
++            generator=t,
++            visual_process=visual,
++            visual_views=len(v["views"]),
++        ),
++    )
++
++
++if __name__ == "__main__":
++    repeat(sys.argv[1], sys.argv[2], int(sys.argv[3]))
+diff --git a/research/geometry_benchmark/sdk_jobs.py b/research/geometry_benchmark/sdk_jobs.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1b51ac7070449914db96425fe180b5c7db5c3fe6
+--- /dev/null
++++ b/research/geometry_benchmark/sdk_jobs.py
+@@ -0,0 +1,71 @@
++"""Collect unchanged production jobs on accessible clean fixtures and real repairs."""
++
++import sys
++from common import BASE, ROOT, ai_sources, digest, native, read, save, visual_job
++
++sys.path.insert(0, str(ROOT / "tests"))
++from fixture import grid
++
++
++def jobs(kind):
++    if kind == "clean":
++        clean = ROOT / "Test Clean glb models"
++        for category in ("Hard Surface", "Organic", "Thin Geometry", "Multi Material", "PBR", "High Poly"):
++            (clean / category).mkdir(parents=True, exist_ok=True)
++        files = sorted(p for p in clean.rglob("*") if p.is_file() and p.suffix.lower() == ".glb")
++        save(
++            BASE / "inventory-clean.json",
++            {
++                "files": [
++                    {"path": str(p.relative_to(clean)), "bytes": p.stat().st_size, "sha": digest(p)}
++                    for p in files
++                ],
++                "categories": sorted(p.name for p in clean.iterdir() if p.is_dir()),
++            },
++        )
++        if files:
++            raise RuntimeError("Owner inputs appeared: select up to six from the inventory before running.")
++        for name, curve, seam in (("plane", 0, False), ("relief", 0.09, True), ("sphere", 0, False)):
++            d = BASE / "clean" / name
++            d.mkdir(parents=True, exist_ok=True)
++            src = d / "original.glb"
++            if not src.exists():
++                if name == "sphere":
++                    import trimesh
++
++                    sys.path.insert(0, str(ROOT / "research/reconstruction"))
++                    from mesh_io import write
++
++                    write(src, trimesh.creation.icosphere(subdivisions=4))
++                else:
++                    grid(src, size=32, curvature=curve, seam=seam)
++            for label, opts in [
++                *((str(r), ["--levels", "1", "--ratio", str(r / 100)]) for r in (75, 50, 25, 10)),
++                *((s, ["--levels", "4", "--lod-strategy", s]) for s in ("independent", "staged")),
++            ]:
++                dest = d / ("sdk-" + label)
++                if not dest.with_suffix(".timing.json").exists():
++                    timing = visual_job(src, dest, *opts)
++                    save(dest.with_suffix(".timing.json"), timing)
++                print(name, label, read(dest / "manifest.json")["status"], flush=True)
++    else:
++        for name, src in ai_sources().items():
++            d = BASE / "ai" / name
++            d.mkdir(parents=True, exist_ok=True)
++            for mode in ("independent", "staged") if name == "Scoop" else ("independent",):
++                dest = d / mode
++                if not dest.with_suffix(".timing.json").exists():
++                    timing = visual_job(
++                        src, dest, "--levels", "2" if name == "Scoop" else "1", "--lod-strategy", mode
++                    )
++                    save(dest.with_suffix(".timing.json"), timing)
++                print(
++                    name,
++                    mode,
++                    [(x["triangles"], x["sha256"]) for x in read(dest / "manifest.json")["lods"]],
++                    flush=True,
++                )
++
++
++if __name__ == "__main__":
++    jobs(sys.argv[1])
+diff --git a/research/geometry_benchmark/units.py b/research/geometry_benchmark/units.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..259ac0c5218a229d3749ea7eba192671d702cbed
+--- /dev/null
++++ b/research/geometry_benchmark/units.py
+@@ -0,0 +1,40 @@
++"""Calibrate local vs world distance in Blender Edit Mode on a non-uniformly scaled gap."""
++
++import struct
++from repair_jobs import negative, decode_glb, write
++from common import BASE, BLENDER, LAB, run
++
++if __name__ == "__main__":
++    for label, scale, multiplier in (("large", 4, 1), ("small", 0.25, 4)):
++        dest = BASE / "repair/scale-check" / label
++        dest.mkdir(parents=True)
++        path = dest / "input.glb"
++        negative(path, "gap")
++        doc, b = decode_glb(path)
++        b = bytearray(b)
++        doc["nodes"][0]["scale"] = [scale, 1, 1]
++        for p in doc["meshes"][0]["primitives"]:
++            a = doc["accessors"][p["attributes"]["POSITION"]]
++            offset = doc["bufferViews"][a["bufferView"]].get("byteOffset", 0)
++            for i in range(a["count"]):
++                at = offset + 12 * i
++                x = struct.unpack_from("<f", b, at)[0]
++                struct.pack_into("<f", b, at, x * multiplier)
++            a["min"][0] *= multiplier
++            a["max"][0] *= multiplier
++        write(path, doc, b)
++        run(
++            [
++                BLENDER,
++                "-b",
++                "--factory-startup",
++                "--python-exit-code",
++                "1",
++                "--python",
++                LAB / "blender_repair.py",
++                "--",
++                path,
++                dest,
++            ],
++            dest / "log.txt",
++        )

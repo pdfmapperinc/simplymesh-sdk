@@ -1,0 +1,12 @@
+plane 75 partial
+plane 50 partial
+plane 25 partial
+plane 10 success
+plane independent partial
+plane staged partial
+relief 75 success
+relief 50 partial
+relief 25 partial
+relief 10 partial
+relief independent partial
+relief staged partial

@@ -1,0 +1,41 @@
+{
+ "reference": "a511bb93e42e422902517f8f27c8381b8f7d1f910f73a49916492e4943689ee4",
+ "regions": 124,
+ "admitted": 0,
+ "reasons": {
+  "ambiguous_neighbor_contact": 77,
+  "directional_seam_not_supported": 119,
+  "nearby_nonlocal_surface": 83,
+  "no_single_bounded_cycle": 55,
+  "open_or_nonmanifold_support": 50,
+  "protected_crease": 116,
+  "source_feature_map": 113,
+  "support_not_disk": 51,
+  "unreliable_boundary": 79,
+  "unresolved_side_or_scale": 104,
+  "unverified_solid_component": 124,
+  "insufficient_reliable_support": 11,
+  "other_region_on_support": 54,
+  "region_face_limit": 14,
+  "multiple_contact_sheets": 58,
+  "insufficient_collar": 3,
+  "nonmanifold_vertex_fan": 3
+ },
+ "blender": {
+  "B": {
+   "sha": "0194e6dff2a4eb2b8c9d6bc7c43e8602739504d12f780138c3b276121f2736d8",
+   "reason": "research adapter requires one position-only primitive",
+   "tested_region_count": null
+  },
+  "C": {
+   "sha": "0194e6dff2a4eb2b8c9d6bc7c43e8602739504d12f780138c3b276121f2736d8",
+   "reason": "research adapter requires one position-only primitive",
+   "tested_region_count": null
+  },
+  "D": {
+   "sha": "2d0fee9551971c589513afbad7aa127172962e0b5108dfebbd6e9b875631c682",
+   "reason": "research adapter requires one position-only primitive",
+   "tested_region_count": null
+  }
+ }
+}

@@ -74,3 +74,7 @@ python3 benchmarks/compare.py \
 ### Плотность Base Color v14
 
 Сравнение двенадцати xatlas-прогонов на неизменённых source/LOD с одинаковыми порогами, двух прошедших exact repack и ранее не использованного rock-4. Native RSS и sampled process-tree RSS приведены отдельно. [Лестница](../progress/v14/benchmarks/resolution-ladder.json) · [Весь процесс](../progress/v14/benchmarks/e2e.json) · [Стоимость, контроль каждого texel и повторный QA](../progress/v14/benchmarks/repack.json)
+
+### Сравнение геометрии и ремонта v15
+
+Три синтетических входа, четыре фиксированных бюджета, три генератора и общий evaluator. Таблицы отдельно показывают одинаковый запрос и бюджет принятого SDK LOD. Для трёх реальных AI-входов измерен весь путь от decode до результата LOD0 после каждой операции. [Сравнения](../progress/v15/benchmarks/clean-comparison.json) · [Ремонт](../progress/v15/reports/repair-analysis.md) · [Воспроизведение](../progress/v15/code-review/reproduce.md)
