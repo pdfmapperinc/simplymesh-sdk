@@ -1,0 +1,3 @@
+memory process_memory_budget
+timeout time_budget
+oversize invalid_resource_budget

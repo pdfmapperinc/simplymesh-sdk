@@ -1,0 +1,2847 @@
+{
+ "v11": {
+  "plan": {
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "size": 128,
+   "strategy": "new",
+   "project": true
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 64,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 1,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 9270,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 2,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": false,
+  "violations": [
+   "local_surface_color",
+   "cycles"
+  ],
+  "peak_native_rss_bytes": 19578880,
+  "source_bytes": 93944,
+  "target_bytes": 60664,
+  "candidate_bytes": 69984,
+  "material_qa_ms": 766.048333,
+  "visual_ms": 10079.35,
+  "cycles_max": 0.3412640690803528,
+  "iou_min": 0.9977194982896237,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "574abfe170d3baefde78d68694e75e117b13d39a53d73fdb700fe169378563f8",
+   "decode_ms": 1.748834,
+   "export_ms": 0.804167,
+   "index_ms": 2.67625,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 4.662824000000089,
+     "chart_count": 1,
+     "chart_ms": 2.991292,
+     "chart_samples": [
+      15876
+     ],
+     "correspondence_ms": 16.509248000000273,
+     "degenerate": 0,
+     "encode_texels_ms": 0.6117699999999078,
+     "material": 0,
+     "max_stretch_ratio": 1.7052451180059403,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 2.207167,
+     "padding_ms": 0.223791,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 2.5069699999996367,
+     "ray_ms_within_correspondence": 14.529732000000319,
+     "reasons": {
+      "compatible_bounded_ray": 1
+     },
+     "render_vertices_after": 1361,
+     "render_vertices_before": 1361,
+     "sample_ms": 4.051054000000182,
+     "states": [
+      0,
+      0,
+      15876,
+      0,
+      0,
+      508,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 130.58858590831412,
+     "tiled": false,
+     "utilization": 0.968994140625,
+     "uv_area": 0.9830970387359338
+    }
+   ],
+   "size": 128,
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "total_ms": 72.896583
+  },
+  "surface": [
+   {
+    "max": 0.2285962430074167,
+    "p95": 0.015649347841473666
+   }
+  ]
+ },
+ "exact_reuse": {
+  "plan": {
+   "source_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "size": 128,
+   "strategy": "reuse",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 64,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 1,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 7524,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 2,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": false,
+  "violations": [
+   "local_surface_color"
+  ],
+  "peak_native_rss_bytes": 16580608,
+  "source_bytes": 60664,
+  "target_bytes": 60664,
+  "candidate_bytes": 68236,
+  "material_qa_ms": 387.8815839999999,
+  "visual_ms": 2378.43,
+  "cycles_max": 0.019950799643993378,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "00329a3ce4b28e89270118beb329754638ff4c4ef4556f85effeb59ba4729316",
+   "decode_ms": 0.597334,
+   "export_ms": 0.625958,
+   "index_ms": 2.385167,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 2.0383929999999055,
+     "chart_count": 1,
+     "chart_ms": 0.0,
+     "chart_samples": [
+      8192
+     ],
+     "correspondence_ms": 0.20292699999999209,
+     "degenerate": 0,
+     "encode_texels_ms": 0.24402899999998648,
+     "material": 0,
+     "max_stretch_ratio": 3.394082380760467,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.0,
+     "padding_ms": 0.412708,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 1.1397220000001025,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 1361,
+     "render_vertices_before": 1361,
+     "sample_ms": 1.794363999999919,
+     "states": [
+      7808,
+      8192,
+      0,
+      0,
+      0,
+      384,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 93.13051987809011,
+     "tiled": false,
+     "utilization": 0.5,
+     "uv_area": 0.5000000000000002
+    }
+   ],
+   "size": 128,
+   "source_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "total_ms": 31.438209
+  },
+  "surface": [
+   {
+    "max": 0.1938627465851564,
+    "p95": 0.03367168590245725,
+    "p99": 0.06630302978628747
+   }
+  ]
+ },
+ "exact_new": {
+  "plan": {
+   "source_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "size": 128,
+   "strategy": "new",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 64,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 1,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 10319,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 2,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": false,
+  "violations": [
+   "local_surface_color"
+  ],
+  "peak_native_rss_bytes": 17661952,
+  "source_bytes": 60664,
+  "target_bytes": 60664,
+  "candidate_bytes": 71032,
+  "material_qa_ms": 347.9720419999999,
+  "visual_ms": 2167.86,
+  "cycles_max": 0.019787879660725594,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "d43435c31c56ff97cb654b1e9521ab8ad437432e645f065f501dc78fc85d69fe",
+   "decode_ms": 0.660917,
+   "export_ms": 0.638833,
+   "index_ms": 2.387542,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 3.8926320000002352,
+     "chart_count": 1,
+     "chart_ms": 2.67975,
+     "chart_samples": [
+      15876
+     ],
+     "correspondence_ms": 0.3673759999999746,
+     "degenerate": 0,
+     "encode_texels_ms": 0.5006069999999624,
+     "material": 0,
+     "max_stretch_ratio": 1.7052451180059403,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 1.929,
+     "padding_ms": 0.118334,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 1.69840799999979,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 1361,
+     "render_vertices_before": 1361,
+     "sample_ms": 3.392025000000273,
+     "states": [
+      0,
+      15876,
+      0,
+      0,
+      0,
+      508,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 130.58858590831412,
+     "tiled": false,
+     "utilization": 0.968994140625,
+     "uv_area": 0.9830970387359338
+    }
+   ],
+   "size": 128,
+   "source_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "total_ms": 38.290167
+  },
+  "surface": [
+   {
+    "max": 0.22742491808785897,
+    "p95": 0.01718595452942532,
+    "p99": 0.040909799614212185
+   }
+  ]
+ },
+ "projected64": {
+  "plan": {
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "size": 64,
+   "strategy": "new",
+   "project": true
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 64,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 1,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 4588,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 2,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": false,
+  "violations": [
+   "local_surface_color"
+  ],
+  "peak_native_rss_bytes": 18792448,
+  "source_bytes": 93944,
+  "target_bytes": 60664,
+  "candidate_bytes": 65300,
+  "material_qa_ms": 340.5682920000004,
+  "visual_ms": 5468.36,
+  "cycles_max": 0.02174333482980728,
+  "iou_min": 0.9977194982896237,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "edaed5f7e274c46519515674c8fd0689382448734b3d3cc142563efa181809c8",
+   "decode_ms": 0.655834,
+   "export_ms": 0.616666,
+   "index_ms": 2.446,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 0.9540149999999823,
+     "chart_count": 1,
+     "chart_ms": 2.669541,
+     "chart_samples": [
+      3844
+     ],
+     "correspondence_ms": 3.9634839999999874,
+     "degenerate": 0,
+     "encode_texels_ms": 0.11546300000000012,
+     "material": 0,
+     "max_stretch_ratio": 1.7052406845639305,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 1.164042,
+     "padding_ms": 0.018417,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.8247920000000302,
+     "ray_ms_within_correspondence": 3.556230999999989,
+     "reasons": {
+      "compatible_bounded_ray": 1
+     },
+     "render_vertices_after": 1361,
+     "render_vertices_before": 1361,
+     "sample_ms": 0.8385519999999822,
+     "states": [
+      0,
+      0,
+      3844,
+      0,
+      0,
+      252,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 227,
+     "texels_per_world_unit": 64.79023053806463,
+     "tiled": false,
+     "utilization": 0.9384765625,
+     "uv_area": 0.967976896093923
+    }
+   ],
+   "size": 64,
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "total_ms": 38.896166
+  },
+  "surface": [
+   {
+    "max": 0.4822190269679183,
+    "p95": 0.058134658721238894,
+    "p99": 0.09969241185388314
+   }
+  ]
+ },
+ "projected128": {
+  "plan": {
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "size": 128,
+   "strategy": "new",
+   "project": true
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 64,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 1,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 10301,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 2,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": false,
+  "violations": [
+   "local_surface_color"
+  ],
+  "peak_native_rss_bytes": 19824640,
+  "source_bytes": 93944,
+  "target_bytes": 60664,
+  "candidate_bytes": 71016,
+  "material_qa_ms": 364.97320800000034,
+  "visual_ms": 5707.11,
+  "cycles_max": 0.01986796222627163,
+  "iou_min": 0.9977194982896237,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "7c5689025be2519253d99b0c19f44964aa6dba627f4b527047d9aae2e723a572",
+   "decode_ms": 0.671125,
+   "export_ms": 0.658833,
+   "index_ms": 2.568666,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 3.9694000000002276,
+     "chart_count": 1,
+     "chart_ms": 2.628792,
+     "chart_samples": [
+      15876
+     ],
+     "correspondence_ms": 14.676268000000357,
+     "degenerate": 0,
+     "encode_texels_ms": 0.47962599999996264,
+     "material": 0,
+     "max_stretch_ratio": 1.7052451180059403,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 1.982791,
+     "padding_ms": 0.111083,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 1.912998999999415,
+     "ray_ms_within_correspondence": 12.900802000000242,
+     "reasons": {
+      "compatible_bounded_ray": 1
+     },
+     "render_vertices_after": 1361,
+     "render_vertices_before": 1361,
+     "sample_ms": 3.489774000000265,
+     "states": [
+      0,
+      0,
+      15876,
+      0,
+      0,
+      508,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 130.58858590831412,
+     "tiled": false,
+     "utilization": 0.968994140625,
+     "uv_area": 0.9830970387359338
+    }
+   ],
+   "size": 128,
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "total_ms": 56.021
+  },
+  "surface": [
+   {
+    "max": 0.22742491808785897,
+    "p95": 0.01718595452942532,
+    "p99": 0.040909799614212185
+   }
+  ]
+ },
+ "projected256": {
+  "plan": {
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "size": 256,
+   "strategy": "new",
+   "project": true
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 64,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 1,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 26821,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 2,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": false,
+  "violations": [
+   "local_surface_color"
+  ],
+  "peak_native_rss_bytes": 26492928,
+  "source_bytes": 93944,
+  "target_bytes": 60664,
+  "candidate_bytes": 87536,
+  "material_qa_ms": 441.4954160000022,
+  "visual_ms": 5446.31,
+  "cycles_max": 0.020218312740325928,
+  "iou_min": 0.9977194982896237,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "24bafeab41e1b539a3687da99c67f0c2c0c375d12952c0da0d092e7ca1e05a42",
+   "decode_ms": 0.799959,
+   "export_ms": 0.682292,
+   "index_ms": 2.523542,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 16.43798500000585,
+     "chart_count": 1,
+     "chart_ms": 6.110708,
+     "chart_samples": [
+      64516
+     ],
+     "correspondence_ms": 50.70651099999681,
+     "degenerate": 0,
+     "encode_texels_ms": 2.0415530000007656,
+     "material": 0,
+     "max_stretch_ratio": 1.7052574112150622,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 9.640334,
+     "padding_ms": 0.466166,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 6.3836289999973435,
+     "ray_ms_within_correspondence": 43.37410799999527,
+     "reasons": {
+      "compatible_bounded_ray": 1
+     },
+     "render_vertices_after": 1361,
+     "render_vertices_before": 1361,
+     "sample_ms": 14.396432000005085,
+     "states": [
+      0,
+      0,
+      64516,
+      0,
+      0,
+      1020,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 262.2541550516635,
+     "tiled": false,
+     "utilization": 0.98443603515625,
+     "uv_area": 0.9912215007497117
+    }
+   ],
+   "size": 256,
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "total_ms": 144.202584
+  },
+  "surface": [
+   {
+    "max": 0.1019772895038715,
+    "p95": 0.003874777799925295,
+    "p99": 0.015966937016096708
+   }
+  ]
+ },
+ "projected512": {
+  "plan": {
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "size": 512,
+   "strategy": "new",
+   "project": true
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 64,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 1,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 160,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 77485,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 1361,
+    "textures": 2,
+    "topology_vertices": 1361,
+    "triangles": 2560,
+    "world_bounds_m": {
+     "diagonal": 1.4596660577569234,
+     "max": [
+      2.875,
+      -2.125,
+      4.9125000005587935
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.8374999994412065
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 47382528,
+  "source_bytes": 93944,
+  "target_bytes": 60664,
+  "candidate_bytes": 138200,
+  "material_qa_ms": 707.0305000000019,
+  "visual_ms": 5518.32,
+  "cycles_max": 0.020453691482543945,
+  "iou_min": 0.9977194982896237,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "a301922eb2322eb952c30bed9629351472cd8c7043aff12fe4375b97a2583c68",
+   "decode_ms": 0.67625,
+   "export_ms": 0.735542,
+   "index_ms": 2.490042,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 64.87588500008569,
+     "chart_count": 1,
+     "chart_ms": 2.659333,
+     "chart_samples": [
+      260100
+     ],
+     "correspondence_ms": 187.67774700017443,
+     "degenerate": 0,
+     "encode_texels_ms": 7.700013999994964,
+     "material": 0,
+     "max_stretch_ratio": 1.7052487506769918,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 9.8165,
+     "padding_ms": 1.519708,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 22.842825999739873,
+     "ray_ms_within_correspondence": 159.29915000007713,
+     "reasons": {
+      "compatible_bounded_ray": 1
+     },
+     "render_vertices_after": 1361,
+     "render_vertices_before": 1361,
+     "sample_ms": 57.17587100009072,
+     "states": [
+      0,
+      0,
+      260100,
+      0,
+      0,
+      2044,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 525.6482072595778,
+     "tiled": false,
+     "utilization": 0.9922027587890625,
+     "uv_area": 0.9955345624330952
+    }
+   ],
+   "size": 512,
+   "source_sha": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+   "target_sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "total_ms": 367.627583
+  },
+  "surface": [
+   {
+    "max": 0.041790857638207946,
+    "p95": 0.0013532700659481542,
+    "p99": 0.0054797223160134734
+   }
+  ]
+ },
+ "regression_C": {
+  "plan": {
+   "source_sha": "9fa6e5b1a9669c4cb373da66cb75f6b2777ad1af4ba35a25bcb18bbe34981918",
+   "target_sha": "e70d01b8d848ce1f2ef5aad42862b3aa7b926686a5ff6f715b3d09bfc77b2659",
+   "size": 128,
+   "strategy": "new",
+   "project": true
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 80,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 84,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 321,
+    "textures": 1,
+    "topology_vertices": 321,
+    "triangles": 560,
+    "world_bounds_m": {
+     "diagonal": 1.4577379737113252,
+     "max": [
+      2.875,
+      -2.125,
+      4.875
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.875
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 80,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 566,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 321,
+    "textures": 2,
+    "topology_vertices": 321,
+    "triangles": 560,
+    "world_bounds_m": {
+     "diagonal": 1.4577379737113252,
+     "max": [
+      2.875,
+      -2.125,
+      4.875
+     ],
+     "min": [
+      1.625,
+      -2.875,
+      4.875
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 8765440,
+  "source_bytes": 25412,
+  "target_bytes": 15072,
+  "candidate_bytes": 15772,
+  "material_qa_ms": 107.67008399999955,
+  "visual_ms": 5600.69,
+  "cycles_max": 0.0006858725100755692,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "a0184114c00eae34431df25186b4cde1cee95378b62b0e6f4776936808180b6a",
+   "decode_ms": 0.217709,
+   "export_ms": 0.409417,
+   "index_ms": 0.551333,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 3.9264420000001863,
+     "chart_count": 1,
+     "chart_ms": 0.316916,
+     "chart_samples": [
+      15876
+     ],
+     "correspondence_ms": 12.569731000000234,
+     "degenerate": 0,
+     "encode_texels_ms": 0.49128099999995956,
+     "material": 0,
+     "max_stretch_ratio": 1.666672926441965,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 1.237084,
+     "padding_ms": 0.136584,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 1.4637849999995804,
+     "ray_ms_within_correspondence": 10.794403000000269,
+     "reasons": {
+      "compatible_bounded_ray": 1
+     },
+     "render_vertices_after": 321,
+     "render_vertices_before": 321,
+     "sample_ms": 3.435161000000227,
+     "states": [
+      0,
+      0,
+      15876,
+      0,
+      0,
+      508,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 131.07751014182668,
+     "tiled": false,
+     "utilization": 0.968994140625,
+     "uv_area": 0.9831226538647098
+    }
+   ],
+   "size": 128,
+   "source_sha": "9fa6e5b1a9669c4cb373da66cb75f6b2777ad1af4ba35a25bcb18bbe34981918",
+   "target_sha": "e70d01b8d848ce1f2ef5aad42862b3aa7b926686a5ff6f715b3d09bfc77b2659",
+   "total_ms": 29.537625
+  },
+  "surface": [
+   {
+    "max": 0.002001698288509157,
+    "p95": 0.0011300714104220122,
+    "p99": 0.001511353668518678
+   }
+  ]
+ },
+ "regression_B": {
+  "plan": {
+   "source_sha": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+   "target_sha": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+   "size": 64,
+   "strategy": "new",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 10,
+    "components": 2,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 168,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 2,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 2,
+    "render_vertices": 12,
+    "textures": 2,
+    "topology_vertices": 10,
+    "triangles": 6,
+    "world_bounds_m": {
+     "diagonal": 2.632754971578937,
+     "max": [
+      1.0952374220328212,
+      0.6243043287117125,
+      0.0
+     ],
+     "min": [
+      -1.2063189175756976,
+      -0.6540685261242487,
+      0.0
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 10,
+    "components": 2,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 2734,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 2,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 2,
+    "render_vertices": 12,
+    "textures": 4,
+    "topology_vertices": 10,
+    "triangles": 6,
+    "world_bounds_m": {
+     "diagonal": 2.632754971578937,
+     "max": [
+      1.0952374220328212,
+      0.6243043287117125,
+      0.0
+     ],
+     "min": [
+      -1.2063189175756976,
+      -0.6540685261242487,
+      0.0
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded",
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 4096000,
+  "source_bytes": 3640,
+  "target_bytes": 3640,
+  "candidate_bytes": 6316,
+  "material_qa_ms": 33.54074999999979,
+  "visual_ms": 2070.7,
+  "cycles_max": 0.0007895526359789073,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "39b09f477413ce981b10e24815ed1e6b1a1634582244cae479b8203d01c3f5a6",
+   "decode_ms": 0.1245,
+   "export_ms": 0.182208,
+   "index_ms": 0.006625,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 1.006505999999953,
+     "chart_count": 2,
+     "chart_ms": 0.100875,
+     "chart_samples": [
+      1798,
+      1798
+     ],
+     "correspondence_ms": 0.06979700000000008,
+     "degenerate": 0,
+     "encode_texels_ms": 0.11783400000000012,
+     "material": 0,
+     "max_stretch_ratio": 2.045038127382703,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.235416,
+     "padding_ms": 0.04375,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.2606970000000468,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 8,
+     "render_vertices_before": 8,
+     "sample_ms": 0.8886719999999529,
+     "states": [
+      4,
+      3596,
+      0,
+      0,
+      0,
+      496,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 59.51891710459887,
+     "tiled": false,
+     "utilization": 0.8779296875,
+     "uv_area": 0.8808166832132012
+    },
+    {
+     "cast_ms_including_sampling": 1.0835079999999424,
+     "chart_count": 1,
+     "chart_ms": 0.071584,
+     "chart_samples": [
+      3906
+     ],
+     "correspondence_ms": 0.07858800000000009,
+     "degenerate": 0,
+     "encode_texels_ms": 0.12400300000000013,
+     "material": 1,
+     "max_stretch_ratio": 1.095655446760398,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.141917,
+     "padding_ms": 0.034,
+     "padding_radius": 3,
+     "primitive": 1,
+     "raster_ms": 0.27561200000005753,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 4,
+     "render_vertices_before": 4,
+     "sample_ms": 0.9595049999999422,
+     "states": [
+      0,
+      3906,
+      0,
+      0,
+      0,
+      190,
+      0
+     ],
+     "stem": "p1",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 81.55436202036003,
+     "tiled": false,
+     "utilization": 0.95361328125,
+     "uv_area": 0.9646875096077565
+    }
+   ],
+   "size": 64,
+   "source_sha": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+   "target_sha": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+   "total_ms": 7.768167
+  },
+  "surface": [
+   {
+    "max": 0.0010442242723767148,
+    "p95": 0.0006852815064271821,
+    "p99": 0.0009857405776483386
+   },
+   {
+    "max": 0.0010849574337146728,
+    "p95": 0.0008248640972441774,
+    "p99": 0.0010330345209966798
+   }
+  ]
+ },
+ "regression_A": {
+  "plan": {
+   "source_sha": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+   "target_sha": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+   "size": 64,
+   "strategy": "reuse",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 10,
+    "components": 2,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 168,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 2,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 2,
+    "render_vertices": 12,
+    "textures": 2,
+    "topology_vertices": 10,
+    "triangles": 6,
+    "world_bounds_m": {
+     "diagonal": 2.632754971578937,
+     "max": [
+      1.0952374220328212,
+      0.6243043287117125,
+      0.0
+     ],
+     "min": [
+      -1.2063189175756976,
+      -0.6540685261242487,
+      0.0
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 10,
+    "components": 2,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 2815,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 2,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 2,
+    "render_vertices": 12,
+    "textures": 4,
+    "topology_vertices": 10,
+    "triangles": 6,
+    "world_bounds_m": {
+     "diagonal": 2.632754971578937,
+     "max": [
+      1.0952374220328212,
+      0.6243043287117125,
+      0.0
+     ],
+     "min": [
+      -1.2063189175756976,
+      -0.6540685261242487,
+      0.0
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 3588096,
+  "source_bytes": 3640,
+  "target_bytes": 3640,
+  "candidate_bytes": 6396,
+  "material_qa_ms": 74.55170799999999,
+  "visual_ms": 2266.54,
+  "cycles_max": 0.0008237336296588182,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "212b012c51fc1e3c4f87252bbcc669688c06395ab0c65e19278d02f0ca5792d1",
+   "decode_ms": 0.134417,
+   "export_ms": 0.186,
+   "index_ms": 0.006208,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 0.714669999999973,
+     "chart_count": 2,
+     "chart_ms": 0.0,
+     "chart_samples": [
+      1352,
+      1352
+     ],
+     "correspondence_ms": 0.05095900000000007,
+     "degenerate": 0,
+     "encode_texels_ms": 0.08245600000000008,
+     "material": 0,
+     "max_stretch_ratio": 1.8243108775023436,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.0,
+     "padding_ms": 0.069125,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.1826210000000269,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 8,
+     "render_vertices_before": 8,
+     "sample_ms": 0.632213999999973,
+     "states": [
+      528,
+      2704,
+      0,
+      0,
+      0,
+      864,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 51.36463121945882,
+     "tiled": false,
+     "utilization": 0.66015625,
+     "uv_area": 0.6559999988377088
+    },
+    {
+     "cast_ms_including_sampling": 0.7693529999999703,
+     "chart_count": 1,
+     "chart_ms": 0.0,
+     "chart_samples": [
+      2912
+     ],
+     "correspondence_ms": 0.05553100000000006,
+     "degenerate": 0,
+     "encode_texels_ms": 0.0880460000000001,
+     "material": 1,
+     "max_stretch_ratio": 1.0146844973274036,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.0,
+     "padding_ms": 0.057958,
+     "padding_radius": 3,
+     "primitive": 1,
+     "raster_ms": 0.1994910000000296,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 4,
+     "render_vertices_before": 4,
+     "sample_ms": 0.6813069999999702,
+     "states": [
+      520,
+      2912,
+      0,
+      0,
+      0,
+      664,
+      0
+     ],
+     "stem": "p1",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 68.8728541544105,
+     "tiled": false,
+     "utilization": 0.7109375,
+     "uv_area": 0.6879999836981294
+    }
+   ],
+   "size": 64,
+   "source_sha": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+   "target_sha": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+   "total_ms": 5.545958
+  },
+  "surface": [
+   {
+    "max": 0.0014492304245453114,
+    "p95": 0.0006967537364615513,
+    "p99": 0.001211359937282637
+   },
+   {
+    "max": 0.0014499477970442431,
+    "p95": 0.0010583988447450095,
+    "p99": 0.0013705729393422388
+   }
+  ]
+ },
+ "regression_mask": {
+  "plan": {
+   "source_sha": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+   "target_sha": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+   "size": 32,
+   "strategy": "reuse",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 4,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 88,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 4,
+    "textures": 1,
+    "topology_vertices": 4,
+    "triangles": 2,
+    "world_bounds_m": {
+     "diagonal": 1.345362388758009,
+     "max": [
+      0.5,
+      0.44999998807907104,
+      0.0
+     ],
+     "min": [
+      -0.5,
+      -0.44999998807907104,
+      0.0
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 4,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 233,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 4,
+    "textures": 2,
+    "topology_vertices": 4,
+    "triangles": 2,
+    "world_bounds_m": {
+     "diagonal": 1.345362388758009,
+     "max": [
+      0.5,
+      0.44999998807907104,
+      0.0
+     ],
+     "min": [
+      -0.5,
+      -0.44999998807907104,
+      0.0
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 2424832,
+  "source_bytes": 1316,
+  "target_bytes": 1316,
+  "candidate_bytes": 1640,
+  "material_qa_ms": 4.227957999997756,
+  "visual_ms": 2212.55,
+  "cycles_max": 0.0,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "a5b2eda1671358da0860f418da43417476da2666b1b1e543fcbf441997326205",
+   "decode_ms": 0.067458,
+   "export_ms": 0.110834,
+   "index_ms": 0.003541,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 0.1332930000000001,
+     "chart_count": 1,
+     "chart_ms": 0.0,
+     "chart_samples": [
+      1024
+     ],
+     "correspondence_ms": 0.019835000000000037,
+     "degenerate": 0,
+     "encode_texels_ms": 0.037706000000000045,
+     "material": 0,
+     "max_stretch_ratio": 1.1111111405455045,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.0,
+     "padding_ms": 0.006625,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.07262199999999984,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 4,
+     "render_vertices_before": 4,
+     "sample_ms": 0.09558700000000007,
+     "states": [
+      0,
+      1024,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 33.730962155245386,
+     "tiled": false,
+     "utilization": 1.0,
+     "uv_area": 1.0
+    }
+   ],
+   "size": 32,
+   "source_sha": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+   "target_sha": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+   "total_ms": 1.208958
+  },
+  "surface": [
+   {
+    "max": 0.0,
+    "p95": 0.0,
+    "p99": 0.0
+   }
+  ]
+ },
+ "regression_triangle": {
+  "plan": {
+   "source_sha": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+   "target_sha": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+   "size": 32,
+   "strategy": "reuse",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 3,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 84,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 3,
+    "textures": 1,
+    "topology_vertices": 3,
+    "triangles": 1,
+    "world_bounds_m": {
+     "diagonal": 1.4142136045199436,
+     "max": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0
+     ],
+     "min": [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 3,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 365,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 3,
+    "textures": 2,
+    "topology_vertices": 3,
+    "triangles": 1,
+    "world_bounds_m": {
+     "diagonal": 1.4142136045199436,
+     "max": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0
+     ],
+     "min": [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 2359296,
+  "source_bytes": 1272,
+  "target_bytes": 1272,
+  "candidate_bytes": 1736,
+  "material_qa_ms": 8.01104199999969,
+  "visual_ms": 2313.05,
+  "cycles_max": 0.0011365317041054368,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "c0ec5a478efd211ee4fea1621dc8b39f28e57388723880d32c0e35db113c0a37",
+   "decode_ms": 0.065292,
+   "export_ms": 0.101791,
+   "index_ms": 0.003041,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 0.01937700000000001,
+     "chart_count": 1,
+     "chart_ms": 0.0,
+     "chart_samples": [
+      136
+     ],
+     "correspondence_ms": 0.0027469999999999977,
+     "degenerate": 0,
+     "encode_texels_ms": 0.005252000000000006,
+     "material": 0,
+     "max_stretch_ratio": 1.0,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.0,
+     "padding_ms": 0.035542,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.01458399999999999,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 3,
+     "render_vertices_before": 3,
+     "sample_ms": 0.014125000000000002,
+     "states": [
+      710,
+      136,
+      0,
+      0,
+      0,
+      178,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 15.999999523162856,
+     "tiled": false,
+     "utilization": 0.1328125,
+     "uv_area": 0.125
+    }
+   ],
+   "size": 32,
+   "source_sha": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+   "target_sha": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+   "total_ms": 1.010833
+  },
+  "surface": [
+   {
+    "max": 0.0126488112655809,
+    "p95": 0.012648811265580873,
+    "p99": 0.012648811265580895
+   }
+  ]
+ },
+ "regression_islands": {
+  "plan": {
+   "source_sha": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+   "target_sha": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+   "size": 32,
+   "strategy": "reuse",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 8,
+    "components": 2,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 84,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 8,
+    "textures": 1,
+    "topology_vertices": 8,
+    "triangles": 4,
+    "world_bounds_m": {
+     "diagonal": 2.1931712101622747,
+     "max": [
+      1.0,
+      0.44999998807907104,
+      0.0
+     ],
+     "min": [
+      -1.0,
+      -0.44999998807907104,
+      0.0
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 8,
+    "components": 2,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 225,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 8,
+    "textures": 2,
+    "topology_vertices": 8,
+    "triangles": 4,
+    "world_bounds_m": {
+     "diagonal": 2.1931712101622747,
+     "max": [
+      1.0,
+      0.44999998807907104,
+      0.0
+     ],
+     "min": [
+      -1.0,
+      -0.44999998807907104,
+      0.0
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 2408448,
+  "source_bytes": 1380,
+  "target_bytes": 1380,
+  "candidate_bytes": 1688,
+  "material_qa_ms": 14.157957999998416,
+  "visual_ms": 2205.71,
+  "cycles_max": 0.0,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "64a023d197533be7a6375a4f3c5bd7d912715f3aa490e40ff761734ac7330b12",
+   "decode_ms": 0.067875,
+   "export_ms": 0.113375,
+   "index_ms": 0.005625,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 0.052432000000000076,
+     "chart_count": 2,
+     "chart_ms": 0.0,
+     "chart_samples": [
+      338,
+      338
+     ],
+     "correspondence_ms": 0.013202000000000026,
+     "degenerate": 0,
+     "encode_texels_ms": 0.01217200000000003,
+     "material": 0,
+     "max_stretch_ratio": 2.1880342590076514,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.0,
+     "padding_ms": 0.022625,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.0501159999999999,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 8,
+     "render_vertices_before": 8,
+     "sample_ms": 0.040260000000000046,
+     "states": [
+      12,
+      676,
+      0,
+      0,
+      0,
+      336,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 19.229606666626676,
+     "tiled": false,
+     "utilization": 0.66015625,
+     "uv_area": 0.6239999752342702
+    }
+   ],
+   "size": 32,
+   "source_sha": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+   "target_sha": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+   "total_ms": 1.175958
+  },
+  "surface": [
+   {
+    "max": 0.0,
+    "p95": 0.0,
+    "p99": 0.0
+   }
+  ]
+ },
+ "cube": {
+  "plan": {
+   "source_sha": "0aa1acca6bc840970d9fbeecfcbb381fa8d2ac6262da6fa6549e25aa34650bc5",
+   "target_sha": "0aa1acca6bc840970d9fbeecfcbb381fa8d2ac6262da6fa6549e25aa34650bc5",
+   "size": 64,
+   "strategy": "new",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 0,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 84,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 8,
+    "textures": 1,
+    "topology_vertices": 8,
+    "triangles": 12,
+    "world_bounds_m": {
+     "diagonal": 1.7320508075688772,
+     "max": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 0,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 1041,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 24,
+    "textures": 2,
+    "topology_vertices": 8,
+    "triangles": 12,
+    "world_bounds_m": {
+     "diagonal": 1.7320508075688772,
+     "max": [
+      0.5,
+      0.5,
+      0.5
+     ],
+     "min": [
+      -0.5,
+      -0.5,
+      -0.5
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 3506176,
+  "source_bytes": 1448,
+  "target_bytes": 1448,
+  "candidate_bytes": 2848,
+  "material_qa_ms": 43.43516599999997,
+  "visual_ms": 2890.29,
+  "cycles_max": 0.001030872343108058,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "276d672620c594864158f16fa3297bbf925be753f75f12487ceb500f20c4f62b",
+   "decode_ms": 0.097583,
+   "export_ms": 0.113834,
+   "index_ms": 0.010667,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 0.7429669999999854,
+     "chart_count": 6,
+     "chart_ms": 0.13125,
+     "chart_samples": [
+      486,
+      486,
+      486,
+      486,
+      486,
+      486
+     ],
+     "correspondence_ms": 0.05554600000000007,
+     "degenerate": 0,
+     "encode_texels_ms": 0.0915870000000001,
+     "material": 0,
+     "max_stretch_ratio": 1.5517242311724821,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.449584,
+     "padding_ms": 0.081,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.21990400000001442,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 24,
+     "render_vertices_before": 8,
+     "sample_ms": 0.6513799999999853,
+     "states": [
+      268,
+      2916,
+      0,
+      0,
+      0,
+      912,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 22.145462067339466,
+     "tiled": false,
+     "utilization": 0.7119140625,
+     "uv_area": 0.7183908547499578
+    }
+   ],
+   "size": 64,
+   "source_sha": "0aa1acca6bc840970d9fbeecfcbb381fa8d2ac6262da6fa6549e25aa34650bc5",
+   "target_sha": "0aa1acca6bc840970d9fbeecfcbb381fa8d2ac6262da6fa6549e25aa34650bc5",
+   "total_ms": 4.265791
+  },
+  "surface": [
+   {
+    "max": 0.00335775978783337,
+    "p95": 0.0015462955636064589,
+    "p99": 0.0020948816052473833
+   }
+  ]
+ },
+ "holdout_bilinear": {
+  "plan": {
+   "source_sha": "277432960002b545cd98e4d79719e0eff75f1776fefa9eb2a0ca42ed52dd6558",
+   "target_sha": "277432960002b545cd98e4d79719e0eff75f1776fefa9eb2a0ca42ed52dd6558",
+   "size": 64,
+   "strategy": "new",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 3,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 179,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 3,
+    "textures": 1,
+    "topology_vertices": 3,
+    "triangles": 1,
+    "world_bounds_m": {
+     "diagonal": 1.4142136045199436,
+     "max": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0
+     ],
+     "min": [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 3,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 1898,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 3,
+    "textures": 2,
+    "topology_vertices": 3,
+    "triangles": 1,
+    "world_bounds_m": {
+     "diagonal": 1.4142136045199436,
+     "max": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0
+     ],
+     "min": [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 3162112,
+  "source_bytes": 1644,
+  "target_bytes": 1644,
+  "candidate_bytes": 3272,
+  "material_qa_ms": 12.473166000000369,
+  "visual_ms": 2146.24,
+  "cycles_max": 0.01401243545114994,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "050395990b67bd9164e185140caef268f728f7ab90606a205974db3a86f8f7c3",
+   "decode_ms": 0.083583,
+   "export_ms": 0.114458,
+   "index_ms": 0.003167,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 0.47045899999999474,
+     "chart_count": 1,
+     "chart_ms": 0.106917,
+     "chart_samples": [
+      2016
+     ],
+     "correspondence_ms": 0.037792000000000055,
+     "degenerate": 0,
+     "encode_texels_ms": 0.06592300000000009,
+     "material": 0,
+     "max_stretch_ratio": 1.0,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.201458,
+     "padding_ms": 0.085292,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.15316600000000527,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 3,
+     "render_vertices_before": 3,
+     "sample_ms": 0.4045359999999946,
+     "states": [
+      1830,
+      2016,
+      0,
+      0,
+      0,
+      250,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 63.09859123532202,
+     "tiled": false,
+     "utilization": 0.4921875,
+     "uv_area": 0.48601470375904704
+    }
+   ],
+   "size": 64,
+   "source_sha": "277432960002b545cd98e4d79719e0eff75f1776fefa9eb2a0ca42ed52dd6558",
+   "target_sha": "277432960002b545cd98e4d79719e0eff75f1776fefa9eb2a0ca42ed52dd6558",
+   "total_ms": 3.630583
+  },
+  "surface": [
+   {
+    "max": 0.0034651092799210526,
+    "p95": 0.0029489598032766007,
+    "p99": 0.0033618793845921627
+   }
+  ]
+ },
+ "holdout_combined": {
+  "plan": {
+   "source_sha": "0d20cfa7994f6ac559818e5ddbd682b4ee977299e5f0830944ebca8a844d6636",
+   "target_sha": "0d20cfa7994f6ac559818e5ddbd682b4ee977299e5f0830944ebca8a844d6636",
+   "size": 64,
+   "strategy": "new",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 3,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 179,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 3,
+    "textures": 1,
+    "topology_vertices": 3,
+    "triangles": 1,
+    "world_bounds_m": {
+     "diagonal": 1.4142136045199436,
+     "max": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0
+     ],
+     "min": [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 3,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 604,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 3,
+    "textures": 2,
+    "topology_vertices": 3,
+    "triangles": 1,
+    "world_bounds_m": {
+     "diagonal": 1.4142136045199436,
+     "max": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0
+     ],
+     "min": [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 3063808,
+  "source_bytes": 1800,
+  "target_bytes": 1800,
+  "candidate_bytes": 2020,
+  "material_qa_ms": 26.87666700000002,
+  "visual_ms": 2240.84,
+  "cycles_max": 0.00022989354329183698,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "a8bc6da728e7f8beaf3da70edec016843d72600202c47d4c7c2f70e8d771ab53",
+   "decode_ms": 0.076333,
+   "export_ms": 0.104583,
+   "index_ms": 0.003208,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 0.2379199999999994,
+     "chart_count": 1,
+     "chart_ms": 0.078541,
+     "chart_samples": [
+      2016
+     ],
+     "correspondence_ms": 0.03608700000000005,
+     "degenerate": 0,
+     "encode_texels_ms": 0.06066200000000006,
+     "material": 0,
+     "max_stretch_ratio": 1.0,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.186458,
+     "padding_ms": 0.094667,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.14690900000000057,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 3,
+     "render_vertices_before": 3,
+     "sample_ms": 0.17725799999999933,
+     "states": [
+      1830,
+      2016,
+      0,
+      0,
+      0,
+      250,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 63.09859123532202,
+     "tiled": false,
+     "utilization": 0.4921875,
+     "uv_area": 0.48601470375904704
+    }
+   ],
+   "size": 64,
+   "source_sha": "0d20cfa7994f6ac559818e5ddbd682b4ee977299e5f0830944ebca8a844d6636",
+   "target_sha": "0d20cfa7994f6ac559818e5ddbd682b4ee977299e5f0830944ebca8a844d6636",
+   "total_ms": 2.527958
+  },
+  "surface": [
+   {
+    "max": 5.551115123125783e-17,
+    "p95": 5.551115123125783e-17,
+    "p99": 5.551115123125783e-17
+   }
+  ]
+ },
+ "holdout_oblique": {
+  "plan": {
+   "source_sha": "58d0f4607de15ba4c8924b0d35b3ebda359472f9030944222efe578564d63071",
+   "target_sha": "58d0f4607de15ba4c8924b0d35b3ebda359472f9030944222efe578564d63071",
+   "size": 64,
+   "strategy": "new",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 3,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 179,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 3,
+    "textures": 1,
+    "topology_vertices": 3,
+    "triangles": 1,
+    "world_bounds_m": {
+     "diagonal": 1.4142136045199436,
+     "max": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0
+     ],
+     "min": [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 3,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 579,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 3,
+    "textures": 2,
+    "topology_vertices": 3,
+    "triangles": 1,
+    "world_bounds_m": {
+     "diagonal": 1.4142136045199436,
+     "max": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0
+     ],
+     "min": [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": true,
+  "violations": [],
+  "peak_native_rss_bytes": 2998272,
+  "source_bytes": 1776,
+  "target_bytes": 1776,
+  "candidate_bytes": 1992,
+  "material_qa_ms": 11.876875000000453,
+  "visual_ms": 2799.75,
+  "cycles_max": 2.1431058030429995e-06,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "2976e9d6cc435d5e3ffd8cc438837ed7daf7cc317bb4b7bcad638dcef5038788",
+   "decode_ms": 0.078041,
+   "export_ms": 0.108125,
+   "index_ms": 0.003,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 0.2444599999999985,
+     "chart_count": 1,
+     "chart_ms": 0.098208,
+     "chart_samples": [
+      2016
+     ],
+     "correspondence_ms": 0.03758500000000005,
+     "degenerate": 0,
+     "encode_texels_ms": 0.06541400000000007,
+     "material": 0,
+     "max_stretch_ratio": 1.0,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.194083,
+     "padding_ms": 0.084083,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.14691400000000143,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 3,
+     "render_vertices_before": 3,
+     "sample_ms": 0.17904599999999843,
+     "states": [
+      1830,
+      2016,
+      0,
+      0,
+      0,
+      250,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 63.09859123532202,
+     "tiled": false,
+     "utilization": 0.4921875,
+     "uv_area": 0.48601470375904704
+    }
+   ],
+   "size": 64,
+   "source_sha": "58d0f4607de15ba4c8924b0d35b3ebda359472f9030944222efe578564d63071",
+   "target_sha": "58d0f4607de15ba4c8924b0d35b3ebda359472f9030944222efe578564d63071",
+   "total_ms": 2.604583
+  },
+  "surface": [
+   {
+    "max": 1.1102230246251565e-16,
+    "p95": 1.1102230246251565e-16,
+    "p99": 1.1102230246251565e-16
+   }
+  ]
+ },
+ "holdout_override": {
+  "plan": {
+   "source_sha": "6ac3c8a4b4833f2d7d09e20da2629b2c3362c005391285b0cd23dcdd82584d9d",
+   "target_sha": "6ac3c8a4b4833f2d7d09e20da2629b2c3362c005391285b0cd23dcdd82584d9d",
+   "size": 64,
+   "strategy": "new",
+   "project": false
+  },
+  "geometry": {
+   "input": {
+    "boundary_edges": 3,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 179,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 3,
+    "textures": 1,
+    "topology_vertices": 3,
+    "triangles": 1,
+    "world_bounds_m": {
+     "diagonal": 1.4142136045199436,
+     "max": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0
+     ],
+     "min": [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+     ]
+    }
+   },
+   "output": {
+    "boundary_edges": 3,
+    "components": 1,
+    "degenerate_triangles": 0,
+    "degenerate_uv_triangles": 0,
+    "embedded_image_bytes": 626,
+    "inconsistent_winding_edges": 0,
+    "instances": 1,
+    "materials": 1,
+    "mesh_count": 1,
+    "nonmanifold_edges": 0,
+    "primitive_count": 1,
+    "render_vertices": 3,
+    "textures": 2,
+    "topology_vertices": 3,
+    "triangles": 1,
+    "world_bounds_m": {
+     "diagonal": 1.4142136045199436,
+     "max": [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.0
+     ],
+     "min": [
+      -0.4000000059604645,
+      -0.4000000059604645,
+      0.0
+     ]
+    }
+   },
+   "same_pivots": true,
+   "bounds_delta": 0.0,
+   "raw_violations": [
+    "uv_p95_budget_exceeded"
+   ],
+   "scan_status": "passed",
+   "new_forbidden": 0,
+   "new_uncertain": 0
+  },
+  "published": false,
+  "violations": [
+   "local_surface_color"
+  ],
+  "peak_native_rss_bytes": 3178496,
+  "source_bytes": 1916,
+  "target_bytes": 1916,
+  "candidate_bytes": 2200,
+  "material_qa_ms": 11.953791999999908,
+  "visual_ms": 2238.94,
+  "cycles_max": 0.0011066716397181153,
+  "iou_min": 1.0,
+  "native": {
+   "accepted_mapping": true,
+   "candidate_sha": "a2c59476e806d24e70f3457ecb3cc8aeb0cad85bd33ccd9809d7dcf1be171d7d",
+   "decode_ms": 0.086916,
+   "export_ms": 0.18675,
+   "index_ms": 0.003,
+   "primitives": [
+    {
+     "cast_ms_including_sampling": 0.2525599999999986,
+     "chart_count": 1,
+     "chart_ms": 0.124167,
+     "chart_samples": [
+      2016
+     ],
+     "correspondence_ms": 0.03782200000000004,
+     "degenerate": 0,
+     "encode_texels_ms": 0.06956100000000005,
+     "material": 0,
+     "max_stretch_ratio": 1.0,
+     "mesh": 0,
+     "ok": true,
+     "overlap_samples": 0,
+     "pack_ms": 0.191708,
+     "padding_ms": 0.089166,
+     "padding_radius": 3,
+     "primitive": 0,
+     "raster_ms": 0.15174300000000135,
+     "ray_ms_within_correspondence": 0.0,
+     "reasons": {
+      "ordered_source_corners": 1
+     },
+     "render_vertices_after": 3,
+     "render_vertices_before": 3,
+     "sample_ms": 0.18299899999999855,
+     "states": [
+      1830,
+      2016,
+      0,
+      0,
+      0,
+      250,
+      0
+     ],
+     "stem": "p0",
+     "subpixel_faces": 0,
+     "texels_per_world_unit": 63.09859123532202,
+     "tiled": false,
+     "utilization": 0.4921875,
+     "uv_area": 0.48601470375904704
+    }
+   ],
+   "size": 64,
+   "source_sha": "6ac3c8a4b4833f2d7d09e20da2629b2c3362c005391285b0cd23dcdd82584d9d",
+   "target_sha": "6ac3c8a4b4833f2d7d09e20da2629b2c3362c005391285b0cd23dcdd82584d9d",
+   "total_ms": 2.68175
+  },
+  "surface": [
+   {
+    "max": 0.7125558601878794,
+    "p95": 0.05212330311284741,
+    "p99": 0.5804693487728735
+   }
+  ]
+ }
+}

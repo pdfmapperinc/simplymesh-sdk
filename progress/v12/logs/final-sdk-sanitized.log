@@ -1,0 +1,18 @@
+ninja: no work to do.
+Test project <workspace>/build/mac-arm64-cpu-sanitized
+    Start 1: core
+1/6 Test #1: core .............................   Passed    0.16 sec
+    Start 2: v6_replay_index
+2/6 Test #2: v6_replay_index ..................   Passed    0.06 sec
+    Start 3: v5_intersections
+3/6 Test #3: v5_intersections .................   Passed   12.74 sec
+    Start 4: v3_topology_visual_contract
+4/6 Test #4: v3_topology_visual_contract ......   Passed   11.62 sec
+    Start 5: v4_bounded_selection
+5/6 Test #5: v4_bounded_selection .............   Passed   21.98 sec
+    Start 6: cli_roundtrip_lods
+6/6 Test #6: cli_roundtrip_lods ...............   Passed   64.76 sec
+
+100% tests passed out of 6
+
+Total Test time (real) = 111.31 sec

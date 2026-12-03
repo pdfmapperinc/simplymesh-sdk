@@ -1,0 +1,61 @@
+-- The CXX compiler identification is AppleClang 17.0.0.17000604
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Git: /usr/bin/git (found version "2.50.1 (Apple Git-155)")
+-- Found ZLIB: /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libz.tbd (found version "1.2.12")
+-- Found PNG: /opt/homebrew/lib/libpng.dylib (found version "1.6.50")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found nlohmann_json: <workspace>/build/mac-arm64-cpu-release/vcpkg_installed/arm64-osx/share/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.12.0")
+-- Configuring done (1.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: <workspace>/out/v12/build
+[1/24] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/predicates.cpp.o
+[2/24] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/scene/scene.cpp.o
+[3/24] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/replay_index.cpp.o
+[4/24] Building CXX object sdk/CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/simplify.cpp.o
+[5/24] Building CXX object sdk/CMakeFiles/assetopt_application.dir/sdk/src/pipeline/content_identity.cpp.o
+[6/24] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/quality/quality.cpp.o
+[7/24] Building CXX object sdk/CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/guarded.cpp.o
+[8/24] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/topology.cpp.o
+[9/24] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/repair/repair.cpp.o
+[10/24] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/protection.cpp.o
+[11/24] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/intersections.cpp.o
+[12/24] Building CXX object sdk/CMakeFiles/assetopt_application.dir/sdk/src/pipeline/visual.cpp.o
+[13/24] Building CXX object CMakeFiles/material.dir/color.cpp.o
+[14/24] Building CXX object CMakeFiles/material.dir/surface.cpp.o
+[15/24] Building CXX object sdk/CMakeFiles/assetopt_application.dir/sdk/src/pipeline/diagnostics.cpp.o
+[16/24] Building CXX object CMakeFiles/material.dir<workspace>/.deps/material-v11/xatlas/source/xatlas/xatlas.cpp.o
+[17/24] Building CXX object CMakeFiles/material.dir/main.cpp.o
+[18/24] Building CXX object CMakeFiles/material.dir/bake.cpp.o
+[19/24] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/io/glb.cpp.o
+[20/24] Linking CXX static library sdk/libassetopt_core.a
+[21/24] Linking CXX static library sdk/libassetopt_backend_cpu.a
+[22/24] Building CXX object sdk/CMakeFiles/assetopt_application.dir/sdk/src/pipeline/job.cpp.o
+[23/24] Linking CXX static library sdk/libassetopt_application.a
+[24/24] Linking CXX executable material
+[0/1] Re-running CMake...
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: <workspace>/out/v12/build
+[1/3] Building CXX object CMakeFiles/material.dir/bake.cpp.o
+[2/3] Linking CXX executable material
+[1/5] Building CXX object CMakeFiles/material.dir/color.cpp.o
+[2/5] Building CXX object CMakeFiles/material.dir/surface.cpp.o
+[3/5] Building CXX object CMakeFiles/material.dir/main.cpp.o
+[4/5] Building CXX object CMakeFiles/material.dir/bake.cpp.o
+[5/5] Linking CXX executable material
+[0/1] Re-running CMake...
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: <workspace>/out/v12/build
+[1/7] Building CXX object CMakeFiles/material.dir/color.cpp.o
+[2/7] Building CXX object CMakeFiles/material.dir/surface.cpp.o
+[3/7] Building CXX object CMakeFiles/material.dir<workspace>/.deps/material-v11/xatlas/source/xatlas/xatlas.cpp.o
+[4/7] Building CXX object CMakeFiles/material.dir/main.cpp.o
+[5/7] Building CXX object CMakeFiles/material.dir/bake.cpp.o
+[6/7] Linking CXX executable material

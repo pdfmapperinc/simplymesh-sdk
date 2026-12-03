@@ -1,0 +1,19 @@
+20:02:15 | INFO: Data are loaded, start creating Blender stuff
+20:02:15 | INFO: Blender create Mesh node Panel
+20:02:15 | INFO: glTF import finished in 0.01s
+00:00.485  render           | Saved: '<workspace>/out/v12/corrected-current/original.png'
+20:02:15 | INFO: Data are loaded, start creating Blender stuff
+20:02:15 | INFO: Blender create Mesh node Panel
+20:02:15 | INFO: glTF import finished in 0.00s
+00:00.520  render           | Saved: '<workspace>/out/v12/corrected-current/fixed128.png'
+20:02:15 | INFO: Data are loaded, start creating Blender stuff
+20:02:15 | INFO: Blender create Mesh node Panel
+20:02:15 | INFO: glTF import finished in 0.00s
+00:00.557  render           | Saved: '<workspace>/out/v12/corrected-current/fixed512.png'
+20:02:15 | INFO: Data are loaded, start creating Blender stuff
+20:02:15 | INFO: Blender create Mesh node Panel
+20:02:15 | INFO: glTF import finished in 0.00s
+00:00.594  render           | Saved: '<workspace>/out/v12/corrected-current/clean.png'
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

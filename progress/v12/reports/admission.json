@@ -1,0 +1,82 @@
+{
+ "absent": {
+  "accepted": true,
+  "reason": "",
+  "source_sha": "8faa57c97e1fcb493e0bb2f1901e7508c003d84fea3633f5bfe96fc7f213c5d4"
+ },
+ "explicit": {
+  "accepted": true,
+  "reason": "",
+  "source_sha": "2db0294729e91b087da461ac66ac506d3d2a770a36228fb0614c80fdee121dda"
+ },
+ "wrap_only": {
+  "accepted": true,
+  "reason": "",
+  "source_sha": "822c577c9846b8e6e5725948756cd6ef2d339a04cb7fa56a87fd643db341a4a5"
+ },
+ "no_min": {
+  "accepted": true,
+  "reason": "",
+  "source_sha": "488a1ed6dbf6c5dbb638e4eff14c7bf5d60afa325cdb650879b05558f1d2c868"
+ },
+ "no_mag": {
+  "accepted": true,
+  "reason": "",
+  "source_sha": "07f6a6ba2b87793b111fe321033c030a6782528bdcd0af40a3f2b597228576e5"
+ },
+ "single_nearest": {
+  "accepted": false,
+  "reason": "unsupported_mip_or_mixed_filter",
+  "source_sha": "4396dc8f711e2d08b3c8482605cdf39aa83f762a9ec1f7f9d327a71d4325043a"
+ },
+ "mixed": {
+  "accepted": false,
+  "reason": "unsupported_mip_or_mixed_filter",
+  "source_sha": "641b85b597e8dfee21052c35dc8a685a2c0b2a999db15519107f58d4eb824fd8"
+ },
+ "mips": {
+  "accepted": false,
+  "reason": "unsupported_mip_or_mixed_filter",
+  "source_sha": "495a0d20307c85286f1e45496fee7dbeeabd2daa0ce11a8d3becfd89a62c18a8"
+ },
+ "webp_unknown": {
+  "accepted": false,
+  "reason": "unsupported GLB extension: \"VENDOR_unknown\"",
+  "source_sha": "b86d8457fcb111399eccb409fc838503ae7de279475d5134dd0705e45c2b4991"
+ },
+ "unknown_bind": {
+  "accepted": false,
+  "reason": "unsupported_texture_transform",
+  "source_sha": "7adbd525f7462991faed5106a268f11f72251e60ee0bf23544cdc09ea66e14a3"
+ },
+ "shared": {
+  "accepted": false,
+  "reason": "shared_material_atlas_unsupported",
+  "source_sha": "48de3b12b3b204996ba9dca81093e6f997192fd3da34cc883fd6264a22ca90ac"
+ },
+ "normal": {
+  "accepted": false,
+  "reason": "unsupported_material_channel",
+  "source_sha": "60b3efcc8345cd8dfca37dda715ac83fcec9315022397129208e2ca9d28ed392"
+ },
+ "blend": {
+  "accepted": false,
+  "reason": "unsupported_alpha",
+  "source_sha": "f5d9081addbf4c974d997b3477e39dc60e007bc8e7198dbffd7c0d17402346d7"
+ },
+ "mirror": {
+  "accepted": true,
+  "reason": "",
+  "source_sha": "ca67af96b3c154b9af09edf50c90ec27dbf4081012d1cc6b8199580bb98b446a"
+ },
+ "tangent": {
+  "accepted": false,
+  "reason": "new_uv_requires_tangent_regeneration",
+  "source_sha": "7e3aac679324011e7489ed1da8276da298e0ff053278de03067fa495498287a0"
+ },
+ "tangent_reuse": {
+  "accepted": true,
+  "reason": "",
+  "source_sha": "7e3aac679324011e7489ed1da8276da298e0ff053278de03067fa495498287a0"
+ }
+}

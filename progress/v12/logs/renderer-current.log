@@ -1,0 +1,55 @@
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.01s
+00:00.487  render           | Saved: '<workspace>/out/v12/unlit-current/original.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.526  render           | Saved: '<workspace>/out/v12/unlit-current/baseline.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.01s
+00:00.565  render           | Saved: '<workspace>/out/v12/unlit-current/explicit_linear.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.602  render           | Saved: '<workspace>/out/v12/unlit-current/flat_ccw.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.637  render           | Saved: '<workspace>/out/v12/unlit-current/flat_opposite.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.674  render           | Saved: '<workspace>/out/v12/unlit-current/flip_v.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.710  render           | Saved: '<workspace>/out/v12/unlit-current/nearest.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.746  render           | Saved: '<workspace>/out/v12/unlit-current/offset_zero.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.783  render           | Saved: '<workspace>/out/v12/unlit-current/png.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.819  render           | Saved: '<workspace>/out/v12/unlit-current/rotation_zero.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.856  render           | Saved: '<workspace>/out/v12/unlit-current/scale_one.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.893  render           | Saved: '<workspace>/out/v12/unlit-current/uv1.png'
+19:55:44 | INFO: Data are loaded, start creating Blender stuff
+19:55:44 | INFO: Blender create Mesh node Panel
+19:55:44 | INFO: glTF import finished in 0.00s
+00:00.928  render           | Saved: '<workspace>/out/v12/unlit-current/legacy.png'
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit

@@ -1,0 +1,213 @@
+{
+ "graph": {
+  "textures": {
+   "1": 0
+  },
+  "images": {
+   "1": 0
+  },
+  "samplers": {
+   "1": 0
+  },
+  "bufferViews": {
+   "0": 0,
+   "1": 1,
+   "2": 2,
+   "3": 3,
+   "5": 4
+  },
+  "material_binding_targets": [
+   1
+  ],
+  "image_digests": {
+   "0": "2b302770b8f1ca0361866e6fe1e89ee8ae403867d17098a70e5bdc683eeaa347"
+  }
+ },
+ "quality": {
+  "input": {
+   "boundary_edges": 160,
+   "components": 1,
+   "degenerate_triangles": 0,
+   "degenerate_uv_triangles": 0,
+   "embedded_image_bytes": 64,
+   "inconsistent_winding_edges": 0,
+   "instances": 1,
+   "materials": 1,
+   "mesh_count": 1,
+   "nonmanifold_edges": 0,
+   "primitive_count": 1,
+   "render_vertices": 1361,
+   "textures": 1,
+   "topology_vertices": 1361,
+   "triangles": 2560,
+   "world_bounds_m": {
+    "diagonal": 1.4596660577569234,
+    "max": [
+     2.875,
+     -2.125,
+     4.9125000005587935
+    ],
+    "min": [
+     1.625,
+     -2.875,
+     4.8374999994412065
+    ]
+   }
+  },
+  "output": {
+   "boundary_edges": 160,
+   "components": 1,
+   "degenerate_triangles": 0,
+   "degenerate_uv_triangles": 0,
+   "embedded_image_bytes": 77421,
+   "inconsistent_winding_edges": 0,
+   "instances": 1,
+   "materials": 1,
+   "mesh_count": 1,
+   "nonmanifold_edges": 0,
+   "primitive_count": 1,
+   "render_vertices": 1361,
+   "textures": 1,
+   "topology_vertices": 1361,
+   "triangles": 2560,
+   "world_bounds_m": {
+    "diagonal": 1.4596660577569234,
+    "max": [
+     2.875,
+     -2.125,
+     4.9125000005587935
+    ],
+    "min": [
+     1.625,
+     -2.875,
+     4.8374999994412065
+    ]
+   }
+  },
+  "primitives": [
+   {
+    "mesh": 0,
+    "primitive": 0,
+    "quality": {
+     "directional_p95_over_diagonal": [
+      3.9304343872139956e-17,
+      3.9304343872139956e-17
+     ],
+     "limits": {
+      "normal_p95_degrees": 20.0,
+      "sampled_max_over_diagonal": 0.002,
+      "surface_p95_over_diagonal": 0.0005,
+      "uv_p95": 0.015
+     },
+     "local_bounds_delta_over_diagonal": 0.0,
+     "normal_p95_degrees": 0.0,
+     "rms_over_diagonal": 1.5878243249278883e-17,
+     "sampled_max_over_diagonal": 5.556107517289595e-17,
+     "samples": 6144,
+     "surface_p95_over_diagonal": 3.9304343872139956e-17,
+     "surface_p99_over_diagonal": 5.5476965409410374e-17,
+     "uv_p95": 1.1692169581745544,
+     "violations": [
+      "uv_p95_budget_exceeded"
+     ]
+    }
+   }
+  ],
+  "same_payload": false,
+  "same_pivots": true,
+  "world_bounds_delta_over_diagonal": 0.0
+ },
+ "intersection": "passed",
+ "visual_ms": 5686.13,
+ "cleanup_ms": 15.580291999999996,
+ "validator": {
+  "A": {
+   "version": "2.0.0-dev.3.10",
+   "errors": 0,
+   "warnings": 0,
+   "messages": []
+  },
+  "B": {
+   "version": "2.0.0-dev.3.10",
+   "errors": 0,
+   "warnings": 0,
+   "messages": [
+    {
+     "code": "UNUSED_OBJECT",
+     "message": "This object may be unused.",
+     "severity": 2,
+     "pointer": "/textures/0"
+    }
+   ]
+  },
+  "C": {
+   "version": "2.0.0-dev.3.10",
+   "errors": 0,
+   "warnings": 0,
+   "messages": []
+  }
+ },
+ "cost": {
+  "A": {
+   "file": 60664,
+   "sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "materials": 1,
+   "textures": 1,
+   "active_image_bytes": 64,
+   "inactive_image_bytes": 0,
+   "rgba8_estimate": 16384,
+   "render_vertices": 1361
+  },
+  "B": {
+   "file": 138200,
+   "sha": "a301922eb2322eb952c30bed9629351472cd8c7043aff12fe4375b97a2583c68",
+   "materials": 1,
+   "textures": 2,
+   "active_image_bytes": 77421,
+   "inactive_image_bytes": 64,
+   "rgba8_estimate": 1048576,
+   "render_vertices": 1361
+  },
+  "C": {
+   "file": 137812,
+   "sha": "16b9a2588ee8e76f50d67e0b8025321932944ff0cd7fe599688d63e8021d7686",
+   "materials": 1,
+   "textures": 1,
+   "active_image_bytes": 77421,
+   "inactive_image_bytes": 0,
+   "rgba8_estimate": 1048576,
+   "render_vertices": 1361
+  }
+ },
+ "unknown_veto": "unknown resource consumer",
+ "secondary_binding": {
+  "textures": {
+   "0": 0,
+   "1": 1
+  },
+  "images": {
+   "0": 0,
+   "1": 1
+  },
+  "samplers": {
+   "0": 0,
+   "1": 1
+  },
+  "bufferViews": {
+   "0": 0,
+   "1": 1,
+   "2": 2,
+   "3": 3,
+   "4": 4,
+   "5": 5
+  },
+  "material_binding_targets": [
+   1,
+   0
+  ],
+  "image_digests": {
+   "0": "e3e0aa69977d5ba3e57d2fc459bd3c526ed7759c6c137630e0a42d5615f699ea",
+   "1": "2b302770b8f1ca0361866e6fe1e89ee8ae403867d17098a70e5bdc683eeaa347"
+  }
+ }
+}

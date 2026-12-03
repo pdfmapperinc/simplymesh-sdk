@@ -1,0 +1,19 @@
+{'A': {'file': 60664, 'sha': 'f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1', 'materials': 1, 'textures': 1, 'active_image_bytes': 64, 'inactive_image_bytes': 0, 'rgba8_estimate': 16384, 'render_vertices': 1361}, 'B': {'file': 138200, 'sha': 'a301922eb2322eb952c30bed9629351472cd8c7043aff12fe4375b97a2583c68', 'materials': 1, 'textures': 2, 'active_image_bytes': 77421, 'inactive_image_bytes': 64, 'rgba8_estimate': 1048576, 'render_vertices': 1361}, 'C': {'file': 137812, 'sha': '16b9a2588ee8e76f50d67e0b8025321932944ff0cd7fe599688d63e8021d7686', 'materials': 1, 'textures': 1, 'active_image_bytes': 77421, 'inactive_image_bytes': 0, 'rgba8_estimate': 1048576, 'render_vertices': 1361}}
+        7.15 real        15.27 user         3.55 sys
+           562249728  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              126885  page reclaims
+                 398  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 152  voluntary context switches
+               36342  involuntary context switches
+         17485437494  instructions retired
+         14084828608  cycles elapsed
+           194873472  peak memory footprint

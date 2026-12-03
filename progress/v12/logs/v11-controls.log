@@ -1,0 +1,10 @@
+validation A True []
+validation B True []
+validation C True []
+validation webp False ['local_surface_color']
+validation triangle True []
+validation mask True []
+validation islands True []
+validation 29 checks/groups passed
+Active cast interrupted after keys.json appeared. 4096 atlas rejected before allocation. Source and target hashes preserved.
+render vertices 8 24 geometry 8 8 material/visual []

@@ -66,3 +66,7 @@ P03 передаёт карту граней. Для reduction учитываю�
 ## Экспериментальный перенос Base Color
 
 Source index адресует instance, primitive и ordered corner оригинального snapshot. Геометрическая близость проходит отдельный допуск по стороне, материалу, конкурирующим лучам и непрерывности. При генерации новых UV xatlas ограничен исходными wedge-группами. Atlas публикуется лишь после независимого чтения, сравнения поверхностного цвета, Intersection Engine и Cycles. При полном совпадении SHA доступен exact corner mapping. Профиль с projection принимает отдельный проверенный target. Штатный Blender worker сохраняет проход материалов SDK 0.6.0. [Описание соответствий](../progress/v11/reports/material-contract.md) · [Material QA](../progress/v11/reports/material-qa.md)
+
+### Семплирование и проверка материала
+
+Кастер и декодирующий Python QA используют правую и нижнюю оси изображения glTF, положительный поворот UV против часовой стрелки в изображении и sRGB decode перед bilinear. Аналитические ориентиры, проверка фактических taps, imported material graph и unlit render независимо проверяют эти соглашения. Cleanup строит граф от всех материалов, допущенных textureInfo, fallback/extension images и accessors. В production Optimize Asset действует стратегия сохранения исходных материалов. [Контракт и правила выбора](../progress/v12/reports/material-contract.md)

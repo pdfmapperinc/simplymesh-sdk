@@ -97,3 +97,5 @@ build/mac-arm64-cpu-release/assetopt validate out/scoop-staged/manifest.json
 ## Исследовательский перенос Base Color
 
 На macOS ARM64 отдельный CPU-стенд переносит Base Color с original на проверенный статический target, включая новую UV от xatlas. Проверенный выход — `verified.glb`. Поддержаны ограниченные профили OPAQUE и MASK. Кнопка Blender использует штатный pass-through SDK 0.6.0. Инструкция включает запуск одного опыта и полного корпуса. [Запуск v11](progress/v11/code-review/reproduce.md) · [Измерения](progress/v11/progress-v11.md)
+
+Для воспроизведения актуального опыта с WebP используйте отдельную сборку `research/material`. На macOS ARM64 при 512² новая UV и Base Color прошли проверку. Очищенный GLB занимает 137 828 байт при 60 664 байтах у LOD0 с исходным материалом. [Запуск лаборатории v12](progress/v12/code-review/reproduce.md) · [Причина ошибки и результаты](progress/v12/reports/AO-026.md)

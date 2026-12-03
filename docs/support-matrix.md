@@ -28,3 +28,5 @@ CGAL 6.2.1, отдельный C++ probe, анализ Python и аудит на
 Стенд v10 с libigl 2.6.0 и Eigen 5.0.1 фактически собран и запущен на macOS ARM64 15.6.1. Перепроверены три конфигурации SDK 0.6.0 и Blender 4.5.17/5.2.0, GUI и background. Windows x64 — NOT_TESTED. [v10](../progress/v10/progress-v10.md)
 
 **v11.** Исследовательский CPU executable с xatlas, Eigen, libpng и libwebp собран на macOS 15.6.1 ARM64. Проверены native Release, Debug и ASan/UBSan и предыдущий ZIP в Blender 4.5.17/5.2.0. Windows x64, чистая macOS 14 и GPU — NOT_TESTED. [Платформы и пределы](../progress/v11/progress-v11.md)
+
+В v12 на том же Mac прошли CMake/Ninja Release лаборатории, Debug и ASan/UBSan, SDK CTest 6/6 в каждой из трёх конфигураций, Blender 4.5.17/5.2.0 GUI/background и unlit-контроли. После унификации FP-флагов xatlas четыре сборки кастера дали идентичный GLB. Переносимые пути CMake и ветвь Windows для peak working set ожидают нативной проверки. [Протокол v12](../progress/v12/progress-v12.md)

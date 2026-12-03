@@ -1,0 +1,249 @@
+{
+ "original": [
+  {
+   "active": "UVMap",
+   "layers": [
+    "UVMap"
+   ],
+   "materials": [
+    {
+     "nodes": [
+      {
+       "type": "ShaderNodeBsdfPrincipled",
+       "name": "Principled BSDF"
+      },
+      {
+       "type": "ShaderNodeOutputMaterial",
+       "name": "Material Output"
+      },
+      {
+       "type": "ShaderNodeTexImage",
+       "name": "Image Texture",
+       "image": "Checker",
+       "dimensions": [
+        64,
+        64
+       ],
+       "colorspace": "sRGB",
+       "extension": "EXTEND",
+       "filter": "Linear"
+      },
+      {
+       "type": "ShaderNodeMapping",
+       "name": "Mapping",
+       "Location": [
+        0.404318243265152,
+        0.07850182801485062,
+        0.0
+       ],
+       "Rotation": [
+        0.0,
+        0.0,
+        0.3499999940395355
+       ],
+       "Scale": [
+        1.2999999523162842,
+        0.800000011920929,
+        1.0
+       ]
+      },
+      {
+       "type": "ShaderNodeUVMap",
+       "name": "UV Map",
+       "uv": "UVMap"
+      }
+     ],
+     "links": [
+      [
+       "Principled BSDF",
+       "BSDF",
+       "Material Output",
+       "Surface"
+      ],
+      [
+       "Image Texture",
+       "Color",
+       "Principled BSDF",
+       "Base Color"
+      ],
+      [
+       "Mapping",
+       "Vector",
+       "Image Texture",
+       "Vector"
+      ],
+      [
+       "UV Map",
+       "UV",
+       "Mapping",
+       "Vector"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "projection": [
+  [
+   -237.88037109375,
+   -278.47796630859375
+  ],
+  [
+   -75.48908996582031,
+   -278.47796630859375
+  ],
+  [
+   -237.88037109375,
+   -440.86920166015625
+  ],
+  [
+   -237.88037109375,
+   -278.47796630859375
+  ]
+ ],
+ "fixed128": [
+  {
+   "active": "UVMap",
+   "layers": [
+    "UVMap"
+   ],
+   "materials": [
+    {
+     "nodes": [
+      {
+       "type": "ShaderNodeBsdfPrincipled",
+       "name": "Principled BSDF"
+      },
+      {
+       "type": "ShaderNodeOutputMaterial",
+       "name": "Material Output"
+      },
+      {
+       "type": "ShaderNodeTexImage",
+       "name": "Image Texture",
+       "image": "Image_1",
+       "dimensions": [
+        128,
+        128
+       ],
+       "colorspace": "sRGB",
+       "extension": "EXTEND",
+       "filter": "Linear"
+      }
+     ],
+     "links": [
+      [
+       "Principled BSDF",
+       "BSDF",
+       "Material Output",
+       "Surface"
+      ],
+      [
+       "Image Texture",
+       "Color",
+       "Principled BSDF",
+       "Base Color"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "fixed512": [
+  {
+   "active": "UVMap",
+   "layers": [
+    "UVMap"
+   ],
+   "materials": [
+    {
+     "nodes": [
+      {
+       "type": "ShaderNodeBsdfPrincipled",
+       "name": "Principled BSDF"
+      },
+      {
+       "type": "ShaderNodeOutputMaterial",
+       "name": "Material Output"
+      },
+      {
+       "type": "ShaderNodeTexImage",
+       "name": "Image Texture",
+       "image": "Image_1.001",
+       "dimensions": [
+        512,
+        512
+       ],
+       "colorspace": "sRGB",
+       "extension": "EXTEND",
+       "filter": "Linear"
+      }
+     ],
+     "links": [
+      [
+       "Principled BSDF",
+       "BSDF",
+       "Material Output",
+       "Surface"
+      ],
+      [
+       "Image Texture",
+       "Color",
+       "Principled BSDF",
+       "Base Color"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "clean": [
+  {
+   "active": "UVMap",
+   "layers": [
+    "UVMap"
+   ],
+   "materials": [
+    {
+     "nodes": [
+      {
+       "type": "ShaderNodeBsdfPrincipled",
+       "name": "Principled BSDF"
+      },
+      {
+       "type": "ShaderNodeOutputMaterial",
+       "name": "Material Output"
+      },
+      {
+       "type": "ShaderNodeTexImage",
+       "name": "Image Texture",
+       "image": "Image_0",
+       "dimensions": [
+        512,
+        512
+       ],
+       "colorspace": "sRGB",
+       "extension": "EXTEND",
+       "filter": "Linear"
+      }
+     ],
+     "links": [
+      [
+       "Principled BSDF",
+       "BSDF",
+       "Material Output",
+       "Surface"
+      ],
+      [
+       "Image Texture",
+       "Color",
+       "Principled BSDF",
+       "Base Color"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "blender": "4.5.17 LTS"
+}

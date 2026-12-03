@@ -1,0 +1,34 @@
+{
+ "accepted_lods": [
+  {
+   "bytes": 60664,
+   "candidate_id": "LOD0-plan-1",
+   "fallback": false,
+   "file": "LOD0.glb",
+   "kind": "optimized",
+   "lod": 0,
+   "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "target_met": false,
+   "triangle_reduction_fraction": 0.19999999999999996,
+   "triangles": 2560,
+   "verification": "sampled_visual"
+  }
+ ],
+ "performance": {
+  "analyze_and_repair_ms": 31.913458,
+  "input_ms": 1.361958,
+  "native_ms": 134.11091699999997,
+  "total_before_publish_ms": 5805.932833,
+  "visual_wait_ms": 5671.821791
+ },
+ "resource_accounting": {
+  "method": "getrusage/RUSAGE_SELF; process peak RSS",
+  "peak_rss_bytes": 19906560
+ },
+ "quality": {
+  "distance": "bidirectional deterministic point-to-triangle sampling in primitive local coordinates",
+  "normal": "sampled shading normals, or geometric normals when absent",
+  "visual": "provider_required",
+  "visual_reason": "six selection views and two final validation views required for every published LOD"
+ }
+}

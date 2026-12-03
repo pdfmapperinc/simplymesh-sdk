@@ -1,0 +1,19 @@
+{"compact_ms": 15.906958999999999, "cost": {"file": 137828, "sha": "e6c72d5ef6d02fc0e4d9d1ca8fbb2fe2a84bdc92c119c0890498878dfa83f1dd", "materials": 1, "textures": 1, "active_image_bytes": 77437, "inactive_image_bytes": 0, "rgba8_estimate": 1048576, "render_vertices": 1361}}
+        0.50 real         0.94 user         3.14 sys
+            59801600  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                6851  page reclaims
+                 914  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 383  voluntary context switches
+                7985  involuntary context switches
+          8050127053  instructions retired
+         12292143995  cycles elapsed
+            44008960  peak memory footprint

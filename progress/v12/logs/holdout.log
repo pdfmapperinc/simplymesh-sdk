@@ -1,0 +1,4 @@
+combined True []
+override False ['local_surface_color']
+bilinear True []
+oblique True []

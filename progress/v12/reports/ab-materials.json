@@ -1,0 +1,536 @@
+{
+ "baseline": {
+  "sha": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "extensions": {
+       "KHR_texture_transform": {
+        "offset": [
+         0.13,
+         0.17
+        ],
+        "rotation": 0.35,
+        "scale": [
+         1.3,
+         0.8
+        ],
+        "texCoord": 0
+       }
+      },
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "extensions": {
+     "EXT_texture_webp": {
+      "source": 0
+     }
+    },
+    "sampler": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ },
+ "png": {
+  "sha": "33911d97690a1e83d3708d7acac085fad11b26205137f96d1b7ec070d9bb2245",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "extensions": {
+       "KHR_texture_transform": {
+        "offset": [
+         0.13,
+         0.17
+        ],
+        "rotation": 0.35,
+        "scale": [
+         1.3,
+         0.8
+        ],
+        "texCoord": 0
+       }
+      },
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "sampler": 0,
+    "source": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ },
+ "flat_ccw": {
+  "sha": "0952cb76897fd7a7f1b29d789afa444bd9578be52e1aa7aa0c6e657c043237bb",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "extensions": {
+     "EXT_texture_webp": {
+      "source": 0
+     }
+    },
+    "sampler": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ },
+ "flat_opposite": {
+  "sha": "2222a4fed48182f0eed0906e418decf89fadfb01f90e37cdacec669912817410",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "extensions": {
+     "EXT_texture_webp": {
+      "source": 0
+     }
+    },
+    "sampler": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ },
+ "uv1": {
+  "sha": "0f315c8ed6b8ee2ebe0406378d2edb50de9f03fbe101240d71faeef5a160c859",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "extensions": {
+       "KHR_texture_transform": {
+        "offset": [
+         0.13,
+         0.17
+        ],
+        "rotation": 0.35,
+        "scale": [
+         1.3,
+         0.8
+        ],
+        "texCoord": 1
+       }
+      },
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "extensions": {
+     "EXT_texture_webp": {
+      "source": 0
+     }
+    },
+    "sampler": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ },
+ "flip_v": {
+  "sha": "e793eaae39d596d3a950b18622486a5f3ef0566d60bd8b35fce3f4044c9e199d",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "extensions": {
+       "KHR_texture_transform": {
+        "offset": [
+         0.13,
+         0.17
+        ],
+        "rotation": 0.35,
+        "scale": [
+         1.3,
+         0.8
+        ],
+        "texCoord": 0
+       }
+      },
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "extensions": {
+     "EXT_texture_webp": {
+      "source": 0
+     }
+    },
+    "sampler": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ },
+ "rotation_zero": {
+  "sha": "da507e8e100acfd5f98d9ac2eef0bae444a0e944ced80f40baddd48b29008708",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "extensions": {
+       "KHR_texture_transform": {
+        "offset": [
+         0.13,
+         0.17
+        ],
+        "rotation": 0.0,
+        "scale": [
+         1.3,
+         0.8
+        ],
+        "texCoord": 0
+       }
+      },
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "extensions": {
+     "EXT_texture_webp": {
+      "source": 0
+     }
+    },
+    "sampler": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ },
+ "scale_one": {
+  "sha": "b049b654cffee4fb1c66a9804614037b03505b7e6a1c107f0c6384a2714d0896",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "extensions": {
+       "KHR_texture_transform": {
+        "offset": [
+         0.13,
+         0.17
+        ],
+        "rotation": 0.35,
+        "scale": [
+         1,
+         1
+        ],
+        "texCoord": 0
+       }
+      },
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "extensions": {
+     "EXT_texture_webp": {
+      "source": 0
+     }
+    },
+    "sampler": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ },
+ "offset_zero": {
+  "sha": "29ff89f02b707c55ca51cbed18b39c3ae510b555eaf874b2890b93c62900806e",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "extensions": {
+       "KHR_texture_transform": {
+        "offset": [
+         0,
+         0
+        ],
+        "rotation": 0.35,
+        "scale": [
+         1.3,
+         0.8
+        ],
+        "texCoord": 0
+       }
+      },
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "extensions": {
+     "EXT_texture_webp": {
+      "source": 0
+     }
+    },
+    "sampler": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ },
+ "nearest": {
+  "sha": "8881064fcab77cce4ac5b63a9b2378b0b9269664698023653d3390a34a54cdf7",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "extensions": {
+       "KHR_texture_transform": {
+        "offset": [
+         0.13,
+         0.17
+        ],
+        "rotation": 0.35,
+        "scale": [
+         1.3,
+         0.8
+        ],
+        "texCoord": 0
+       }
+      },
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "extensions": {
+     "EXT_texture_webp": {
+      "source": 0
+     }
+    },
+    "sampler": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071,
+    "magFilter": 9728,
+    "minFilter": 9728
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ },
+ "explicit_linear": {
+  "sha": "92a6b5f0408a080d177c91a162147cfb1982f94d988ff339487dad2be64b20c1",
+  "material": [
+   {
+    "name": "Checker PBR",
+    "pbrMetallicRoughness": {
+     "baseColorTexture": {
+      "extensions": {
+       "KHR_texture_transform": {
+        "offset": [
+         0.13,
+         0.17
+        ],
+        "rotation": 0.35,
+        "scale": [
+         1.3,
+         0.8
+        ],
+        "texCoord": 0
+       }
+      },
+      "index": 0
+     },
+     "metallicFactor": 0.0,
+     "roughnessFactor": 0.75
+    }
+   }
+  ],
+  "textures": [
+   {
+    "extensions": {
+     "EXT_texture_webp": {
+      "source": 0
+     }
+    },
+    "sampler": 0
+   }
+  ],
+  "samplers": [
+   {
+    "wrapS": 33071,
+    "wrapT": 33071,
+    "magFilter": 9729,
+    "minFilter": 9729
+   }
+  ],
+  "uv_sets": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "rgba_sha": "f2d8a98245d810503b08da9c74bb38c9ac46ecae555a3b0251478b0125fa916f"
+ }
+}

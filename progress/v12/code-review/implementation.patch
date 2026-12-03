@@ -1,0 +1,1911 @@
+diff --git a/research/material/CMakeLists.txt b/research/material/CMakeLists.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..88ba4467d766bdcf988eabe19cbe8cbfc1177dcd
+--- /dev/null
++++ b/research/material/CMakeLists.txt
+@@ -0,0 +1,32 @@
++cmake_minimum_required(VERSION 3.25)
++project(assetopt_material_research LANGUAGES CXX)
++set(CMAKE_CXX_STANDARD 20)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++set(CMAKE_CXX_EXTENSIONS OFF)
++set(root "${CMAKE_CURRENT_SOURCE_DIR}/../..")
++set(XATLAS_ROOT "${root}/.deps/material-v11/xatlas" CACHE PATH "Clean pinned xatlas checkout")
++find_package(Git REQUIRED)
++execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${XATLAS_ROOT}" rev-parse HEAD
++    OUTPUT_VARIABLE revision OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
++execute_process(COMMAND "${GIT_EXECUTABLE}" -C "${XATLAS_ROOT}" status --porcelain -- source/xatlas
++    OUTPUT_VARIABLE changes OUTPUT_STRIP_TRAILING_WHITESPACE COMMAND_ERROR_IS_FATAL ANY)
++if(NOT revision STREQUAL "f700c7790aaa030e794b52ba7791a05c085faf0c" OR changes)
++    message(FATAL_ERROR "Pinned clean xatlas source is required")
++endif()
++find_path(EIGEN_INCLUDE_DIR Eigen/Geometry HINTS "${root}/.deps/feature-v9/eigen-5.0.1" PATH_SUFFIXES eigen3 REQUIRED)
++find_package(PNG REQUIRED)
++find_path(WEBP_INCLUDE_DIR webp/decode.h REQUIRED)
++find_library(WEBP_LIBRARY NAMES webp libwebp REQUIRED)
++find_package(Threads REQUIRED)
++add_subdirectory("${root}" sdk EXCLUDE_FROM_ALL)
++add_executable(material main.cpp surface.cpp color.cpp bake.cpp "${XATLAS_ROOT}/source/xatlas/xatlas.cpp")
++target_include_directories(material PRIVATE "${XATLAS_ROOT}/source/xatlas" "${EIGEN_INCLUDE_DIR}" "${WEBP_INCLUDE_DIR}" "${root}/sdk/src/pipeline")
++target_link_libraries(material PRIVATE assetopt_application PNG::PNG "${WEBP_LIBRARY}" Threads::Threads)
++if(WIN32)
++    target_link_libraries(material PRIVATE Psapi)
++endif()
++if(MSVC)
++    target_compile_options(material PRIVATE /EHsc /fp:strict /utf-8)
++else()
++    target_compile_options(material PRIVATE -fno-fast-math -ffp-contract=off)
++endif()
+diff --git a/research/material/bake.cpp b/research/material/bake.cpp
+index e208fc996779bf27b80eb6e6bb6fc15abc76aa64..4f680ea55c3ae2369d0d2a32f46214c373b5ab16 100644
+--- a/research/material/bake.cpp
++++ b/research/material/bake.cpp
+@@ -1,7 +1,13 @@
+ #include "material.hpp"
+ #include "xatlas.h"
+ #include <memory>
+-#if defined(__APPLE__)
++#if defined(_WIN32)
++#ifndef NOMINMAX
++#define NOMINMAX
++#endif
++#include <windows.h>
++#include <psapi.h>
++#else
+ #include <sys/resource.h>
+ #endif
+ #include <bit>
+@@ -11,18 +17,29 @@ namespace fs = std::filesystem;
+ struct Budget {
+     fs::path cancel;
+     Clock::time_point start;
+-    static bool within_memory() {
++    int timeout_ms;
++    int memory_mib;
++    bool within_memory() const {
++        const long long cap = static_cast<long long>(memory_mib) * 1024 * 1024;
++#if defined(_WIN32)
++        PROCESS_MEMORY_COUNTERS usage{};
++        return GetProcessMemoryInfo(GetCurrentProcess(), &usage, sizeof(usage)) &&
++               usage.PeakWorkingSetSize < static_cast<SIZE_T>(cap);
++#else
++        struct rusage usage{};
+ #if defined(__APPLE__)
+-        struct rusage memory{};
+-        return getrusage(RUSAGE_SELF, &memory) == 0 && memory.ru_maxrss < 512ll * 1024 * 1024;
++        constexpr long long unit = 1;
+ #else
+-        return true; // The structural limits also apply on other hosts.
++        constexpr long long unit = 1024;
++#endif
++        return getrusage(RUSAGE_SELF, &usage) == 0 && usage.ru_maxrss * unit < cap;
+ #endif
+     }
+-    bool active() const { return ms(start) < 60000 && !fs::exists(cancel) && within_memory(); }
++    bool active() const { return ms(start) < timeout_ms && !fs::exists(cancel) && within_memory(); }
+     void check() const {
+         need(within_memory(), "process_memory_budget");
+-        need(active(), "cancelled_or_timeout");
++        need(!fs::exists(cancel), "cancelled");
++        need(ms(start) < timeout_ms, "time_budget");
+     }
+ };
+ struct Layout {
+@@ -148,18 +165,24 @@ static void store(J data, const fs::path &path) {
+ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J &plan) {
+     Budget budget{plan.contains("cancel_file") ? fs::path(plan.at("cancel_file").get<std::string>())
+                                                : dir / "cancel",
+-                  Clock::now()};
++                  Clock::now(), plan.value("timeout_ms", 60000), plan.value("memory_mib", 512)};
++    need(budget.timeout_ms > 0 && budget.timeout_ms <= 60000 && budget.memory_mib > 0 &&
++             budget.memory_mib <= 512,
++         "invalid_resource_budget");
+     budget.check();
+     auto sha = sha256_file(src), revision = sha256_file(dst);
+     need(sha == plan.at("source_sha").get<std::string>() &&
+              revision == plan.at("target_sha").get<std::string>(),
+          "stale_mapping");
+     int n = plan.at("size");
+-    need(n == 32 || n == 64 || n == 128, "atlas_limit");
++    need(n == 32 || n == 64 || n == 128 || n == 256 || n == 512, "atlas_limit");
+     bool unwrap = plan.at("strategy") == "new";
+     need(unwrap || plan.at("strategy") == "reuse", "unsupported_plan");
+     need(fs::file_size(src) < 32 * 1024 * 1024 && fs::file_size(dst) < 32 * 1024 * 1024, "glb_limit");
+     auto original = read_glb(src), out = read_glb(dst);
++    if (n > 128)
++        need(out.scene.meshes.size() == 1 && out.scene.meshes[0].primitives.size() == 1,
++             "large_atlas_single_primitive");
+     auto tick = Clock::now();
+     Source index(original.scene), target(out.scene);
+     double build_ms = ms(tick);
+@@ -176,11 +199,21 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
+     auto &doc = out.document;
+     need(original.document.value("materials", J::array()) == doc.value("materials", J::array()),
+          "incompatible_material_metadata");
++    // A material index is scoped to its document. Authorize transfer only between
++    // snapshots carrying the same source bindings and embedded image payloads.
++    need(original.document.value("textures", J::array()) == doc.value("textures", J::array()) &&
++             original.document.value("samplers", J::array()) == doc.value("samplers", J::array()) &&
++             original.images == out.images,
++         "incompatible_texture_resources");
++    for (size_t i = 0; i < original.images.size(); ++i)
++        need(original.document.at("images").at(i).at("mimeType") == doc.at("images").at(i).at("mimeType"),
++             "incompatible_texture_resources");
+     for (int mi = 0; mi < int(out.scene.meshes.size()); ++mi)
+         for (int pi = 0; pi < int(out.scene.meshes[mi].primitives.size()); ++pi) {
+             budget.check();
+             need(++primitive_no <= 8, "primitive_limit");
+             auto &pr = out.scene.meshes[mi].primitives[pi];
++            need(!unwrap || !pr.attribute("TANGENT"), "new_uv_requires_tangent_regeneration");
+             int mat = pr.material;
+             need(used_mats.insert(mat).second, "shared_material_atlas_unsupported");
+             std::vector<int> nodes;
+diff --git a/research/material/build.sh b/research/material/build.sh
+index 50c3250f46b702dd46d67ebd25faa18a5e87c727..e7f97cf80f9ad60acd985fb8062abd22928f46f8 100644
+--- a/research/material/build.sh
++++ b/research/material/build.sh
+@@ -3,7 +3,7 @@
+ set -eu
+ lab=research/material
+ config=${1:-release}
+-out=out/v11
++out=${ASSETOPT_BUILD_DIR:-out/v11}
+ atlas_repo=.deps/material-v11/xatlas
+ atlas="$atlas_repo/source/xatlas"
+ test "$(git -C "$atlas_repo" rev-parse HEAD)" = f700c7790aaa030e794b52ba7791a05c085faf0c
+@@ -17,7 +17,7 @@ case "$config" in
+ esac
+ mkdir -p "$out"
+ cxx=${CXX:-c++}
+-"$cxx" -std=c++20 "$@" -I"$atlas" -c "$atlas/xatlas.cpp" -o "$out/xatlas.o"
++"$cxx" -std=c++20 "$@" -fno-fast-math -ffp-contract=off -I"$atlas" -c "$atlas/xatlas.cpp" -o "$out/xatlas.o"
+ "$cxx" -std=c++20 "$@" -fno-fast-math -ffp-contract=off \
+   -I"$atlas" -I.deps/feature-v9/eigen-5.0.1 -Isdk/include -Isdk/src/pipeline \
+   -I"$prefix/vcpkg_installed/arm64-osx/include" -I/opt/homebrew/include \
+diff --git a/research/material/check.py b/research/material/check.py
+index dbd2154c2b6df9f58b1442c0c912f2d6a978781a..63067bc646f00951f0184e82a5151a12a83c7228 100644
+--- a/research/material/check.py
++++ b/research/material/check.py
+@@ -57,7 +57,11 @@ def coverage(uv, n, ids, grid):
+ 
+ 
+ def metrics(diff):
+-    return dict(max=float(diff.max(initial=0)), p95=float(np.quantile(diff, 0.95)) if diff.size else 0.0)
++    return dict(
++        max=float(diff.max(initial=0)),
++        p95=float(np.quantile(diff, 0.95)) if diff.size else 0.0,
++        p99=float(np.quantile(diff, 0.99)) if diff.size else 0.0,
++    )
+ 
+ 
+ def evaluate(src, dst, work):
+@@ -171,6 +175,15 @@ def evaluate(src, dst, work):
+                 rgb_linear=metrics(np.abs(linear(atlas[covered][which, :3] / 255.0) - rgba[which, :3])),
+                 near_edges=metrics(diff[sel & (np.min(weights, axis=1) < 0.03), :3]),
+                 surface_rgb=metrics(diff[sel, :3]),
++                worst_samples=[
++                    dict(
++                        triangle=int(tri[j]),
++                        bary=weights[j].tolist(),
++                        reference=ref[j].tolist(),
++                        atlas=observed[j].tolist(),
++                    )
++                    for j in np.flatnonzero(sel)[np.argsort(diff[sel, :3].max(1))[-3:][::-1]]
++                ],
+             )
+         cutoff = oldmat.get("alphaCutoff", 0.5)
+         flips = (
+diff --git a/research/material/color.cpp b/research/material/color.cpp
+index 7c09391803c0236895c2ed23a6abaade5821f747..cc89ef4fe297e574c8093029cfa4bf443e09166e 100644
+--- a/research/material/color.cpp
++++ b/research/material/color.cpp
+@@ -82,12 +82,16 @@ Paint paint(const GlbAsset &asset, int id) {
+     }
+     auto texture = d.at("textures").at(bind.at("index").get<int>());
+     int source = texture.value("source", -1);
+-    if (texture.contains("extensions"))
+-        source = texture.at("extensions").at("EXT_texture_webp").at("source");
++    if (texture.contains("extensions")) {
++        const auto &ext = texture.at("extensions");
++        need(ext.size() == 1 && ext.contains("EXT_texture_webp"), "unsupported_texture_extension");
++        source = ext.at("EXT_texture_webp").at("source");
++    }
+     out.image = decode(asset.images.at(source), d.at("images").at(source).at("mimeType"));
+     if (texture.contains("sampler")) {
+         auto sampler = d.at("samplers").at(texture["sampler"].get<int>());
+-        int mag = sampler.value("magFilter", 9729), min = sampler.value("minFilter", mag);
++        need(!sampler.contains("extensions"), "unsupported_sampler_extension");
++        const int mag = sampler.value("magFilter", 9729), min = sampler.value("minFilter", 9729);
+         need((mag == 9728 || mag == 9729) && min == mag, "unsupported_mip_or_mixed_filter");
+         out.nearest = mag == 9728;
+         out.wrapS = sampler.value("wrapS", 10497);
+@@ -103,10 +107,14 @@ static int wrap(int x, int n, int mode) {
+     int t = (x % size + size) % size;
+     return t < n ? t : 2 * n - t - 1;
+ }
+-RGBA sample(const Paint &p, UV uv) {
++UV image_uv(const Paint &p, UV uv) {
+     double c = std::cos(p.rotation), s = std::sin(p.rotation);
+     UV a = uv.cwiseProduct(p.scale);
+-    UV t = p.offset + UV(c * a.x() - s * a.y(), s * a.x() + c * a.y());
++    // T increases downwards. The extension's positive angle points right towards up.
++    return p.offset + UV(c * a.x() + s * a.y(), -s * a.x() + c * a.y());
++}
++RGBA sample(const Paint &p, UV uv) {
++    UV t = image_uv(p, uv);
+     need(t.allFinite() && t.cwiseAbs().maxCoeff() < 1.e5, "unsupported_uv_extent");
+     const auto &im = p.image;
+     auto pixel = [&](int x, int y) {
+@@ -128,7 +136,7 @@ RGBA sample(const Paint &p, UV uv) {
+     return (1 - i) * (1 - j) * pixel(u, v) + i * (1 - j) * pixel(u + 1, v) + (1 - i) * j * pixel(u, v + 1) +
+            i * j * pixel(u + 1, v + 1);
+ }
+-RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &p) {
++RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &p, UV *corner_uv) {
+     weights_ok(bary);
+     const auto &pr = asset.scene.meshes[f.mesh].primitives[f.prim];
+     auto *tex = pr.attribute("TEXCOORD_" + std::to_string(p.set));
+@@ -148,6 +156,8 @@ RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &p)
+                 k[i] = color->values.at(w)[i];
+         tint += bary[j] * k;
+     }
++    if (corner_uv)
++        *corner_uv = uv;
+     return sample(p, uv).cwiseProduct(tint).cwiseProduct(p.factor);
+ }
+ } // namespace material
+diff --git a/research/material/main.cpp b/research/material/main.cpp
+index 3b8fc1200eaea650539e84a888a883c628737ce0..9ad36221122c3758cf685a8e9552fbd0a427af50 100644
+--- a/research/material/main.cpp
++++ b/research/material/main.cpp
+@@ -9,6 +9,44 @@ int main(int argc, char **argv) {
+             J plan = J::parse(in);
+             need(std::filesystem::create_directory(argv[5]), "fresh_directory_required");
+             return bake(argv[2], argv[3], argv[5], plan) ? 0 : 4;
++        } else if (std::string(argv[1]) == "trace") {
++            need(argc == 5, "trace SOURCE TARGET SAMPLES_JSON");
++            auto source = read_glb(argv[2]), target = read_glb(argv[3]);
++            Source index(source.scene), surface(target.scene);
++            bool exact = sha256_file(argv[2]) == sha256_file(argv[3]);
++            std::ifstream in(argv[4]);
++            J rows = J::array();
++            for (const auto &req : J::parse(in)) {
++                const int id = req.at("id");
++                const auto &face = surface.faces.at(id);
++                auto a = req.at("bary").get<std::array<double, 3>>();
++                V w(a.data());
++                weights_ok(w);
++                V point = w[0] * face.p[0] + w[1] * face.p[1] + w[2] * face.p[2];
++                auto m = exact ? Mapping{"EXACT", "ordered_source_corners", {id, w, 0, false}, 1}
++                               : index.map(face, point, true);
++                J row = {{"target", id},
++                         {"target_bary", vec(w)},
++                         {"world", vec(point)},
++                         {"normal", vec(face.normal)},
++                         {"status", m.status}};
++                if (m.status == "EXACT" || m.status == "PROJECTED") {
++                    const auto &f = index.faces.at(m.hit.id);
++                    auto texture = paint(source, f.mat);
++                    UV uv;
++                    auto color = shade(source, f, m.hit.weights, texture, &uv);
++                    UV image = image_uv(texture, uv);
++                    row.update(
++                        J{{"source", m.hit.id},
++                          {"source_bary", vec(m.hit.weights)},
++                          {"source_uv", vec(uv)},
++                          {"image_uv", vec(image)},
++                          {"image_pixel_edge_xy", {image.x() * texture.image.w, image.y() * texture.image.h}},
++                          {"rgba", vec(color)}});
++                }
++                rows.push_back(row);
++            }
++            std::cout << rows.dump() << "\n";
+         } else if (std::string(argv[1]) == "probe") {
+             need(argc == 4, "probe SOURCE REQUEST_JSON");
+             auto asset = read_glb(argv[2]);
+@@ -22,9 +60,14 @@ int main(int argc, char **argv) {
+                 if (req.contains("bary")) {
+                     auto v = req.at("bary").get<std::array<double, 3>>();
+                     V w(v.data());
+-                    rows.push_back({{"key", f.key(sha)},
++                    auto texture = paint(asset, f.mat);
++                    UV uv;
++                    auto rgba = shade(asset, f, w, texture, &uv);
++                    rows.push_back({{"uv", vec(uv)},
++                                    {"image_uv", vec(image_uv(texture, uv))},
++                                    {"key", f.key(sha)},
+                                     {"normal", vec(f.normal)},
+-                                    {"rgba_linear", vec(shade(asset, f, w, paint(asset, f.mat)))}});
++                                    {"rgba_linear", vec(rgba)}});
+                 } else {
+                     auto v = req.at("point").get<std::array<double, 3>>();
+                     V point(v.data());
+diff --git a/research/material/material.hpp b/research/material/material.hpp
+index bb57cfcadde1d6d47e8d277fb7b9cba3d011adeb..4ad2ff41634ff9c2061fd73ca14cbda9da9c5e33 100644
+--- a/research/material/material.hpp
++++ b/research/material/material.hpp
+@@ -77,8 +77,9 @@ struct Paint {
+     RGBA factor = RGBA::Ones();
+ };
+ Paint paint(const GlbAsset &asset, int mat);
++UV image_uv(const Paint &paint, UV uv);
+ RGBA sample(const Paint &paint, UV uv);
+-RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &paint);
++RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &paint, UV *corner_uv = nullptr);
+ std::vector<std::byte> png(const Image &im);
+ inline double to_linear(double s) { return s <= .04045 ? s / 12.92 : std::pow((s + .055) / 1.055, 2.4); }
+ inline double srgb(double l) { return l <= .0031308 ? 12.92 * l : 1.055 * std::pow(l, 1. / 2.4) - .055; }
+diff --git a/research/material/oracle.py b/research/material/oracle.py
+index ddc37da289588b4dba410dfba3350f63dc2bfdc4..25ac8c6a09178e7cdf3d1e7b7c2b21e8d75b2341 100644
+--- a/research/material/oracle.py
++++ b/research/material/oracle.py
+@@ -132,9 +132,10 @@ class Raw:
+             "ij,ijk->ik", w, a["TEXCOORD_" + str(tf.get("texCoord", bind.get("texCoord", 0)))][tri]
+         )
+         t = tf.get("rotation", 0)
+-        uv = (uv * tf.get("scale", [1, 1])) @ np.array(
+-            [[np.cos(t), np.sin(t)], [-np.sin(t), np.cos(t)]]
+-        ) + tf.get("offset", [0, 0])
++        scaled = uv * tf.get("scale", [1, 1])
++        # Express rotation in Cartesian Y-up coordinates, then convert back to image T-down.
++        cartesian = (scaled[:, 0] - 1j * scaled[:, 1]) * np.exp(1j * t)
++        uv = np.column_stack((cartesian.real, -cartesian.imag)) + tf.get("offset", [0, 0])
+         img = self.image(
+             tex.get("extensions", {}).get("EXT_texture_webp", {}).get("source", tex.get("source"))
+         )[0]
+diff --git a/research/material/reliability/ab.py b/research/material/reliability/ab.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1bc50a5a94f1181fbd1544348a7672536baeba99
+--- /dev/null
++++ b/research/material/reliability/ab.py
+@@ -0,0 +1,92 @@
++"""Single-factor controls on the immutable pass-through LOD. Only UV/image descriptors change."""
++
++from pathlib import Path
++import sys
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from fixtures import decode_glb, accessor, save as write_glb, png_bytes, view
++from oracle import Raw, save, digest
++import numpy as np
++
++
++def variants(work):
++    folder = work / "ab"
++    folder.mkdir(parents=True, exist_ok=False)
++    baseline = work / "regress/webp/result/LOD0.glb"
++    raw = Raw(baseline)
++    rows = {}
++    for name in (
++        "baseline",
++        "png",
++        "flat_ccw",
++        "flat_opposite",
++        "uv1",
++        "flip_v",
++        "rotation_zero",
++        "scale_one",
++        "offset_zero",
++        "nearest",
++        "explicit_linear",
++    ):
++        d, data = decode_glb(baseline)
++        b = bytearray(data)
++        bind = d["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]
++        tex = d["textures"][bind["index"]]
++        tf = bind["extensions"]["KHR_texture_transform"]
++        attrs = d["meshes"][0]["primitives"][0]["attributes"]
++        uv = raw.acc(attrs["TEXCOORD_0"]).copy()
++        if name == "png":
++            i = tex.pop("extensions")["EXT_texture_webp"]["source"]
++            tex["source"] = i
++            d["images"][i] = dict(bufferView=view(d, b, png_bytes(raw.image(i)[0])), mimeType="image/png")
++            for key in ("extensionsUsed", "extensionsRequired"):
++                d[key].remove("EXT_texture_webp")
++        if name.startswith("flat"):
++            # glTF T points down. In the published lower-left quadrant example +90 sends right to up.
++            angle = tf["rotation"] * (-1 if name == "flat_ccw" else 1)
++            phase = np.exp(1j * angle)
++            scaled = uv * tf["scale"]
++            z = (scaled[:, 0] + 1j * scaled[:, 1]) * phase
++            uv = np.stack([z.real, z.imag], axis=1) + tf["offset"]
++            attrs["TEXCOORD_0"] = accessor(d, b, uv)
++            del bind["extensions"]
++            for key in ("extensionsUsed", "extensionsRequired"):
++                d[key].remove("KHR_texture_transform")
++        if name == "uv1":
++            attrs["TEXCOORD_1"] = attrs["TEXCOORD_0"]
++            attrs["TEXCOORD_0"] = accessor(d, b, uv * 0.25)
++            tf["texCoord"] = 1
++        if name == "flip_v":
++            uv[:, 1] = 1 - uv[:, 1]
++            attrs["TEXCOORD_0"] = accessor(d, b, uv)
++        if name == "rotation_zero":
++            tf["rotation"] = 0.0
++        if name == "scale_one":
++            tf["scale"] = [1, 1]
++        if name == "offset_zero":
++            tf["offset"] = [0, 0]
++        if name in ("nearest", "explicit_linear"):
++            f = 9728 if name == "nearest" else 9729
++            d["samplers"][0].update(magFilter=f, minFilter=f)
++        path = folder / (name + ".glb")
++        if name == "baseline":
++            path.write_bytes(baseline.read_bytes())
++        else:
++            write_glb(path, d, b)
++        obj = Raw(path)
++        _, a, _ = obj.primitive(0, 0)
++        assert np.array_equal(a["POSITION"], raw.primitive(0, 0)[1]["POSITION"])
++        assert np.array_equal(obj.image(0)[0], raw.image(0)[0])
++        rows[name] = dict(
++            sha=digest(path),
++            material=d["materials"],
++            textures=d["textures"],
++            samplers=d["samplers"],
++            uv_sets=sorted(a),
++            rgba_sha=__import__("hashlib").sha256(obj.image(0)[0].tobytes()).hexdigest(),
++        )
++    save(folder / "variants.json", rows)
++
++
++if __name__ == "__main__":
++    variants(Path(sys.argv[1]))
+diff --git a/research/material/reliability/admission.py b/research/material/reliability/admission.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f125667d787c76da54b7526dfb7386d2464b40b3
+--- /dev/null
++++ b/research/material/reliability/admission.py
+@@ -0,0 +1,99 @@
++"""Probe bounded casting admission; the archived inputs remain read-only."""
++
++from pathlib import Path
++import sys, subprocess
++from ab import save, digest, decode_glb, write_glb, accessor
++from fixtures import fixture
++from study import NATIVE
++
++
++def run(root):
++    root.mkdir()
++    rows = {}
++    for case in (
++        "absent",
++        "explicit",
++        "wrap_only",
++        "no_min",
++        "no_mag",
++        "single_nearest",
++        "mixed",
++        "mips",
++        "webp_unknown",
++        "unknown_bind",
++        "shared",
++        "normal",
++        "blend",
++        "mirror",
++        "tangent",
++        "tangent_reuse",
++    ):
++        p = root / (case + ".glb")
++        if case == "webp_unknown":
++            p.write_bytes((root.parent / "regress/webp/result/LOD0.glb").read_bytes())
++        else:
++            fixture(p, "instances" if case == "mirror" else "triangle", False)
++        d, data = decode_glb(p)
++        b = bytearray(data)
++        s = d["samplers"][0]
++        m = d["materials"][0]
++        if case == "absent":
++            d["textures"][0].pop("sampler")
++            d.pop("samplers")
++        if case in ("explicit", "no_min", "no_mag", "wrap_only"):
++            s.update(minFilter=9729, magFilter=9729)
++        if case in ("no_min", "wrap_only"):
++            s.pop("minFilter")
++        if case in ("no_mag", "wrap_only", "single_nearest"):
++            s.pop("magFilter")
++        if case == "mixed":
++            s.update(minFilter=9729, magFilter=9728)
++        if case == "mips":
++            s.update(minFilter=9987)
++        if case == "webp_unknown":
++            d["textures"][0]["extensions"]["VENDOR_unknown"] = {"source": 0}
++            d["extensionsUsed"].append("VENDOR_unknown")
++        if case == "unknown_bind":
++            m["pbrMetallicRoughness"]["baseColorTexture"]["extensions"] = {"EXT_extra": {}}
++        if case == "shared":
++            d["meshes"][0]["primitives"] *= 2
++        if case == "normal":
++            m["normalTexture"] = {"index": 0}
++        if case == "blend":
++            m["alphaMode"] = "BLEND"
++        if case.startswith("tangent"):
++            d["meshes"][0]["primitives"][0]["attributes"]["TANGENT"] = accessor(
++                d, b, [[1.0, 0.0, 0.0, 1.0]] * 3
++            )
++        write_glb(p, d, b)
++        h = digest(p)
++        q = root / (case + ".json")
++        dest = root / case
++        save(
++            q,
++            dict(
++                source_sha=h, target_sha=h, size=32, strategy="reuse" if case == "tangent_reuse" else "new"
++            ),
++        )
++        proc = subprocess.run([NATIVE, "cast", p, p, q, dest], capture_output=True, text=True)
++        expected = case in (
++            "absent",
++            "explicit",
++            "wrap_only",
++            "no_min",
++            "no_mag",
++            "mirror",
++            "tangent_reuse",
++        )
++        assert expected == (proc.returncode == 0) == (dest / "candidate.glb").exists(), (
++            case,
++            proc.stderr,
++            proc.returncode,
++        )
++        rows[case] = dict(accepted=expected, reason=proc.stderr.strip(), source_sha=h)
++    save(root / "results.json", rows)
++    print(len(rows), "admission controls passed")
++
++
++if __name__ == "__main__":
++    run(Path(sys.argv[1]))
+diff --git a/research/material/reliability/analytic.py b/research/material/reliability/analytic.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..8527ad1b3513c6a545825314a5c21d4eb2e86886
+--- /dev/null
++++ b/research/material/reliability/analytic.py
+@@ -0,0 +1,160 @@
++"""Authored UV landmarks in a top-left image. No production sampler supplies expected values."""
++
++import argparse, json, math, subprocess
++from pathlib import Path
++from ab import accessor, decode_glb, write_glb, view, png_bytes, Raw, save, digest
++from fixtures import fixture
++import numpy as np
++from PIL import Image
++
++
++def texture(hold):
++    y, x = np.indices((8, 8))
++    rgb = np.stack(
++        (
++            (37 * x + 19 * y + 67 * hold) % 256,
++            (17 * x + 55 * y + 7) % 256,
++            (9 * x + 29 * y + 38 * hold) % 256,
++        ),
++        axis=2,
++    ).astype("uint8")
++    rgb[3, 1:6] = [247, 190, 23]
++    rgb[[2, 4], 4] = [247, 190, 23]
++    rgb[0, 0], rgb[0, -1], rgb[-1, 0], rgb[-1, -1] = (
++        [240, 30, 40],
++        [30, 215, 60],
++        [20, 80, 245],
++        [230, 180, 28],
++    )
++    if hold:
++        rgb = np.rot90(rgb[::-1]).copy()
++    return np.dstack((rgb, np.full((8, 8), 255, dtype="uint8")))
++
++
++def cases(hold):
++    # Values deliberately written as rational landmarks, including a 3:4:5 rotation.
++    x, y = (0.1875, 0.5625) if hold else (0.3125, 0.4375)
++    a = math.atan2(4, 3)
++    rows = [
++        ("identity", {}, (x, y)),
++        ("translate", dict(offset=[0.25, -0.125]), (x + 0.25, y - 0.125)),
++        ("uniform", dict(scale=[0.5, 0.5]), (x / 2, y / 2)),
++        ("anisotropic", dict(scale=[2.0, 0.5]), (2 * x, y / 2)),
++        ("quarter", dict(rotation=math.pi / 2, offset=[0, 1]), (y, 1 - x)),
++        ("oblique", dict(rotation=a, offset=[0, 0.5]), ((3 * x + 4 * y) / 5, 0.5 + (3 * y - 4 * x) / 5)),
++        ("negative", dict(scale=[-1, 1], offset=[1, 0]), (1 - x, y)),
++        (
++            "combined",
++            dict(scale=[0.5, 2], rotation=math.pi / 2, offset=[-0.125, 0.75]),
++            (2 * y - 0.125, 0.75 - x / 2),
++        ),
++        ("uv1", {}, (x, y)),
++        ("override", dict(texCoord=1), (x, y)),
++        ("repeat", dict(offset=[1, -1]), (x + 1, y - 1)),
++        ("clamp", dict(offset=[1, -1]), (x + 1, y - 1)),
++        ("mirror", dict(offset=[1, -1]), (x + 1, y - 1)),
++        ("bilinear", {}, (0.25, 0.5)),
++    ]
++    if hold:
++        rows.extend(
++            [
++                ("hold_reverse_quarter", dict(rotation=-math.pi / 2, offset=[1, 0]), (1 - y, x)),
++                (
++                    "hold_5_12_13",
++                    dict(rotation=math.atan2(5, 12), offset=[0.125, 0.25]),
++                    (0.125 + (12 * x + 5 * y) / 13, 0.25 + (12 * y - 5 * x) / 13),
++                ),
++                (
++                    "hold_reflected_rotation",
++                    dict(texCoord=1, scale=[-2, 0.5], offset=[0.25, 0.125], rotation=math.pi / 2),
++                    (0.25 + y / 2, 0.125 + 2 * x),
++                ),
++            ]
++        )
++    return rows
++
++
++def run(folder, binary, hold=False, legacy=False):
++    folder.mkdir(parents=True, exist_ok=False)
++    img = texture(hold)
++    Image.fromarray(img).save(folder / "landmarks.png")
++    results = []
++    for name, tf, expected in cases(hold):
++        path = folder / (name + ".glb")
++        fixture(path, "triangle", False)
++        d, data = decode_glb(path)
++        b = bytearray(data)
++        d["images"][0] = {"mimeType": "image/png", "bufferView": view(d, b, png_bytes(img))}
++        center = np.array((0.1875, 0.5625) if hold else (0.3125, 0.4375))
++        if name == "bilinear":
++            center = np.array([0.25, 0.5])
++        coords = center + np.array([[-1, -1], [3, -1], [-1, 3]]) / 32
++        attrs = d["meshes"][0]["primitives"][0]["attributes"]
++        attrs["TEXCOORD_0"] = accessor(d, b, coords)
++        bind = d["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]
++        if name in ("uv1", "override", "hold_reflected_rotation"):
++            attrs["TEXCOORD_1"] = attrs["TEXCOORD_0"]
++            attrs["TEXCOORD_0"] = accessor(d, b, coords * 0.25)
++            bind["texCoord"] = int(name == "uv1")
++        if tf:
++            d["extensionsUsed"] = ["KHR_texture_transform"]
++            bind["extensions"] = {"KHR_texture_transform": tf}
++        mode = {"repeat": 10497, "mirror": 33648}.get(name, 33071)
++        filt = 9729 if name == "bilinear" else 9728
++        d["samplers"] = [dict(wrapS=mode, wrapT=mode, magFilter=filt, minFilter=filt)]
++        write_glb(path, d, b)
++        u, v = expected
++        if name == "repeat":
++            u, v = center
++        if name == "mirror":
++            u, v = 1 - center
++        if name == "clamp":
++            u, v = 1, 0
++        pixels = [(min(7, max(0, math.floor(u * 8))), min(7, max(0, math.floor(v * 8))))]
++        if name == "bilinear":
++            pixels = [(1, 3), (2, 3), (1, 4), (2, 4)]
++
++        def lin(s):
++            return s / 12.92 if s <= 0.04045 else ((s + 0.055) / 1.055) ** 2.4
++
++        reference = [sum(lin(img[j, i, k] / 255) for i, j in pixels) / len(pixels) for k in range(3)] + [
++            1.0
++        ]
++        q = folder / "request.json"
++        save(q, [dict(id=0, bary=[0.5, 0.25, 0.25])])
++        result = json.loads(subprocess.check_output([binary, "probe", path, q]))[0]
++        pred = result["rgba_linear"]
++        if not legacy:
++            np.testing.assert_allclose(result["image_uv"], expected, atol=1e-10)
++        qa = Raw(path).color(0, 0, [0], np.array([[0.5, 0.25, 0.25]]))[0]
++        results.append(
++            dict(
++                name=name,
++                sha=digest(path),
++                source_uv=center.tolist(),
++                expected_uv=expected,
++                observed_uv=result.get("image_uv"),
++                pixels=pixels,
++                expected=reference,
++                native=pred,
++                oracle=qa.tolist(),
++                error=float(max(abs(qa - reference).max(), np.max(np.abs(np.array(pred) - reference)))),
++            )
++        )
++    save(folder / "results.json", results)
++    failed = [r["name"] for r in results if r["error"] > 1e-7]
++    if legacy:
++        assert any(n in failed for n in ["quarter", "oblique", "combined"])
++    else:
++        assert not failed, failed
++    print(folder.name, len(results), "controls; divergent:", failed)
++
++
++if __name__ == "__main__":
++    p = argparse.ArgumentParser()
++    p.add_argument("folder", type=Path)
++    p.add_argument("binary", type=Path)
++    p.add_argument("--holdout", action="store_true")
++    p.add_argument("--legacy", action="store_true")
++    a = p.parse_args()
++    run(a.folder, a.binary, a.holdout, a.legacy)
+diff --git a/research/material/reliability/blender_probe.py b/research/material/reliability/blender_probe.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..cf9c0c78aa4fc0b02a1b36b172efc54b52829f37
+--- /dev/null
++++ b/research/material/reliability/blender_probe.py
+@@ -0,0 +1,87 @@
++"""Inspect imported nodes, then render the actual Base Color link through an emission surface."""
++
++import sys, json
++from pathlib import Path
++import bpy
++from bpy_extras.object_utils import world_to_camera_view
++from mathutils import Vector
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "blender_headless"))
++from visual_qa import setup, import_asset, reference_frame, clear_asset
++
++
++def describe(mesh):
++    layers = [l.name for l in mesh.data.uv_layers]
++    out = []
++    for mat in mesh.data.materials:
++        tree = mat.node_tree
++        nodes = []
++        for node in tree.nodes:
++            row = {"type": node.bl_idname, "name": node.name}
++            if node.type == "TEX_IMAGE":
++                im = node.image
++                row.update(
++                    image=im.name,
++                    dimensions=list(im.size),
++                    colorspace=im.colorspace_settings.name,
++                    extension=node.extension,
++                    filter=node.interpolation,
++                )
++            if node.type == "MAPPING":
++                row.update(
++                    {k: list(node.inputs[k].default_value) for k in ("Location", "Rotation", "Scale")}
++                )
++            if node.type == "UVMAP":
++                row["uv"] = node.uv_map
++            nodes.append(row)
++        links = [
++            [l.from_node.name, l.from_socket.name, l.to_node.name, l.to_socket.name] for l in tree.links
++        ]
++        out.append(dict(nodes=nodes, links=links))
++        principled = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
++        base = principled.inputs["Base Color"]
++        em = tree.nodes.new("ShaderNodeEmission")
++        if base.is_linked:
++            tree.links.new(base.links[0].from_socket, em.inputs["Color"])
++        else:
++            em.inputs["Color"].default_value = base.default_value
++        output = next(n for n in tree.nodes if n.type == "OUTPUT_MATERIAL")
++        tree.links.new(em.outputs[0], output.inputs["Surface"])
++    return dict(active=mesh.data.uv_layers.active.name, layers=layers, materials=out)
++
++
++def main():
++    args = sys.argv[sys.argv.index("--") + 1 :]
++    folder = Path(args[0])
++    folder.mkdir(parents=True, exist_ok=False)
++    scene, cam = setup(256)
++    scene.cycles.samples = 8
++    scene.render.dither_intensity = 0
++    graph = {}
++    center = None
++    for arg in args[1:]:
++        name, path = arg.split("=", 1)
++        objects, meshes = import_asset(path)
++        graph[name] = [describe(m) for m in meshes]
++        if center is None:
++            center, width = reference_frame(meshes)
++            cam.data.ortho_scale = width * 1.08
++            cam.location = center + Vector((0, -1, 0)) * 3 * width
++            cam.rotation_euler = (center - cam.location).to_track_quat("-Z", "Y").to_euler()
++        bpy.context.view_layer.update()
++
++        def pixel(p):
++            a = world_to_camera_view(scene, cam, Vector((p[0], -p[2], p[1])))
++            return [256 * a.x - 0.5, 256 * (1 - a.y) - 0.5]
++
++        if "projection" not in graph:
++            graph["projection"] = [pixel(p) for p in ((0, 0, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1))]
++        scene.render.filepath = str((folder / (name + ".png")).resolve())
++        bpy.ops.render.render(write_still=True)
++        clear_asset(objects)
++    graph["blender"] = bpy.app.version_string
++    (folder / "graphs.json").write_text(json.dumps(graph, indent=1))
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/research/material/reliability/cleanup.py b/research/material/reliability/cleanup.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..61f806a2b5c9547c48453ea6b2f1b6a9404f6313
+--- /dev/null
++++ b/research/material/reliability/cleanup.py
+@@ -0,0 +1,279 @@
++"""Conservative graph compaction for a single-buffer static GLB. All materials are roots."""
++
++import copy, hashlib, json, sys, time, subprocess, shutil
++from pathlib import Path
++from ab import decode_glb, Raw, digest, save
++from fixtures import encode_glb
++from check import evaluate
++from study import CLI, geometry, cycles, publish
++
++
++def require(ok, why):
++    if not ok:
++        raise ValueError(why)
++
++
++def material_bindings(mat):
++    p = mat.get("pbrMetallicRoughness", {})
++    return [
++        parent[k]
++        for parent, keys in (
++            (p, ("baseColorTexture", "metallicRoughnessTexture")),
++            (mat, ("normalTexture", "occlusionTexture", "emissiveTexture")),
++        )
++        for k in keys
++        if k in parent
++    ]
++
++
++def compact(source, dest):
++    d, b = decode_glb(source)
++    require(
++        len(d["buffers"]) == 1 and "uri" not in d["buffers"][0] and not set(d) & {"animations", "skins"},
++        "static embedded buffers only",
++    )
++    allowed = {"EXT_texture_webp", "KHR_texture_transform", "KHR_mesh_quantization"}
++    require(
++        set(d.get("extensionsUsed", [])) <= allowed and set(d.get("extensionsRequired", [])) <= allowed,
++        "unknown declared extension",
++    )
++    require(
++        set(d)
++        <= set(
++            "asset scene scenes nodes meshes accessors bufferViews buffers materials textures images samplers extensionsUsed extensionsRequired".split()
++        ),
++        "unsupported document member",
++    )
++    textures = d.get("textures", [])
++    materials = d.get("materials", [])
++
++    bindings = [v for m in materials for v in material_bindings(m)]
++    seen = {}
++
++    def walk(o):
++        if isinstance(o, list):
++            for v in o:
++                walk(v)
++        if isinstance(o, dict):
++            require("extras" not in o, "opaque extras")
++            for k in o.get("extensions", {}):
++                require(k in seen.get(id(o), set()), "unknown resource consumer")
++                fields = (
++                    {"source"} if k == "EXT_texture_webp" else {"offset", "rotation", "scale", "texCoord"}
++                )
++                require(set(o["extensions"][k]) <= fields, "unknown extension field")
++            for v in o.values():
++                walk(v)
++
++    for v in textures:
++        seen[id(v)] = {"EXT_texture_webp"}
++    for v in bindings:
++        seen[id(v)] = {"KHR_texture_transform"}
++    walk(d)
++
++    def ref(obj, key, table):
++        i = obj[key]
++        require(type(i) is int and 0 <= i < len(d.get(table, [])), "invalid " + table + " index")
++        return i
++
++    def indexmap(ids):
++        return {old: new for new, old in enumerate(sorted(set(ids)))}
++
++    tex = indexmap(ref(v, "index", "textures") for v in bindings)
++
++    def sources(t):
++        out = [(t, "source")] if "source" in t else []
++        if "EXT_texture_webp" in t.get("extensions", {}):
++            out.append((t["extensions"]["EXT_texture_webp"], "source"))
++        require(out, "missing image source")
++        return out
++
++    for t in textures:
++        for o, k in sources(t):
++            ref(o, k, "images")
++        if "sampler" in t:
++            ref(t, "sampler", "samplers")
++    ims = indexmap(ref(o, k, "images") for i in tex for o, k in sources(textures[i]))
++    sam = indexmap(ref(textures[i], "sampler", "samplers") for i in tex if "sampler" in textures[i])
++    accessors = d.get("accessors", [])
++    for a in accessors:
++        require("sparse" not in a and "bufferView" in a, "non-dense accessor")
++    for im in d.get("images", []):
++        require("uri" not in im and "bufferView" in im, "external image")
++    used_views = [ref(a, "bufferView", "bufferViews") for a in accessors] + [
++        ref(d["images"][i], "bufferView", "bufferViews") for i in ims
++    ]
++    vs = indexmap(used_views)
++    payload = bytearray()
++    proof = dict(
++        textures=tex,
++        images=ims,
++        samplers=sam,
++        bufferViews=vs,
++        material_binding_targets=[v["index"] for v in bindings],
++        image_digests={},
++    )
++    for i in ims:
++        v = d["bufferViews"][d["images"][i]["bufferView"]]
++        off = v.get("byteOffset", 0)
++        proof["image_digests"][ims[i]] = hashlib.sha256(b[off : off + v["byteLength"]]).hexdigest()
++    for v in bindings:
++        v["index"] = tex[v["index"]]
++    for i in tex:
++        t = textures[i]
++        for o, k in sources(t):
++            o[k] = ims[o[k]]
++        if "sampler" in t:
++            t["sampler"] = sam[t["sampler"]]
++    for a in accessors:
++        a["bufferView"] = vs[a["bufferView"]]
++    for i in ims:
++        d["images"][i]["bufferView"] = vs[d["images"][i]["bufferView"]]
++    for i in vs:
++        v = d["bufferViews"][i]
++        start = v.get("byteOffset", 0)
++        n = v["byteLength"]
++        require(
++            v["buffer"] == 0 and 0 <= start <= start + n <= d["buffers"][0]["byteLength"] <= len(b),
++            "invalid buffer span",
++        )
++        payload.extend(bytes(-len(payload) % 4))
++        v["byteOffset"] = len(payload)
++        payload += b[start : start + n]
++    for key, m in (("textures", tex), ("images", ims), ("samplers", sam), ("bufferViews", vs)):
++        if m:
++            d[key] = [d[key][i] for i in m]
++        else:
++            d.pop(key, None)
++    actual_usage = {e for t in d.get("textures", []) for e in t.get("extensions", {})} | {
++        e for v in bindings for e in v.get("extensions", {})
++    }
++    # Quantization declares interpretation of existing geometry accessors, without an extensions object.
++    actual_usage |= {"KHR_mesh_quantization"} & set(d.get("extensionsUsed", []))
++    for k in ("extensionsUsed", "extensionsRequired"):
++        active = [v for v in d.get(k, []) if v in actual_usage]
++        if active:
++            d[k] = active
++        else:
++            d.pop(k, None)
++    d["buffers"][0]["byteLength"] = len(payload)
++    with dest.open("xb") as f:
++        f.write(encode_glb(d, payload))
++    obj = Raw(dest)
++    for i, h in proof["image_digests"].items():
++        require(hashlib.sha256(obj.image(i)[1]).hexdigest() == h, "decoded image mismatch")
++    return proof
++
++
++def cost(path):
++    obj = Raw(path)
++    d = obj.d
++    live = set()
++    for m in d["materials"]:
++        for binding in material_bindings(m):
++            texture = d["textures"][binding["index"]]
++            if "source" in texture:
++                live.add(texture["source"])
++            if "EXT_texture_webp" in texture.get("extensions", {}):
++                live.add(texture["extensions"]["EXT_texture_webp"]["source"])
++    return dict(
++        file=path.stat().st_size,
++        sha=digest(path),
++        materials=len(d["materials"]),
++        textures=len(d["textures"]),
++        active_image_bytes=sum(len(obj.image(i)[1]) for i in live),
++        inactive_image_bytes=sum(len(obj.image(i)[1]) for i in range(len(d["images"])) if i not in live),
++        rgba8_estimate=sum(obj.image(i)[0].size for i in live),
++        render_vertices=sum(
++            d["accessors"][p["attributes"]["POSITION"]]["count"]
++            for m in d["meshes"]
++            for p in m["primitives"]
++        ),
++    )
++
++
++def validator(path):
++    cli = Path(__file__).with_name("validate.cjs")
++    result = json.loads(subprocess.check_output(["node", cli, path]))
++    require(result["errors"] == 0, "Khronos GLB validation errors")
++    return result
++
++
++def run(work):
++    src = work / "regress/webp/webp.glb"
++    target = work / "regress/webp/result/LOD0.glb"
++    job = work / "variants/projected512"
++    d = work / "cleanup"
++    d.mkdir()
++    stage = d / "stage"
++    stage.mkdir()
++    candidate = stage / "candidate.glb"
++    require(
++        digest(job / "verified.glb") == json.loads((job / "result.json").read_text())["verified_sha"],
++        "unverified parent",
++    )
++    tick = time.perf_counter()
++    graph = compact(job / "verified.glb", candidate)
++    compact_ms = (time.perf_counter() - tick) * 1000
++    for p in (job / "stage").iterdir():
++        if p.name not in ("candidate.glb", "cast.json") and not p.name.endswith("-surface.png"):
++            shutil.copyfile(p, stage / p.name)
++    native = json.loads((job / "stage/cast.json").read_text())
++    native["candidate_sha"] = digest(candidate)
++    save(stage / "cast.json", native)
++    mat = evaluate(src, target, stage)
++    assert mat["passed"]
++    quality = geometry([CLI, "quality", target, candidate])
++    inter = geometry([CLI, "intersections", target, candidate])
++    assert (
++        quality["same_pivots"]
++        and quality["world_bounds_delta_over_diagonal"] == 0
++        and inter["candidate"]["status"] == "passed"
++        and inter["sha256"] == digest(candidate)
++    )
++    assert all(set(p["quality"]["violations"]) <= {"uv_p95_budget_exceeded"} for p in quality["primitives"])
++    verifications = {
++        k: validator(f) for k, f in [("A", target), ("B", job / "verified.glb"), ("C", candidate)]
++    }
++    vis, ms = cycles(src, target, candidate, d)
++    assert all(row["passed"] for suite in vis.values() for row in suite.values())
++    hashes = [digest(src), digest(target), digest(candidate)]
++    publish(src, target, candidate, dict(passed=True, hashes=hashes), d / "verified.glb", d / "cancel")
++    row = dict(
++        graph=graph,
++        material=mat,
++        quality=quality,
++        intersection=inter["candidate"]["status"],
++        visual=vis,
++        visual_ms=ms,
++        cleanup_ms=compact_ms,
++        validator=verifications,
++        cost={
++            k: cost(f) for k, f in (("A", target), ("B", job / "verified.glb"), ("C", d / "verified.glb"))
++        },
++    )
++    # Preserve an image referenced only by a second material/normalTexture, and a WebP-only extension.
++    doc, blob = decode_glb(job / "verified.glb")
++    extra = copy.deepcopy(doc)
++    extra["materials"].append({"normalTexture": {"index": 0}})
++    control = d / "multibinding.glb"
++    control.write_bytes(encode_glb(extra, blob))
++    preserved = compact(control, d / "multibinding-compact.glb")
++    assert len(preserved["textures"]) == len(preserved["images"]) == 2
++    extra["textures"][0]["extensions"]["VENDOR_unknown"] = {"bufferView": 0}
++    control = d / "unknown.glb"
++    control.write_bytes(encode_glb(extra, blob))
++    try:
++        compact(control, d / "invalid.glb")
++    except ValueError as e:
++        row["unknown_veto"] = str(e)
++    else:
++        raise AssertionError("unknown extension admitted")
++    assert not (d / "invalid.glb").exists()
++    row["secondary_binding"] = preserved
++    save(d / "result.json", row)
++    print(row["cost"])
++
++
++if __name__ == "__main__":
++    run(Path(sys.argv[1]))
+diff --git a/research/material/reliability/evidence.py b/research/material/reliability/evidence.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..c982c0eafdb99c8cb72c83335304a864c255a683
+--- /dev/null
++++ b/research/material/reliability/evidence.py
+@@ -0,0 +1,297 @@
++"""Collect compact evidence from measured jobs without transferring private model files."""
++
++import hashlib
++import json
++import shutil
++import sys
++from pathlib import Path
++
++from ab import Raw, save, digest
++from oracle import linear
++import numpy as np
++from PIL import Image, ImageDraw
++
++
++def read(p):
++    return json.loads(p.read_text())
++
++
++def plate(path, panels, cols=3):
++    width, height = 256, 282
++    canvas = Image.new("RGB", (width * cols, height * ((len(panels) + cols - 1) // cols)), "#181b20")
++    draw = ImageDraw.Draw(canvas)
++    for k, (name, im) in enumerate(panels):
++        im = im.convert("RGBA").resize((width, width), Image.Resampling.NEAREST)
++        x, y = k % cols * width, k // cols * height
++        canvas.paste(im, (x, y), im.getchannel("A"))
++        draw.text((x + 7, y + width + 5), name, fill="white")
++    canvas.save(path, optimize=True)
++
++
++def measure_render(a, b):
++    x = np.asarray(a.convert("RGBA"))
++    y = np.asarray(b.convert("RGBA"))
++    mask = (x[:, :, 3] == 255) & (y[:, :, 3] == 255)
++    diff = np.abs(x[mask, :3].astype(float) - y[mask, :3])
++    return dict(
++        interior_pixels=int(mask.sum()),
++        different=int(np.any(diff != 0, axis=1).sum()),
++        max_rgb8=float(diff.max()),
++        mean_rgb8=float(diff.mean()),
++        mae_linear=float(np.abs(linear(x[mask, :3] / 255.0) - linear(y[mask, :3] / 255.0)).mean()),
++        all_rgba_equal=bool(np.array_equal(x, y)),
++    )
++
++
++def describe(path):
++    raw = Raw(path)
++    ix, a, _ = raw.primitive(0, 0)
++    p = raw.d["materials"][0]["pbrMetallicRoughness"]
++    binding = p["baseColorTexture"]
++    tr = binding.get("extensions", {}).get("KHR_texture_transform", {})
++    uv = a["TEXCOORD_" + str(tr.get("texCoord", binding.get("texCoord", 0)))]
++    tex = raw.d["textures"][binding["index"]]
++    idx = tex.get("extensions", {}).get("EXT_texture_webp", {}).get("source", tex.get("source"))
++    pic, compressed = raw.image(idx)
++    # Area is invariant under rotation. Count the multiplicity of repeated triangles before wrap/clamp.
++    scaled = uv * tr.get("scale", [1, 1]) * np.array(pic.shape[1::-1])
++    node = next(i for i, n in enumerate(raw.d["nodes"]) if n.get("mesh") == 0)
++    pos = a["POSITION"] @ raw.world[node][:3, :3].T
++    world_area = np.linalg.norm(np.cross(pos[:, 1] - pos[:, 0], pos[:, 2] - pos[:, 0]), axis=1).sum() / 2
++    tex_area = abs(np.cross(scaled[:, 1] - scaled[:, 0], scaled[:, 2] - scaled[:, 0])).sum() / 2
++    return dict(
++        file_sha256=digest(path),
++        material=raw.d["materials"],
++        textures=raw.d["textures"],
++        samplers=raw.d.get("samplers", []),
++        extensions=raw.d.get("extensionsUsed", []),
++        attributes=sorted(a),
++        triangles=len(ix),
++        world_area_m2=world_area,
++        texels_per_m_pre_wrap=float(np.sqrt(tex_area / world_area)),
++        uv_range=[uv.min(axis=(0, 1)).tolist(), uv.max(axis=(0, 1)).tolist()],
++        rgba_sha256=hashlib.sha256(pic.tobytes()).hexdigest(),
++        active_image_sha256=hashlib.sha256(compressed).hexdigest(),
++        world_corners_sha256=hashlib.sha256(
++            np.ascontiguousarray(
++                a["POSITION"] @ raw.world[node][:3, :3].T + raw.world[node][:3, 3]
++            ).tobytes()
++        ).hexdigest(),
++        factor=p.get("baseColorFactor", [1] * 4),
++        vertex_color="COLOR_0" in a,
++    )
++
++
++def run(w, d):
++    c, r, b = d / "comparisons", d / "reports", d / "benchmarks"
++    source = w / "regress/webp/webp.glb"
++    target = w / "regress/webp/result/LOD0.glb"
++    history = w / "historical/runs/validation/webp"
++    variants = w / "variants"
++    clean = w / "final-checks/cleanup"
++    for name, path in {
++        "uv-legacy": "analytic-before/results",
++        "uv-development": "analytic-fixed/results",
++        "uv-holdout": "holdout-extra/results",
++        "samples": "samples",
++        "sheets": "final-checks/sheets/results",
++        "admission": "admission/results",
++        "filter-order": "filter/filter-order",
++        "v11-controls": "final-checks/controls/validation/results",
++        "ab-materials": "ab/variants",
++    }.items():
++        shutil.copyfile(w / (path + ".json"), r / (name + ".json"))
++    for sub in ("unlit-current", "unlit-lts", "corrected-current", "corrected-lts"):
++        shutil.copyfile(w / sub / "graphs.json", r / (sub + "-graphs.json"))
++    rend = {}
++    for ver in ("current", "lts"):
++        ss = {}
++        for group, ref in (("unlit", "baseline"), ("corrected", "original")):
++            folder = w / (group + "-" + ver)
++            base = Image.open(folder / (ref + ".png"))
++            ss[group] = {p.stem: measure_render(base, Image.open(p)) for p in sorted(folder.glob("*.png"))}
++        rend[ver] = ss
++    save(r / "renderer.json", rend)
++    jobs = {"v11": history, **{k: variants / k for k in read(variants / "summary.json")}}
++    for k in ("C", "B", "A", "mask", "triangle", "islands"):
++        jobs["regression_" + k] = w / "runs/validation" / k
++    jobs["cube"] = w / "cube"
++    for p in sorted((w / "holdout").glob("*/result.json")):
++        jobs["holdout_" + p.parent.name] = p.parent
++    measures = {}
++    assess = {}
++    for name, job in jobs.items():
++        q = read(job / "result.json")
++        mat = q["material"]["primitives"]
++        native = q["cast"]["primitives"]
++        errors = [
++            x["masked_rgb_mae_linear"]
++            for table in q["cycles"]["original_vs_atlas"].values()
++            for x in table["views"]
++            if x["masked_rgb_mae_linear"] is not None
++        ]
++        measures[name] = {
++            k: q[k]
++            for k in (
++                "plan",
++                "geometry",
++                "published",
++                "violations",
++                "peak_native_rss_bytes",
++                "source_bytes",
++                "target_bytes",
++                "candidate_bytes",
++                "material_qa_ms",
++                "visual_ms",
++            )
++        }
++        measures[name].update(
++            cycles_max=max(errors),
++            iou_min=min(v["worst_iou"] for v in q["cycles"]["original_vs_atlas"].values()),
++            native=q["cast"],
++            surface=[m["surface_rgb"] for m in mat],
++        )
++        assess[name] = dict(material=q["material"], limits=q["limits"], views=q["cycles"])
++    save(b / "experiments.json", measures)
++    save(r / "quality.json", assess)
++    obj = read(clean / "result.json")
++    save(r / "resource-graph.json", {k: v for k, v in obj.items() if k not in ("material", "visual")})
++    save(
++        r / "cleanup-qa.json",
++        {k: obj[k] for k in ("quality", "material", "visual", "validator", "intersection")},
++    )
++    save(
++        r / "bindings.json",
++        {
++            k: describe(v)
++            for k, v in {
++                "original": source,
++                "A": target,
++                "legacy": history / "stage/candidate.glb",
++                "B": variants / "projected512/verified.glb",
++                "C": clean / "verified.glb",
++            }.items()
++        },
++    )
++    arr, data = Raw(source).image(0)
++    (c / "original.webp").write_bytes(data)
++    Image.fromarray(arr).save(c / "original.png")
++    shutil.copyfile(history / "stage/p0.png", c / "atlas-v11.png")
++    shutil.copyfile(variants / "projected512/stage/p0.png", c / "atlas-v12.png")
++    stage = variants / "projected512/cycles"
++    old = history / "cycles"
++    view = "front.png"
++
++    def pic(folder):
++        return Image.open(folder / view)
++
++    orig = np.array(pic(stage / "before").convert("RGB"), dtype=int)
++
++    def delta(folder):
++        return Image.fromarray(
++            np.uint8(np.minimum(255, abs(np.array(pic(folder).convert("RGB"), dtype=int) - orig) * 3))
++        )
++
++    plate(
++        c / "cycles.png",
++        [
++            ("original", pic(stage / "before")),
++            ("v11 rejected", pic(old / "candidate-0-candidate")),
++            ("v11 absolute difference x3", delta(old / "candidate-0-candidate")),
++            ("v12 128, local veto", pic(variants / "projected128/cycles/candidate-0-candidate")),
++            ("v12 512, accepted", pic(stage / "candidate-0-candidate")),
++            ("v12 absolute difference x3", delta(stage / "candidate-0-candidate")),
++        ],
++    )
++    panels = []
++    for ver in ("current", "lts"):
++        for group, name in (
++            ("unlit", "baseline"),
++            ("unlit", "flat_ccw"),
++            ("unlit", "flat_opposite"),
++            ("corrected", "fixed512"),
++        ):
++            panels.append((ver + " / " + name, Image.open(w / (group + "-" + ver) / (name + ".png"))))
++    plate(c / "unlit.png", panels, 4)
++    img = Image.open(w / "corrected-current/original.png").copy()
++    draw = ImageDraw.Draw(img)
++    for i, row in enumerate(read(w / "samples.json"), 1):
++        x, y = next(iter(row["renderer"].values()))["pixel"]
++        draw.ellipse((x - 3, y - 3, x + 3, y + 3), outline="lime")
++        draw.text((x + 4, y - 9), str(i), fill="white")
++    img.save(c / "sample-points.png")
++    palette = np.array(
++        [
++            [20, 20, 20],
++            [85, 170, 241],
++            [40, 157, 119],
++            [239, 173, 55],
++            [200, 70, 85],
++            [93, 94, 99],
++            [170, 70, 200],
++        ],
++        dtype="uint8",
++    )
++    panels = [
++        (p.parent.name, Image.fromarray(palette[np.asarray(Image.open(p))]))
++        for p in sorted((w / "final-checks/sheets").glob("*/mask.png"))
++    ]
++    plate(c / "sheet-states.png", panels, 4)
++    plate(
++        c / "uv-landmarks.png",
++        [
++            (k, Image.open(w / path / "landmarks.png"))
++            for k, path in [("development", "analytic-fixed"), ("post-freeze", "holdout-extra")]
++        ],
++        2,
++    )
++
++    # Keep the freeze profile (used by sample traces) separate from the final strict CMake profile.
++    final = w / "final-grid"
++    strict = read(final / "variants/projected512/result.json")
++    summary = read(final / "variants/summary.json")
++    cleanup = read(final / "cleanup/result.json")
++    save(b / "strict-resolution.json", summary)
++    save(r / "strict-512.json", strict)
++    save(r / "strict-cleanup.json", cleanup)
++    save(
++        r / "strict-bindings.json",
++        {
++            k: describe(f)
++            for k, f in {
++                "A": target,
++                "B": final / "variants/projected512/verified.glb",
++                "C": final / "cleanup/verified.glb",
++            }.items()
++        },
++    )
++    shutil.copyfile(final / "variants/projected512/stage/p0.png", c / "atlas-512-strict.png")
++    shutil.copyfile(variants / "projected128/stage/p0.png", c / "atlas-128.png")
++    for p in (w / "final-checks/sheets").glob("*/mask.png"):
++        shutil.copyfile(p, c / ("states-" + p.parent.name + ".png"))
++    profiles = {}
++    first = np.asarray(Image.open(c / "atlas-v12.png").convert("RGBA"), dtype=int)
++    second = np.asarray(Image.open(c / "atlas-512-strict.png").convert("RGBA"), dtype=int)
++    profiles["differing_texels"] = int(np.any(first != second, axis=2).sum())
++    profiles["max_rgba8"] = int(abs(first - second).max())
++    for version in ("current", "lts"):
++        folder = w / ("final-" + version)
++        profiles[version] = {
++            name: measure_render(Image.open(folder / "original.png"), Image.open(folder / (name + ".png")))
++            for name in ("fixed512", "clean")
++        }
++        profiles[version]["B_vs_C"] = measure_render(
++            Image.open(folder / "clean.png"), Image.open(folder / "fixed512.png")
++        )
++        shutil.copyfile(folder / "graphs.json", r / ("final-" + version + "-graphs.json"))
++    profiles["holdout"] = {
++        p.parent.name: {
++            key: read(p)[key] for key in ("published", "violations", "verified_sha") if key in read(p)
++        }
++        for p in sorted((w / "final-holdout").glob("*/result.json"))
++    }
++    save(r / "strict-profile.json", profiles)
++
++
++if __name__ == "__main__":
++    run(*map(Path, sys.argv[1:]))
+diff --git a/research/material/reliability/filter_control.py b/research/material/reliability/filter_control.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..81b9d7fad7e64f4e5a31776d49e662ff00fdf459
+--- /dev/null
++++ b/research/material/reliability/filter_control.py
+@@ -0,0 +1,45 @@
++"""Constant UV removes projection, screen footprint, atlas and transform from the filter-order test."""
++
++from pathlib import Path
++import sys
++from ab import accessor, decode_glb, write_glb, view, png_bytes
++from fixtures import fixture
++from oracle import linear, save
++import numpy as np
++from PIL import Image
++
++
++def generate(d):
++    d.mkdir()
++    witness = np.array([[[0, 0, 0, 255], [255, 255, 255, 255]]] * 2, dtype="uint8")
++    for case in ("image", "linear_reference", "encoded_reference"):
++        p = d / (case + ".glb")
++        fixture(p, "triangle", True)
++        doc, blob = decode_glb(p)
++        b = bytearray(blob)
++        a = doc["meshes"][0]["primitives"][0]["attributes"]
++        a["TEXCOORD_0"] = accessor(doc, b, [[0.5, 0.25]] * 3)
++        doc["samplers"][0].update(magFilter=9729, minFilter=9729, wrapS=33071, wrapT=33071)
++        doc["images"][0] = dict(bufferView=view(doc, b, png_bytes(witness)), mimeType="image/png")
++        if case != "image":
++            pbr = doc["materials"][0]["pbrMetallicRoughness"]
++            pbr.pop("baseColorTexture")
++            factor = 0.5 if case == "linear_reference" else float(linear(0.5))
++            pbr["baseColorFactor"] = [factor, factor, factor, 1]
++        write_glb(p, doc, b)
++
++
++def collect(d):
++    data = {}
++    for version in ("current", "lts"):
++        group = {}
++        for case in ("image", "linear_reference", "encoded_reference"):
++            p = np.asarray(Image.open(d / version / (case + ".png")))
++            group[case] = np.median(p[p[:, :, 3] == 255, :3], axis=0).tolist()
++        data[version] = group
++    save(d / "filter-order.json", data)
++    print(data)
++
++
++if __name__ == "__main__":
++    (generate if sys.argv[1] == "generate" else collect)(Path(sys.argv[2]))
+diff --git a/research/material/reliability/resolution.py b/research/material/reliability/resolution.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..601c26c5d5c4fd9616cd1b6b42b407c67a7981d5
+--- /dev/null
++++ b/research/material/reliability/resolution.py
+@@ -0,0 +1,54 @@
++"""Matched WebP geometry, correspondence and resolution experiments."""
++
++from pathlib import Path
++import sys
++from ab import save
++from study import one
++
++
++def run(work):
++    src = work / "regress/webp/webp.glb"
++    job = work / "regress/webp/result"
++    target = job / "LOD0.glb"
++    root = work / "variants"
++    root.mkdir()
++    cases = [
++        ("exact_reuse", target, target, "reuse", 128),
++        ("exact_new", target, target, "new", 128),
++        ("projected64", src, target, "new", 64),
++        ("projected128", src, target, "new", 128),
++        ("projected256", src, target, "new", 256),
++    ]
++    summaries = {}
++
++    def measure(name, a, b, layout, size):
++        r = one(a, b, root / name, layout, size, a != b, job if a != b else None)
++        s = r["material"]["primitives"][0]
++        summaries[name] = dict(
++            max=s["surface_rgb"]["max"],
++            p95=s["surface_rgb"]["p95"],
++            p99=s["surface_rgb"]["p99"],
++            published=r["published"],
++            cycles_max=max(
++                v["masked_rgb_mae_linear"] or 0
++                for c in r["cycles"]["original_vs_atlas"].values()
++                for v in c["views"]
++            ),
++            violations=r["violations"],
++            sha=r["cast"]["candidate_sha"],
++        )
++        print(name, summaries[name], flush=True)
++
++    for case in cases:
++        measure(*case)
++    if (
++        summaries["projected256"]["max"] > 0.08
++        and summaries["projected256"]["max"] < summaries["projected128"]["max"]
++        and summaries["projected256"]["cycles_max"] < 0.04
++    ):
++        measure("projected512", src, target, "new", 512)
++    save(root / "summary.json", summaries)
++
++
++if __name__ == "__main__":
++    run(Path(sys.argv[1]))
+diff --git a/research/material/reliability/samples.py b/research/material/reliability/samples.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..1d48cd4ff56ba6a8bae5274a80354f340a9fdbf3
+--- /dev/null
++++ b/research/material/reliability/samples.py
+@@ -0,0 +1,128 @@
++"""Trace selected points through both files; independently intersect rays and retain four taps."""
++
++from pathlib import Path
++import json, sys, subprocess
++from ab import Raw, save
++from oracle import linear
++from study import NATIVE
++import numpy as np
++from PIL import Image
++
++
++def taps(im, uv):
++    xy = uv * np.array(im.shape[1::-1]) - 0.5
++    lo = np.floor(xy).astype(int)
++    frac = xy - lo
++    result = []
++    for j in (0, 1):
++        for i in (0, 1):
++            x, y = np.clip(lo + [i, j], 0, np.array(im.shape[1::-1]) - 1)
++            rgba = im[y, x].tolist()
++            weight = (frac[0] if i else 1 - frac[0]) * (frac[1] if j else 1 - frac[1])
++            result.append(dict(x=int(x), y=int(y), weight=float(weight), rgba8=rgba))
++    return result
++
++
++def trace(work):
++    source = work / "regress/webp/webp.glb"
++    target = work / "ab/baseline.glb"
++    s = Raw(source)
++    t = Raw(target)
++    path = work / "variants/projected128/stage/candidate.glb"
++    v = Raw(path)
++    keys = json.loads((path.parent / "keys.json").read_text())
++    sp, sn, sm = s.faces(keys["source"])
++    ix, attrs, mat = t.primitive(0, 0)
++    w = np.array(
++        [
++            [1 / 3] * 3,
++            [0.49, 0.49, 0.02],
++            [0.02, 0.49, 0.49],
++            [0.49, 0.02, 0.49],
++            [0.72, 0.17, 0.11],
++            [0.1, 0.15, 0.75],
++            [0.18, 0.67, 0.15],
++        ]
++    )
++    ids = np.repeat(np.arange(len(ix)), len(w))
++    weights = np.tile(w, (len(ix), 1))
++    ref = t.color(0, 0, ids, weights)
++    out = v.color(0, 0, ids, weights)
++    diff = np.max(abs(ref[:, :3] - out[:, :3]), axis=1)
++    uv = np.einsum("ij,ijk->ik", weights, attrs["TEXCOORD_0"][ids])
++    delta = ref[:, 0] - ref[:, 2]
++    indexes = {
++        "red_interior": int(np.argmax(delta)),
++        "blue_interior": int(np.argmin(delta)),
++        "color_transition": int(np.argmin(np.abs(delta - (delta.max() + delta.min()) / 2))),
++        "uv_boundary": int(np.argmin(uv[:, 1])),
++        "worst_128": int(np.argmax(diff)),
++    }
++    q = work / "trace.json"
++    save(q, [dict(id=int(ids[i]), bary=weights[i].tolist()) for i in indexes.values()])
++    actual = json.loads(subprocess.check_output([NATIVE, "trace", source, target, q]))
++    oldq = work / "legacy-probes.json"
++    save(oldq, [dict(id=r["source"], bary=r["source_bary"]) for r in actual])
++    legacy = json.loads(subprocess.check_output([work / "legacy-material", "probe", source, oldq]))
++    rows = []
++    for (label, i), r, old in zip(indexes.items(), actual, legacy):
++        point = np.array(r["world"])
++        normal = np.array(r["normal"])
++        e = sp[:, 1] - sp[:, 0]
++        f = sp[:, 2] - sp[:, 0]
++        qvec = np.cross(point - sp[:, 0], e)
++        pvec = np.cross(normal, f)
++        det = np.einsum("ij,ij->i", pvec, e)
++        b = np.einsum("ij,ij->i", point - sp[:, 0], pvec) / det
++        c = qvec @ normal / det
++        candidates = np.flatnonzero((b > -1e-8) & (c > -1e-8) & (b + c < 1 + 1e-8))
++        assert r["source"] in candidates and r["status"] == "PROJECTED"
++        k = r["source"]
++        np.testing.assert_allclose([1 - b[k] - c[k], b[k], c[k]], r["source_bary"], atol=2e-6)
++        independent = s.color(0, 0, [sm[k, 4]], np.array([r["source_bary"]]))[0]
++        np.testing.assert_allclose(independent, r["rgba"], atol=1e-10)
++        d = s.d["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]["extensions"][
++            "KHR_texture_transform"
++        ]
++        u, vv = np.array(r["source_uv"]) * d["scale"]
++        z = complex(u, vv) * np.exp(1j * d["rotation"])
++        r.update(
++            label=label,
++            independent=independent.tolist(),
++            legacy_rgba=old["rgba_linear"],
++            legacy_uv=(np.array([z.real, z.imag]) + d["offset"]).tolist(),
++            source_taps=taps(s.image(0)[0], np.array(r["image_uv"])),
++            ray_hit_ids=candidates.tolist(),
++            atlases={},
++        )
++        for name in ("projected128", "projected512"):
++            o = Raw(work / "variants" / name / "stage/candidate.glb")
++            _, a, _ = o.primitive(0, 0)
++            uvout = weights[i] @ a["TEXCOORD_0"][ids[i]]
++            r["atlases"][name] = dict(
++                uv=uvout.tolist(),
++                taps=taps(o.image(1)[0], uvout),
++                rgba=o.color(0, 0, [ids[i]], weights[i : i + 1])[0].tolist(),
++            )
++        r["renderer"] = {}
++        for label2 in ("current", "lts"):
++            f = work / ("corrected-" + label2)
++            graph = json.loads((f / "graphs.json").read_text())
++            projection = np.array(graph["projection"])
++            x, y = np.rint(projection[0] + point @ (projection[1:] - projection[0])).astype(int)
++            r["renderer"][graph["blender"]] = dict(
++                pixel=[int(x), int(y)],
++                readout={
++                    name: np.array(Image.open(f / (name + ".png")))[y, x].tolist()
++                    for name in ("original", "fixed128", "fixed512")
++                },
++            )
++        rows.append(r)
++    save(work / "samples.json", rows)
++    print(
++        "world/ray, two barycentric systems, source taps, atlas taps and dual Blender readouts:", len(rows)
++    )
++
++
++if __name__ == "__main__":
++    trace(Path(sys.argv[1]))
+diff --git a/research/material/reliability/validate.cjs b/research/material/reliability/validate.cjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..3f1b5b7430b4a1b780e5bae82242022b7b1c9a03
+--- /dev/null
++++ b/research/material/reliability/validate.cjs
+@@ -0,0 +1,6 @@
++const fs = require("node:fs");
++const path = require("node:path");
++const validator = require(process.env.ASSETOPT_GLTF_VALIDATOR || path.resolve(".deps/glb-validator/node_modules/gltf-validator"));
++validator.validateBytes(new Uint8Array(fs.readFileSync(process.argv[2]))).then(r => {
++    console.log(JSON.stringify({version:r.validatorVersion,errors:r.issues.numErrors,warnings:r.issues.numWarnings,messages:r.issues.messages}));
++}).catch(e => {console.error(e); process.exitCode=1;});
+diff --git a/research/material/reliability/walls.py b/research/material/reliability/walls.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f53cbae14d8e6e25b443c07572da6dd52cb937bb
+--- /dev/null
++++ b/research/material/reliability/walls.py
+@@ -0,0 +1,162 @@
++"""Ground-truth sheets are identified by constructed face ranges, independently of color."""
++
++from pathlib import Path
++import subprocess, json, sys
++from ab import decode_glb, write_glb, accessor, save, digest, Raw
++from fixtures import fixture
++from check import DT
++from study import NATIVE
++from PIL import Image
++import numpy as np
++
++
++def strips(path, case, target):
++    fixture(path, "wall", False)
++    d, data = decode_glb(path)
++    b = bytearray(data)
++    prim = d["meshes"][0]["primitives"][0]
++    xs = np.linspace(-0.8, 0.8, 5)
++    pos = []
++    uv = []
++    indices = []
++    curve = case in ("curved", "variable_gap")
++    for sheet in range(1 if target else 2):
++        base = len(pos)
++        for j, x in enumerate(xs):
++            z = 0.055 * np.cos(2.3 * x) if curve else 0
++            gap = 0.035 if case not in ("variable_gap", "tapered") else 0.018 + 0.024 * (x + 0.8)
++            frac = {"codirected": 0.82, "independent": 0.15, "opposite_far": 0.8, "unknown": 8}.get(
++                case, 0.18
++            )
++            for v in (0, 1):
++                pos.append([x, v * 0.7 - 0.35, z + gap * (frac if target else sheet)])
++                uv.append(
++                    [0.06 + 0.88 * j / 4, 0.06 + 0.88 * v] if target else [0.2, 0.2 if sheet == 0 else 0.8]
++                )
++        for j in range(4):
++            a = base + 2 * j
++            for tri in ((a, a + 2, a + 3), (a, a + 3, a + 1)):
++                if sheet and case not in ("codirected", "independent"):
++                    tri = tri[::-1]
++                indices.extend(tri)
++    prim["attributes"] = {"POSITION": accessor(d, b, pos, position=True), "TEXCOORD_0": accessor(d, b, uv)}
++    prim["indices"] = accessor(d, b, indices, True)
++    write_glb(path, d, b)
++
++
++def run(work):
++    root = work / "sheets"
++    root.mkdir()
++    rows = {}
++    for case in (
++        "codirected",
++        "independent",
++        "opposite_near",
++        "opposite_far",
++        "tapered",
++        "curved",
++        "variable_gap",
++        "unknown",
++    ):
++        d = root / case
++        d.mkdir()
++        s = d / "source.glb"
++        t = d / "target.glb"
++        strips(s, case, False)
++        strips(t, case, True)
++        save(
++            d / "plan.json",
++            dict(source_sha=digest(s), target_sha=digest(t), size=64, strategy="reuse", project=True),
++        )
++        proc = subprocess.run([NATIVE, "cast", s, t, d / "plan.json", d / "cast"], capture_output=True)
++        assert proc.returncode in (0, 4), proc.stderr
++        g = np.fromfile(d / "cast/p0.map", DT).reshape(64, 64)
++        inside = g["target"] >= 0
++        good = inside & (g["state"] == 2)
++        unknown = inside & np.isin(g["state"], [3, 4])
++        image = np.array(Image.open(d / "cast/p0.png").convert("RGBA"))
++        assert (
++            np.all((good | unknown) == inside)
++            and np.all(g["source"][good] < 8)
++            and np.all(g["source"][good] >= 0)
++        )
++        assert (
++            np.all(image[good] == [0, 0, 255, 255])
++            and np.all(image[unknown] == 0)
++            and np.all(g["source"][unknown] == -1)
++        )
++        if case in ("codirected", "independent", "opposite_far", "unknown"):
++            assert np.all(unknown[inside]), case
++        else:
++            assert np.count_nonzero(good) > 2000, case
++        rows[case] = {
++            "states": np.bincount(g["state"].ravel(), minlength=7).tolist(),
++            "wrong_sheet_ids": 0,
++            "wrong_colors": 0,
++            "reasons": json.loads((d / "cast/cast.json").read_text())["primitives"][0]["reasons"],
++        }
++        Image.fromarray(g["state"].astype("uint8")).save(d / "mask.png")
++    # Both documents use material 0, with equal metadata but different image bytes.
++    from fixtures import png_bytes, view
++
++    source = root / "curved/source.glb"
++    target = root / "curved/target.glb"
++    doc, buf = decode_glb(target)
++    buf = bytearray(buf)
++    tint = np.full((8, 8, 4), [63, 225, 7, 255], dtype=np.uint8)
++    doc["images"][0]["bufferView"] = view(doc, buf, png_bytes(tint))
++    revised = root / "alternate-texture.glb"
++    write_glb(revised, doc, buf)
++    query = root / "alternate.json"
++    dest = root / "alternate"
++    save(
++        query,
++        dict(
++            size=64, strategy="reuse", source_sha=digest(source), target_sha=digest(revised), project=True
++        ),
++    )
++    check = subprocess.run([NATIVE, "cast", source, revised, query, dest], capture_output=True, text=True)
++    assert (
++        check.returncode == 2
++        and "incompatible_texture_resources" in check.stderr
++        and not (dest / "candidate.glb").exists()
++    )
++    rows["different_payload_same_material"] = dict(
++        material=0, veto=check.stderr.strip(), source=digest(source), target=digest(revised)
++    )
++    # Sample exactly on, then on either side of two boundaries in the existing panel.
++    path = root / "panel.glb"
++    fixture(path, "panel", False)
++    obj = Raw(path)
++    a = obj.primitive(0, 0)[1]["POSITION"]
++    points = []
++    truth = []
++    for edge, tri in [(float(a[0, 1, 0]), 0), (float(a[-2, 1, 0]), 2)]:
++        for delta in (-0.003, 0, 0.003):
++            for mat in (0, 1) if edge > 0 else (0,):
++                points.append(
++                    dict(
++                        id=tri if mat == 0 else 4, point=[edge + delta, 0.037, 0.003], radius=0.1, ray=True
++                    )
++                )
++                truth.append((edge, delta, mat))
++    save(root / "requests.json", points)
++    hits = json.loads(subprocess.check_output([NATIVE, "probe", path, root / "requests.json"]))
++    for (edge, dx, mat), r in zip(truth, hits):
++        if dx == 0:
++            assert r["status"] == "AMBIGUOUS", (edge, dx, r)
++        elif r["status"] == "PROJECTED":
++            expected = (0 if dx < 0 else 2) if edge < 0 else (2 if dx < 0 else 4)
++            assert r["selected"] in (expected, expected + 1)
++        else:
++            assert r["status"] == "UNMAPPED"
++    rows["boundaries"] = [
++        dict(edge=t[0], dx=t[1], material=t[2], status=r["status"], selected=r["selected"])
++        for t, r in zip(truth, hits)
++    ]
++    save(root / "results.json", rows)
++    print(json.dumps(rows))
++
++
++if __name__ == "__main__":
++    run(Path(sys.argv[1]))
+diff --git a/research/material/study.py b/research/material/study.py
+index 29c9ef31285c8f53cdc8d45937e1c909f42d4c77..ef9c0d67c42a2690e0c9086e8713ad15196ffd6d 100644
+--- a/research/material/study.py
++++ b/research/material/study.py
+@@ -12,9 +12,9 @@ import time
+ from check import evaluate, LIMITS
+ from oracle import read, save, digest
+ 
+-CLI = Path("build/mac-arm64-cpu-release/assetopt")
+-BLENDER = Path("/Applications/Blender.app/Contents/MacOS/Blender")
+-NATIVE = Path("out/v11/material")
++CLI = Path(os.environ.get("ASSETOPT_CLI", "build/mac-arm64-cpu-release/assetopt"))
++BLENDER = Path(os.environ.get("ASSETOPT_BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender"))
++NATIVE = Path(os.environ.get("ASSETOPT_MATERIAL", "out/v11/material"))
+ 
+ 
+ def publish(source, target, candidate, verified, dest, cancel):
+@@ -23,13 +23,17 @@ def publish(source, target, candidate, verified, dest, cancel):
+     data = candidate.read_bytes()
+     if [digest(source), digest(target), hashlib.sha256(data).hexdigest()] != verified["hashes"]:
+         raise ValueError("identity_changed")
+-    with tempfile.NamedTemporaryFile(dir=dest.parent) as tmp:
+-        tmp.write(data)
+-        tmp.flush()
+-        os.fsync(tmp.fileno())
++    fd, name = tempfile.mkstemp(dir=dest.parent)
++    try:
++        with os.fdopen(fd, "wb") as tmp:
++            tmp.write(data)
++            tmp.flush()
++            os.fsync(tmp.fileno())
+         if cancel.exists():
+             raise ValueError("cancelled")
+-        os.link(tmp.name, dest)  # Atomic and no overwrite, including a concurrent publication.
++        os.link(name, dest)
++    finally:
++        os.unlink(name)
+     assert digest(dest) == verified["hashes"][-1]
+ 
+ 
+@@ -82,8 +86,9 @@ def one(source, target, work, strategy, size, project=False, lod=None):
+     packet = dict(source_sha=before[0], target_sha=before[1], size=size, strategy=strategy, project=project)
+     save(work / "plan.json", dict(packet, cancel_file=str(work / "cancel")))
+     stage = work / "stage"
++    timer = ["/usr/bin/time", "-l"] if sys.platform == "darwin" else []
+     proc = subprocess.run(
+-        ["/usr/bin/time", "-l", NATIVE, "cast", source, target, work / "plan.json", stage],
++        [*timer, NATIVE, "cast", source, target, work / "plan.json", stage],
+         capture_output=True,
+         text=True,
+         timeout=75,
+@@ -97,7 +102,7 @@ def one(source, target, work, strategy, size, project=False, lod=None):
+         plan=packet,
+         cast=native,
+         limits=LIMITS,
+-        peak_native_rss_bytes=int(rss[1]),
++        peak_native_rss_bytes=int(rss[1]) if rss else None,
+         source_bytes=source.stat().st_size,
+         target_bytes=target.stat().st_size,
+         published=False,
+diff --git a/research/material/surface.cpp b/research/material/surface.cpp
+index 3c440b3903bde96789c9c365db8bd8dfdf587ad5..5f8e4f1f2f2c42eb7994a46e289f408f08b3a727 100644
+--- a/research/material/surface.cpp
++++ b/research/material/surface.cpp
+@@ -178,6 +178,16 @@ Mapping Source::map(const Face &target, const V &p, bool allowed, double *ray_ms
+     Hit best = compatible.front();
+     if (std::abs(best.distance) > opposite * .8)
+         return {"AMBIGUOUS", "opposite_sheet_in_cage", best, int(hits.size()), opposite_id};
++    for (const auto &hit : hits) {
++        if (hit.id == best.id)
++            continue;
++        const auto &other = faces[hit.id];
++        const auto &first = faces[best.id];
++        bool independent = other.node != first.node || other.mesh != first.mesh || other.prim != first.prim ||
++                           other.component != first.component;
++        if (independent && other.normal.dot(target.normal) >= .85)
++            return {"AMBIGUOUS", "independent_codirected_sheet", best, int(hits.size()), hit.id};
++    }
+     for (size_t i = 1; i < compatible.size(); ++i) {
+         Hit other = compatible[i];
+         if (std::abs(other.distance) - std::abs(best.distance) > .04 * target.h)
