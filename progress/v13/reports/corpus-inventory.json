@@ -1,0 +1,4372 @@
+{
+ "schema": 1,
+ "structural_scope": "active-scene instances, primitive-local topology welded by exact position; no heavy intersection scan",
+ "models": [
+  {
+   "path": "bag/meshy-2026-11-28T18-45-52-964Z.glb",
+   "sha256": "04db84c82071c931c57c991fbdc6631195dd7292735d33a20454d6ac9fd4c8b1",
+   "format": "GLB 2",
+   "bytes": 512844,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 324252,
+     "sha256": "334f60649bd653893383ca0cfe0c1427d714de80d499cedfa09444295f79d792",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00170899997
+        ],
+        "scale": [
+         15.980217,
+         15.9724073
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10531,
+     "geometry_vertices": 5277,
+     "render_vertices": 7731,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10531,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 17,
+     "boundary_edges": 27,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 2305
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.439696997,
+     -0.245849997,
+     -0.475342005
+    ],
+    [
+     0.4440670979004,
+     0.24485351970480002,
+     0.47289999950280004
+    ]
+   ],
+   "triangles": 10531,
+   "instance_triangles": 10531,
+   "geometry_vertices": 5277,
+   "render_vertices": 7731,
+   "components": 17,
+   "boundary_edges": 27,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "boards - 1/meshy-2026-11-28T18-54-36-505Z.glb",
+   "sha256": "7df6c12b2724fb8c2bd50ef26674934fff5c086973e9edd9d1b56e7143541b31",
+   "format": "GLB 2",
+   "bytes": 629352,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 429118,
+     "sha256": "7196fa17d0f8809b398d6886da39435b4117efed3e8e4f010fbca7f60e77f5aa",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00756799988
+        ],
+        "scale": [
+         15.777051,
+         15.8786421
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10518,
+     "geometry_vertices": 5296,
+     "render_vertices": 8463,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10516,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 14,
+     "boundary_edges": 70,
+     "nonmanifold_edges": 5,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 2927
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.320556998,
+     -0.0437010005,
+     -0.477295011
+    ],
+    [
+     0.3141869853362,
+     0.045642847848599996,
+     0.4787600298198
+    ]
+   ],
+   "triangles": 10518,
+   "instance_triangles": 10518,
+   "geometry_vertices": 5296,
+   "render_vertices": 8463,
+   "components": 14,
+   "boundary_edges": 70,
+   "nonmanifold_edges": 5,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "bottle - 1/meshy-2026-11-28T18-53-29-756Z.glb",
+   "sha256": "014ee34567a04f45c771313903d79ab7d178f9a1e4ad665e2cf4693ac3b0ab63",
+   "format": "GLB 2",
+   "bytes": 491136,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 316126,
+     "sha256": "c0b18b6b15a11f413572bbb14adcdef2cbad2c066a2c3ede96120acd8bd3b88d",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.000731999986
+        ],
+        "scale": [
+         15.620759,
+         15.9880428
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10470,
+     "geometry_vertices": 5265,
+     "render_vertices": 6905,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10469,
+       "zero_area_faces": 1,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 2,
+     "boundary_edges": 74,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 1547
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.178955004,
+     -0.475342005,
+     -0.177001998
+    ],
+    [
+     0.18237816044400004,
+     0.47485401957240003,
+     0.1740653606484
+    ]
+   ],
+   "triangles": 10470,
+   "instance_triangles": 10470,
+   "geometry_vertices": 5265,
+   "render_vertices": 6905,
+   "components": 2,
+   "boundary_edges": 74,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "bottle - 2/meshy-2026-11-28T18-53-54-828Z.glb",
+   "sha256": "76be56760a4a1f9f6ce0269010012578b1b29ceac2b54d98fd1c57b638eda222",
+   "format": "GLB 2",
+   "bytes": 563008,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 391524,
+     "sha256": "53e4da55608d127cfa2369ff74b1757a7037950fa80ba0d6ab592f97edace719",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.000243999995
+        ],
+        "scale": [
+         15.4488478,
+         15.9958525
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 9653,
+     "geometry_vertices": 5272,
+     "render_vertices": 6991,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 9650,
+       "zero_area_faces": 2,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 20,
+     "boundary_edges": 911,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 1546
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.343017995,
+     -0.475829989,
+     -0.299071997
+    ],
+    [
+     0.3405624861178,
+     0.4753420020101001,
+     0.29956893563170006
+    ]
+   ],
+   "triangles": 9653,
+   "instance_triangles": 9653,
+   "geometry_vertices": 5272,
+   "render_vertices": 6991,
+   "components": 20,
+   "boundary_edges": 911,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "bottle - 3/meshy-2026-11-28T18-55-00-351Z.glb",
+   "sha256": "426e20f4c652071f0986543a40f13c309dbc7942b3bd9de4ae2314cf399dd8ad",
+   "format": "GLB 2",
+   "bytes": 604800,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 414386,
+     "sha256": "5f5968a407770c617051bc16784da8b03e983474c1d965b178e5aa2894003172",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.0227049999
+        ],
+        "scale": [
+         15.9411526,
+         15.6363945
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10101,
+     "geometry_vertices": 5295,
+     "render_vertices": 8006,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10101,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 18,
+     "boundary_edges": 533,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 2456
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.296631008,
+     -0.475342005,
+     -0.287842005
+    ],
+    [
+     0.2951455777190001,
+     0.4753420314615,
+     0.286874145712
+    ]
+   ],
+   "triangles": 10101,
+   "instance_triangles": 10101,
+   "geometry_vertices": 5295,
+   "render_vertices": 8006,
+   "components": 18,
+   "boundary_edges": 533,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "bottle - 4/meshy-2026-11-28T18-56-17-271Z.glb",
+   "sha256": "e42c19fce0d931ef09214b49caec931673f0336b8ef3d3158f2b973af56a63b7",
+   "format": "GLB 2",
+   "bytes": 640452,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 450238,
+     "sha256": "10cace24a3f914e7604f496b9b32ec96fe89ed843dc50322495fb42456206405",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.000243999995
+        ],
+        "scale": [
+         15.9880428,
+         15.9958525
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 9969,
+     "geometry_vertices": 5254,
+     "render_vertices": 8043,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 9969,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 72,
+     "boundary_edges": 317,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 2605
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.168212995,
+     -0.475829989,
+     -0.165282995
+    ],
+    [
+     0.15939843368419995,
+     0.4763179684477999,
+     0.16721034959859998
+    ]
+   ],
+   "triangles": 9969,
+   "instance_triangles": 9969,
+   "geometry_vertices": 5254,
+   "render_vertices": 8043,
+   "components": 72,
+   "boundary_edges": 317,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "broken barrel - 1/meshy-2026-11-28T18-56-07-492Z.glb",
+   "sha256": "78885716b84f0a0591be0334ca19ee5abdaf72b5833af177eec7a1b4486e993e",
+   "format": "GLB 2",
+   "bytes": 600336,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 393522,
+     "sha256": "4f4ca8c03c9f9de9cec205de934644e3655ab089bc40a702c8b535e7d91422c9",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00610399991
+        ],
+        "scale": [
+         15.9645977,
+         15.902072
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10288,
+     "geometry_vertices": 5287,
+     "render_vertices": 8961,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10284,
+       "zero_area_faces": 2,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 71,
+     "boundary_edges": 78,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 3421
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.425049007,
+     -0.231200993,
+     -0.472900003
+    ],
+    [
+     0.427965663812,
+     0.23266739951360002,
+     0.4768070545544
+    ]
+   ],
+   "triangles": 10288,
+   "instance_triangles": 10288,
+   "geometry_vertices": 5287,
+   "render_vertices": 8961,
+   "components": 71,
+   "boundary_edges": 78,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "broken box - 1/meshy-2026-11-28T18-46-51-430Z.glb",
+   "sha256": "8509b5744fa126c35656a6f23777975f9708cb146d8166afd283439b861d63ff",
+   "format": "GLB 2",
+   "bytes": 517844,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 309290,
+     "sha256": "c394e6f125fe35933203eea1c1820dd79ddcb192e0b9a80dad2bb710938d46d1",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.0197749995
+        ],
+        "scale": [
+         15.9724073,
+         15.6832857
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10378,
+     "geometry_vertices": 5315,
+     "render_vertices": 9036,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10375,
+       "zero_area_faces": 1,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 55,
+     "boundary_edges": 162,
+     "nonmanifold_edges": 2,
+     "seam_edges": {
+      "NORMAL": 5,
+      "TEXCOORD_0": 3397
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.477782995,
+     -0.171142995,
+     -0.351806998
+    ],
+    [
+     0.47876000036839994,
+     0.16872374345080002,
+     0.3488871659148
+    ]
+   ],
+   "triangles": 10378,
+   "instance_triangles": 10378,
+   "geometry_vertices": 5315,
+   "render_vertices": 9036,
+   "components": 55,
+   "boundary_edges": 162,
+   "nonmanifold_edges": 2,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "broken box - 2/meshy-2026-11-28T20-29-14-851Z.glb",
+   "sha256": "00e229fefa845a6b9b2830a218eebd4cc126ea978b3dc843a080efb1dca513e8",
+   "format": "GLB 2",
+   "bytes": 558452,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 365392,
+     "sha256": "e8a9d46eae9865a712a56b27d401854a74e0c17b5e480c3a59dfddd1669b3c60",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00952100009
+        ],
+        "scale": [
+         15.5113583,
+         15.8473864
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 9386,
+     "geometry_vertices": 5331,
+     "render_vertices": 8440,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 9380,
+       "zero_area_faces": 4,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 117,
+     "boundary_edges": 936,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 2867
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.459228992,
+     -0.364014,
+     -0.478760004
+    ],
+    [
+     0.4626355215525,
+     0.36303281171499996,
+     0.4782710032575
+    ]
+   ],
+   "triangles": 9386,
+   "instance_triangles": 9386,
+   "geometry_vertices": 5331,
+   "render_vertices": 8440,
+   "components": 117,
+   "boundary_edges": 936,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "broken carpet/meshy-2026-11-28T18-44-02-088Z.glb",
+   "sha256": "83bf5f873e3cc43739662a61b3b8d52a9219b7357f273857bf3a3bdc0454f007",
+   "format": "GLB 2",
+   "bytes": 787348,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 472726,
+     "sha256": "b66d0a86fe739973eb30ecce9d3a17521a3cba2cda7c853d8fac3cb69efcbe32",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00122099998
+        ],
+        "scale": [
+         15.8708162,
+         15.980217
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 16186,
+     "geometry_vertices": 8036,
+     "render_vertices": 13487,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 16183,
+       "zero_area_faces": 1,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 6,
+     "boundary_edges": 478,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 1,
+      "TEXCOORD_0": 4686
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.470946997,
+     -0.0319820009,
+     -0.341064006
+    ],
+    [
+     0.4709470242374,
+     0.0314893413112,
+     0.3317667167334001
+    ]
+   ],
+   "triangles": 16186,
+   "instance_triangles": 16186,
+   "geometry_vertices": 8036,
+   "render_vertices": 13487,
+   "components": 6,
+   "boundary_edges": 478,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "carpet - 1/meshy-2026-11-28T20-12-41-819Z.glb",
+   "sha256": "3b88dd06d40cd55cb16ebdde50b5713d39b0f77fabbcba1d5a2ae77d10920c78",
+   "format": "GLB 2",
+   "bytes": 416092,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 218240,
+     "sha256": "35d6beb34b27754e3c6601170ce3aa407d3d30ed240e669f5e0aee24a0acbdeb",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00122099998
+        ],
+        "scale": [
+         15.1284704,
+         15.980217
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10739,
+     "geometry_vertices": 5350,
+     "render_vertices": 8232,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10729,
+       "zero_area_faces": 5,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 3,
+     "boundary_edges": 215,
+     "nonmanifold_edges": 2,
+     "seam_edges": {
+      "NORMAL": 4,
+      "TEXCOORD_0": 2518
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.478760004,
+     -0.0373539999,
+     -0.471924007
+    ],
+    [
+     0.474364992972,
+     0.035426282784,
+     0.47043811843200006
+    ]
+   ],
+   "triangles": 10739,
+   "instance_triangles": 10739,
+   "geometry_vertices": 5350,
+   "render_vertices": 8232,
+   "components": 3,
+   "boundary_edges": 215,
+   "nonmanifold_edges": 2,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "carpet - 2/meshy-2026-11-28T20-17-55-041Z.glb",
+   "sha256": "ee0f151500e92abed5eb759ff1efab218adec4f5ddae47107b3e4844e6102c96",
+   "format": "GLB 2",
+   "bytes": 775224,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 557288,
+     "sha256": "eea70ba384b8b84e15c0d6efc38a8e145fe881085b05f47705fb3d9b26280c9d",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00366199994
+        ],
+        "scale": [
+         15.980217,
+         15.9411526
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10726,
+     "geometry_vertices": 5393,
+     "render_vertices": 9492,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10722,
+       "zero_area_faces": 2,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 4,
+     "boundary_edges": 912,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 3191
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.471435994,
+     -0.0285640005,
+     -0.470946997
+    ],
+    [
+     0.469952372009,
+     0.025155433686599997,
+     0.4743650226338
+    ]
+   ],
+   "triangles": 10726,
+   "instance_triangles": 10726,
+   "geometry_vertices": 5393,
+   "render_vertices": 9492,
+   "components": 4,
+   "boundary_edges": 912,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "carpet - 3/meshy-2026-11-28T20-19-20-847Z.glb",
+   "sha256": "f25bd7f865f888ff51ced4d31b088f17a0ee8d1bfde22244ad7184a2ed405fc9",
+   "format": "GLB 2",
+   "bytes": 533480,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 320710,
+     "sha256": "1cf67451060abfd9d58018eef91b5a834ce1c0dba7dfcfc768b27b98dae53222",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00952100009
+        ],
+        "scale": [
+         15.9958525,
+         15.8473864
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10718,
+     "geometry_vertices": 5387,
+     "render_vertices": 9172,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10714,
+       "zero_area_faces": 1,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 1,
+     "boundary_edges": 900,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 5,
+      "TEXCOORD_0": 2847
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.475342005,
+     -0.0295410007,
+     -0.468993992
+    ],
+    [
+     0.47485401957240003,
+     0.0256159558628,
+     0.4626423836764
+    ]
+   ],
+   "triangles": 10718,
+   "instance_triangles": 10718,
+   "geometry_vertices": 5387,
+   "render_vertices": 9172,
+   "components": 1,
+   "boundary_edges": 900,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "cart/meshy-2026-11-28T20-24-31-103Z.glb",
+   "sha256": "1874c604ed308c6880038e2977cc3b9a311016e72a6b13540b269ebdeb1109bb",
+   "format": "GLB 2",
+   "bytes": 759248,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 541760,
+     "sha256": "19d2f49610d18226bcd00ff5cd13c1a0f14e9ae4cee026e82cd39565ff609748",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00219699997
+        ],
+        "scale": [
+         15.8942623,
+         15.9645977
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10318,
+     "geometry_vertices": 5401,
+     "render_vertices": 9617,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10316,
+       "zero_area_faces": 2,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 85,
+     "boundary_edges": 1038,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 2,
+      "TEXCOORD_0": 3398
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.421142995,
+     -0.475342005,
+     -0.318603992
+    ],
+    [
+     0.4118588571275,
+     0.4753420314615,
+     0.315649595165
+    ]
+   ],
+   "triangles": 10318,
+   "instance_triangles": 10318,
+   "geometry_vertices": 5401,
+   "render_vertices": 9617,
+   "components": 85,
+   "boundary_edges": 1038,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "rock - 1/meshy-2026-11-28T18-49-49-685Z.glb",
+   "sha256": "737e160f284dd65bf6354d9dfe45acf0d722f8b2e6999cf36c9257c670a9deed",
+   "format": "GLB 2",
+   "bytes": 540516,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 364684,
+     "sha256": "43b8396d5082a7da9ee93706339bc4d64dc910ebb1163000be504b49756b667a",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.0139159998
+        ],
+        "scale": [
+         15.4097824,
+         15.777051
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10498,
+     "geometry_vertices": 5259,
+     "render_vertices": 6946,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10497,
+       "zero_area_faces": 1,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 9,
+     "boundary_edges": 18,
+     "nonmanifold_edges": 14,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 1599
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.478271008,
+     -0.354247987,
+     -0.440674007
+    ],
+    [
+     0.4777829613715999,
+     0.35472470871479994,
+     0.4386995670987999
+    ]
+   ],
+   "triangles": 10498,
+   "instance_triangles": 10498,
+   "geometry_vertices": 5259,
+   "render_vertices": 6946,
+   "components": 9,
+   "boundary_edges": 18,
+   "nonmanifold_edges": 14,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "rock - 2/meshy-2026-11-28T18-57-44-895Z.glb",
+   "sha256": "d63775c8f01f41d30e3a561e925155f10024602cd798e858e65e702a2fdc909e",
+   "format": "GLB 2",
+   "bytes": 542916,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 306118,
+     "sha256": "fe9c3c69c31f6bc76bbe3ec4446fbec3a2e71bc3a52f6253fa97fcb0a388df5e",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00219699997
+        ],
+        "scale": [
+         15.7223501,
+         15.9645977
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 15349,
+     "geometry_vertices": 7677,
+     "render_vertices": 8937,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 15349,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 1,
+     "boundary_edges": 25,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 1214
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.478271008,
+     -0.320068002,
+     -0.421631008
+    ],
+    [
+     0.4787599992575,
+     0.31666751525,
+     0.4216054315875001
+    ]
+   ],
+   "triangles": 15349,
+   "instance_triangles": 15349,
+   "geometry_vertices": 7677,
+   "render_vertices": 8937,
+   "components": 1,
+   "boundary_edges": 25,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "rock - 3/meshy-2026-11-28T18-58-23-840Z.glb",
+   "sha256": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+   "format": "GLB 2",
+   "bytes": 461632,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 299638,
+     "sha256": "78c7f8c7868cbaf38369c5e4a4ac655903593ba85e0cc3b2bb57bf261dbba908",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00366199994
+        ],
+        "scale": [
+         15.9567719,
+         15.9411526
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10530,
+     "geometry_vertices": 5268,
+     "render_vertices": 6069,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10530,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 1,
+     "boundary_edges": 14,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 779
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.478760004,
+     -0.328368992,
+     -0.445556998
+    ],
+    [
+     0.47534203249620005,
+     0.32301544785900005,
+     0.44995829316780006
+    ]
+   ],
+   "triangles": 10530,
+   "instance_triangles": 10530,
+   "geometry_vertices": 5268,
+   "render_vertices": 6069,
+   "components": 1,
+   "boundary_edges": 14,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "rock - 4/meshy-2026-11-28T18-58-31-202Z.glb",
+   "sha256": "32c714925eb71bdb08d50972b9afacb12cd110f1ffb59d4917905d5eb1f96724",
+   "format": "GLB 2",
+   "bytes": 515116,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 352514,
+     "sha256": "c799447afa18b30e2d64ee309e676a9ee62cb6531d2a9e94218c1e5475d858d7",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.000731999986
+        ],
+        "scale": [
+         14.9799881,
+         15.9880428
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10527,
+     "geometry_vertices": 5266,
+     "render_vertices": 6108,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10527,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 1,
+     "boundary_edges": 5,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 822
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.405517995,
+     -0.336181998,
+     -0.478271008
+    ],
+    [
+     0.4011499644225,
+     0.33718041551750005,
+     0.4787599992575
+    ]
+   ],
+   "triangles": 10527,
+   "instance_triangles": 10527,
+   "geometry_vertices": 5266,
+   "render_vertices": 6108,
+   "components": 1,
+   "boundary_edges": 5,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "rope - 1/meshy-2026-11-28T19-06-22-479Z.glb",
+   "sha256": "085aad77396c5588c1331e315efccd4e8253001031a5c8e00a8f073383e48736",
+   "format": "GLB 2",
+   "bytes": 669568,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 468250,
+     "sha256": "a2c419927e0dfc9bf75846ce6992f92a077de06ad34bb8489a6ad3f6aff5fef3",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00463900017
+        ],
+        "scale": [
+         15.9567719,
+         15.9255161
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10274,
+     "geometry_vertices": 5263,
+     "render_vertices": 8623,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10273,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 27,
+     "boundary_edges": 212,
+     "nonmanifold_edges": 3,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 3132
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.477782995,
+     -0.0280760005,
+     -0.235107005
+    ],
+    [
+     0.47534200197200005,
+     0.025156580360000003,
+     0.238052098972
+    ]
+   ],
+   "triangles": 10274,
+   "instance_triangles": 10274,
+   "geometry_vertices": 5263,
+   "render_vertices": 8623,
+   "components": 27,
+   "boundary_edges": 212,
+   "nonmanifold_edges": 3,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "scroll/meshy-2026-11-28T19-04-48-221Z.glb",
+   "sha256": "057b8a691ed59d4289ef51e1b05599362b1b5a46677bbc6eb85583acb22718af",
+   "format": "GLB 2",
+   "bytes": 487380,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 287680,
+     "sha256": "34f5ebf45f9cdeb8cbefcece5e3fb1784859626587e7fdf4bc7b3895a8fd0191",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00463900017
+        ],
+        "scale": [
+         15.1206446,
+         15.9255161
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10441,
+     "geometry_vertices": 5280,
+     "render_vertices": 8459,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10429,
+       "zero_area_faces": 9,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 6,
+     "boundary_edges": 521,
+     "nonmanifold_edges": 2,
+     "seam_edges": {
+      "NORMAL": 4,
+      "TEXCOORD_0": 2731
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.476806998,
+     -0.110106997,
+     -0.115966998
+    ],
+    [
+     0.4729000595544,
+     0.10814650185199999,
+     0.11985112506239999
+    ]
+   ],
+   "triangles": 10441,
+   "instance_triangles": 10441,
+   "geometry_vertices": 5280,
+   "render_vertices": 8459,
+   "components": 6,
+   "boundary_edges": 521,
+   "nonmanifold_edges": 2,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "stump/meshy-2026-11-28T20-20-44-448Z.glb",
+   "sha256": "a83b7765df5a7c799da9d287fd94194d56d38505f2f128fb2209e68be8a1e139",
+   "format": "GLB 2",
+   "bytes": 606260,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 442032,
+     "sha256": "3e78e7fd9c5b6063267f8a33d827c45c9e5b18786b47905fd7971947ffa84ea8",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00366199994
+        ],
+        "scale": [
+         15.9333429,
+         15.9411526
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 7553,
+     "geometry_vertices": 5348,
+     "render_vertices": 7325,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 7551,
+       "zero_area_faces": 1,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 224,
+     "boundary_edges": 2495,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 1773
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.477295011,
+     -0.230712995,
+     -0.442627013
+    ],
+    [
+     0.4748540195343,
+     0.224351822743,
+     0.4406520546958
+    ]
+   ],
+   "triangles": 7553,
+   "instance_triangles": 7553,
+   "geometry_vertices": 5348,
+   "render_vertices": 7325,
+   "components": 224,
+   "boundary_edges": 2495,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "SUPPORTED",
+    "reasons": {
+     "semantic": [],
+     "resources": [],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "things/1/meshy-2026-11-28T19-07-57-913Z.glb",
+   "sha256": "87c2245a122b31af1753b1bed29fb7f0af587035f81db172d90b50a5e8a277ae",
+   "format": "GLB 2",
+   "bytes": 510424,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 309780,
+     "sha256": "8ed0d57ff4af32678fa42780a963da9d0d45f49ff756ecc366dfeea7dc080c01",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.000731999986
+        ],
+        "scale": [
+         15.9880428,
+         15.9880428
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10393,
+     "geometry_vertices": 5281,
+     "render_vertices": 8536,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10391,
+       "zero_area_faces": 2,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 28,
+     "boundary_edges": 135,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 3004
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.477782995,
+     -0.177001998,
+     -0.400146008
+    ],
+    [
+     0.47876000036839994,
+     0.176527138114,
+     0.4152772644968
+    ]
+   ],
+   "triangles": 10393,
+   "instance_triangles": 10393,
+   "geometry_vertices": 5281,
+   "render_vertices": 8536,
+   "components": 28,
+   "boundary_edges": 135,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "wood - 1/meshy-2026-11-28T18-51-10-469Z.glb",
+   "sha256": "9b5d3ac32290522deb7f0335cabf10b46b90292992529e9ada266df608ee50a7",
+   "format": "GLB 2",
+   "bytes": 579908,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 395198,
+     "sha256": "a0e90aac71f5f5af0f9d27038a81335e872248e2f81469f18a13d184258bca20",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00122099998
+        ],
+        "scale": [
+         15.7223501,
+         15.980217
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10543,
+     "geometry_vertices": 5275,
+     "render_vertices": 7484,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10543,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 1,
+     "boundary_edges": 9,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 2086
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.475342005,
+     -0.147217005,
+     -0.104248002
+    ],
+    [
+     0.47876003149620006,
+     0.1452508230708,
+     0.10523164307579999
+    ]
+   ],
+   "triangles": 10543,
+   "instance_triangles": 10543,
+   "geometry_vertices": 5275,
+   "render_vertices": 7484,
+   "components": 1,
+   "boundary_edges": 9,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "wood - 2/meshy-2026-11-28T18-51-18-621Z.glb",
+   "sha256": "effd32f149928c79a82588f59e03d8969d1ca1a51c042876a4ee113491e174fe",
+   "format": "GLB 2",
+   "bytes": 516900,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 326580,
+     "sha256": "b6ccb8e89fc5ab0c81001981d320e07b37a4fb79a06b90f5b0315ad63452b594",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00756799988
+        ],
+        "scale": [
+         15.7145405,
+         15.8786421
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10550,
+     "geometry_vertices": 5275,
+     "render_vertices": 7832,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10550,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 1,
+     "boundary_edges": 10,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 2405
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.476806998,
+     -0.0725099966,
+     -0.0725099966
+    ],
+    [
+     0.4787600309307,
+     0.0705655037337,
+     0.0720236723062
+    ]
+   ],
+   "triangles": 10550,
+   "instance_triangles": 10550,
+   "geometry_vertices": 5275,
+   "render_vertices": 7832,
+   "components": 1,
+   "boundary_edges": 10,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "wood - 3/meshy-2026-11-28T19-01-15-306Z.glb",
+   "sha256": "07f20959e4b81ea524ee5bc27d703c3dc9bf62c59a7e98b8e69a767c3e9cff30",
+   "format": "GLB 2",
+   "bytes": 618996,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 425076,
+     "sha256": "3384e7597d172601ad6739c67d7e837b8312daa06abb419c3aaa1181a2483dde",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.00414999994
+        ],
+        "scale": [
+         15.9880428,
+         15.9333429
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10566,
+     "geometry_vertices": 5283,
+     "render_vertices": 8051,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10566,
+       "zero_area_faces": 0,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 1,
+     "boundary_edges": 12,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 2594
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.478271008,
+     -0.224854007,
+     -0.174071997
+    ],
+    [
+     0.4777829613715999,
+     0.2248409138312,
+     0.17116485112319998
+    ]
+   ],
+   "triangles": 10566,
+   "instance_triangles": 10566,
+   "geometry_vertices": 5283,
+   "render_vertices": 8051,
+   "components": 1,
+   "boundary_edges": 12,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  },
+  {
+   "path": "wood - 4/meshy-2026-11-28T19-01-20-156Z.glb",
+   "sha256": "4ed21fbcbaef569bbd012d9c090053ad389466197cb44fa698ada9ea6b261769",
+   "format": "GLB 2",
+   "bytes": 654836,
+   "extensions": [
+    "KHR_mesh_quantization",
+    "KHR_texture_transform",
+    "EXT_texture_webp"
+   ],
+   "required_extensions": [
+    "KHR_mesh_quantization",
+    "EXT_texture_webp"
+   ],
+   "images": [
+    {
+     "index": 0,
+     "mime": "image/webp",
+     "embedded": true,
+     "bytes": 459724,
+     "sha256": "b5c448e84f946d8e47d64260142cadd1f997ad64394c6c883aa2e68f41a4c0b7",
+     "dimensions": [
+      2048,
+      2048
+     ],
+     "format": "WEBP"
+    }
+   ],
+   "materials": [
+    {
+     "index": 0,
+     "alpha": "OPAQUE",
+     "double_sided": true,
+     "factors": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "metallicFactor": 0,
+      "roughnessFactor": 1
+     },
+     "emissive_factor": [
+      0,
+      0,
+      0
+     ],
+     "alpha_cutoff": 0.5,
+     "bindings": {
+      "baseColorTexture": {
+       "semantic": "BaseColor RGB/sRGB, A/linear",
+       "texture": 0,
+       "image": 0,
+       "fallback": null,
+       "sampler": null,
+       "texcoord": 0,
+       "transform": {
+        "offset": [
+         0.000243999995,
+         0.000731999986
+        ],
+        "scale": [
+         15.9567719,
+         15.9880428
+        ]
+       },
+       "scale": 1,
+       "strength": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     }
+    }
+   ],
+   "samplers": [],
+   "mesh_count": 1,
+   "primitive_count": 1,
+   "material_count": 1,
+   "image_count": 1,
+   "texture_count": 1,
+   "intersection_scan": "NOT_TESTED",
+   "primitives": [
+    {
+     "mesh": 0,
+     "primitive": 0,
+     "material": 0,
+     "triangles": 10567,
+     "geometry_vertices": 5286,
+     "render_vertices": 8125,
+     "attributes": [
+      "NORMAL",
+      "POSITION",
+      "TEXCOORD_0"
+     ],
+     "degenerate_triangles": 0,
+     "uv": {
+      "TEXCOORD_0": {
+       "min": [
+        0.0,
+        0.0
+       ],
+       "max": [
+        0.06248569466697185,
+        0.06248569466697185
+       ],
+       "tiling": false,
+       "negative_winding_faces": 10566,
+       "zero_area_faces": 1,
+       "positive_overlap_pairs": "NOT_MEASURED"
+      }
+     },
+     "components": 1,
+     "boundary_edges": 13,
+     "nonmanifold_edges": 0,
+     "seam_edges": {
+      "NORMAL": 0,
+      "TEXCOORD_0": 2654
+     }
+    }
+   ],
+   "instances": [
+    {
+     "node": 0,
+     "mesh": 0,
+     "negative_scale": false
+    }
+   ],
+   "instance_count": 1,
+   "bounds_m": [
+    [
+     -0.477782995,
+     -0.161864996,
+     -0.153075993
+    ],
+    [
+     0.47876000036839994,
+     0.16188711956599997,
+     0.1613926985128
+    ]
+   ],
+   "triangles": 10567,
+   "instance_triangles": 10567,
+   "geometry_vertices": 5286,
+   "render_vertices": 8125,
+   "components": 1,
+   "boundary_edges": 13,
+   "nonmanifold_edges": 0,
+   "degenerate_triangles": 0,
+   "admission_v12": {
+    "status": "RESOURCE_LIMIT",
+    "reasons": {
+     "semantic": [],
+     "resources": [
+      "source_face_limit"
+     ],
+     "strategy": []
+    },
+    "meaning": "structural eligibility; candidate acceptance is measured separately"
+   }
+  }
+ ]
+}

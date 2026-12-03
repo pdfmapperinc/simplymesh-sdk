@@ -1,0 +1,30 @@
+[
+  {
+    "id": "stump",
+    "split": "development",
+    "reason": "самая малая модель, 224 компоненты и одна UV-грань нулевой площади",
+    "path": "stump/meshy-2026-11-28T20-20-44-448Z.glb",
+    "sha256": "a83b7765df5a7c799da9d287fd94194d56d38505f2f128fb2209e68be8a1e139"
+  },
+  {
+    "id": "rock-3",
+    "split": "development",
+    "reason": "объёмный однокомпонентный камень, наименьшее число seam edges среди rock",
+    "path": "rock - 3/meshy-2026-11-28T18-58-23-840Z.glb",
+    "sha256": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f"
+  },
+  {
+    "id": "bottle-3",
+    "split": "validation",
+    "reason": "многокомпонентная бутылка, сложная UV без нулевой площади",
+    "path": "bottle - 3/meshy-2026-11-28T18-55-00-351Z.glb",
+    "sha256": "426e20f4c652071f0986543a40f13c309dbc7942b3bd9de4ae2314cf399dd8ad"
+  },
+  {
+    "id": "carpet-1",
+    "split": "validation",
+    "reason": "тонкая геометрия, hard-normal seams и вырожденные UV",
+    "path": "carpet - 1/meshy-2026-11-28T20-12-41-819Z.glb",
+    "sha256": "3b88dd06d40cd55cb16ebdde50b5713d39b0f77fabbcba1d5a2ae77d10920c78"
+  }
+]
