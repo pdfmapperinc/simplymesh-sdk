@@ -1,0 +1,444 @@
+{
+ "buterfly": {
+  "source_sha": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
+  "sha": "77cf65eb4fffbd99b43ddad91fdcc55cd39dcdb3f23ab176bfbfb9af6139bf38",
+  "before": {
+   "file": 145584,
+   "geometry_view_bytes": 22536,
+   "active_image_bytes": 121284,
+   "active_image_sha": [
+    "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "extensions": {
+      "KHR_materials_specular": {
+       "specularFactor": 0
+      }
+     },
+     "name": "Material01",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ]
+  },
+  "after": {
+   "file": 146508,
+   "geometry_view_bytes": 23460,
+   "active_image_bytes": 121284,
+   "active_image_sha": [
+    "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "extensions": {
+      "KHR_materials_specular": {
+       "specularFactor": 0
+      }
+     },
+     "name": "Material01",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ]
+  },
+  "blender": {
+   "before": [
+    {
+     "name": "_butterfly",
+     "triangles": 476,
+     "vertices": 410,
+     "uv": [
+      "UVMap"
+     ],
+     "slots": [
+      "Material01"
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "_butterfly",
+     "triangles": 238,
+     "vertices": 228,
+     "uv": [
+      "UVMap"
+     ],
+     "slots": [
+      "Material01"
+     ]
+    }
+   ],
+   "version": "5.2.0 LTS"
+  },
+  "global_qa": null,
+  "decoder_reason": "intersection frame changed",
+  "views": [
+   {
+    "iou": 0.7524752475247525,
+    "reference_pixels": 79,
+    "lost_pixels": 3,
+    "gained_pixels": 22,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.03607944771647453,
+    "view": "front",
+    "holdout": false
+   },
+   {
+    "iou": 0.75,
+    "reference_pixels": 80,
+    "lost_pixels": 2,
+    "gained_pixels": 24,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.04483448714017868,
+    "view": "rear",
+    "holdout": false
+   },
+   {
+    "iou": 0.9282511210762332,
+    "reference_pixels": 423,
+    "lost_pixels": 9,
+    "gained_pixels": 23,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.02475522831082344,
+    "view": "left",
+    "holdout": false
+   },
+   {
+    "iou": 0.9413092550790068,
+    "reference_pixels": 422,
+    "lost_pixels": 5,
+    "gained_pixels": 21,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.03583047538995743,
+    "view": "right",
+    "holdout": false
+   },
+   {
+    "iou": 0.997616667948028,
+    "reference_pixels": 12988,
+    "lost_pixels": 12,
+    "gained_pixels": 19,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.004912944510579109,
+    "view": "above",
+    "holdout": false
+   },
+   {
+    "iou": 0.9973105885968957,
+    "reference_pixels": 12994,
+    "lost_pixels": 15,
+    "gained_pixels": 20,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.0006432784721255302,
+    "view": "below",
+    "holdout": false
+   },
+   {
+    "iou": 0.9939001848428836,
+    "reference_pixels": 5386,
+    "lost_pixels": 9,
+    "gained_pixels": 24,
+    "new_enclosed_background_pixels": 1,
+    "masked_rgb_mae_linear": 0.006357051432132721,
+    "view": "diagonal",
+    "holdout": true
+   },
+   {
+    "iou": 0.9952144303331493,
+    "reference_pixels": 5415,
+    "lost_pixels": 8,
+    "gained_pixels": 18,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.0013614079216495156,
+    "view": "lower-diagonal",
+    "holdout": true
+   }
+  ],
+  "visual_seconds": 2.07599,
+  "bindings_equal": true
+ },
+ "mauser": {
+  "source_sha": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
+  "sha": "f44763ae6079dc8ae3fa9a5f25897a6bd4ca28ce02483eff837c958c1d45145b",
+  "before": {
+   "file": 5913164,
+   "geometry_view_bytes": 307566,
+   "active_image_bytes": 5603442,
+   "active_image_sha": [
+    "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+    "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+    "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+   ],
+   "materials": [
+    {
+     "name": "Mauser98K_Dielectric",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ]
+  },
+  "after": {
+   "file": 5799288,
+   "geometry_view_bytes": 193686,
+   "active_image_bytes": 5603442,
+   "active_image_sha": [
+    "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+    "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+    "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+   ],
+   "materials": [
+    {
+     "name": "Mauser98K_Dielectric",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ]
+  },
+  "blender": {
+   "before": [
+    {
+     "name": "Mauser_98K",
+     "triangles": 5381,
+     "vertices": 5735,
+     "uv": [
+      "UVMap"
+     ],
+     "slots": [
+      "Mauser98K_Dielectric"
+     ]
+    }
+   ],
+   "after": [
+    {
+     "name": "Mauser_98K",
+     "triangles": 2689,
+     "vertices": 3615,
+     "uv": [
+      "UVMap"
+     ],
+     "slots": [
+      "Mauser98K_Dielectric"
+     ]
+    }
+   ],
+   "version": "5.2.0 LTS"
+  },
+  "global_qa": null,
+  "decoder_reason": "invalid normal or tangent",
+  "views": [
+   {
+    "iou": 0.979902755267423,
+    "reference_pixels": 3054,
+    "lost_pixels": 31,
+    "gained_pixels": 31,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.00896952673792839,
+    "view": "front",
+    "holdout": false
+   },
+   {
+    "iou": 0.9789507772020726,
+    "reference_pixels": 3055,
+    "lost_pixels": 32,
+    "gained_pixels": 33,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.007824408821761608,
+    "view": "rear",
+    "holdout": false
+   },
+   {
+    "iou": 0.9891304347826086,
+    "reference_pixels": 365,
+    "lost_pixels": 1,
+    "gained_pixels": 3,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.008223338052630424,
+    "view": "left",
+    "holdout": false
+   },
+   {
+    "iou": 0.994579945799458,
+    "reference_pixels": 367,
+    "lost_pixels": 0,
+    "gained_pixels": 2,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.015506801195442677,
+    "view": "right",
+    "holdout": false
+   },
+   {
+    "iou": 0.9766708701134931,
+    "reference_pixels": 1565,
+    "lost_pixels": 16,
+    "gained_pixels": 21,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.008842786774039268,
+    "view": "above",
+    "holdout": false
+   },
+   {
+    "iou": 0.9766708701134931,
+    "reference_pixels": 1561,
+    "lost_pixels": 12,
+    "gained_pixels": 25,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.019630856812000275,
+    "view": "below",
+    "holdout": false
+   },
+   {
+    "iou": 0.9851245816288583,
+    "reference_pixels": 2667,
+    "lost_pixels": 18,
+    "gained_pixels": 22,
+    "new_enclosed_background_pixels": 3,
+    "masked_rgb_mae_linear": 0.007892424240708351,
+    "view": "diagonal",
+    "holdout": true
+   },
+   {
+    "iou": 0.9876252209781968,
+    "reference_pixels": 1687,
+    "lost_pixels": 11,
+    "gained_pixels": 10,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 0.00826334673911333,
+    "view": "lower-diagonal",
+    "holdout": true
+   }
+  ],
+  "visual_seconds": 4.49087,
+  "bindings_equal": true
+ }
+}

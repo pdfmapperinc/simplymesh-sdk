@@ -1,0 +1,66 @@
+{
+ "geometry": [
+  {
+   "bounds_delta": 0.0,
+   "max": 0.0009558425726116,
+   "normal_p95": 4.322650038073434,
+   "p95": 0.0004495634663693433,
+   "uv_p95": null,
+   "violations": []
+  },
+  {
+   "bounds_delta": 0.0,
+   "max": 3.315637057614303e-13,
+   "normal_p95": 0.0,
+   "p95": 1.7493256596889843e-13,
+   "uv_p95": null,
+   "violations": []
+  }
+ ],
+ "intersection": {
+  "address_fields": [
+   "node_part",
+   "mesh",
+   "primitive",
+   "face"
+  ],
+  "allowed_contacts": 15846,
+  "broad_ms": 1.0236330000000602,
+  "build_ms": 0.636125,
+  "complete": true,
+  "confirmed": 0,
+  "degenerate_faces": 0,
+  "diagnostics_truncated": false,
+  "finding_bounds_payload_bytes": 48,
+  "finding_value_size_bytes": 88,
+  "index_capacity_bytes": 1249736,
+  "inherited_findings": 0,
+  "inherited_semantic": 0,
+  "inherited_split_simplex": 0,
+  "narrow_ms": 0.9380759999999396,
+  "new_forbidden": 0,
+  "new_uncertain": 1,
+  "numerically_ambiguous": false,
+  "pair_tests": 16078,
+  "potential_pairs": 16078,
+  "prepare_ms": 1.443791,
+  "remaining_source_forbidden": 0,
+  "retained_findings": 1,
+  "semantic_unknown": 1,
+  "status": "rejected",
+  "stop_reason": "complete",
+  "total_ms": 4.041625,
+  "triangles_indexed": 2561,
+  "types": {
+   "disjoint": 231,
+   "proper_intersection": 1,
+   "shared_edge": 3840,
+   "shared_vertex": 12006
+  },
+  "unmatched_forbidden": 0
+ },
+ "passed": false,
+ "same_payload": true,
+ "same_pivots": true,
+ "world_bounds_delta": 0.0
+}

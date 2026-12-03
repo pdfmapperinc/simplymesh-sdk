@@ -1,0 +1,12 @@
+cargo inspect inventory 17444 None
+cargo sdk 50 unavailable None no accepted LOD
+cargo decimate 50 veto 8722
+pet_bed inspect inventory 12448 None
+pet_bed sdk 50 passed 12448
+pet_bed decimate 50 veto 6224
+mauser inspect inventory 5381 None
+mauser sdk 50 passed 5381
+mauser decimate 50 unavailable None unsupported Blender adapter attribute; preserve original
+buterfly inspect inventory 476 None
+buterfly sdk 50 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly decimate 50 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"

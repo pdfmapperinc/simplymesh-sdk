@@ -1,0 +1,3673 @@
+diff --git a/.github/workflows/native.yml b/.github/workflows/native.yml
+index 24d5cca45aa9deb728923d0f9d6145bd6bccadb8..3e742de5f83fa7b5d290056847bb0ca97672aca4 100644
+--- a/.github/workflows/native.yml
++++ b/.github/workflows/native.yml
+@@ -66,6 +66,10 @@ jobs:
+           cmake --build --preset "$PRESET"
+           ctest --preset "$PRESET"
+           "./build/$PRESET/assetopt" capabilities --json
++          cmake -S research/components -B "build/study-$PRESET" -G Ninja -DBUILD_TESTING=OFF \
++            -DCMAKE_BUILD_TYPE=${{ matrix.configuration }} "-DCMAKE_PREFIX_PATH=$PWD/build/$PRESET/vcpkg_installed/arm64-osx"
++          cmake --build "build/study-$PRESET" --target component_study finding_cost
++          python3 research/components/smoke.py "build/study-$PRESET/component_study"
+ 
+       - name: Bootstrap and test MSVC x64
+         if: runner.os == 'Windows'
+@@ -79,4 +83,7 @@ jobs:
+           cmake --preset "%PRESET%" || exit /b 1
+           cmake --build --preset "%PRESET%" || exit /b 1
+           ctest --preset "%PRESET%" || exit /b 1
+-          "build\%PRESET%\assetopt.exe" capabilities --json || exit /b 1
++          "build\%PRESET%\assetopt.exe" capabilities --json
++          cmake -S research/components -B "build/study-%PRESET%" -G Ninja -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=${{ matrix.configuration }} "-DCMAKE_PREFIX_PATH=%CD%/build/%PRESET%/vcpkg_installed/x64-windows-static" "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded$<$<CONFIG:Debug>:Debug>" || exit /b 1
++          cmake --build "build/study-%PRESET%" --target component_study finding_cost || exit /b 1
++          py -3 research/components/smoke.py "build/study-%PRESET%/component_study.exe" || exit /b 1
+diff --git a/docs/windows-first-run.md b/docs/windows-first-run.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..6e6d8d0f7c4413b8df0d59c27c6bed26b1213b0b
+--- /dev/null
++++ b/docs/windows-first-run.md
+@@ -0,0 +1,73 @@
++# Первый нативный запуск на Windows x64
++
++**READY_TO_TEST. Нативный результат Windows — NOT_TESTED.** Ветка v17 использует SDK 0.6.0. Ниже процедура для x64 Native Tools / Developer PowerShell с активным MSVC x64, Git, Python 3.9+, CMake 3.25+, Ninja и 64-разрядным Blender. Visual Studio 2022 Build Tools с workload «Desktop development with C++» и Windows SDK предоставляет cl.exe и линкер. Системные пути и версию Blender установите для своего компьютера. [Документация Microsoft](https://learn.microsoft.com/en-us/vcpkg/get_started/get-started-msbuild) · [CMake Presets](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html)
++
++## Сборка ядра
++
++Из корня checkout в свежем рабочем каталоге. Используется зафиксированный builtin-baseline из vcpkg.json. Используйте существующий checkout vcpkg на том же commit либо выполните следующий блок один раз.
++
++```powershell
++Get-Command cl, cmake, ninja, git, py
++$baseline = (Get-Content vcpkg.json -Raw | ConvertFrom-Json).'builtin-baseline'
++$vcpkgDir = Join-Path $PWD '.deps\vcpkg'
++git init $vcpkgDir
++git -C $vcpkgDir fetch --depth 1 https://github.com/microsoft/vcpkg.git $baseline
++git -C $vcpkgDir checkout --detach FETCH_HEAD
++if ((git -C $vcpkgDir rev-parse HEAD) -ne $baseline) { throw 'vcpkg baseline mismatch' }
++& "$vcpkgDir\bootstrap-vcpkg.bat" -disableMetrics
++$env:VCPKG_ROOT = $vcpkgDir
++cmake --list-presets
++foreach ($mode in @('debug','release')) {
++  $preset = "win-x64-cpu-$mode"
++  cmake --preset $preset
++  if ($LASTEXITCODE) { throw "configure $preset" }
++  cmake --build --preset $preset
++  if ($LASTEXITCODE) { throw "build $preset" }
++  ctest --preset $preset --output-on-failure
++  if ($LASTEXITCODE) { throw "CTest $preset" }
++}
++```
++
++Триплет цели — x64-windows-static, host — x64-windows. CRT согласуется с Release/Debug. Нужны результаты всех шести CTest в каждой конфигурации. Тесты включают прерывание, тайм-ауты, лимит findings, проверку границ, IPC и транзакций.
++
++## CLI, worker и расширение
++
++Для первого запуска используйте программно созданный GLB. Пример проверяет путь с пробелом и кириллицей. Следующие команды создают новый выходной каталог для каждого запуска и оставляют исходник доступным для сверки.
++
++```powershell
++$rel = Join-Path $PWD 'build\win-x64-cpu-release'
++$cli = Join-Path $rel 'assetopt.exe'
++$worker = Join-Path $rel 'assetopt_worker.exe'
++$run = Join-Path $PWD ("out\первый запуск " + [guid]::NewGuid())
++New-Item -Type Directory -Path $run -Force | Out-Null
++$src = Join-Path $run 'сетка.glb'
++py -3 -c "import sys; from pathlib import Path; sys.path.insert(0,'tests'); from fixture import grid; grid(Path(sys.argv[1]),size=32)" "$src"
++$hash = (Get-FileHash -Algorithm SHA256 $src).Hash
++& $cli version --json
++& $cli capabilities --json
++& $cli inspect $src
++& $cli validate $src
++& $cli roundtrip $src --out (Join-Path $run 'roundtrip.glb')
++$blender = (Get-Command blender.exe).Source
++py -3 tools/run_visual_job.py --worker "$worker" --blender "$blender" "$src" --out (Join-Path $run 'worker job') --levels 1
++if ((Get-FileHash -Algorithm SHA256 $src).Hash -ne $hash) { throw 'Source changed' }
++py -3 tools/package_extension.py --platform windows-x64 --worker "$worker" --blender "$blender" --out "$run"
++$zip = (Get-ChildItem $run -Filter '*.zip' | Select-Object -First 1).FullName
++py -3 tools/test_extension.py "$blender" "$zip"
++py -3 tools/test_extension.py "$blender" "$zip" --gui
++```
++
++Если Blender отсутствует в PATH, присвойте переменной полный путь к blender.exe. Для ручного smoke установите полученный ZIP через Preferences → Get Extensions → Install from Disk. Выберите объект и нажмите Optimize Asset. Проверьте отмену фоновой задачи, отсутствие частично опубликованного результата, отдельную коллекцию успешной задачи, JSON manifest/report, итоговый SHA каждого опубликованного GLB. Повтор с уже существующим выходным каталогом должен завершиться отказом и сохранить прежний результат. В CI за эти случаи отвечают cli_roundtrip_lods, v3_topology_visual_contract, v4_bounded_selection и v5_intersections. Код 2 worker может означать partial. Сверяйте manifest, причины пропущенных LOD и отсутствие незавершённой .assetopt-staging.
++
++## Отдельная сборка компонентного стенда
++
++```powershell
++$study = Join-Path $PWD 'build\study-win-x64-release'
++cmake -S research/components -B "$study" -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF "-DCMAKE_PREFIX_PATH=$rel/vcpkg_installed/x64-windows-static" '-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded$<$<CONFIG:Debug>:Debug>'
++cmake --build "$study" --target component_study finding_cost
++py -3 research/components/smoke.py (Join-Path $study 'component_study.exe')
++$env:TEST_ASSET_ROOT = 'D:\3D Models For Tests'
++& "$study\component_study.exe" inspect (Join-Path $env:TEST_ASSET_ROOT 'Models\buterfly.glb') > (Join-Path $run 'components.json')
++```
++
++Проверьте на x64 характер памяти отдельно. macOS-метод sampled process-tree RSS в меряющем скрипте на Windows не измеряет рабочий набор. Первое измерение должно указать процесс, интервал и включение дочерних Blender/worker. Запишите Windows build, CPU/RAM, версии компилятора/Blender, commit, SHA корпуса и вывод команд. Начните с Low и четырёх компактных профессиональных GLB. Для тяжёлого корпуса нужен отдельный ресурсный прогон. Статус VERIFIED требует результатов нативных сборок, тестов, установки и сравнения QA по тем же входам.
+diff --git a/progress/v17/benchmarks/development-checkpoint.json b/progress/v17/benchmarks/development-checkpoint.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..29c7d8d76b78918778a1f8770d96442632f622f4
+--- /dev/null
++++ b/progress/v17/benchmarks/development-checkpoint.json
+@@ -0,0 +1,102 @@
++{
++ "buterfly/endpoint": {
++  "source_sha": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
++  "status": "verified_reduction",
++  "input_triangles": 476,
++  "changed": 1,
++  "parts": 6,
++  "native_s": 0.022690292,
++  "elapsed_s": 4.298363917,
++  "after": 474
++ },
++ "buterfly/mixed": {
++  "source_sha": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
++  "status": "verified_reduction",
++  "input_triangles": 476,
++  "changed": 1,
++  "parts": 6,
++  "native_s": 0.022025707999999977,
++  "elapsed_s": 4.289144374999999,
++  "after": 474
++ },
++ "cargo/endpoint": {
++  "source_sha": "8cc5b8aa6112967dafe7101f7717060df3f829b4a3bd0743af6da1402ab23db6",
++  "status": "no_change",
++  "input_triangles": 17444,
++  "changed": 0,
++  "parts": 84,
++  "native_s": 0.168989375,
++  "elapsed_s": 0.18165983399999996,
++  "after": null
++ },
++ "cargo/mixed": {
++  "source_sha": "8cc5b8aa6112967dafe7101f7717060df3f829b4a3bd0743af6da1402ab23db6",
++  "status": "no_change",
++  "input_triangles": 17444,
++  "changed": 0,
++  "parts": 84,
++  "native_s": 0.164333208,
++  "elapsed_s": 0.17696458299999995,
++  "after": null
++ },
++ "closed/endpoint": {
++  "source_sha": "be0b66585eb23f1a01d8ea54abeefe6f4eb3ad026a99b187b97ceeeb80caca5d",
++  "status": "no_change",
++  "input_triangles": 5132,
++  "changed": 0,
++  "parts": 2,
++  "native_s": 0.201704333,
++  "elapsed_s": 0.20270691700000004,
++  "after": null
++ },
++ "closed/mixed": {
++  "source_sha": "be0b66585eb23f1a01d8ea54abeefe6f4eb3ad026a99b187b97ceeeb80caca5d",
++  "status": "verified_reduction",
++  "input_triangles": 5132,
++  "changed": 1,
++  "parts": 2,
++  "native_s": 0.08229170799999996,
++  "elapsed_s": 4.156908667,
++  "after": 2572
++ },
++ "gap/endpoint": {
++  "source_sha": "a207f038b756385407417954eed1c96b1e2628e602909d17268119bb29f36725",
++  "status": "no_change",
++  "input_triangles": 24,
++  "changed": 0,
++  "parts": 2,
++  "native_s": 0.004306499999999991,
++  "elapsed_s": 0.005059749999999974,
++  "after": null
++ },
++ "gap/mixed": {
++  "source_sha": "a207f038b756385407417954eed1c96b1e2628e602909d17268119bb29f36725",
++  "status": "no_change",
++  "input_triangles": 24,
++  "changed": 0,
++  "parts": 2,
++  "native_s": 0.004134874999999982,
++  "elapsed_s": 0.00487837499999999,
++  "after": null
++ },
++ "open/endpoint": {
++  "source_sha": "0a0f61d7e4d6c300034682226a21e5f7aef91d3340c3ec2a52b76dc400c1f04f",
++  "status": "verified_reduction",
++  "input_triangles": 5632,
++  "changed": 1,
++  "parts": 2,
++  "native_s": 0.10514649999999998,
++  "elapsed_s": 4.169467541,
++  "after": 5376
++ },
++ "open/mixed": {
++  "source_sha": "0a0f61d7e4d6c300034682226a21e5f7aef91d3340c3ec2a52b76dc400c1f04f",
++  "status": "verified_reduction",
++  "input_triangles": 5632,
++  "changed": 2,
++  "parts": 2,
++  "native_s": 0.09354958400000002,
++  "elapsed_s": 4.354401417,
++  "after": 2816
++ }
++}
+diff --git a/progress/v17/progress-v17.md b/progress/v17/progress-v17.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..ff696af5ff643c576d27d0de0e65af5977de8b74
+--- /dev/null
++++ b/progress/v17/progress-v17.md
+@@ -0,0 +1,719 @@
++# AI Asset Optimizer SDK — Progress Report v17
++
++## 0. Метаданные отчёта
++
++IN_PROGRESS. SDK 0.6.0. M2/M3. main, база 2a6fe06, проверенная реализация v16 f676aca. 2026-12-03 macOS ARM64, Codex семейства GPT-6, вариант и reasoning effort NOT_RECORDED.
++
++# ЧАСТЬ I. ПОСТАВЛЕННАЯ ЗАДАЧА
++
++## 1. Оригинальный текст задания
++
++~~~~text
++# SimplyMesh SDK — Iteration v17
++## Component-Aware Optimization & Practical Asset Coverage
++
++Продолжай разработку существующего SimplyMesh SDK согласно оригинальному техническому заданию v1.1.
++
++Production SDK: 0.6.0.
++
++Коммит реализации v16: `f676aca`.
++
++Коммит отчёта v16: `2a6fe06`.
++
++Изучи AGENTS.md, ROADMAP.md, оригинальное ТЗ и progress/v16/, особенно:
++
++- reports/corpus-classification.md
++- reports/placement-and-selection.md
++- reports/simplifier-audit.md
++- reports/qa-and-readiness.md
++- reports/material-cost.md
++- reports/reference-scans.json
++- benchmarks/professional.json
++- benchmarks/synthetic.json
++- benchmarks/selection.json
++- code-review/implementation.patch
++
++Создай progress/v17/ со всеми ранее утверждёнными поддиректориями. Сохрани полный текст задания и соблюдай действующие правила технической отчётности.
++
++# 1. Стратегическое решение владельца
++
++Основной CPU-функционал SDK продолжаем разрабатывать на macOS ARM64.
++
++После формирования рабочего интегрированного конвейера основную разработку планируется перенести на Windows x64 для масштабных испытаний, сравнений с профессиональными инструментами и оптимизации производительности.
++
++macOS ARM64 остаётся равноправной целевой платформой.
++
++До переноса основной разработки:
++
++- Сохраняй кроссплатформенный C++20.
++- Не добавляй macOS-only зависимости в ядро.
++- Проверяй Windows build presets и переносимость новых модулей.
++- Не отмечай Windows VERIFIED без нативного запуска.
++- Подготовь инструкции первого нативного запуска на Windows.
++
++Владелец имеет следующие коммерческие Blender addons:
++
++- Quad Remesher — доступен на macOS и Windows.
++- Zen UV — доступен владельцу на Windows.
++- UVPackmaster — доступен владельцу на Windows.
++
++Использовать их в будущем исключительно как внешние сравнительные инструменты.
++
++Не копируй их реализацию, не исследуй закрытые бинарные файлы, не обходи лицензирование и не добавляй их в зависимости распространяемого SDK.
++
++# 2. Главная цель v17
++
++Расширить область применимости геометрической оптимизации на реальные статические многокомпонентные модели.
++
++Основные приоритеты:
++
++- AO-003.
++- AO-028.
++- Подготовка к production integration.
++
++Не продолжай исключительно улучшение синтетической сферы.
++
++В v16 доказано, что optimal vertex placement улучшает качество гладких поверхностей. Однако положительный результат на профессиональном корпусе отсутствует.
++
++Необходимо исследовать причины слишком ограниченного допуска и возможность безопасной оптимизации отдельных компонентов сложного ассета.
++
++# 3. Результаты независимого ревью v16
++
++Независимый консультант изучил архив, патч, машинные отчёты и самостоятельно выполнил verify-evidence.py.
++
++Подтверждены:
++
++- 56 контрольных сумм файлов архива.
++- 46 записей source identity.
++- 139 benchmark records.
++- 17 candidate selection decisions.
++- Независимые displacement witnesses.
++- Контрольные projected distances.
++- RGBA IoU и MAE для сохранённой диагональной проекции sphere.
++
++На sphere:
++
++- Original: 5120 треугольников.
++- Production SDK: 4694.
++- Endpoints control: 2560, surface p95 0.001263469.
++- Vertex update: 2560, surface p95 0.000449563.
++- Blender Decimate: 2560, surface p95 приблизительно 0.000383.
++
++Vertex update снизил p95 на 64,4% относительно endpoint control при одинаковых индексах.
++
++Подтверждены положительные результаты на двух отложенных гладких поверхностях.
++
++На профессиональных GLB:
++
++- pet_bed и mauser — только original-compatible fallback.
++- cargo и metla — нет принятого LOD0.
++- buterfly — неподдерживаемый KHR_materials_specular.
++
++AO-003 и AO-028 остаются OPEN.
++
++# 4. Тестовый корпус
++
++Используй актуальную структуру:
++
++3D Models For Tests/
++- AI Models by Levels/
++- AI Tetures models/
++- Models/
++
++В v16 проинвентаризировано:
++
++- 12 AI Models by Levels.
++- 26 AI Tetures models.
++- 8 Models.
++- Всего 46 файлов.
++
++Сохраняй механизм конфигурируемого поиска моделей.
++
++Не изменяй исходники.
++
++Не меняй исторические отчёты.
++
++При добавлении владельцем новых моделей обнови inventory и source identities.
++
++# 5. Аудит ограничений профессиональных моделей
++
++Исследуй в первую очередь:
++
++- pet_bed: 12448 треугольников, 8 компонентов.
++- mauser: 5381 треугольник, 70 компонентов.
++- cargo: 17444 треугольника, 84 компонента.
++- buterfly: 476 треугольников, 2 компонента.
++
++metla используй для ограниченной диагностики без дорогостоящего полного повторного сканирования.
++
++В v16 для metla:
++
++- 28416 треугольников.
++- 295 компонентов.
++- 2563 подтверждённых контакта.
++- Не менее 62973 неопределённых контактов.
++- Полный scan не завершён из-за finding_memory_limit.
++
++Не интерпретируй эти значения как доказательство повреждения всех компонентов.
++
++Не запускай HumanHeart_FBX, Soccer_Shirt и весь тяжёлый AI-корпус на Mac.
++
++robot.FBX остаётся вне текущего статического профиля вследствие rig и animation.
++
++# 6. Component Classification
++
++Разработай диагностический контракт классификации компонентов.
++
++Различай:
++
++- CLEAN_CLOSED.
++- CLEAN_OPEN.
++- FEATURE_SENSITIVE.
++- MATERIAL_SENSITIVE.
++- CONTACT_SENSITIVE.
++- DEFECTIVE.
++- UNSUPPORTED.
++- UNKNOWN.
++
++Допускается другая более обоснованная классификация.
++
++Для каждого компонента фиксируй:
++
++- Geometry и render vertices.
++- Triangle count.
++- Границы.
++- Manifoldness.
++- Winding.
++- Bow-tie.
++- Self-intersections.
++- Material bindings.
++- UV.
++- Normal/tangent attributes.
++- Bounds.
++- Толщину и зазоры, где их возможно измерить.
++- Контакты с другими компонентами.
++- Допустимые стратегии оптимизации.
++
++Не считай отдельные компоненты автоматически дефектами.
++
++Не считай открытые поверхности автоматически повреждёнными.
++
++Не объявляй контакты намеренными без доказательств.
++
++# 7. Component Contact Graph
++
++Исследуй построение графа взаимодействий между частями объекта.
++
++Узлы — стабильные идентификаторы компонентов.
++
++Рёбра — геометрическая близость, контакты или пересечения.
++
++Различай:
++
++- Внутренние самопересечения компонента.
++- Контакты между компонентами.
++- Coplanar overlap.
++- Близкие независимые поверхности.
++- Численно неопределённые контакты.
++
++Используй существующие BVH/AABB структуры.
++
++Не выполняй бесконтрольный полный перебор пар.
++
++При превышении лимитов используй явный статус неполной диагностики.
++
++Неполный scan не является подтверждением безопасности.
++
++# 8. Selective Component Optimization
++
++Реализуй ограниченный экспериментальный режим:
++
++1. Анализ всего ассета.
++2. Выделение компонентов.
++3. Определение допустимых компонентов для упрощения.
++4. Защита контактных зон.
++5. Генерация кандидатов.
++6. Сохранение неподдерживаемых компонентов без изменений.
++7. Сборка полного объекта.
++8. Глобальная Geometry, Intersection, Material и Visual QA.
++9. Повторное декодирование GLB.
++10. Проверка identity.
++
++Используй существующий production simplifier там, где он применим.
++
++Используй meshopt_simplifyWithUpdate только для компонентов, удовлетворяющих подтверждённому профилю v16.
++
++Не распространяй новый vertex-update метод на повреждённые поверхности без необходимого доказательства безопасности.
++
++Не присваивай изменённым треугольникам ложную точную provenance.
++
++Сохраняй геометрические координаты, transforms, pivots и material bindings неизменяемых частей.
++
++# 9. Защита контактов и конструктивных особенностей
++
++Не допускай:
++
++- Новых запрещённых пересечений.
++- Новых неопределённых контактов.
++- Уничтожения зазоров.
++- Слияния независимых деталей.
++- Исчезновения частей.
++- Нарушения открытых контуров.
++- Изменения намеренных отверстий.
++- Потери материала.
++- Нарушения UV-швов.
++- Некорректного изменения нормалей.
++
++Если невозможно доказать безопасное изменение компонента рядом с существующим контактом, сохраняй его или соответствующую область без изменений.
++
++Не ослабляй Intersection Gate.
++
++Не разрешай общий рост числа контактов только потому, что вход уже содержит дефекты.
++
++Не принимай локальную проверку изолированного компонента вместо глобальной проверки собранного объекта.
++
++# 10. Normal Map и Tangent-sensitive Assets
++
++На профессиональных моделях имеются normal maps и tangents.
++
++Не блокируй весь анализ модели только вследствие наличия таких атрибутов.
++
++Однако оптимизация соответствующего компонента допустима только при подтверждённой сохранности его material semantics.
++
++Различай:
++
++- Неизменённые normal-mapped компоненты.
++- Компоненты с изменённой топологией.
++- Компоненты с изменёнными позициями.
++- Компоненты с изменёнными normals или UV.
++
++Не переносись автоматически на новый tangent frame.
++
++Не удаляй normal maps ради успешного Geometry QA.
++
++Полноценная интеграция MikkTSpace и Normal Map Casting остаётся отдельной будущей задачей.
++
++# 11. KHR_materials_specular
++
++Исследуй отказ декодирования buterfly.
++
++Определи:
++
++- Фактическую структуру material extension.
++- Активные texture bindings.
++- Используемые UV sets.
++- Texture transforms.
++- Необходимые corner attributes.
++- Требования сохранения при оптимизации.
++
++Официальная спецификация:
++
++https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Khronos/KHR_materials_specular
++
++Если семантику расширения возможно безопасно сохранить без перепроекции и изменения material graph, реализуй ограниченный lossless pass-through.
++
++Проверяй записанный GLB и внешний вид.
++
++Не игнорируй extension и не удаляй его для успешного декодирования.
++
++Если полноценная поддержка требует более значительной работы, сохрани точный blocker.
++
++# 12. Оптимизация открытых компонентов
++
++Исследуй возможность применения существующего безопасного simplifier к корректным открытым поверхностям внутри составных моделей.
++
++Сохраняй действующий boundary contract.
++
++Отдельно диагностируй:
++
++- Точное сохранение граничных сегментов.
++- Геометрическое сохранение физической границы.
++- Сохранение просветов.
++- Защиту тонкой геометрии.
++
++Не меняй production thresholds в этой итерации.
++
++Не разрешай новый vertex-update путь для открытых поверхностей без отдельной проверки.
++
++# 13. Synthetic Component Corpus
++
++Создай компактные независимые fixtures:
++
++- Несколько раздельных замкнутых компонентов.
++- Замкнутый объект рядом с открытой поверхностью.
++- Две близкие детали с конструктивным зазором.
++- Соприкасающиеся компоненты.
++- Намеренно пересекающиеся детали с известным ground truth.
++- Одна повреждённая и одна корректная компонента.
++- Несколько материалов.
++- Normal-mapped компонент, который должен остаться неизменным.
++- Тонкая локальная стенка внутри объёмного объекта.
++- Случай, когда изолированное упрощение создаёт новый контакт в общей сцене.
++
++Проверь положительные и отрицательные сценарии.
++
++Зафиксируй development и holdout.
++
++Заморозь параметры до независимой validation.
++
++# 14. Реальные сравнительные эксперименты
++
++На выбранных компактных профессиональных моделях сравни:
++
++A. SDK 0.6.0.
++
++B. Component-aware diagnostic classification.
++
++C. Selective component simplification.
++
++D. Selective component simplification с допустимым optimal vertex placement.
++
++E. Blender Decimate как внешний benchmark.
++
++Не сравнивай результаты с различными геометрическими references без явного объяснения.
++
++Измеряй:
++
++- Общее количество компонентов.
++- Допущенные компоненты.
++- Защищённые компоненты.
++- Неизменённые компоненты.
++- Triangle reduction по компонентам и всему ассету.
++- Render vertices.
++- Geometry bytes.
++- Image bytes.
++- Total GLB bytes.
++- Geometry QA.
++- Intersection QA.
++- Material QA.
++- Visual QA.
++- Runtime.
++- Peak RSS.
++
++Главный желательный результат — хотя бы один профессиональный объект, получивший реально оптимизированный LOD0 при сохранении всех обязательных проверок.
++
++Не считай неизменённую копию успешным сокращением геометрии.
++
++# 15. Подготовка сравнения с Quad Remesher
++
++Владелец имеет установленный Quad Remesher на macOS.
++
++Если плагин доступен в используемой версии Blender и лицензия позволяет сравнительное тестирование, допускается небольшой исследовательский benchmark.
++
++Не делай его обязательной частью критического пути v17.
++
++Используй одну компактную корректную модель и при наличии ресурсов одну проблемную AI-модель.
++
++Сохраняй:
++
++- Версию Quad Remesher.
++- Параметры.
++- Quad count.
++- Triangle count после триангуляции.
++- Boundary preservation.
++- Geometry QA.
++- Silhouette.
++- Triangle quality.
++- Компоненты.
++- Runtime.
++- Peak RAM.
++
++Различай ретопологию и обычное упрощение.
++
++Если после ретопологии материалы потеряны, оценивай результат как geometry-only.
++
++Не сравнивай такой результат с полностью готовым текстурированным LOD без соответствующей оговорки.
++
++При отсутствии рабочего доступа укажи NOT_TESTED.
++
++Zen UV и UVPackmaster оставь для последующих Windows experiments.
++
++# 16. Intersection Engine Resource Audit
++
++На metla v16 обнаружен finding_memory_limit.
++
++Исследуй причину роста количества хранимых contact findings.
++
++Разделяй:
++
++- Broad-phase pairs.
++- Confirmed findings.
++- Semantic unknown.
++- Numerically ambiguous.
++- Memory per finding.
++- Diagnostic storage.
++- Данные, необходимые для доказательной проверки.
++
++Допускается исследование компактного представления, streaming и bounded diagnostics.
++
++Не удаляй сведения, необходимые для корректного сопоставления inherited и new contacts.
++
++Не объявляй сканирование полным, если проверена только часть пар.
++
++Не переписывай весь Intersection Engine в v17.
++
++# 17. Quality Gates
++
++Сохраняй существующие строгие LOD0 thresholds:
++
++- Surface p95 ≤ 0.0005 диагонали.
++- Sampled max ≤ 0.002 диагонали.
++- Normal p95 ≤ 20°.
++- UV p95 ≤ 0.015 для применимых конфигураций.
++- Silhouette IoU ≥ 0.995.
++- Cycles MAE ≤ 0.04.
++- Existing enclosed pixels gate.
++- Boundary preservation.
++- Topology safety.
++- Intersection safety.
++- Material preservation.
++- Pivot preservation.
++- Decoded GLB validation.
++- SHA-256 identity.
++
++Не ослабляй пороги ради достижения бюджета.
++
++Сохраняй независимую финальную визуальную проверку.
++
++# 18. Сохранение предыдущих результатов
++
++Обязательные регрессии:
++
++- Scoop independent LOD0: 23454.
++- Scoop staged LOD1: 20754.
++- WebP pass-through: 2560.
++- WebP corrected atlas.
++- rock-3 production LOD0: 9476.
++- rock-3 exact REPACK.
++- PBR development и holdout.
++- Sphere vertex update: 2560.
++- Ellipsoid и variable curvature.
++- Thin-wall protection.
++- Weld negative controls.
++- Intersection Guard.
++- Provenance.
++- Safe fallback.
++- Cancellation.
++- Resource limits.
++- Неизменность исходников.
++
++AO-026 не продолжай в v17.
++
++AO-006 сохраняй открытой до отдельного исследования безопасного компактного экспорта.
++
++# 19. Windows Readiness
++
++Подготовь актуальную инструкцию нативной сборки Windows x64:
++
++- Необходимые компиляторы и инструменты.
++- CMake presets.
++- vcpkg configuration.
++- Сборка Debug и Release.
++- CTest.
++- CLI smoke tests.
++- Blender extension installation.
++- Worker launch.
++- Unicode paths.
++- Пути с пробелами.
++- Cancellation.
++- Resource limits.
++- Atomic publication.
++- Логи.
++- Использование общего тестового корпуса.
++
++Не добавляй неподтверждённые инструкции как проверенные.
++
++Отделяй Windows READY_TO_TEST от Windows VERIFIED.
++
++Если Windows runner недоступен, сохраняй NOT_TESTED.
++
++# 20. Критерии завершения v17
++
++Обязательные:
++
++- Установлены причины отказов на профессиональных моделях.
++- Разработан component classification contract.
++- Исследована component-aware optimization.
++- Проверены межкомпонентные контакты.
++- Выполнены независимые synthetic tests.
++- Выполнены ограниченные реальные эксперименты.
++- Сохранены все действующие Quality Gates.
++- Подтверждена неизменность исходников.
++- Сохранены предыдущие регрессии.
++- Подготовлена Windows readiness documentation.
++
++Желательные:
++
++- Хотя бы один реально оптимизированный профессиональный GLB.
++- Сохранение сложных неизменяемых компонентов внутри оптимизированного объекта.
++- Повтор положительного результата на независимой модели.
++- Подтверждённый безопасный pass-through KHR_materials_specular.
++- Установлена причина чрезмерного расхода памяти contact scan.
++
++Не закрывай AO-003 и AO-028 преждевременно.
++
++# 21. Ограничения
++
++Не реализовывай сейчас:
++
++- Полноценную новую ретопологию.
++- Нативный FBX importer.
++- Skinning optimization.
++- Animation optimization.
++- Полноценный Normal Map Baker.
++- Новый Material Casting pipeline.
++- KTX2.
++- Texture compression.
++- Visibility.
++- Collision.
++- HLOD.
++- Impostors.
++- CUDA.
++- Metal.
++
++Новый component-aware backend первоначально работает в исследовательском режиме.
++
++Не изменяй штатную кнопку Optimize Asset до независимого технического ревью.
++
++Production SDK остаётся 0.6.0.
++
++# 22. Материалы независимого ревью
++
++В progress/v17/ сохрани:
++
++- Component classification.
++- Component contact graphs.
++- Original / Selective Optimization comparisons.
++- Wireframes.
++- Защищённые и оптимизированные компоненты.
++- Geometry и Material QA.
++- Visual QA.
++- Реальные и синтетические бенчмарки.
++- Runtime и Peak RSS.
++- Причины veto.
++- Intersection memory diagnostics.
++- Specular extension report.
++- Quad Remesher benchmark, если выполнен.
++- Windows readiness documentation.
++- Полный Git diff.
++- Reproduction instructions.
++- Автономный verify-evidence.py.
++
++Сохраняй все обязательные матрицы соответствия ТЗ, реестр AO-XXX и состояние One-Click Pipeline.
++
++После каждого существенного этапа сохраняй промежуточные проверенные Git-коммиты.
++
++Выполни применимые Release, Debug, ASan/UBSan и Blender regression tests.
++
++Создай итоговый коммит реализации и отдельный коммит отчёта.
++
++Не изменяй исторические отчёты.
++
++Не копируй пользовательские или коммерческие модели и плагины в распространяемые архивы без разрешения.
++
++Не переходи самостоятельно к v18.
++
++Приступай непосредственно к реализации.
++~~~~
++
++## 2. Интерпретация задачи
++
++Исследовать поэлементный допуск при обязательной проверке всего записанного ассета. Режим независим от штатной кнопки.
++
++## 3. Первоначальный план
++
++Development: разнесённые замкнутые детали, смешанная плоскость и сфера, близкие детали; профессиональные cargo и buterfly. Holdout: контакт, пересечение, повреждённая и целая деталь, normal-mapped материал, локальная тонкая стенка и контрпример локального QA; реальные pet_bed и mauser. Сначала baseline и источники, затем классификатор/контакты, отдельный endpoint и ограниченный закрытый update при 50% остатка. Не более двух кандидатов, отбор по шести видам и независимая финальная проверка двух. На metla одна ограниченная диагностическая выборка без попытки завершить полный scan. Затем регрессии, Windows runbook и архив.
++
++## 4. Критерии приёмки
++
++Обязательны полный scan для допуска, независимый контроль неизменённых углов и payload после decode, strict v16 geometry/topology/visual gates, реальные отказы и бюджеты. Желаемое сокращение на профессиональном объекте подтверждается только полным QA. Для specular первичный профиль ограничен проверяемыми scalar factors.
++
++# ЧАСТЬ II. ФАКТИЧЕСКИЙ ПРОГРЕСС
++
++## 5. Executive Summary
++
++IN_PROGRESS
++
++## 6. Хронология выполнения задачи
++
++Исходная база и разделение dev/holdout зафиксированы до реализации. Совпали 46/46 исходных SHA v16. Базовый SDK и Decimate повторены на четырёх выбранных GLB. В ограниченном проходе metla остановка произошла после 512 findings. В development на buterfly проход обоих visual этапов при 476 → 474, для mixed closed 5132 → 2572. Сохранена защита граней внутри областей соседних AABB. Проверена стационарная граница contact zone. Ревизия c6b46e6 зафиксирована до validation. После заморозки pet_bed и mauser не получили допустимую изменённую деталь. На контрпримере к локальному QA новый неопределённый контакт правильно отклонён. Внешние Decimate и исходный material pass-through проверены отдельными запусками. Дополнительные normalframe и affineframe отделили защиту normal map от вырожденной UV на исходном кубе materials. На первом контроле принята сфера при сохранении 768 граней соседа. На втором новые вырождения остановили локальный кандидат. Допуски после заморозки не менялись.
++
++## 7. Выполнение поставленных требований
++
++IN_PROGRESS
++
++## 8. Реализованная функциональность
++
++IN_PROGRESS
++
++## 9. Подробности реализации алгоритмов
++
++IN_PROGRESS
++
++## 10. Архитектурные изменения
++
++IN_PROGRESS
++
++## 11. Изменённые файлы проекта
++
++IN_PROGRESS
++
++## 12. Эксперименты и исследования
++
++IN_PROGRESS
++
++## 13. Benchmark Results
++
++IN_PROGRESS
++
++## 14. Сравнение с предыдущими версиями
++
++IN_PROGRESS
++
++## 15. Сравнение с альтернативными алгоритмами
++
++IN_PROGRESS
++
++## 16. Visual Quality Assurance
++
++IN_PROGRESS
++
++## 17. Тестирование
++
++IN_PROGRESS
++
++## 18. Регрессии
++
++IN_PROGRESS
++
++## 19. Текущее соответствие техническому заданию
++
++IN_PROGRESS
++
++## 20. Текущая архитектура проекта
++
++IN_PROGRESS
++
++## 21. Platform Support Matrix
++
++IN_PROGRESS
++
++## 22. Известные проблемы и технический долг
++
++IN_PROGRESS
++
++## 23. Максимальная автоматизация — One-Click Pipeline
++
++IN_PROGRESS
++
++## 24. Итоговая оценка выполнения задачи
++
++IN_PROGRESS
++
++## 25. Independent Technical Review
++
++IN_PROGRESS
++
++## 26. Рекомендуемые следующие этапы
++
++IN_PROGRESS
+diff --git a/progress/v17/reports/source-before.json b/progress/v17/reports/source-before.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..700bafefa31d24cdff9074fa0d5be3b0c132896f
+--- /dev/null
++++ b/progress/v17/reports/source-before.json
+@@ -0,0 +1,48 @@
++{
++ "AI Models by Levels/Low level/Scoop/meshy-2026-11-30T16-09-31-033Z.glb": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
++ "AI Models by Levels/Medium level/ships/1/meshy-2026-11-30T16-14-48-295Z.glb": "2f3e3574c1fe1e30f29e845e1c680f40e25a6f420953be2af8be4dbe0a283b0d",
++ "AI Models by Levels/Medium level/ships/2/meshy-2026-11-30T16-14-56-772Z.glb": "aa97e0d7235558fb6d06fbaaff1c97d4beddb17a8cbd053f2e9b9b250d086d41",
++ "AI Models by Levels/Medium level/drying rack with laundry/meshy-2026-11-30T16-07-40-836Z.glb": "f8ddea1d42d66db634dc97efad0f36838d2fc2ddf1ed5f99944c694d18509467",
++ "AI Models by Levels/Medium level/fish-drying rack/meshy-2026-11-30T16-07-50-775Z.glb": "7d60f037732a40e42b42151fa1dbe1be31fb315e6b8636f622970c921bd99d52",
++ "AI Models by Levels/Medium level/stump with an axe/meshy-2026-11-30T16-15-43-940Z.glb": "d2f548d25b07fe2e257ae0d630e80a924e978a089a32d57d4ca2cc4011aca30e",
++ "AI Models by Levels/Medium UP Level/woodshed/1/meshy-2026-11-30T16-16-29-662Z.glb": "0ef5125e6bb12be46ca36cb211a6617651d7c7c4960ddc0bd719b4b89ef990b9",
++ "AI Models by Levels/Medium UP Level/woodshed/2/meshy-2026-11-30T16-16-46-712Z.glb": "9c2821bdacea69d5c6d7cacb815514fd7bacd929412b245caa8df530993c5ccf",
++ "AI Models by Levels/Medium UP Level/Ship Repair/1/meshy-2026-11-30T16-12-51-128Z.glb": "aef23f4ddf476e989ca23431fdea5545b3df4d785027083c38c93054a95126ce",
++ "AI Models by Levels/Medium UP Level/food counter/meshy-2026-11-30T16-09-19-696Z.glb": "91964d231e438cbe08c5d9f1f7bbd39fe763156002a4dbf93e13eef54834988b",
++ "AI Models by Levels/Medium UP Level/alcove/meshy-2026-11-29T17-40-01-612Z.glb": "2e350b8b6df98c86350c10ea50767162b1b0db313daac034121bf1a06d82afef",
++ "AI Models by Levels/Top level - Ship repair/meshy-2026-11-30T16-14-38-349Z.glb": "cb55d39919864810942571498831a93cd120205797ffaf8181a434579e882752",
++ "AI Tetures models/stump/meshy-2026-11-28T20-20-44-448Z.glb": "a83b7765df5a7c799da9d287fd94194d56d38505f2f128fb2209e68be8a1e139",
++ "AI Tetures models/boards - 1/meshy-2026-11-28T18-54-36-505Z.glb": "7df6c12b2724fb8c2bd50ef26674934fff5c086973e9edd9d1b56e7143541b31",
++ "AI Tetures models/broken carpet/meshy-2026-11-28T18-44-02-088Z.glb": "83bf5f873e3cc43739662a61b3b8d52a9219b7357f273857bf3a3bdc0454f007",
++ "AI Tetures models/scroll/meshy-2026-11-28T19-04-48-221Z.glb": "057b8a691ed59d4289ef51e1b05599362b1b5a46677bbc6eb85583acb22718af",
++ "AI Tetures models/bottle - 1/meshy-2026-11-28T18-53-29-756Z.glb": "014ee34567a04f45c771313903d79ab7d178f9a1e4ad665e2cf4693ac3b0ab63",
++ "AI Tetures models/rock - 1/meshy-2026-11-28T18-49-49-685Z.glb": "737e160f284dd65bf6354d9dfe45acf0d722f8b2e6999cf36c9257c670a9deed",
++ "AI Tetures models/wood - 1/meshy-2026-11-28T18-51-10-469Z.glb": "9b5d3ac32290522deb7f0335cabf10b46b90292992529e9ada266df608ee50a7",
++ "AI Tetures models/carpet - 1/meshy-2026-11-28T20-12-41-819Z.glb": "3b88dd06d40cd55cb16ebdde50b5713d39b0f77fabbcba1d5a2ae77d10920c78",
++ "AI Tetures models/broken box - 2/meshy-2026-11-28T20-29-14-851Z.glb": "00e229fefa845a6b9b2830a218eebd4cc126ea978b3dc843a080efb1dca513e8",
++ "AI Tetures models/rope - 1/meshy-2026-11-28T19-06-22-479Z.glb": "085aad77396c5588c1331e315efccd4e8253001031a5c8e00a8f073383e48736",
++ "AI Tetures models/wood - 4/meshy-2026-11-28T19-01-20-156Z.glb": "4ed21fbcbaef569bbd012d9c090053ad389466197cb44fa698ada9ea6b261769",
++ "AI Tetures models/wood - 3/meshy-2026-11-28T19-01-15-306Z.glb": "07f20959e4b81ea524ee5bc27d703c3dc9bf62c59a7e98b8e69a767c3e9cff30",
++ "AI Tetures models/bottle - 3/meshy-2026-11-28T18-55-00-351Z.glb": "426e20f4c652071f0986543a40f13c309dbc7942b3bd9de4ae2314cf399dd8ad",
++ "AI Tetures models/rock - 3/meshy-2026-11-28T18-58-23-840Z.glb": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
++ "AI Tetures models/bottle - 4/meshy-2026-11-28T18-56-17-271Z.glb": "e42c19fce0d931ef09214b49caec931673f0336b8ef3d3158f2b973af56a63b7",
++ "AI Tetures models/rock - 4/meshy-2026-11-28T18-58-31-202Z.glb": "32c714925eb71bdb08d50972b9afacb12cd110f1ffb59d4917905d5eb1f96724",
++ "AI Tetures models/cart/meshy-2026-11-28T20-24-31-103Z.glb": "1874c604ed308c6880038e2977cc3b9a311016e72a6b13540b269ebdeb1109bb",
++ "AI Tetures models/bottle - 2/meshy-2026-11-28T18-53-54-828Z.glb": "76be56760a4a1f9f6ce0269010012578b1b29ceac2b54d98fd1c57b638eda222",
++ "AI Tetures models/rock - 2/meshy-2026-11-28T18-57-44-895Z.glb": "d63775c8f01f41d30e3a561e925155f10024602cd798e858e65e702a2fdc909e",
++ "AI Tetures models/wood - 2/meshy-2026-11-28T18-51-18-621Z.glb": "effd32f149928c79a82588f59e03d8969d1ca1a51c042876a4ee113491e174fe",
++ "AI Tetures models/carpet - 2/meshy-2026-11-28T20-17-55-041Z.glb": "ee0f151500e92abed5eb759ff1efab218adec4f5ddae47107b3e4844e6102c96",
++ "AI Tetures models/things/1/meshy-2026-11-28T19-07-57-913Z.glb": "87c2245a122b31af1753b1bed29fb7f0af587035f81db172d90b50a5e8a277ae",
++ "AI Tetures models/carpet - 3/meshy-2026-11-28T20-19-20-847Z.glb": "f25bd7f865f888ff51ced4d31b088f17a0ee8d1bfde22244ad7184a2ed405fc9",
++ "AI Tetures models/bag/meshy-2026-11-28T18-45-52-964Z.glb": "04db84c82071c931c57c991fbdc6631195dd7292735d33a20454d6ac9fd4c8b1",
++ "AI Tetures models/broken box - 1/meshy-2026-11-28T18-46-51-430Z.glb": "8509b5744fa126c35656a6f23777975f9708cb146d8166afd283439b861d63ff",
++ "AI Tetures models/broken barrel - 1/meshy-2026-11-28T18-56-07-492Z.glb": "78885716b84f0a0591be0334ca19ee5abdaf72b5833af177eec7a1b4486e993e",
++ "Models/buterfly.glb": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
++ "Models/cargo.glb": "8cc5b8aa6112967dafe7101f7717060df3f829b4a3bd0743af6da1402ab23db6",
++ "Models/HumanHeart_FBX.fbx": "dcefc9bb739c2d21721d9bb88ce9668e6c5596a234237adee4411d1399e42ec3",
++ "Models/Soccer_Shirt.glb": "03088f4f16a9e9e5d3c72ec5808efbff7b8721176ea1871fb6bb9f4db773db73",
++ "Models/metla.glb": "06c241331382153667f3477df3da1cfd46f8182f5781f8260b823015b5aee801",
++ "Models/robot.FBX": "1beb0a1eac68b4d15e8b9fa559aa4e24915cb6a19423e8cf966de609ae75533f",
++ "Models/mauser.glb": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
++ "Models/pet_bed.glb": "f030260592c7e604f58a23834894e16752489fedd9bec050a299fd88e4aa0838"
++}
+diff --git a/research/adaptive_geometry/CMakeLists.txt b/research/adaptive_geometry/CMakeLists.txt
+index 6562c5a9d33a5f4c67c1d505931404d85074f0b1..d50d6b9f96bac57fc35c0c4c797281ecd27378a2 100644
+--- a/research/adaptive_geometry/CMakeLists.txt
++++ b/research/adaptive_geometry/CMakeLists.txt
+@@ -4,5 +4,8 @@ set(CMAKE_CXX_STANDARD 20)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ find_package(meshoptimizer CONFIG REQUIRED)
+ add_subdirectory(../geometry_benchmark baseline_study EXCLUDE_FROM_ALL)
++add_library(placement_kernel STATIC placement_kernel.cpp)
++target_link_libraries(placement_kernel PUBLIC assetopt_backend_cpu meshoptimizer::meshoptimizer)
++target_include_directories(placement_kernel PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+ add_executable(placement placement.cpp)
+-target_link_libraries(placement PRIVATE assetopt_backend_cpu meshoptimizer::meshoptimizer)
++target_link_libraries(placement PRIVATE placement_kernel)
+diff --git a/research/adaptive_geometry/placement.cpp b/research/adaptive_geometry/placement.cpp
+index a2e1bf488dcc2e09bc1abb77a39e0e60035d4154..33d935349b1f1eac547026c93c1b4221714b8218 100644
+--- a/research/adaptive_geometry/placement.cpp
++++ b/research/adaptive_geometry/placement.cpp
+@@ -1,3 +1,4 @@
++#include "placement_kernel.hpp"
+ // Offline diagnostic candidate generator. The visual host handles final
+ // admission.
+ #include "assetopt/backend.hpp"
+@@ -10,14 +11,10 @@
+ #include <cmath>
+ #include <fstream>
+ #include <iostream>
+-#include <meshoptimizer.h>
+-#include <numeric>
+-#include <set>
+ 
+ using namespace assetopt;
+ using Json = nlohmann::json;
+ using Clock = std::chrono::steady_clock;
+-using D3 = std::array<double, 3>;
+ static double ms(Clock::time_point t) {
+   return std::chrono::duration<double, std::milli>(Clock::now() - t).count();
+ }
+@@ -25,41 +22,6 @@ static void require(bool b, const char *why) {
+   if (!b)
+     throw InputError(why);
+ }
+-static D3 diff(const Vec3 &a, const Vec3 &b) {
+-  return {double(a[0]) - b[0], double(a[1]) - b[1], double(a[2]) - b[2]};
+-}
+-static D3 cross(D3 a, D3 b) {
+-  return {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2],
+-          a[0] * b[1] - a[1] * b[0]};
+-}
+-static double dot(D3 a, D3 b) {
+-  return std::inner_product(a.begin(), a.end(), b.begin(), 0.0);
+-}
+-static D3 normal(const Primitive &p, size_t f) {
+-  const auto pos = [&](int j) -> const auto & {
+-    return p.positions.at(p.corners.at(3 * f + j).vertex);
+-  };
+-  return cross(diff(pos(1), pos(0)), diff(pos(2), pos(0)));
+-}
+-static double volume(const Primitive &p) {
+-  double x = 0;
+-  const auto origin = p.positions.at(p.corners.front().vertex);
+-  for (size_t i = 0; i < p.corners.size() / 3; ++i)
+-    x += dot(diff(p.positions[p.corners[3 * i].vertex], origin), normal(p, i)) /
+-         6;
+-  return x;
+-}
+-static void clean(const MeshAnalysis &a) {
+-  require(!a.geometry.boundary_edges, "open_boundary");
+-  require(a.edge_components == 1 && a.geometry.components == 1,
+-          "multiple_components");
+-  require(!a.geometry.nonmanifold_edges &&
+-              !a.geometry.inconsistent_winding_edges &&
+-              !a.geometry.degenerate_triangles &&
+-              !a.geometry.degenerate_uv_triangles && a.bow_ties.empty() &&
+-              !a.coincident_faces,
+-          "defective_topology");
+-}
+ static void contacts(const SceneAsset &s) {
+   auto r = intersections(s);
+   require(r.complete && r.report.at("confirmed") == 0 &&
+@@ -67,8 +29,10 @@ static void contacts(const SceneAsset &s) {
+               r.report.at("numerically_ambiguous") == false,
+           "source_or_result_contacts");
+ }
+-static void generate(const std::string &method, const char *source,
+-                     const char *destination, double ratio, Json &r) {
++static void generate(const std::string &method,
++                     const std::filesystem::path &source,
++                     const std::filesystem::path &destination, double ratio,
++                     Json &r) {
+   require(method == "update" || method == "endpoints" || method == "attr",
+           "unknown_method");
+   require(std::isfinite(ratio) && ratio > 0 && ratio < 1, "invalid_ratio");
+@@ -80,152 +44,27 @@ static void generate(const std::string &method, const char *source,
+           "multiple_meshes_primitives_or_instances");
+   auto &p = asset.scene.meshes[0].primitives[0];
+   require(p.corners.size() / 3 <= 65536, "face_resource_limit");
+-  auto topo = analyze(p);
+-  clean(topo);
++  check_placement_topology(analyze(p));
+   for (auto &m : asset.document.value("materials", Json::array()))
+     require(!m.contains("normalTexture"), "tangent_frame_unverified");
+-  for (auto &a : p.attributes)
++  t = Clock::now();
++  for (const auto &a : p.attributes)
+     require((a.semantic == "NORMAL" && a.width == 3) ||
+                 (a.semantic == "TEXCOORD_0" && a.width == 2),
+             "unsupported_corner_attribute");
+-  t = Clock::now();
+   contacts(asset.scene);
+   r["input_intersection_ms"] = ms(t);
+-  const auto &b = topo.geometry.bounds;
+-  double diag = b.diagonal();
+-  for (size_t a = 0; a < 3; a++)
+-    require((b.max[a] - b.min[a]) / diag > .015, "thin_extent");
+-  std::vector<bool> fixed = topo.protected_vertices;
+-  for (auto &[edge, incident] : topo.edges) {
+-    if (incident.size() != 2)
+-      continue;
+-    auto u = normal(p, incident[0].face), v = normal(p, incident[1].face);
+-    if (dot(u, v) <
+-        std::cos(35 * std::acos(-1.) / 180) * std::sqrt(dot(u, u) * dot(v, v)))
+-      fixed[edge.first] = fixed[edge.second] = true;
+-  }
+-  std::vector<Index> extra;
+-  for (size_t i = 0; i < fixed.size(); ++i)
+-    if (fixed[i])
+-      extra.push_back(Index(i));
+-  const size_t target = std::clamp<size_t>(
+-      std::llround(p.corners.size() / 3 * ratio), 1, p.corners.size() / 3 - 1);
+-  SimplifierTrace trace;
+-  SimplificationTuning tuning{};
+-  tuning.trace = &trace;
+-  tuning.additional_locks = extra;
+-  t = Clock::now();
+-  auto endpoint = cpu_backend().simplify(p, target, .002f, tuning);
+-  r["attribute_generator_ms"] = ms(t);
+-  require(!trace.input_indices.empty(), "no_trace");
+-  std::vector<Index> wedge_vertex(p.wedge_count, no_origin);
+-  for (auto c : p.corners)
+-    wedge_vertex[c.wedge] = c.vertex;
+-  std::vector<float> weights, attrs;
+-  for (auto &a : p.attributes)
+-    for (unsigned j = 0; j < a.width; ++j)
+-      weights.push_back(a.semantic == "NORMAL" ? .25f : .20f);
+-  for (size_t w = 0; w < p.wedge_count; ++w)
+-    for (auto &a : p.attributes)
+-      attrs.insert(attrs.end(), a.values[w].begin(),
+-                   a.values[w].begin() + a.width);
+-  auto pos = trace.normalized_positions;
+-  auto indices = trace.input_indices;
+-  float error = endpoint.estimated_error;
+-  r["requested_triangles"] = target;
+-  r["locked_wedges"] =
+-      std::count_if(trace.explicit_locks.begin(), trace.explicit_locks.end(),
+-                    [](auto x) { return x != 0; });
+-  r["weights"] = weights;
+-  r["target_error_diagonal"] = .002;
+-  r["method"] = method;
+-  t = Clock::now();
+-  if (method == "attr")
+-    indices = trace.output_indices;
+-  else {
+-    size_t n = meshopt_simplifyWithUpdate(
+-        indices.data(), indices.size(), pos.front().data(), pos.size(),
+-        sizeof(Vec3), attrs.empty() ? nullptr : attrs.data(),
+-        weights.size() * sizeof(float),
+-        weights.empty() ? nullptr : weights.data(), weights.size(),
+-        trace.explicit_locks.data(), target * 3, .002f,
+-        meshopt_SimplifyLockBorder | meshopt_SimplifyErrorAbsolute, &error);
+-    indices.resize(n);
+-  }
+-  r["update_api_ms"] = ms(t);
+-  r["internal_error"] = error;
+-  require(indices.size() >= 3 && indices.size() % 3 == 0, "empty_indices");
+   auto scene = asset.scene;
+-  auto &dst = scene.meshes[0].primitives[0];
+-  dst.corners.clear();
+-  for (auto w : indices)
+-    dst.corners.push_back({wedge_vertex.at(w), w});
+-  auto before_move = dst;
+-  std::vector<bool> used(p.wedge_count), assigned(p.positions.size());
+-  for (auto w : indices)
+-    used[w] = true;
+-  double maxmove = 0;
+-  size_t moved = 0;
+-  t = Clock::now();
+-  if (method == "update")
+-    for (size_t w = 0; w < p.wedge_count; ++w)
+-      if (used[w]) {
+-        auto vi = wedge_vertex[w];
+-        auto q = p.positions[vi];
+-        if (pos[w] != trace.normalized_positions[w]) {
+-          require(!trace.explicit_locks[w], "moved_locked_wedge");
+-          for (size_t j = 0; j < 3; ++j)
+-            q[j] = float(double(pos[w][j]) * diag + (b.min[j] + b.max[j]) / 2);
+-        }
+-        if (assigned[vi])
+-          require(q == dst.positions[vi], "wedge_position_crack");
+-        assigned[vi] = true;
+-        dst.positions[vi] = q;
+-        auto delta = diff(q, p.positions[vi]);
+-        double d = std::sqrt(dot(delta, delta)) / diag;
+-        require(std::isfinite(d), "invalid_position");
+-        maxmove = std::max(maxmove, d);
+-        moved += d > 0;
+-        size_t offset = w * weights.size();
+-        for (auto &a : dst.attributes) {
+-          auto v = a.values[w];
+-          for (unsigned j = 0; j < a.width; ++j)
+-            v[j] = attrs[offset++];
+-          if (trace.explicit_locks[w]) {
+-            require(v == a.values[w], "modified_locked_attributes");
+-            continue;
+-          }
+-          if (a.semantic == "NORMAL") {
+-            double n = std::sqrt(double(v[0]) * v[0] + double(v[1]) * v[1] +
+-                                 double(v[2]) * v[2]);
+-            require(n > 1e-12 && std::isfinite(n), "invalid_normal");
+-            for (size_t j = 0; j < 3; ++j)
+-              v[j] /= n;
+-          }
+-          for (unsigned j = 0; j < a.width; ++j)
+-            require(std::isfinite(v[j]), "invalid_attribute");
+-          a.values[w] = v;
+-        }
+-      }
+-  r["apply_positions_attributes_ms"] = ms(t);
+-  r["moved_wedges"] = moved;
+-  r["max_displacement_over_diag"] = maxmove;
+-  r["triangles"] = indices.size() / 3;
+-  for (size_t j = 0; j < indices.size() / 3; ++j)
+-    require(dot(normal(before_move, j), normal(dst, j)) > 0,
+-            "triangle_flip_or_zero");
+-  double v0 = volume(p), v1 = volume(dst);
+-  require(v0 * v1 > 0, "signed_volume_flip");
+-  r["volume_relative_change"] = std::abs(v1 / v0 - 1);
+-  require(std::abs(v1 / v0 - 1) < .02, "volume_change");
+-  clean(analyze(dst));
++  scene.meshes[0].primitives[0] = place_component(p, method, ratio, r);
+   t = Clock::now();
+   write_glb(asset, scene, destination, PositionEncoding::preserve_exact_u16);
+   r["export_ms"] = ms(t);
+   t = Clock::now();
+   auto decoded = read_glb(destination);
+   require(equivalent_payload(asset, decoded), "payload_changed");
+-  clean(analyze(decoded.scene.meshes[0].primitives[0]));
++  check_placement_topology(analyze(decoded.scene.meshes[0].primitives[0]));
++  require(equivalent_geometry(scene, decoded.scene),
++          "placement_readback_changed");
+   r["decoded_ms"] = ms(t);
+   t = Clock::now();
+   contacts(decoded.scene);
+@@ -233,7 +72,11 @@ static void generate(const std::string &method, const char *source,
+   r["stage"] = "diagnostic_only";
+   r["exact_face_lineage"] = false;
+ }
++#ifdef _WIN32
++int wmain(int argc, wchar_t **argv) {
++#else
+ int main(int argc, char **argv) {
++#endif
+   if (argc != 6)
+     return 2;
+   namespace fs = std::filesystem;
+@@ -252,12 +95,13 @@ int main(int argc, char **argv) {
+   Json report;
+   int code = 0;
+   try {
+-    generate(argv[1], argv[2], argv[3], std::stod(argv[4]), report);
++    generate(fs::path(argv[1]).string(), argv[2], argv[3],
++             std::stod(fs::path(argv[4]).string()), report);
+   } catch (const std::exception &e) {
+     report["reason"] = e.what();
+     code = 4;
+   }
+-  std::ofstream f(argv[5]);
++  std::ofstream f{fs::path(argv[5])};
+   f << report.dump(2) << "\n";
+   return f ? code : 2;
+ }
+diff --git a/research/adaptive_geometry/placement_kernel.cpp b/research/adaptive_geometry/placement_kernel.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..99d06f12d79bd8d330635d0ce1bd75f6bde201d3
+--- /dev/null
++++ b/research/adaptive_geometry/placement_kernel.cpp
+@@ -0,0 +1,202 @@
++#include "placement_kernel.hpp"
++#include "assetopt/backend.hpp"
++#include "assetopt/glb.hpp"
++#include "assetopt/intersections.hpp"
++#include "assetopt/quality.hpp"
++#include "assetopt/topology.hpp"
++#include <algorithm>
++#include <chrono>
++#include <cmath>
++#include <fstream>
++#include <iostream>
++#include <meshoptimizer.h>
++#include <numeric>
++#include <set>
++
++using namespace assetopt;
++using Json = nlohmann::json;
++using Clock = std::chrono::steady_clock;
++using D3 = std::array<double, 3>;
++static double ms(Clock::time_point t) {
++  return std::chrono::duration<double, std::milli>(Clock::now() - t).count();
++}
++static void require(bool b, const char *why) {
++  if (!b)
++    throw InputError(why);
++}
++static D3 diff(const Vec3 &a, const Vec3 &b) {
++  return {double(a[0]) - b[0], double(a[1]) - b[1], double(a[2]) - b[2]};
++}
++static D3 cross(D3 a, D3 b) {
++  return {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2],
++          a[0] * b[1] - a[1] * b[0]};
++}
++static double dot(D3 a, D3 b) {
++  return std::inner_product(a.begin(), a.end(), b.begin(), 0.0);
++}
++static D3 normal(const Primitive &p, size_t f) {
++  const auto pos = [&](int j) -> const auto & {
++    return p.positions.at(p.corners.at(3 * f + j).vertex);
++  };
++  return cross(diff(pos(1), pos(0)), diff(pos(2), pos(0)));
++}
++static double volume(const Primitive &p) {
++  double x = 0;
++  const auto origin = p.positions.at(p.corners.front().vertex);
++  for (size_t i = 0; i < p.corners.size() / 3; ++i)
++    x += dot(diff(p.positions[p.corners[3 * i].vertex], origin), normal(p, i)) /
++         6;
++  return x;
++}
++void assetopt::check_placement_topology(const MeshAnalysis &a) {
++  require(!a.geometry.boundary_edges, "open_boundary");
++  require(a.edge_components == 1 && a.geometry.components == 1,
++          "multiple_components");
++  require(!a.geometry.nonmanifold_edges &&
++              !a.geometry.inconsistent_winding_edges &&
++              !a.geometry.degenerate_triangles &&
++              !a.geometry.degenerate_uv_triangles && a.bow_ties.empty() &&
++              !a.coincident_faces,
++          "defective_topology");
++}
++Primitive assetopt::place_component(const Primitive &p,
++                                    const std::string &method, double ratio,
++                                    Json &r) {
++  require(p.corners.size() >= 6 && ratio > 0 && ratio < 1,
++          "invalid_placement_budget");
++  auto t = Clock::now();
++  auto topo = analyze(p);
++  check_placement_topology(topo);
++  for (auto &a : p.attributes)
++    require((a.semantic == "NORMAL" && a.width == 3) ||
++                (a.semantic == "TEXCOORD_0" && a.width == 2),
++            "unsupported_corner_attribute");
++  const auto &b = topo.geometry.bounds;
++  double diag = b.diagonal();
++  for (size_t a = 0; a < 3; a++)
++    require((b.max[a] - b.min[a]) / diag > .015, "thin_extent");
++  std::vector<bool> fixed = topo.protected_vertices;
++  for (auto &[edge, incident] : topo.edges) {
++    if (incident.size() != 2)
++      continue;
++    auto u = normal(p, incident[0].face), v = normal(p, incident[1].face);
++    if (dot(u, v) <
++        std::cos(35 * std::acos(-1.) / 180) * std::sqrt(dot(u, u) * dot(v, v)))
++      fixed[edge.first] = fixed[edge.second] = true;
++  }
++  std::vector<Index> extra;
++  for (size_t i = 0; i < fixed.size(); ++i)
++    if (fixed[i])
++      extra.push_back(Index(i));
++  const size_t target = std::clamp<size_t>(
++      std::llround(p.corners.size() / 3 * ratio), 1, p.corners.size() / 3 - 1);
++  SimplifierTrace trace;
++  SimplificationTuning tuning{};
++  tuning.trace = &trace;
++  tuning.additional_locks = extra;
++  t = Clock::now();
++  auto endpoint = cpu_backend().simplify(p, target, .002f, tuning);
++  r["attribute_generator_ms"] = ms(t);
++  require(!trace.input_indices.empty(), "no_trace");
++  std::vector<Index> wedge_vertex(p.wedge_count, no_origin);
++  for (auto c : p.corners)
++    wedge_vertex[c.wedge] = c.vertex;
++  std::vector<float> weights, attrs;
++  for (auto &a : p.attributes)
++    for (unsigned j = 0; j < a.width; ++j)
++      weights.push_back(a.semantic == "NORMAL" ? .25f : .20f);
++  for (size_t w = 0; w < p.wedge_count; ++w)
++    for (auto &a : p.attributes)
++      attrs.insert(attrs.end(), a.values[w].begin(),
++                   a.values[w].begin() + a.width);
++  auto pos = trace.normalized_positions;
++  auto indices = trace.input_indices;
++  float error = endpoint.estimated_error;
++  r["requested_triangles"] = target;
++  r["locked_wedges"] =
++      std::count_if(trace.explicit_locks.begin(), trace.explicit_locks.end(),
++                    [](auto x) { return x != 0; });
++  r["weights"] = weights;
++  r["target_error_diagonal"] = .002;
++  r["method"] = method;
++  t = Clock::now();
++  if (method == "attr")
++    indices = trace.output_indices;
++  else {
++    size_t n = meshopt_simplifyWithUpdate(
++        indices.data(), indices.size(), pos.front().data(), pos.size(),
++        sizeof(Vec3), attrs.empty() ? nullptr : attrs.data(),
++        weights.size() * sizeof(float),
++        weights.empty() ? nullptr : weights.data(), weights.size(),
++        trace.explicit_locks.data(), target * 3, .002f,
++        meshopt_SimplifyLockBorder | meshopt_SimplifyErrorAbsolute, &error);
++    indices.resize(n);
++  }
++  r["update_api_ms"] = ms(t);
++  r["internal_error"] = error;
++  require(indices.size() >= 3 && indices.size() % 3 == 0, "empty_indices");
++  auto dst = p;
++  dst.corners.clear();
++  for (auto w : indices)
++    dst.corners.push_back({wedge_vertex.at(w), w});
++  auto before_move = dst;
++  std::vector<bool> used(p.wedge_count), assigned(p.positions.size());
++  for (auto w : indices)
++    used[w] = true;
++  double maxmove = 0;
++  size_t moved = 0;
++  t = Clock::now();
++  if (method == "update")
++    for (size_t w = 0; w < p.wedge_count; ++w)
++      if (used[w]) {
++        auto vi = wedge_vertex[w];
++        auto q = p.positions[vi];
++        if (pos[w] != trace.normalized_positions[w]) {
++          require(!trace.explicit_locks[w], "moved_locked_wedge");
++          for (size_t j = 0; j < 3; ++j)
++            q[j] = float(double(pos[w][j]) * diag + (b.min[j] + b.max[j]) / 2);
++        }
++        if (assigned[vi])
++          require(q == dst.positions[vi], "wedge_position_crack");
++        assigned[vi] = true;
++        dst.positions[vi] = q;
++        auto delta = diff(q, p.positions[vi]);
++        double d = std::sqrt(dot(delta, delta)) / diag;
++        require(std::isfinite(d), "invalid_position");
++        maxmove = std::max(maxmove, d);
++        moved += d > 0;
++        size_t offset = w * weights.size();
++        for (auto &a : dst.attributes) {
++          auto v = a.values[w];
++          for (unsigned j = 0; j < a.width; ++j)
++            v[j] = attrs[offset++];
++          if (trace.explicit_locks[w]) {
++            require(v == a.values[w], "modified_locked_attributes");
++            continue;
++          }
++          if (a.semantic == "NORMAL") {
++            double n = std::sqrt(double(v[0]) * v[0] + double(v[1]) * v[1] +
++                                 double(v[2]) * v[2]);
++            require(n > 1e-12 && std::isfinite(n), "invalid_normal");
++            for (size_t j = 0; j < 3; ++j)
++              v[j] /= n;
++          }
++          for (unsigned j = 0; j < a.width; ++j)
++            require(std::isfinite(v[j]), "invalid_attribute");
++          a.values[w] = v;
++        }
++      }
++  r["apply_positions_attributes_ms"] = ms(t);
++  r["moved_wedges"] = moved;
++  r["max_displacement_over_diag"] = maxmove;
++  r["triangles"] = indices.size() / 3;
++  for (size_t j = 0; j < indices.size() / 3; ++j)
++    require(dot(normal(before_move, j), normal(dst, j)) > 0,
++            "triangle_flip_or_zero");
++  double v0 = volume(p), v1 = volume(dst);
++  require(v0 * v1 > 0, "signed_volume_flip");
++  r["volume_relative_change"] = std::abs(v1 / v0 - 1);
++  require(std::abs(v1 / v0 - 1) < .02, "volume_change");
++  check_placement_topology(analyze(dst));
++  return dst;
++}
+diff --git a/research/adaptive_geometry/placement_kernel.hpp b/research/adaptive_geometry/placement_kernel.hpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..952655f94693e3c36d1ee13930da2cda5ee6a7fb
+--- /dev/null
++++ b/research/adaptive_geometry/placement_kernel.hpp
+@@ -0,0 +1,11 @@
++#pragma once
++#include "assetopt/scene.hpp"
++#include <nlohmann/json.hpp>
++namespace assetopt {
++struct MeshAnalysis;
++void check_placement_topology(const MeshAnalysis &analysis);
++// The caller checks the material, scene profile and global contacts before and
++// after placement.
++Primitive place_component(const Primitive &input, const std::string &method,
++                          double ratio, nlohmann::json &metrics);
++} // namespace assetopt
+diff --git a/research/components/CMakeLists.txt b/research/components/CMakeLists.txt
+new file mode 100644
+index 0000000000000000000000000000000000000000..16bf6aa793d9fec611e7dba052e8780e292c497e
+--- /dev/null
++++ b/research/components/CMakeLists.txt
+@@ -0,0 +1,10 @@
++cmake_minimum_required(VERSION 3.25)
++project(component_study LANGUAGES CXX)
++set(CMAKE_CXX_STANDARD 20)
++set(CMAKE_CXX_STANDARD_REQUIRED ON)
++set(CMAKE_CXX_EXTENSIONS OFF)
++add_subdirectory(../adaptive_geometry placement_study EXCLUDE_FROM_ALL)
++add_executable(component_study study.cpp)
++target_link_libraries(component_study PRIVATE placement_kernel)
++add_executable(finding_cost finding_cost.cpp)
++target_link_libraries(finding_cost PRIVATE assetopt_core)
+diff --git a/research/components/collect.py b/research/components/collect.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..71ccd2da044e0e63efe50155dbcd7a48a92748f5
+--- /dev/null
++++ b/research/components/collect.py
+@@ -0,0 +1,266 @@
++"""Assemble small v17 evidence from actual job outputs, without shipping owner geometry."""
++
++import hashlib, json, re, subprocess, sys
++from pathlib import Path
++from collections import Counter
++from run import ROOT, digest, save
++from evidence16 import layout
++from series import DEV, HOLDOUT, EXTRA, PRO
++
++sys.path.insert(0, str(ROOT / "tools"))
++from asset_corpus import ROOT as ASSETS, sha256
++
++
++def read(path):
++    return json.loads(path.read_bytes())
++
++
++def regress(work, archive):
++    old = read(ROOT / "progress/v16/reports/regressions.json")
++    result = {}
++    for name, folder in (
++        ("Scoop-independent", "ai/Scoop/independent"),
++        ("Scoop-staged", "ai/Scoop/staged"),
++        ("rock-3", "ai/rock-3/independent"),
++        ("webp", "regress/webp/result"),
++    ):
++        d = work / folder
++        rows = read(d / "manifest.json")["lods"]
++        assert [(r["triangles"], r["sha256"]) for r in rows] == [
++            (r["triangles"], r["sha256"]) for r in old[name]
++        ]
++        assert all(digest(d / r["file"]) == r["sha256"] for r in rows)
++        result[name] = rows
++    for name, folder in (
++        ("webp-atlas", "variants/projected512"),
++        ("webp-clean", "cleanup"),
++        ("repack-original", "repack-source_original/cleanup"),
++        ("repack-LOD0", "repack-LOD0/cleanup"),
++    ):
++        h = digest(work / folder / "verified.glb")
++        assert h == old[name]
++        result[name] = h
++    for split in ("pbr-dev", "pbr-validation"):
++        v = read(work / split / "summary.json")
++        s = {
++            k: v[k]["sha"] for k in old[split] if v[k]["published"] and v[k]["lighting"]
++        }
++        assert s == old[split]
++        result[split] = s
++    for k, v in (
++        ("swap", read(work / "pbr-cleanup/result.json")["swapped"]),
++        (
++            "sheets",
++            {
++                k: v["states"]
++                for k, v in read(work / "sheets/results.json").items()
++                if k in old["sheets"]
++            },
++        ),
++        ("weld", read(work / "controls/weld.json")),
++    ):
++        assert old[k] == v
++        result[k] = v
++    logs = (work / "regress.log").read_text()
++    shell = [
++        json.loads(l) for l in logs.splitlines() if l.startswith('{"accepted_moves"')
++    ]
++    assert shell == old["shell"] and "negative seed/original checks passed" in logs
++    result["shell"] = shell
++    for k in ("release", "debug", "sanitized"):
++        log = (work / f"ctest-{k}.log").read_text()
++        assert "100% tests passed" in log and "out of 6" in log
++        result["ctest-" + k] = 6
++    for k, file in (("4.5.17", "blender45.log"), ("5.2.0", "regress.log")):
++        passes = [
++            l
++            for l in (work / file).read_text().splitlines()
++            if l.startswith("ASSETOPT_BLENDER_")
++        ]
++        assert len(passes) == 3 and all(k in l for l in passes)
++        result["blender-" + k] = passes
++    for name in ("sphere", "ellipsoid", "curvature"):
++        p = work / "placement-regress/cases" / name / "update-50"
++        r = read(p / "result.json")
++        prior = read(ROOT / "progress/v16/benchmarks/synthetic.json")[name]["update-50"]
++        assert r["pass_common"] and r["sha"] == prior["sha"] == digest(
++            p / "diagnostic.glb"
++        )
++        result["update-" + name] = {
++            "sha": r["sha"],
++            "triangles": r["quality"]["output"]["triangles"],
++            "iou": r["iou"],
++            "mae": r["mae"],
++        }
++    save(archive / "reports/regressions.json", result)
++
++
++def collect(work, archive):
++    pro, synthetic, graphs, parts, quality, decisions, resources = (
++        {},
++        {},
++        {},
++        {},
++        {},
++        {},
++        {},
++    )
++    for n in (*DEV, *HOLDOUT, *EXTRA, "metla"):
++        folder = work / "full" / n
++        modes = ["bounded"] if n == "metla" else ["endpoint", "mixed"]
++        if n == "buterfly":
++            modes.append("passthrough")
++        table = (pro if n in PRO else synthetic).setdefault(n, {})
++        if n in PRO and n != "metla":
++            table["inspect"] = read(work / "classify" / n / "result.json")
++            resources[n + "/inspect"] = read(work / "classify" / (n + "-rss.json"))
++        for mode in modes:
++            r = read(folder / mode / "native.json")
++            graph_file = {"scan": r["scan"], **r["graph"]}
++            if n in graphs:
++                assert graphs[n]["edges"] == r["graph"]["edges"]
++            else:
++                graphs[n] = graph_file
++            table[mode] = read(folder / mode / "result.json")
++            src = (
++                ASSETS / "Models" / (n + ".glb")
++                if n in PRO
++                else work / "full/fixtures" / (n + ".glb")
++            )
++            for side, glb in (
++                ("before", src),
++                ("after", folder / mode / "candidate.glb"),
++            ):
++                if side in table[mode]:
++                    accessors = layout(glb)["accessors"]
++                    table[mode][side]["render_vertex_entries"] = sum(
++                        v["count"] for v in accessors if v["semantic"] == "POSITION"
++                    )
++            parts.setdefault(n, {})[mode] = r["parts"]
++            quality.setdefault(n, {})[mode] = {
++                k: v
++                for k, v in r.items()
++                if k
++                in (
++                    "global",
++                    "assembled_intersection",
++                    "status",
++                    "exact_assembled_readback",
++                )
++            }
++            resources[n + "/" + mode] = read(folder / (mode + "-rss.json"))
++        if (folder / "decision.json").is_file():
++            decisions[n] = read(folder / "decision.json")
++    # Lossless indexing of labels avoids repeating long stable IDs on every coarse proximity edge.
++    for name, graph in graphs.items():
++        nodes = [part["id"] for part in next(iter(parts[name].values()))]
++        indices = {node: i for i, node in enumerate(nodes)}
++        proximity, findings = [], []
++        for edge in graph.pop("edges"):
++            a, b = indices[edge["a"]], indices[edge["b"]]
++            if "box_gap_lower_bound" in edge:
++                proximity.append([a, b, edge["box_gap_lower_bound"]])
++            if edge["types"]:
++                findings.append(
++                    dict(
++                        a=a,
++                        b=b,
++                        types=edge["types"],
++                        witness_faces=edge["witness_faces"],
++                    )
++                )
++        graph.update(nodes=nodes, proximity=proximity, findings=findings)
++    base = {}
++    external = {}
++    for n in ("cargo", "buterfly", "pet_bed", "mauser"):
++        base[n] = {}
++        for m in ("sdk", "decimate"):
++            d = work / "baseline-timed" / (n + "-" + m)
++            z = read(d / "cases" / n / (m + "-50") / "result.json")
++            initial = read(work / "baselines/cases" / n / (m + "-50") / "result.json")
++            assert (z.get("sha"), z["status"]) == (
++                initial.get("sha"),
++                initial["status"],
++            )
++            prior = read(ROOT / "progress/v16/benchmarks/professional.json")[n][
++                m + "-50"
++            ]
++            assert (z.get("sha"), z["status"]) == (prior.get("sha"), prior["status"])
++            base[n][m] = {
++                k: v
++                for k, v in z.items()
++                if k
++                in (
++                    "quality",
++                    "reason",
++                    "total_seconds",
++                    "status",
++                    "sha",
++                    "source_sha",
++                    "scan",
++                    "views",
++                    "mae",
++                    "iou",
++                    "violations",
++                    "fallback",
++                    "bytes",
++                )
++            }
++            resources[n + "/" + m + "-baseline"] = read(
++                d.with_name(d.name + "-rss.json")
++            )
++    for n in ("buterfly", "mauser"):
++        external[n] = read(work / (n + "-external") / "result.json")
++        resources[n + "/native-Blender-Decimate"] = read(
++            work / (n + "-external-resource.json")
++        )
++    memory = read(work / "memory.json")
++    historical_job = ROOT / "out/v16/cases/metla/sdk-50/sdk/report.json"
++    if historical_job.exists():
++        prev = read(historical_job)["intersections"]["original"]
++    else:
++        prev = read(ROOT / "progress/v17/reports/intersection-memory.json")[
++            "v16_reference"
++        ]
++    memory["v16_reference"] = {
++        k: prev[k]
++        for k in (
++            "complete",
++            "stop_reason",
++            "confirmed",
++            "semantic_unknown",
++            "potential_pairs",
++            "pair_tests",
++            "index_capacity_bytes",
++            "types",
++            "numerically_ambiguous",
++        )
++    }
++    save(archive / "reports/intersection-memory.json", memory)
++    for name, data in (
++        ("reports/graphs", graphs),
++        ("reports/classification", parts),
++        ("reports/global-qa", quality),
++        ("benchmarks/professional", pro),
++        ("benchmarks/synthetic", synthetic),
++        ("benchmarks/production-and-decimate", base),
++        ("benchmarks/external-decimate", external),
++        ("benchmarks/resources", resources),
++        ("benchmarks/decisions", decisions),
++        ("reports/specular-controls", read(work / "controls/specular.json")),
++        ("reports/probe-negative", read(work / "full/probe-negative.json")),
++    ):
++        save(archive / (name + ".json"), data)
++    ids = read(archive / "reports/source-before.json")
++    current = {
++        p.relative_to(ASSETS).as_posix(): sha256(p)
++        for p in ASSETS.rglob("*")
++        if p.is_file() and p.suffix.lower() in (".fbx", ".glb")
++    }
++    assert current == ids
++    save(archive / "reports/source-after.json", current)
++    regress(work, archive)
++
++
++if __name__ == "__main__":
++    collect(*(Path(p) for p in sys.argv[1:]))
+diff --git a/research/components/controls.py b/research/components/controls.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..aff2801181ca075cec5f0ee6a968e03b9287c3b5
+--- /dev/null
++++ b/research/components/controls.py
+@@ -0,0 +1,84 @@
++"""Fresh negative controls for specular admission, weld and original identity."""
++
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import numpy as np
++from run import ROOT, save, digest
++
++sys.path.insert(0, str(ROOT / "research/geometry_benchmark"))
++from common import BLENDER, LAB
++from repair_jobs import negative
++
++sys.path.insert(0, str(ROOT / "tests"))
++from fixture import decode_glb, encode_glb
++
++
++def run(dest, binary, src):
++    dest.mkdir(parents=True, exist_ok=False)
++    spec = {}
++    for name, extension in (
++        ("texture", {"specularTexture": {"index": 0}}),
++        ("range", {"specularFactor": 2}),
++        ("color", {"specularColorFactor": [1, 0, 0]}),
++        ("undeclared", {"specularFactor": 0}),
++    ):
++        d, b = decode_glb(src)
++        d["materials"][0]["extensions"]["KHR_materials_specular"] = extension
++        if name == "undeclared":
++            d["extensionsUsed"].remove("KHR_materials_specular")
++        path = dest / (name + ".glb")
++        path.write_bytes(encode_glb(d, b))
++        h = digest(path)
++        r = subprocess.run([binary, "inspect", path], capture_output=True, timeout=90)
++        assert (
++            r.returncode == 4 and "specular" in r.stderr.decode() and h == digest(path)
++        )
++        spec[name] = r.stderr.decode().strip()
++    save(dest / "specular.json", spec)
++    prior = json.loads((ROOT / "progress/v16/reports/regressions.json").read_text())[
++        "weld"
++    ]
++    weld = {}
++    for kind in ("gap", "layers"):
++        folder = dest / kind
++        folder.mkdir()
++        src = folder / "input.glb"
++        negative(src, kind)
++        h = digest(src)
++        with (folder / "blender.log").open("w") as stream:
++            subprocess.run(
++                [
++                    BLENDER,
++                    "-b",
++                    "--factory-startup",
++                    "--python-exit-code",
++                    "1",
++                    "--python",
++                    LAB / "blender_repair.py",
++                    "--",
++                    src.resolve(),
++                    folder.resolve(),
++                ],
++                stdout=stream,
++                stderr=subprocess.STDOUT,
++                check=True,
++                timeout=100,
++            )
++        assert digest(src) == h
++        weld[kind] = {}
++        for tag in "BCD":
++            data = np.load(folder / (tag + "-0.npz"))
++            weld[kind][tag] = dict(
++                vertices=len(data["local"]),
++                triangles=data["triangles"].tolist(),
++                materials=data["material"].tolist(),
++            )
++        assert weld[kind] == prior[kind]
++    save(dest / "weld.json", weld)
++
++
++if __name__ == "__main__":
++    run(*(Path(p) for p in sys.argv[1:]))
+diff --git a/research/components/corners.py b/research/components/corners.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..536b88c619d980adc293a4a04bb52979d3c6b9cc
+--- /dev/null
++++ b/research/components/corners.py
+@@ -0,0 +1,105 @@
++"""Independent decoded corner witness, using the raw glTF accessor oracle."""
++
++import hashlib
++import sys
++from pathlib import Path
++import numpy as np
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "material"))
++from oracle import Raw
++
++
++def faces(asset, pi):
++    p = asset.d["meshes"][0]["primitives"][pi]
++    sem = sorted(p["attributes"])
++    a = [asset.acc(p["attributes"][key]).astype("<f4") for key in sem]
++    idx = (
++        asset.acc(p["indices"]).reshape(-1, 3)
++        if "indices" in p
++        else np.arange(len(a[0])).reshape(-1, 3)
++    )
++    return sem, np.concatenate(a, axis=1)[idx], a[sem.index("POSITION")][idx]
++
++
++def witness(source, candidate, report):
++    a, b = Raw(source), Raw(candidate)
++    assert a.d["nodes"] == b.d["nodes"] and a.d["scenes"] == b.d["scenes"]
++    nodes = list(a.world)
++    (mesh_node,) = [i for i in nodes if a.d["nodes"][i].get("mesh") == 0]
++    mat = a.world[mesh_node]
++    rows = []
++    margin = report["graph"]["margin_world"]
++    for pi in range(len(a.d["meshes"][0]["primitives"])):
++        parts = [p for p in report["parts"] if p["primitive"] == pi]
++        sx, src, xyz = faces(a, pi)
++        sy, dst, dxyz = faces(b, pi)
++        assert sx == sy
++        owner = np.full(len(src), -1)
++        for i, p in enumerate(parts):
++            for start, num in p["source_face_runs"]:
++                assert (owner[start : start + num] == -1).all()
++                owner[start : start + num] = i
++        assert (owner >= 0).all()
++        total = 0
++        src_hash = hashlib.sha256()
++        dst_hash = hashlib.sha256()
++        kept = 0
++        for f, i in enumerate(owner):
++            p = parts[i]
++            if p["action"] == "preserve":
++                src_hash.update(src[f].tobytes())
++                dst_hash.update(dst[total].tobytes())
++                kept += 1
++                total += 1
++            elif f == p["first_face"]:
++                nf = p["after_triangles"]
++                if p["protected_faces"]:
++                    adjacent = set()
++                    for edge in report["graph"]["edges"]:
++                        if edge["a"] != edge["b"] and p["id"] in (edge["a"], edge["b"]):
++                            adjacent.update([edge["a"], edge["b"]])
++                    adjacent.discard(p["id"])
++
++                    def near(triangles):
++                        w = triangles.astype(float) @ mat[:3, :3].T + mat[:3, 3]
++                        lo = w.min(axis=1)
++                        hi = w.max(axis=1)
++                        mask = np.zeros(len(w), dtype=bool)
++                        for other in report["parts"]:
++                            if other["id"] in adjacent:
++                                delta = np.maximum(
++                                    0,
++                                    np.maximum(
++                                        other["world_min"] - hi, lo - other["world_max"]
++                                    ),
++                                )
++                                mask |= np.linalg.norm(delta, axis=1) <= margin
++                        return mask
++
++                    def oriented(tris):
++                        return sorted(
++                            min(np.roll(t, -j, axis=0).tobytes() for j in range(3))
++                            for t in tris
++                        )
++
++                    old = oriented(src[owner == i][near(xyz[owner == i])])
++                    new = oriented(
++                        dst[total : total + nf][near(dxyz[total : total + nf])]
++                    )
++                    assert len(old) == p["protected_faces"] and old == new
++                    for u, v in zip(old, new):
++                        src_hash.update(u)
++                        dst_hash.update(v)
++                    kept += len(old)
++                total += nf
++        assert total == len(dst) and src_hash.digest() == dst_hash.digest()
++        rows.append(
++            dict(
++                primitive=pi,
++                unchanged_faces=kept,
++                before=src_hash.hexdigest(),
++                after=dst_hash.hexdigest(),
++                streams=sx,
++            )
++        )
++    return rows
+diff --git a/research/components/decimate_external.py b/research/components/decimate_external.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..b7238880ccada21148b8306cdd6c660c08ad93aa
+--- /dev/null
++++ b/research/components/decimate_external.py
+@@ -0,0 +1,51 @@
++"""Measure Blender's native import/modifier/export path when the common adapter refuses attributes."""
++
++import json
++from pathlib import Path
++import sys
++import bpy
++
++source, folder = map(Path, sys.argv[-2:])
++folder.mkdir(parents=True, exist_ok=False)
++bpy.ops.wm.read_factory_settings(use_empty=True)
++bpy.ops.import_scene.gltf(filepath=str(source.resolve()))
++meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
++
++
++def inventory():
++    rows = []
++    for obj in meshes:
++        m = obj.data
++        m.calc_loop_triangles()
++        rows.append(
++            dict(
++                name=obj.name,
++                triangles=len(m.loop_triangles),
++                vertices=len(m.vertices),
++                uv=[l.name for l in m.uv_layers],
++                slots=[s.name for s in obj.material_slots],
++            )
++        )
++    return rows
++
++
++before = inventory()
++for obj in meshes:
++    bpy.context.view_layer.objects.active = obj
++    mod = obj.modifiers.new("Benchmark", "DECIMATE")
++    mod.ratio = 0.5
++    bpy.ops.object.modifier_apply(modifier=mod.name)
++after = inventory()
++bpy.ops.export_scene.gltf(
++    filepath=str((folder / "candidate.glb").resolve()),
++    export_format="GLB",
++    export_texcoords=True,
++    export_normals=True,
++    export_tangents=True,
++    export_animations=False,
++)
++(folder / "blender.json").write_text(
++    json.dumps(
++        dict(before=before, after=after, version=bpy.app.version_string), indent=1
++    )
++)
+diff --git a/research/components/external_qa.py b/research/components/external_qa.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..756007aa4cd09c1f998dc161c61872f729e94883
+--- /dev/null
++++ b/research/components/external_qa.py
+@@ -0,0 +1,72 @@
++"""Record the external Decimate result even when the material or interchange profile changes."""
++
++import json, os
++from pathlib import Path
++import subprocess, sys
++from run import ROOT, digest, views, cost, save
++
++sys.path.insert(0, str(ROOT / "tools"))
++from asset_corpus import MODELS
++
++
++def main(dest, binary, name):
++    dest.mkdir(parents=True, exist_ok=False)
++    src = MODELS / (name + ".glb")
++    original = digest(src)
++    assert (
++        original
++        == json.loads((ROOT / "progress/v17/reports/source-before.json").read_text())[
++            "Models/" + src.name
++        ]
++    )
++    gen = dest / "blender"
++    with (dest / "blender.log").open("w") as stream:
++        subprocess.run(
++            [
++                os.environ.get(
++                    "ASSETOPT_BLENDER",
++                    "/Applications/Blender.app/Contents/MacOS/Blender",
++                ),
++                "-b",
++                "--factory-startup",
++                "--python-exit-code",
++                "1",
++                "--python",
++                Path(__file__).with_name("decimate_external.py"),
++                "--",
++                src,
++                gen,
++            ],
++            stdout=stream,
++            stderr=subprocess.STDOUT,
++            check=True,
++            timeout=180,
++        )
++    candidate = gen / "candidate.glb"
++    before = cost(src)
++    after = cost(candidate)
++    qa = subprocess.run(
++        [binary, "verify", src, candidate], capture_output=True, timeout=180
++    )
++    visual, secs = views(src, candidate, dest / "visual")
++    result = dict(
++        source_sha=original,
++        sha=digest(candidate),
++        before=before,
++        after=after,
++        blender=json.loads((gen / "blender.json").read_text()),
++        global_qa=json.loads(qa.stdout) if not qa.returncode else None,
++        decoder_reason=qa.stderr.decode().strip(),
++        views=visual,
++        visual_seconds=secs,
++        bindings_equal=all(
++            before[k] == after[k]
++            for k in ("active_image_sha", "materials", "textures", "samplers")
++        ),
++    )
++    assert digest(src) == original
++    save(dest / "result.json", result)
++
++
++if __name__ == "__main__":
++    main(Path(sys.argv[1]), Path(sys.argv[2]), sys.argv[3])
+diff --git a/research/components/figures.py b/research/components/figures.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..e9ab9e1f3af7f1a7cb29e0f06754bfd0b263cc85
+--- /dev/null
++++ b/research/components/figures.py
+@@ -0,0 +1,145 @@
++"""Review plates made from decoded geometry and stored Cycles renders."""
++
++from pathlib import Path
++import shutil, sys, subprocess, json
++import numpy as np
++from PIL import Image, ImageDraw
++import trimesh
++from corners import faces, Raw
++from run import ROOT, save
++from collect import read
++
++sys.path.insert(0, str(ROOT / "tools"))
++from asset_corpus import MODELS
++from reliability.evidence import plate
++
++
++def draw_mesh(xyz, colors, axes, frame):
++    v = xyz @ axes
++    x, y, scale = frame
++    pts = (v[:, :, :2] - [x, y]) * scale + 128
++    pts[:, :, 1] = 256 - pts[:, :, 1]
++    image = Image.new("RGB", (256, 256), (246, 245, 240))
++    pen = ImageDraw.Draw(image)
++    for i in np.argsort(v[:, :, 2].mean(axis=1)):
++        pen.polygon([tuple(p) for p in pts[i]], fill=colors[i], outline=(74, 78, 85))
++    return image
++
++
++def wire_pair(src, path, native):
++    raw = Raw(src)
++    after = Raw(path)
++    pall = []
++    qall = []
++    colors = []
++    qcolors = []
++    for pi in range(len(raw.d["meshes"][0]["primitives"])):
++        _, _, p = faces(raw, pi)
++        _, _, q = faces(after, pi)
++        parts = [r for r in native["parts"] if r["primitive"] == pi]
++        owner = np.full(len(p), -1)
++        for i, r in enumerate(parts):
++            for start, count in r["source_face_runs"]:
++                owner[start : start + count] = i
++        for i, o in enumerate(owner):
++            part = parts[o]
++            changed = part["action"] != "preserve"
++            color = (233, 156, 61) if changed else (167, 185, 195)
++            colors.append(color)
++            if changed and i == part["first_face"]:
++                qcolors.extend([color] * part["after_triangles"])
++            if not changed:
++                qcolors.append(color)
++        pall.extend(p)
++        qall.extend(q)
++    p = np.asarray(pall)
++    q = np.asarray(qall)
++    points = p.reshape(-1, 3)
++    _, _, vt = np.linalg.svd(points - points.mean(0), full_matrices=False)
++    v = points @ vt.T
++    frame = (*((v.min(0) + v.max(0)) / 2)[:2], 242 / max(np.ptp(v, axis=0)[:2]))
++    return draw_mesh(p, colors, vt.T, frame), draw_mesh(q, qcolors, vt.T, frame)
++
++
++def generate(work, archive, binary):
++    full = work / "full"
++    destination = archive / "comparisons"
++    panels = []
++    wires = []
++    for name in ("buterfly", "closed", "materials", "wall", "open"):
++        mode = read(full / name / "decision.json")["selected"]
++        case = full / name / mode
++        vis = full / name / ("review-" + mode)
++        src = (
++            MODELS / "buterfly.glb"
++            if name == "buterfly"
++            else full / "fixtures" / (name + ".glb")
++        )
++        r = read(case / "result.json")
++        for label, frame in (
++            ("Original", vis / "before/diagonal.png"),
++            (
++                str(r["triangles"]) + " triangles",
++                next(vis.glob("candidate-*/diagonal.png")),
++            ),
++        ):
++            panels.append((f"{name} | {label}", Image.open(frame)))
++            if name == "buterfly":
++                shutil.copyfile(
++                    frame,
++                    destination
++                    / (
++                        "buterfly-"
++                        + ("original" if label == "Original" else "candidate")
++                        + ".png"
++                    ),
++                )
++        a, b = wire_pair(src, case / "candidate.glb", read(case / "native.json"))
++        wires.extend([(name + " | source", a), (name + " | " + mode, b)])
++    plate(destination / "original-selective.png", panels, 2)
++    plate(destination / "component-wireframes.png", wires, 2)
++    unsafe = full / "fixtures/unsafe-probe.glb"
++    r = json.loads(subprocess.check_output([binary, "inspect", unsafe]))
++    (edge,) = [
++        e for e in r["graph"]["edges"] if e.get("witness_faces") and e["a"] != e["b"]
++    ]
++    pair = edge["witness_faces"]
++    a, b = Raw(full / "fixtures/probe.glb"), Raw(unsafe)
++    _, _, src = faces(a, 0)
++    _, _, moved = faces(b, pair[0][2])
++    _, _, probe = faces(b, pair[1][2])
++    f = moved[pair[0][3]].astype(float)
++    t = probe[pair[1][3]].astype(float)
++    center = t.mean(0)
++    allclose = trimesh.triangles.closest_point(
++        src.astype(float), np.broadcast_to(center, (len(src), 3))
++    )
++    distances = np.linalg.norm(allclose - center, axis=1)
++    i = int(distances.argmin())
++    radius = float(np.linalg.norm(t - center, axis=1).max())
++    assert distances[i] > radius
++    save(
++        archive / "reports/probe-witness.json",
++        dict(
++            candidate_face=f.tolist(),
++            probe=t.tolist(),
++            source_face=src[i].tolist(),
++            closest=allclose[i].tolist(),
++            source_faces_tested=len(src),
++            center_distance=float(distances[i]),
++            probe_radius=radius,
++        ),
++    )
++    panels = []
++    for name in ("buterfly", "mauser"):
++        d = work / (name + "-external") / "visual"
++        for title, image in (
++            ("original", d / "before/diagonal.png"),
++            ("Decimate 50% | veto", next(d.glob("candidate-*/diagonal.png"))),
++        ):
++            panels.append((name + " | " + title, Image.open(image)))
++    plate(destination / "external-decimate.png", panels, 2)
++
++
++if __name__ == "__main__":
++    generate(*(Path(arg) for arg in sys.argv[1:]))
+diff --git a/research/components/finding_cost.cpp b/research/components/finding_cost.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..4f6f0123752dc50f20444a83a83ce0bb83751a02
+--- /dev/null
++++ b/research/components/finding_cost.cpp
+@@ -0,0 +1,72 @@
++// Measure allocator requests of an equivalent standard-library map on a bounded
++// sample. String capacity is accounted separately; allocator bookkeeping and
++// process RSS are different measures.
++#include "assetopt/glb.hpp"
++#include "assetopt/intersections.hpp"
++#include <iostream>
++#include <memory>
++using namespace assetopt;
++namespace {
++struct Count {
++  std::size_t bytes{};
++};
++template <class T> struct CountAlloc {
++  using value_type = T;
++  Count *counter;
++  explicit CountAlloc(Count &c) : counter(&c) {}
++  template <class U>
++  CountAlloc(const CountAlloc<U> &other) : counter(other.counter) {}
++  T *allocate(std::size_t n) {
++    auto p = std::allocator<T>{}.allocate(n);
++    counter->bytes += n * sizeof(T);
++    return p;
++  }
++  void deallocate(T *p, std::size_t n) { std::allocator<T>{}.deallocate(p, n); }
++  template <class U> bool operator==(const CountAlloc<U> &a) const noexcept {
++    return counter == a.counter;
++  }
++};
++} // namespace
++#ifdef _WIN32
++int wmain(int argc, wchar_t **argv) {
++#else
++int main(int argc, char **argv) {
++#endif
++  if (argc != 2)
++    return 2;
++  try {
++    IntersectionLimits budget;
++    budget.findings = 512;
++    auto source = read_glb(argv[1]);
++    auto scan =
++        intersections(source.scene, nullptr, nullptr, nullptr, {}, budget);
++    Count cost{};
++    using Entry = std::pair<const FacePair, std::string>;
++    std::map<FacePair, std::string, std::less<FacePair>, CountAlloc<Entry>>
++        model{std::less<FacePair>{}, CountAlloc<Entry>{cost}};
++    const auto empty = cost.bytes;
++    size_t dynamic = 0;
++    for (const auto &e : scan.findings) {
++      model.insert(e);
++      const auto &s = e.second;
++      const auto object = reinterpret_cast<std::uintptr_t>(&s);
++      const auto ptr = reinterpret_cast<std::uintptr_t>(s.data());
++      if (ptr < object || ptr >= object + sizeof(s))
++        dynamic += s.capacity() + 1;
++    }
++    nlohmann::json j = {{"scan", scan.report},
++                        {"map_node_requested_bytes", cost.bytes - empty},
++                        {"empty_map_allocation", empty},
++                        {"retained", model.size()},
++                        {"map_value_bytes", sizeof(Entry)},
++                        {"out_of_line_string_capacity_bytes", dynamic},
++                        {"bounds_payload_bytes", model.size() * sizeof(Bounds)},
++                        {"coverage_object_bytes", sizeof(FindingCoverage)}};
++    j["scan"].erase("details");
++    j["scan"].erase("representatives");
++    std::cout << j.dump(1) << "\n";
++  } catch (const std::exception &e) {
++    std::cerr << e.what() << '\n';
++    return 4;
++  }
++}
+diff --git a/research/components/fixtures17.py b/research/components/fixtures17.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..3351d0cb65d6aea2c18d194e7d205fa1acb63b5a
+--- /dev/null
++++ b/research/components/fixtures17.py
+@@ -0,0 +1,179 @@
++"""Deterministic compound surfaces. Ground truth is supplied only to the test runner."""
++
++from pathlib import Path
++import sys
++import numpy as np
++import trimesh
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "research/material"))
++from fixtures import accessor, png_bytes, save, view
++
++
++def grid():
++    n = 17
++    points = [
++        [i / (n - 1) * 2 - 1, j / (n - 1) * 2 - 1, 0.0]
++        for i in range(n)
++        for j in range(n)
++    ]
++    faces = []
++    for i in range(n - 1):
++        for j in range(n - 1):
++            a = i * n + j
++            faces.extend([[a, a + n, a + 1], [a + 1, a + n, a + n + 1]])
++    return trimesh.Trimesh(points, faces, process=False)
++
++
++def shift(mesh, offset):
++    duplicate = mesh.copy()
++    duplicate.apply_translation(offset)
++    return duplicate
++
++
++def emit(path, pieces, normal_index=None):
++    d = dict(
++        asset={"version": "2.0"},
++        scenes=[{"nodes": [0]}],
++        scene=0,
++        nodes=[{"mesh": 0, "translation": [0.75, -0.5, 0.125]}],
++        meshes=[{"primitives": []}],
++        buffers=[{}],
++        bufferViews=[],
++        accessors=[],
++    )
++    b = bytearray()
++    if normal_index is not None:
++        d["materials"] = [
++            {"pbrMetallicRoughness": {"baseColorFactor": [0.6, 0.3, 0.15, 1]}},
++            {
++                "normalTexture": {"index": 0},
++                "pbrMetallicRoughness": {"baseColorFactor": [0.1, 0.4, 0.8, 1]},
++            },
++        ]
++        pixels = np.zeros((4, 4, 4), dtype=np.uint8)
++        pixels[:] = [142, 117, 250, 255]
++        pixels[::2, ::2, :2] = [103, 153]
++        d["textures"] = [{"source": 0}]
++        d["images"] = [
++            {"mimeType": "image/png", "bufferView": view(d, b, png_bytes(pixels))}
++        ]
++    for i, mesh in enumerate(pieces):
++        attr = {"POSITION": accessor(d, b, mesh.vertices, position=True)}
++        p = dict(
++            attributes=attr,
++            indices=accessor(d, b, mesh.faces.reshape(-1), indices=True),
++        )
++        if normal_index is not None:
++            p["material"] = int(i == normal_index)
++            if i == normal_index:
++                attr["NORMAL"] = accessor(d, b, mesh.vertex_normals)
++                attr["TEXCOORD_0"] = accessor(
++                    d, b, np.asarray(mesh.vertices)[:, :2] * 0.3 + 0.5
++                )
++        d["meshes"][0]["primitives"].append(p)
++    save(path, d, b)
++
++
++def generate_frames(dest):
++    """Post-freeze controls: clean per-face UV charts and explicit tangent handedness."""
++    from fixtures import decode_glb
++
++    for name, mapped in (
++        ("normalframe", trimesh.creation.box().subdivide().subdivide().subdivide()),
++        ("affineframe", grid()),
++    ):
++        path = dest / (name + ".glb")
++        partner = (
++            trimesh.creation.icosphere(subdivisions=4)
++            if name == "normalframe"
++            else trimesh.creation.box()
++        )
++        emit(path, [shift(partner, [3, 0, 0]), mapped], 1)
++        doc, blob = decode_glb(path)
++        blob = bytearray(blob)
++        pr = doc["meshes"][0]["primitives"][1]
++        pos = []
++        normals = []
++        uv = []
++        tangent = []
++        indices = []
++        rows = {}
++        for face, n in zip(mapped.faces, mapped.face_normals):
++            axis = int(np.argmin(abs(n)))
++            t = np.eye(3)[axis]
++            v = np.cross(n, t)
++            for idx in face:
++                pt = mapped.vertices[idx]
++                key = (int(idx), tuple(n))
++                if key not in rows:
++                    rows[key] = len(pos)
++                    pos.append(pt)
++                    normals.append(n)
++                    tangent.append([*t, 1])
++                    uv.append([np.dot(pt, t) * 0.25 + 0.5, np.dot(pt, v) * 0.25 + 0.5])
++                indices.append(rows[key])
++        pr["attributes"] = {
++            k: accessor(doc, blob, a, position=k == "POSITION")
++            for k, a in (
++                ("POSITION", pos),
++                ("NORMAL", normals),
++                ("TEXCOORD_0", uv),
++                ("TANGENT", tangent),
++            )
++        }
++        pr["indices"] = accessor(doc, blob, indices, indices=True)
++        save(path, doc, blob)
++
++
++def generate(dest, probe_candidate):
++    dest.mkdir(parents=True, exist_ok=True)
++    generate_frames(dest)
++    ball = trimesh.creation.icosphere(subdivisions=4)
++    box = trimesh.creation.box()
++    sheet = grid()
++    together = trimesh.util.concatenate
++    emit(dest / "closed.glb", [together([ball, shift(box, [3, 0, 0])])])
++    emit(dest / "open.glb", [sheet, shift(ball, [3, 0, 0])])
++    emit(dest / "gap.glb", [together([box, shift(box, [1.006, 0, 0])])])
++    emit(dest / "touch.glb", [box, shift(box, [1.0, 0, 0])])
++    emit(dest / "cross.glb", [box, shift(box, [0.74, 0.15, 0.21])])
++    bad = box.copy()
++    bad.faces = np.vstack([bad.faces, bad.faces[:1]])
++    emit(dest / "damaged.glb", [bad, shift(ball, [3, 0.3, 0])])
++    emit(dest / "materials.glb", [shift(ball, [3, 0, 0]), box], 1)
++    wall = trimesh.creation.annulus(r_min=0.960, r_max=1.0, height=1.4, sections=48)
++    pts = wall.vertices.copy()
++    inner = np.linalg.norm(pts[:, :2], axis=1) < 0.98
++    pts[inner, 0] += 0.035
++    wall.vertices = pts
++    emit(dest / "wall.glb", [wall, shift(ball, [-3, 0.2, 0])])
++    # Probe travels through a moved candidate face but fits inside its distance from the source.
++    # Query all source triangles for this single target point using a bounded naive reference.
++    result = trimesh.load(probe_candidate, force="mesh", process=False)
++    tri = result.triangles
++    for i in range(0, len(tri), 7):
++        center = tri[i].mean(axis=0)
++        nearest = trimesh.triangles.closest_point(
++            ball.triangles, np.broadcast_to(center, (len(ball.faces), 3))
++        )
++        dist = np.linalg.norm(nearest - center, axis=1).min()
++        if dist < 0.001:
++            continue
++        n = result.face_normals[i]
++        t = tri[i, 1] - tri[i, 0]
++        t /= np.linalg.norm(t)
++        half = dist * 0.20
++        probe = trimesh.Trimesh(
++            [center - half * (n + t), center + half * n, center - half * (n - t)],
++            [[0, 1, 2]],
++            process=False,
++        )
++        emit(dest / "probe.glb", [ball, probe])
++        emit(dest / "unsafe-probe.glb", [result, probe])
++        return
++    raise ValueError("No separated witness")
++
++
++if __name__ == "__main__":
++    generate(Path(sys.argv[1]), Path(sys.argv[2]))
+diff --git a/research/components/regress-mac.sh b/research/components/regress-mac.sh
+new file mode 100644
+index 0000000000000000000000000000000000000000..2da1cf44d21f7265540a7a8045d6f3d0d7b5cf03
+--- /dev/null
++++ b/research/components/regress-mac.sh
+@@ -0,0 +1,37 @@
++#!/bin/sh
++set -eu
++: "${V17_WORK:?Set V17_WORK to a fresh absolute output directory}"
++export ASSETOPT_STUDY="$V17_WORK"
++export ASSETOPT_BLENDER="${ASSETOPT_BLENDER:-/Applications/Blender.app/Contents/MacOS/Blender}"
++export ASSETOPT_CLI="${ASSETOPT_CLI:-$PWD/build/mac-arm64-cpu-release/assetopt}"
++export ASSETOPT_MATERIAL="${ASSETOPT_MATERIAL:-$PWD/out/v14/build/material}"
++py="${RESEARCH_PYTHON:-$PWD/.deps/research-py/bin/python}"
++mkdir -p "$V17_WORK"
++export PYTHONPATH="$PWD/research/material:$PWD/research/material/real:$PWD/research/material/reliability"
++"$py" research/geometry_benchmark/sdk_jobs.py ai
++"$py" tests/staged_package.py "$ASSETOPT_CLI" "$V17_WORK/ai/Scoop/staged"
++build/mac-arm64-cpu-release/assetopt_replay_tests out/v6/release/shell.glb
++"$py" tests/visual_regression.py --worker build/mac-arm64-cpu-release/assetopt_worker \
++    --blender "$ASSETOPT_BLENDER" --out "$V17_WORK/regress/webp"
++"$py" - "$V17_WORK" <<'PY'
++from pathlib import Path
++import sys
++from study import one
++w = Path(sys.argv[1])
++q = w / "regress/webp/result"
++d = w / "variants/projected512"
++d.parent.mkdir(exist_ok=True)
++one(w/"regress/webp/webp.glb", q/"LOD0.glb", d, "new", 512, True, q)
++PY
++"$py" research/material/reliability/cleanup.py "$V17_WORK"
++src="$V17_WORK/ai/rock-3/independent/source_original.glb"
++for target in source_original LOD0; do
++  "$py" research/material/density/replay_job.py "$src" "$V17_WORK/ai/rock-3/independent/$target.glb" \
++    "$V17_WORK/repack-$target" 2048 lattice || exit 1
++done
++"$py" research/material/pbr/controls.py "$V17_WORK/pbr-dev"
++"$py" research/material/pbr/controls.py "$V17_WORK/pbr-validation" --holdout
++"$py" research/material/pbr/cleanup_test.py "$V17_WORK"
++"$py" research/material/reliability/walls.py "$V17_WORK"
++"$py" tools/test_extension.py "$ASSETOPT_BLENDER" out/dist/assetopt-0.6.0-macos_arm64.zip
++"$py" tools/test_extension.py "$ASSETOPT_BLENDER" out/dist/assetopt-0.6.0-macos_arm64.zip --gui
+diff --git a/research/components/run.py b/research/components/run.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..31c6d3d9502a19fa650866471963703361ba53d3
+--- /dev/null
++++ b/research/components/run.py
+@@ -0,0 +1,166 @@
++"""Run one bounded offline component trial. The wrapper can meter the whole process tree."""
++
++import argparse
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import time
++
++ROOT = Path(__file__).resolve().parents[2]
++sys.path.insert(0, str(ROOT / "research/adaptive_geometry"))
++from evidence16 import layout
++from bench import digest
++from select16 import allowed
++from corners import witness
++
++
++def save(path, data):
++    path.write_text(json.dumps(data, indent=1, allow_nan=False) + "\n")
++
++
++def execute(cmd, log):
++    start = time.monotonic()
++    with log.open("w") as err:
++        proc = subprocess.run(
++            list(map(str, cmd)),
++            capture_output=False,
++            stdout=subprocess.PIPE,
++            stderr=err,
++            timeout=600,
++        )
++    if proc.returncode:
++        raise RuntimeError(f"{cmd[0]} exit {proc.returncode}: {log.read_text()[-350:]}")
++    return proc.stdout, time.monotonic() - start
++
++
++def views(source, candidate, dest):
++    cmd = [
++        sys.executable,
++        ROOT / "tools/visual_qa.py",
++        "--blender",
++        os.environ.get(
++            "ASSETOPT_BLENDER", "/Applications/Blender.app/Contents/MacOS/Blender"
++        ),
++        "--source",
++        source,
++        "--candidate",
++        candidate,
++        "--out",
++        dest,
++        "--size",
++        256,
++    ]
++    _, secs = execute(cmd, dest.with_suffix(".log"))
++    report = json.loads((dest / "visual_report.json").read_text())
++    (row,) = report["comparisons"].values()
++    return row["views"], secs
++
++
++def admitted(rows):
++    return any(v["iou"] is not None for v in rows) and all(allowed(v) for v in rows)
++
++
++def cost(path):
++    info = layout(path)
++    return {
++        k: info[k]
++        for k in (
++            "file",
++            "geometry_view_bytes",
++            "active_image_bytes",
++            "active_image_sha",
++            "materials",
++            "textures",
++            "samplers",
++        )
++    }
++
++
++def run(binary, mode, source, dest):
++    start = time.monotonic()
++    dest.mkdir(parents=True, exist_ok=False)
++    source = source.resolve()
++    original = digest(source)
++    path = dest / "candidate.glb"
++    cmd = [binary, mode, source]
++    if mode not in ("inspect", "bounded"):
++        cmd.append(path)
++    raw, secs = execute(cmd, dest / "native.log")
++    data = json.loads(raw)
++    save(dest / "native.json", data)
++    row = dict(
++        mode=mode,
++        source_sha=original,
++        native_s=secs,
++        status=data["status"],
++        before=cost(source),
++        input_triangles=sum(p["triangles"] for p in data["parts"]),
++        changed=data["changed_count"],
++        admitted_endpoint=sum(p["strategies"]["endpoint"] for p in data["parts"]),
++        admitted_update=sum(p["strategies"]["update"] for p in data["parts"]),
++        parts=len(data["parts"]),
++    )
++    if path.exists():
++        sha = digest(path)
++        row.update(
++            candidate_sha=sha,
++            after=cost(path),
++            triangles=sum(p["after_triangles"] for p in data["parts"]),
++        )
++        row["binding_identity"] = all(
++            row["before"][k] == row["after"][k]
++            for k in ("active_image_sha", "materials", "textures", "samplers")
++        )
++        if data["status"] == "needs_visual" and row["binding_identity"]:
++            row["corner_witness"] = witness(source, path, data)
++            primary, secs = views(source, path, dest / "selection")
++            row.update(selection=primary, selection_s=secs)
++            first = [v for v in primary if not v["holdout"]]
++            if len(first) == 6 and admitted(first):
++                if digest(source) != original or digest(path) != sha:
++                    raise ValueError("file changed before final")
++                final, secs = views(source, path, dest / "final")
++                hold = [v for v in final if v["holdout"]]
++                row.update(final=hold, final_s=secs)
++                ok = len(hold) == 2 and admitted(hold) and digest(path) == sha
++                row["status"] = (
++                    (
++                        "verified_identity"
++                        if mode == "passthrough"
++                        else "verified_reduction"
++                    )
++                    if ok
++                    else "final_veto"
++                )
++            else:
++                row["status"] = "selection_veto"
++        elif not row["binding_identity"]:
++            row["status"] = "material_veto"
++        else:
++            row["status"] = "global_veto"
++    if digest(source) != original:
++        raise ValueError("source changed")
++    row["elapsed_s"] = time.monotonic() - start
++    save(dest / "result.json", row)
++    print(
++        dest.name,
++        mode,
++        row["status"],
++        row["input_triangles"],
++        row.get("triangles"),
++        flush=True,
++    )
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser()
++    parser.add_argument("binary", type=Path)
++    parser.add_argument(
++        "mode", choices=["inspect", "bounded", "endpoint", "mixed", "passthrough"]
++    )
++    parser.add_argument("source", type=Path)
++    parser.add_argument("dest", type=Path)
++    options = parser.parse_args()
++    run(options.binary, options.mode, options.source, options.dest)
+diff --git a/research/components/series.py b/research/components/series.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..d4ddfd58891da48f799aae2ba0afab6a67b5ffd3
+--- /dev/null
++++ b/research/components/series.py
+@@ -0,0 +1,132 @@
++"""Serial v17 study. Fresh output only; owner data are pinned to the v16 content identities."""
++
++import json
++from pathlib import Path
++import sys
++import subprocess
++from run import ROOT, admitted, digest, save, views
++
++sys.path.insert(0, str(ROOT / "tools"))
++from asset_corpus import MODELS
++from fixtures17 import generate
++
++DEV = ("closed", "open", "gap", "cargo", "buterfly")
++HOLDOUT = (
++    "touch",
++    "cross",
++    "damaged",
++    "materials",
++    "wall",
++    "probe",
++    "pet_bed",
++    "mauser",
++)
++EXTRA = ("normalframe", "affineframe")
++PRO = ("cargo", "buterfly", "pet_bed", "mauser", "metla")
++
++
++def select(folder, src, rows):
++    choices = []
++    for mode, r in rows.items():
++        primary = [v for v in r.get("selection", []) if not v["holdout"]]
++        if primary and admitted(primary):
++            choices.append(
++                (
++                    r["after"]["file"],
++                    r["triangles"],
++                    max(
++                        v["masked_rgb_mae_linear"]
++                        for v in primary
++                        if v["iou"] is not None
++                    ),
++                    mode,
++                )
++            )
++    order = [r[-1] for r in sorted(choices)]
++    result = dict(order=order, selected=None, final=[])
++    save(folder / "order.json", result)
++    tested = set()
++    for mode in order:
++        row = rows[mode]
++        path = folder / mode / "candidate.glb"
++        if row["candidate_sha"] in tested:
++            continue
++        tested.add(row["candidate_sha"])
++        if digest(path) != row["candidate_sha"] or digest(src) != row["source_sha"]:
++            raise ValueError("final input mismatch")
++        all_views, timing = views(src, path, folder / ("review-" + mode))
++        hold = [v for v in all_views if v["holdout"]]
++        success = (
++            len(hold) == 2 and admitted(hold) and digest(path) == row["candidate_sha"]
++        )
++        result["final"].append(
++            dict(
++                mode=mode,
++                sha=row["candidate_sha"],
++                holdout=hold,
++                passed=success,
++                seconds=timing,
++            )
++        )
++        if success:
++            result["selected"] = mode
++            break
++    save(folder / "decision.json", result)
++
++
++def run(work, binary, sphere):
++    work.mkdir(parents=True, exist_ok=False)
++    generate(work / "fixtures", sphere)
++    ids = json.loads((ROOT / "progress/v16/reports/source-identities.json").read_text())
++    expected = {
++        Path(r["path"]).stem: r["after"] for r in ids if r["path"].startswith("Models/")
++    }
++    for name in (*DEV, *HOLDOUT, *EXTRA, "metla"):
++        src = (MODELS if name in PRO else work / "fixtures") / (name + ".glb")
++        if name in PRO and digest(src) != expected[name]:
++            raise ValueError("INPUT_CHANGED " + name)
++        folder = work / name
++        folder.mkdir()
++        modes = ("bounded",) if name == "metla" else ("endpoint", "mixed")
++        if name == "buterfly":
++            modes += ("passthrough",)
++        rows = {}
++        for mode in modes:
++            subprocess.run(
++                [
++                    sys.executable,
++                    ROOT / "research/material/density/measure.py",
++                    folder / (mode + "-rss.json"),
++                    sys.executable,
++                    Path(__file__).with_name("run.py"),
++                    binary,
++                    mode,
++                    src,
++                    folder / mode,
++                ],
++                check=True,
++                timeout=700,
++            )
++            if mode in ("endpoint", "mixed"):
++                rows[mode] = json.loads((folder / mode / "result.json").read_text())
++        if rows:
++            select(folder, src, rows)
++    raw = subprocess.run(
++        [
++            binary,
++            "verify",
++            work / "fixtures/probe.glb",
++            work / "fixtures/unsafe-probe.glb",
++        ],
++        capture_output=True,
++        check=True,
++    )
++    bad = json.loads(raw.stdout)
++    assert not bad["passed"] and (
++        bad["intersection"]["new_uncertain"] or bad["intersection"]["new_forbidden"]
++    )
++    save(work / "probe-negative.json", bad)
++
++
++if __name__ == "__main__":
++    run(*(Path(p).resolve() for p in sys.argv[1:]))
+diff --git a/research/components/smoke.py b/research/components/smoke.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..48c12b7a5e958e5691971cb9bf79f4dc1c15657f
+--- /dev/null
++++ b/research/components/smoke.py
+@@ -0,0 +1,50 @@
++"""Portable fresh-path, boundary, payload and immutable-input smoke for the native research target."""
++
++import hashlib
++import json
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tests"))
++from fixture import grid
++
++
++def run(exe):
++    with tempfile.TemporaryDirectory() as tmp:
++        root = Path(tmp) / "\u041f\u0443\u0442\u044c with spaces"
++        root.mkdir()
++        source = root / "\u0441\u0435\u0442\u043a\u0430.glb"
++        grid(source, size=16)
++        h = hashlib.sha256(source.read_bytes()).hexdigest()
++
++        def call(*args):
++            p = subprocess.run(
++                [exe, *args], check=True, capture_output=True, timeout=90
++            )
++            return json.loads(p.stdout)
++
++        result = call("inspect", source)
++        assert result["scan"]["complete"] and result["parts"][0]["boundary_edges"] > 0
++        out = root / "new copy.glb"
++        q = call("passthrough", source, out)
++        assert q["global"]["passed"] and q["exact_assembled_readback"]
++        assert (
++            subprocess.run(
++                [exe, "passthrough", source, source], capture_output=True
++            ).returncode
++            != 0
++        )
++        assert (
++            hashlib.sha256(source.read_bytes()).hexdigest()
++            == h
++            == hashlib.sha256(out.read_bytes()).hexdigest()
++        )
++        print(
++            "Component smoke passed: Unicode paths, boundary inventory, readback, original identity, overwrite refusal."
++        )
++
++
++if __name__ == "__main__":
++    run(Path(sys.argv[1]).resolve())
+diff --git a/research/components/study.cpp b/research/components/study.cpp
+new file mode 100644
+index 0000000000000000000000000000000000000000..1684403eb1d1d91ea3cd2c25e89e222f35bd7264
+--- /dev/null
++++ b/research/components/study.cpp
+@@ -0,0 +1,642 @@
++// Offline study: stable component IDs are scoped to one immutable input and
++// instance.
++#include "assetopt/backend.hpp"
++#include "assetopt/glb.hpp"
++#include "assetopt/intersections.hpp"
++#include "assetopt/quality.hpp"
++#include "assetopt/topology.hpp"
++#include "placement_kernel.hpp"
++#include <algorithm>
++#include <cmath>
++#include <filesystem>
++#include <iostream>
++#include <map>
++#include <numeric>
++#include <optional>
++#include <set>
++
++using namespace assetopt;
++using Json = nlohmann::json;
++using D3 = std::array<double, 3>;
++namespace fs = std::filesystem;
++
++static void require(bool ok, const char *msg) {
++  if (!ok)
++    throw InputError(msg);
++}
++static D3 sub(const Vec3 &a, const Vec3 &b) {
++  return {double(a[0]) - b[0], double(a[1]) - b[1], double(a[2]) - b[2]};
++}
++static double dot(const D3 &a, const D3 &b) {
++  return std::inner_product(a.begin(), a.end(), b.begin(), 0.);
++}
++static D3 cross(const D3 &a, const D3 &b) {
++  return {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2],
++          a[0] * b[1] - a[1] * b[0]};
++}
++static D3 world(const Vec3 &p, const Matrix &m) {
++  D3 q{};
++  for (unsigned i = 0; i < 3; ++i)
++    q[i] = m[12 + i] + double(m[i]) * p[0] + double(m[4 + i]) * p[1] +
++           double(m[8 + i]) * p[2];
++  return q;
++}
++
++struct Part {
++  size_t prim{};
++  std::vector<Index> faces;
++  Primitive input;
++  Bounds world_box;
++  Json info;
++  bool neighbors{}, internal{}, endpoint{}, update{};
++  std::vector<size_t> nearby;
++  std::set<std::array<Index, 3>> fixed_faces;
++  std::set<Index> fixed_vertices;
++  std::optional<Primitive> replacement;
++};
++
++static Primitive extract(const Primitive &p, const std::vector<Index> &faces) {
++  Primitive out;
++  out.material = p.material;
++  for (const auto &a : p.attributes)
++    out.attributes.push_back({a.semantic, a.width, {}, a.uv_error_scale});
++  std::map<Index, Index> vertices, wedges;
++  for (auto f : faces)
++    for (size_t j = 0; j < 3; ++j) {
++      auto c = p.corners.at(3 * f + j);
++      auto [v, nv] = vertices.emplace(c.vertex, Index(vertices.size()));
++      auto [w, nw] = wedges.emplace(c.wedge, Index(wedges.size()));
++      if (nv)
++        out.positions.push_back(p.positions.at(c.vertex));
++      if (nw)
++        for (size_t k = 0; k < p.attributes.size(); ++k)
++          out.attributes[k].values.push_back(
++              p.attributes[k].values.at(c.wedge));
++      out.corners.push_back({v->second, w->second});
++    }
++  out.wedge_count = wedges.size();
++  return out;
++}
++
++static double box_gap(const Bounds &a, const Bounds &b) {
++  D3 gap{};
++  for (unsigned i = 0; i < 3; ++i)
++    gap[i] = std::max({0., a.min[i] - b.max[i], b.min[i] - a.max[i]});
++  return std::sqrt(dot(gap, gap));
++}
++
++// A planar chart with one affine UV field and constant shading frame retains
++// the material interpolation when only triangulation changes. Seams veto this
++// proof.
++static bool flat_sheet(const Primitive &p) {
++  D3 best{};
++  double area = 0;
++  Vec3 origin{};
++  for (size_t i = 0; i < p.corners.size(); i += 3) {
++    auto a = p.positions[p.corners[i].vertex];
++    auto n = cross(sub(p.positions[p.corners[i + 1].vertex], a),
++                   sub(p.positions[p.corners[i + 2].vertex], a));
++    if (dot(n, n) > area) {
++      best = n;
++      area = dot(n, n);
++      origin = a;
++    }
++  }
++  double limit = std::sqrt(area) * measure(p).bounds.diagonal() * 1e-6;
++  return area > 0 && std::ranges::all_of(p.positions, [&](auto v) {
++           return std::abs(dot(best, sub(v, origin))) <= limit;
++         });
++}
++
++static bool affine_plane(const Primitive &p, bool frame) {
++  auto at = [&](size_t j) -> const Vec3 & {
++    return p.positions[p.corners[j].vertex];
++  };
++  D3 u = sub(at(1), at(0)), v = sub(at(2), at(0)), n = cross(u, v);
++  double det = dot(n, n), diag = measure(p).bounds.diagonal();
++  if (det <= 0 || diag <= 0)
++    return false;
++  for (size_t i = 0; i < p.corners.size(); ++i) {
++    D3 w = sub(at(i), at(0));
++    if (std::abs(dot(n, w)) > std::sqrt(det) * diag * 1e-7)
++      return false;
++    if (!frame)
++      continue;
++    double s = dot(cross(w, v), n) / det, t = dot(cross(u, w), n) / det;
++    for (const auto &a : p.attributes) {
++      const auto &val = a.values[p.corners[i].wedge];
++      const auto &origin = a.values[p.corners[0].wedge];
++      for (size_t j = 0; j < a.width; ++j) {
++        double expect = origin[j];
++        if (a.semantic == "TEXCOORD_0")
++          expect += s * (double(a.values[p.corners[1].wedge][j]) - origin[j]) +
++                    t * (double(a.values[p.corners[2].wedge][j]) - origin[j]);
++        else if (a.semantic != "NORMAL" && a.semantic != "TANGENT")
++          return false;
++        if (std::abs(val[j] - expect) > 1e-7)
++          return false;
++      }
++    }
++  }
++  return true;
++}
++
++// Only admit closed convex components with an inscribed ball of known radius.
++// Indentations, including thin folds on otherwise thick objects, fail the
++// support-plane test.
++static bool thick_convex(const Primitive &p, const Bounds &b) {
++  if (p.corners.size() / 3 * p.positions.size() > 20000000)
++    return false;
++  D3 center{};
++  for (auto v : p.positions)
++    for (int k = 0; k < 3; ++k)
++      center[k] += double(v[k]) / p.positions.size();
++  const double diag = b.diagonal();
++  if (diag <= 0)
++    return false;
++  for (size_t i = 0; i < p.corners.size(); i += 3) {
++    const auto &a = p.positions[p.corners[i].vertex];
++    D3 n = cross(sub(p.positions[p.corners[i + 1].vertex], a),
++                 sub(p.positions[p.corners[i + 2].vertex], a));
++    auto length = std::sqrt(dot(n, n));
++    if (length <= 0)
++      return false;
++    for (auto &x : n)
++      x /= length;
++    D3 c{center[0] - a[0], center[1] - a[1], center[2] - a[2]};
++    double side = dot(n, c);
++    if (std::abs(side) < 0.08 * diag)
++      return false;
++    for (auto &v : p.positions)
++      if (dot(n, sub(v, a)) * (side > 0 ? 1 : -1) < -1e-7 * diag)
++        return false;
++  }
++  return true;
++}
++
++static Json quality(const Primitive &a, const Primitive &b) {
++  auto q = compare(a, b, {.0005, .002});
++  auto x = analyze(a), y = analyze(b);
++  if (y.edge_components != x.edge_components ||
++      y.bow_ties.size() > x.bow_ties.size() ||
++      y.coincident_faces > x.coincident_faces)
++    q.violations.push_back("topology_changed");
++  return {{"p95", q.p95},
++          {"max", q.maximum},
++          {"normal_p95",
++           q.has_normals ? Json(q.normal_p95_degrees) : Json(nullptr)},
++          {"uv_p95", q.has_uv ? Json(q.uv_p95) : Json(nullptr)},
++          {"bounds_delta", q.bounds_delta},
++          {"violations", q.violations}};
++}
++
++static Json summary(IntersectionAnalysis const &scan) {
++  auto result = scan.report;
++  result.erase("details");
++  result.erase("representatives");
++  result["retained_findings"] = scan.findings.size();
++  result["finding_value_size_bytes"] =
++      sizeof(decltype(scan.findings)::value_type);
++  result["finding_bounds_payload_bytes"] =
++      scan.findings.size() * sizeof(Bounds);
++  return result;
++}
++
++struct Groups {
++  std::vector<Part> parts;
++  std::vector<std::vector<size_t>> owner;
++};
++
++static Groups split(const GlbAsset &asset) {
++  const auto &scene = asset.scene;
++  require(scene.meshes.size() == 1 && scene.instances.size() == 1,
++          "single mesh and instance required");
++  const auto &mesh = scene.meshes[0];
++  const auto &instance = scene.instances[0];
++  require(invertible_instance(instance.world), "noninvertible instance");
++  Groups groups;
++  for (size_t pi = 0; pi < mesh.primitives.size(); ++pi) {
++    const auto &p = mesh.primitives[pi];
++    auto topo = analyze(p);
++    groups.owner.emplace_back(topo.face_component.size());
++    std::map<Index, size_t> by_root;
++    for (Index i = 0; i < topo.face_component.size(); ++i) {
++      auto [it, fresh] =
++          by_root.emplace(topo.face_component[i], groups.parts.size());
++      if (fresh) {
++        groups.parts.emplace_back();
++        groups.parts.back().prim = pi;
++      }
++      groups.parts[it->second].faces.push_back(i);
++      groups.owner.back()[i] = it->second;
++    }
++  }
++  require(groups.parts.size() <= 4096, "component_limit");
++  for (auto &part : groups.parts) {
++    part.input = extract(mesh.primitives[part.prim], part.faces);
++    for (auto v : part.input.positions)
++      part.world_box.add(world(v, instance.world));
++    Json runs = Json::array();
++    for (size_t start = 0; start < part.faces.size();) {
++      size_t end = start + 1;
++      while (end < part.faces.size() &&
++             part.faces[end] == part.faces[end - 1] + 1)
++        ++end;
++      runs.push_back({part.faces[start], end - start});
++      start = end;
++    }
++    part.info = {{"source_face_runs", runs},
++                 {"id", "n" + std::to_string(instance.node) + "/p" +
++                            std::to_string(part.prim) + "/f" +
++                            std::to_string(part.faces.front())},
++                 {"primitive", part.prim},
++                 {"first_face", part.faces.front()},
++                 {"triangles", part.faces.size()},
++                 {"world_min", part.world_box.min},
++                 {"world_max", part.world_box.max}};
++  }
++  return groups;
++}
++
++static Json graph(Groups &groups, const IntersectionAnalysis &scan,
++                  double margin) {
++  auto &parts = groups.parts;
++  std::map<std::pair<size_t, size_t>, Json> edges;
++  std::vector<size_t> order(parts.size());
++  std::iota(order.begin(), order.end(), 0);
++  std::ranges::sort(order, [&](size_t a, size_t b) {
++    return parts[a].world_box.min[0] < parts[b].world_box.min[0];
++  });
++  size_t comparisons = 0;
++  for (size_t i = 0; i < order.size(); ++i)
++    for (size_t j = i + 1; j < order.size(); ++j) {
++      auto a = order[i], b = order[j];
++      if (parts[b].world_box.min[0] > parts[a].world_box.max[0] + margin)
++        break;
++      require(++comparisons <= 1000000, "component broad phase limit");
++      double gap = box_gap(parts[a].world_box, parts[b].world_box);
++      if (gap <= margin) {
++        require(edges.size() < 65536, "component edge limit");
++        edges[std::minmax(a, b)] = {{"box_gap_lower_bound", gap},
++                                    {"types", Json::object()}};
++        parts[a].neighbors = parts[b].neighbors = true;
++      }
++    }
++  for (const auto &[pair, kind] : scan.findings) {
++    auto a = groups.owner.at(pair[0][2]).at(pair[0][3]),
++         b = groups.owner.at(pair[1][2]).at(pair[1][3]);
++    auto key = std::minmax(a, b);
++    auto &edge = edges[key];
++    if (!edge.contains("types"))
++      edge["types"] = Json::object();
++    auto &types = edge["types"];
++    types[kind] = types.value(kind, 0u) + 1;
++    if (!edge.contains("witness_faces"))
++      edge["witness_faces"] = pair;
++    if (a == b)
++      parts[a].internal = true;
++    else
++      parts[a].neighbors = parts[b].neighbors = true;
++  }
++  Json rows = Json::array();
++  for (auto &[ab, row] : edges) {
++    if (ab.first != ab.second) {
++      parts[ab.first].nearby.push_back(ab.second);
++      parts[ab.second].nearby.push_back(ab.first);
++    }
++    row["a"] = parts[ab.first].info["id"];
++    row["b"] = parts[ab.second].info["id"];
++    rows.push_back(row);
++  }
++  return {{"edges", rows},
++          {"sweep_pairs", comparisons},
++          {"margin_world", margin},
++          {"narrow_complete", scan.complete}};
++}
++
++// Exact oriented wedges on all faces within the neighbor envelope form the
++// immutable zone.
++static std::set<std::array<Index, 3>>
++zone(const Primitive &p, const Part &part, const Groups &g,
++     const Matrix &transform, double margin, std::set<Index> *locks = nullptr) {
++  std::set<std::array<Index, 3>> faces;
++  for (size_t i = 0; i < p.corners.size(); i += 3) {
++    Bounds b;
++    std::array<Index, 3> w{};
++    for (int k = 0; k < 3; ++k) {
++      auto c = p.corners[i + k];
++      b.add(world(p.positions[c.vertex], transform));
++      w[k] = c.wedge;
++    }
++    if (!std::ranges::any_of(part.nearby, [&](size_t j) {
++          return box_gap(b, g.parts[j].world_box) <= margin;
++        }))
++      continue;
++    std::rotate(w.begin(), std::min_element(w.begin(), w.end()), w.end());
++    faces.insert(w);
++    if (locks)
++      for (int k = 0; k < 3; ++k)
++        locks->insert(p.corners[i + k].vertex);
++  }
++  return faces;
++}
++
++static void classify(Part &c, const GlbAsset &asset, bool complete) {
++  const auto &p = c.input;
++  auto a = analyze(p);
++  auto &r = c.info;
++  Json mat = p.material < 0 ? Json::object()
++                            : asset.document.at("materials").at(p.material);
++  bool mapped = mat.contains("normalTexture");
++  bool defect =
++      a.geometry.nonmanifold_edges || a.geometry.inconsistent_winding_edges ||
++      a.geometry.degenerate_triangles || a.geometry.degenerate_uv_triangles ||
++      a.coincident_faces || !a.bow_ties.empty();
++  bool open = a.geometry.boundary_edges != 0;
++  bool planar = !defect && open && flat_sheet(p);
++  bool material_ok =
++      !mapped || (planar && !a.seam_edges && p.attribute("TEXCOORD_0") &&
++                  p.attribute("NORMAL") && affine_plane(p, true) &&
++                  mat.at("normalTexture").value("texCoord", 0) == 0 &&
++                  !mat.at("normalTexture").contains("extensions"));
++  bool convex = !defect && !open && thick_convex(p, a.geometry.bounds);
++  bool zone_ok = !c.neighbors || (c.faces.size() * c.nearby.size() <= 1000000 &&
++                                  open && planar && !c.nearby.empty() &&
++                                  c.fixed_faces.size() < c.faces.size());
++  bool clean = complete && !defect && !c.internal && zone_ok;
++  c.endpoint =
++      clean && material_ok && (planar || convex) && c.faces.size() >= 4;
++  bool streams = true;
++  Json attrs = Json::array();
++  for (auto &s : p.attributes) {
++    attrs.push_back(s.semantic);
++    streams &= s.semantic == "NORMAL" || s.semantic == "TEXCOORD_0";
++  }
++  bool supported = std::ranges::all_of(p.attributes, [](const auto &a) {
++    return a.semantic == "NORMAL" || a.semantic == "TEXCOORD_0" ||
++           a.semantic == "TANGENT";
++  });
++  c.endpoint &= supported;
++  c.update = c.endpoint && convex && !mapped && streams;
++  r.update(
++      Json{{"geometry_vertices", p.positions.size()},
++           {"render_vertices", p.wedge_count},
++           {"boundary_edges", a.geometry.boundary_edges},
++           {"winding_errors", a.geometry.inconsistent_winding_edges},
++           {"nonmanifold_edges", a.geometry.nonmanifold_edges},
++           {"bow_ties", a.bow_ties.size()},
++           {"degenerates", a.geometry.degenerate_triangles},
++           {"degenerate_uv", a.geometry.degenerate_uv_triangles},
++           {"coincident_faces", a.coincident_faces},
++           {"seam_edges", a.seam_edges},
++           {"material", p.material},
++           {"normal_map", mapped},
++           {"attributes", attrs},
++           {"internal_finding_observed", c.internal},
++           {"neighbor_or_contact", c.neighbors},
++           {"protected_faces", c.fixed_faces.size()},
++           {"protected_vertices", c.fixed_vertices.size()},
++           {"planar", planar},
++           {"convex_thickness_certificate", convex},
++           {"affine_frame_proven", mapped && material_ok},
++           {"strategies", {{"endpoint", c.endpoint}, {"update", c.update}}},
++           {"class", !complete                   ? "UNKNOWN"
++                     : !supported                ? "UNSUPPORTED"
++                     : defect                    ? "DEFECTIVE"
++                     : c.internal || c.neighbors ? "CONTACT_SENSITIVE"
++                     : !material_ok              ? "MATERIAL_SENSITIVE"
++                     : !planar && !convex        ? "FEATURE_SENSITIVE"
++                     : open                      ? "CLEAN_OPEN"
++                                                 : "CLEAN_CLOSED"}});
++}
++
++// Extend the existing streams only for replaced faces. Authored corners of
++// protected faces retain their original indices, including splits shared across
++// otherwise separate fans.
++static void assemble(Primitive &dst, const Primitive &src, const Groups &g,
++                     size_t pi) {
++  dst.corners.clear();
++  for (Index f = 0; f < src.corners.size() / 3; ++f) {
++    const auto &c = g.parts[g.owner[pi][f]];
++    if (!c.replacement) {
++      dst.corners.insert(dst.corners.end(), src.corners.begin() + 3 * f,
++                         src.corners.begin() + 3 * f + 3);
++      continue;
++    }
++    if (f != c.faces.front())
++      continue;
++    const auto &p = *c.replacement;
++    auto v = Index(dst.positions.size()), w = Index(dst.wedge_count);
++    dst.positions.insert(dst.positions.end(), p.positions.begin(),
++                         p.positions.end());
++    for (size_t i = 0; i < p.attributes.size(); ++i)
++      dst.attributes[i].values.insert(dst.attributes[i].values.end(),
++                                      p.attributes[i].values.begin(),
++                                      p.attributes[i].values.end());
++    dst.wedge_count += p.wedge_count;
++    for (auto corner : p.corners)
++      dst.corners.push_back({v + corner.vertex, w + corner.wedge});
++  }
++}
++static Json verify(const GlbAsset &input, const GlbAsset &candidate,
++                   const IntersectionAnalysis &base) {
++  auto &source = input.scene;
++  auto &out = candidate.scene;
++  require(source.meshes.size() == out.meshes.size(), "mesh layout mismatch");
++  auto origins = intersection_origins(source, out, false);
++  auto contact = intersections(out, &source, &base, &origins);
++  Json q = Json::array();
++  bool ok = equivalent_payload(input, candidate) && contact.passed;
++  for (size_t i = 0; i < source.meshes.size(); ++i) {
++    auto &a = source.meshes[i].primitives;
++    auto &b = out.meshes[i].primitives;
++    require(a.size() == b.size(), "primitive layout mismatch");
++    for (size_t j = 0; j < a.size(); ++j) {
++      auto r = quality(a[j], b[j]);
++      ok &= r.at("violations").empty();
++      q.push_back(r);
++    }
++  }
++  auto bounds = measure(source).world_bounds;
++  auto actual = measure(out).world_bounds;
++  double bound_delta = std::max(box_gap(bounds, actual), 0.);
++  for (size_t i = 0; i < 3; ++i)
++    bound_delta =
++        std::max({bound_delta, std::abs(bounds.min[i] - actual.min[i]),
++                  std::abs(bounds.max[i] - actual.max[i])});
++  bound_delta /= std::max(bounds.diagonal(), 1e-30);
++  return {{"geometry", q},
++          {"intersection", summary(contact)},
++          {"same_payload", equivalent_payload(input, candidate)},
++          {"same_pivots", true},
++          {"world_bounds_delta", bound_delta},
++          {"passed", ok && bound_delta <= .002}};
++}
++
++// Private staging and a same-volume hard link give the standalone generator
++// no-replace semantics even if two jobs race for the same final pathname.
++class DiagnosticOutput {
++public:
++  explicit DiagnosticOutput(fs::path out)
++      : target(std::move(out)), folder(target) {
++    folder += ".component-staging";
++    require(fs::create_directory(folder), "staging destination busy");
++  }
++  DiagnosticOutput(const DiagnosticOutput &) = delete;
++  DiagnosticOutput &operator=(const DiagnosticOutput &) = delete;
++  ~DiagnosticOutput() {
++    std::error_code ignored;
++    fs::remove(file(), ignored);
++    fs::remove(folder, ignored);
++  }
++  fs::path file() const { return folder / "candidate.glb"; }
++  void finish() const { fs::create_hard_link(file(), target); }
++
++private:
++  fs::path target, folder;
++};
++
++static Json study(const std::string &mode, const fs::path &input,
++                  const fs::path &output) {
++  require(mode == "inspect" || mode == "bounded" || mode == "endpoint" ||
++              mode == "mixed" || mode == "verify" || mode == "passthrough",
++          "invalid study mode");
++  auto asset = read_glb_scalar_specular(input);
++  auto &source = asset.scene;
++  require(measure(source).geometry.triangles <= 65536, "study face limit");
++  auto groups = split(asset);
++  IntersectionLimits limits;
++  if (mode == "bounded")
++    limits.findings = 512;
++  auto base = intersections(source, nullptr, nullptr, nullptr, {}, limits);
++  if (mode == "verify")
++    return verify(asset, read_glb_scalar_specular(output), base);
++  Json result = {
++      {"mode", mode},
++      {"scan", summary(base)},
++      {"parts", Json::array()},
++      {"graph",
++       graph(groups, base, .015 * measure(source).world_bounds.diagonal())}};
++  double margin = result["graph"]["margin_world"];
++  size_t changed = 0;
++  for (auto &part : groups.parts) {
++    if (base.complete && !part.nearby.empty() &&
++        part.faces.size() * part.nearby.size() <= 1000000)
++      part.fixed_faces =
++          zone(part.input, part, groups, source.instances.front().world, margin,
++               &part.fixed_vertices);
++    classify(part, asset, base.complete);
++    auto &r = part.info;
++    r["after_triangles"] = part.faces.size();
++    r["action"] = "preserve";
++    if ((mode == "endpoint" || mode == "mixed") && part.endpoint) {
++      bool update = mode == "mixed" && part.update;
++      try {
++        auto &p = part.input;
++        Primitive proposed;
++        if (update)
++          proposed = place_component(p, "update", .5, r["placement"]);
++        else {
++          auto topo = analyze(p);
++          std::vector<Index> locks;
++          for (Index i = 0; i < topo.protected_vertices.size(); ++i)
++            if (topo.protected_vertices[i])
++              locks.push_back(i);
++          locks.insert(locks.end(), part.fixed_vertices.begin(),
++                       part.fixed_vertices.end());
++          SimplificationTuning tuning{};
++          tuning.additional_locks = locks;
++          tuning.preserve_folds = true;
++          proposed =
++              cpu_backend()
++                  .simplify(p, std::max<size_t>(1, part.faces.size() / 2),
++                            .002f, tuning)
++                  .primitive;
++        }
++        if (!part.nearby.empty())
++          require(zone(proposed, part, groups, source.instances.front().world,
++                       margin) == part.fixed_faces,
++                  "neighbor_zone_changed");
++        for (auto corner : proposed.corners) {
++          auto point = world(proposed.positions[corner.vertex],
++                             source.instances.front().world);
++          for (int k = 0; k < 3; ++k)
++            require(point[k] >= part.world_box.min[k] &&
++                        point[k] <= part.world_box.max[k],
++                    "world_component_bounds_expansion");
++        }
++        auto local = quality(p, proposed);
++        r["local"] = local;
++        require(local.at("violations").empty(), "local_quality");
++        require(proposed.corners.size() < p.corners.size(), "no_reduction");
++        if (r.at("affine_frame_proven") == true)
++          require(affine_plane(proposed, true), "changed_tangent_field");
++        r["action"] = update ? "vertex_update" : "endpoint";
++        r["after_triangles"] = proposed.corners.size() / 3;
++        part.replacement = std::move(proposed);
++        ++changed;
++      } catch (const InputError &e) {
++        r["veto"] = e.what();
++      }
++    }
++    result["parts"].push_back(r);
++  }
++  result["changed_count"] = changed;
++  if (mode == "inspect" || mode == "bounded" ||
++      (!changed && mode != "passthrough")) {
++    result["status"] =
++        mode == "inspect" || mode == "bounded" ? "inventory" : "no_change";
++    return result;
++  }
++  require(fs::symlink_status(output).type() == fs::file_type::not_found,
++          "new destination required");
++  DiagnosticOutput destination(output);
++  auto scene = source;
++  if (mode == "passthrough") {
++    require(fs::copy_file(input, destination.file()), "copy failed");
++  } else {
++    auto &parts = scene.meshes.at(0).primitives;
++    for (size_t i = 0; i < parts.size(); ++i)
++      assemble(parts[i], source.meshes[0].primitives[i], groups, i);
++    auto origins = intersection_origins(source, scene, false);
++    auto native = intersections(scene, &source, &base, &origins);
++    result["assembled_intersection"] = summary(native);
++    if (!native.passed) {
++      result["status"] = "native_intersection_veto";
++      return result;
++    }
++    write_glb(asset, scene, destination.file(),
++              PositionEncoding::preserve_exact_u16);
++  }
++  auto decoded = read_glb_scalar_specular(destination.file());
++  result["exact_assembled_readback"] =
++      equivalent_geometry(scene, decoded.scene);
++  result["global"] = verify(asset, decoded, base);
++  result["status"] = result["exact_assembled_readback"] == true &&
++                             result["global"]["passed"] == true
++                         ? "needs_visual"
++                         : "veto";
++  destination.finish();
++  return result;
++}
++
++#ifdef _WIN32
++int wmain(int argc, wchar_t **argv) {
++#else
++int main(int argc, char **argv) {
++#endif
++  try {
++    if (argc < 3 || argc > 4)
++      throw InputError("MODE INPUT [OUTPUT]");
++    std::string mode = fs::path(argv[1]).string();
++    require((mode == "bounded" || mode == "inspect") ? argc == 3 : argc == 4,
++            "invalid output arguments");
++    auto result =
++        study(mode, argv[2], argc == 4 ? fs::path(argv[3]) : fs::path{});
++    std::cout << result.dump() << '\n';
++    return 0;
++  } catch (const std::exception &e) {
++    std::cerr << e.what() << '\n';
++    return 4;
++  }
++}
+diff --git a/sdk/include/assetopt/glb.hpp b/sdk/include/assetopt/glb.hpp
+index eb88c8387b81f8ba9e38d3e7153151a8a890f897..978de72b9e1fe6d5c1ab2ddeece151e1c2e33900 100644
+--- a/sdk/include/assetopt/glb.hpp
++++ b/sdk/include/assetopt/glb.hpp
+@@ -15,6 +15,8 @@ struct GlbAsset {
+ 
+ enum class TopologyView { canonical, raw_indices };
+ GlbAsset read_glb(const std::filesystem::path& path, TopologyView view = TopologyView::canonical);
++// Opt-in reader for the offline component study. Textured specular extensions remain unsupported.
++GlbAsset read_glb_scalar_specular(const std::filesystem::path& path);
+ enum class PositionEncoding { float32, preserve_exact_u16 };
+ void write_glb(const GlbAsset& envelope, const SceneAsset& scene, const std::filesystem::path& path,
+                PositionEncoding encoding = PositionEncoding::float32);
+diff --git a/sdk/src/io/glb.cpp b/sdk/src/io/glb.cpp
+index a250192f2057d7bad82a655fb20e1bed27ef0679..585c749b373ae5f21ea76f822691238002e47b89 100644
+--- a/sdk/src/io/glb.cpp
++++ b/sdk/src/io/glb.cpp
+@@ -120,7 +120,7 @@ void check_binary_layout(const Json& document, std::size_t declared) {
+     }
+ }
+ 
+-Json read_document(BytesView bytes) {
++Json read_document(BytesView bytes, bool scalar_specular) {
+     if (read_u32(bytes, 0) != glb_magic || read_u32(bytes, 4) != 2 || read_u32(bytes, 8) != bytes.size()) {
+         throw InputError("invalid GLB 2 header or file length");
+     }
+@@ -152,7 +152,26 @@ Json read_document(BytesView bytes) {
+     const auto used = document.value("extensionsUsed", Json::array());
+     const auto required = document.value("extensionsRequired", Json::array());
+     if (!used.is_array() || !required.is_array()) throw InputError("invalid GLB extension list");
++    if (scalar_specular && std::ranges::find(used, Json("KHR_materials_specular")) == used.end()) {
++        for (const auto& material : document.value("materials", Json::array()))
++            if (material.value("extensions", Json::object()).contains("KHR_materials_specular"))
++                throw InputError("undeclared specular material extension");
++    }
+     for (const auto& extension : used) {
++        if (scalar_specular && extension == "KHR_materials_specular") {
++            for (const auto& material : document.value("materials", Json::array())) {
++                const auto exts = material.value("extensions", Json::object());
++                if (!exts.contains("KHR_materials_specular")) continue;
++                const auto& spec = exts.at("KHR_materials_specular");
++                if (!spec.is_object()) throw InputError("invalid specular extension");
++                for (const auto& [key, value] : spec.items()) {
++                    if (key != "specularFactor" || !value.is_number() ||
++                        !(value.get<double>() >= 0 && value.get<double>() <= 1))
++                        throw InputError("only scalar specularFactor in [0,1] is supported");
++                }
++            }
++            continue;
++        }
+         if (extension != quantization && extension != texture_transform && extension != texture_webp) {
+             throw InputError("unsupported GLB extension: " + extension.dump());
+         }
+@@ -451,11 +470,11 @@ void encode_primitive(Json& document, Json& output, Bytes& bin, const Primitive&
+ 
+ }
+ 
+-GlbAsset read_glb(const std::filesystem::path& path, TopologyView view) {
++static GlbAsset read_profile(const std::filesystem::path& path, TopologyView view, bool scalar_specular) {
+     const auto bytes = load_file(path);
+     GlbAsset asset;
+     try {
+-        asset.document = read_document(bytes);
++        asset.document = read_document(bytes, scalar_specular);
+     } catch (const Json::exception& error) {
+         throw InputError(std::string("invalid GLB metadata: ") + error.what());
+     }
+@@ -524,6 +543,14 @@ GlbAsset read_glb(const std::filesystem::path& path, TopologyView view) {
+     return asset;
+ }
+ 
++GlbAsset read_glb(const std::filesystem::path& path, TopologyView view) {
++    return read_profile(path, view, false);
++}
++
++GlbAsset read_glb_scalar_specular(const std::filesystem::path& path) {
++    return read_profile(path, TopologyView::canonical, true);
++}
++
+ void write_glb(const GlbAsset& envelope, const SceneAsset& scene, const std::filesystem::path& path, PositionEncoding encoding) {
+     measure(scene);
+     Json document = envelope.document;

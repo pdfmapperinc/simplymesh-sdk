@@ -1,6 +1,6 @@
 # Индекс отчётов AI Asset Optimizer SDK
 
-**Последний отчёт** — [Отчёт v15](progress/v15/progress-v15.md), SDK 0.6.0. Три синтетических clean-контроля, аудит трёх AI-входов и A/B/C на rock-3. Профессиональный корпус пуст.
+**Последний отчёт** — v17, SDK 0.6.0. На buterfly принят LOD0 476 → 474. На двух отложенных профессиональных моделях сокращения нет. [Отчёт v17](progress/v17/progress-v17.md)
 
 | Папка | Отчёт | SDK | Этап | Статус | Проверенный commit |
 |---|---|---|---|---|---|
@@ -20,6 +20,7 @@
 | [v14](progress/v14/) | [Отчёт v14](progress/v14/progress-v14.md) | 0.6.0 | M5, плотность атласа и exact REPACK | COMPLETED | `d0a00a9` |
 | [v15](progress/v15/) | [Отчёт v15](progress/v15/progress-v15.md) | 0.6.0 | M2/M3, clean benchmark и аудит ремонта, дополнительный M5 | PARTIAL | `0e01389` |
 | [v16](progress/v16/) | [Отчёт v16](progress/v16/progress-v16.md) | 0.6.0 | M2/M3, placement и профессиональный корпус | PARTIAL | `f676aca` |
+| [v17](progress/v17/) | [Отчёт v17](progress/v17/progress-v17.md) | 0.6.0 | M2/M3, выбор компонентов и проверка целого ассета | COMPLETED | `5b5f8ca` |
 
 - [Обязательная структура и правила архива](progress/README.md)
 - [Точная копия предыдущего PROGRESS.md](progress/v1/archive/PROGRESS-before-migration.md)

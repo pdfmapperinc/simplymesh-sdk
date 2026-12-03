@@ -1,0 +1,116 @@
+Scoop independent [(23454, '6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239')]
+Scoop staged [(23454, '6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239'), (20754, '76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d')]
+rock-3 independent [(9476, 'dcec7fc3b73a93232295bd71df0654acfa57bb5604b5a548ad3649c5fc015645')]
+bottle-3 independent [(10101, '6db69f18fa3844a50e7c4ad19b3850d71d69ad801f1794e8ecb0bb9def4933ea')]
+Published digests, two visual phases, cumulative gates, distinct cost, negative seed/original checks passed
+{"accepted_moves":240,"budget":1148,"guard":false,"locally_blocked":0,"new_forbidden":12,"new_uncertain":0,"triangles":1160}
+{"accepted_moves":235,"budget":1148,"guard":true,"locally_blocked":33,"new_forbidden":0,"new_uncertain":0,"triangles":1170}
+{"event":"started","job_fraction":0.0,"job_id":"result","schema_version":"2.0","seq":1,"stage":"P00"}
+{"event":"progress","job_fraction":0.04,"job_id":"result","schema_version":"2.0","seq":2,"stage":"P02"}
+{"event":"progress","job_fraction":0.1,"job_id":"result","schema_version":"2.0","seq":3,"stage":"P03"}
+{"backend":"cpu/meshoptimizer","device":"CPU","event":"backend_selected","job_fraction":0.18,"job_id":"result","reason":"CPU baseline","schema_version":"2.0","seq":4,"stage":"P06"}
+{"event":"progress","job_fraction":0.18,"job_id":"result","lod":0,"schema_version":"2.0","seq":5,"stage":"P06"}
+{"event":"progress","job_fraction":0.42,"job_id":"result","lod":0,"schema_version":"2.0","seq":6,"stage":"P14"}
+{"event":"progress","job_fraction":0.5800000000000001,"job_id":"result","lod":0,"schema_version":"2.0","seq":7,"stage":"P11"}
+{"event":"progress","job_fraction":0.5800000000000001,"job_id":"result","lod":0,"schema_version":"2.0","seq":8,"stage":"P11"}
+{"event":"finished","job_fraction":1.0,"job_id":"result","manifest":"<repo>/out/v17/regress/webp/result/manifest.json","schema_version":"2.0","seq":9,"status":"partial"}
+WebP 1280 rejected; 2560 passed selection and final validation, source SHA-256 matched
+{'A': {'file': 60664, 'sha': 'f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1', 'materials': 1, 'textures': 1, 'active_image_bytes': 64, 'inactive_image_bytes': 0, 'rgba8_estimate': 16384, 'render_vertices': 1361}, 'B': {'file': 138216, 'sha': 'bc413308bde3f841925f91bfa3e38b4cced2e78433a8a55e2dc887821c264921', 'materials': 1, 'textures': 2, 'active_image_bytes': 77437, 'inactive_image_bytes': 64, 'rgba8_estimate': 1048576, 'render_vertices': 1361}, 'C': {'file': 137828, 'sha': 'e6c72d5ef6d02fc0e4d9d1ca8fbb2fe2a84bdc92c119c0890498878dfa83f1dd', 'materials': 1, 'textures': 1, 'active_image_bytes': 77437, 'inactive_image_bytes': 0, 'rgba8_estimate': 1048576, 'render_vertices': 1361}}
+repack-source_original 0 [1579166, 2568854, 0, 0, 0, 46284, 0] {'code': 0, 'wall_s': 3.1537763340000002, 'native_peak_bytes': 345915392}
+repack-source_original {'max': 1.1644608778227372e-05, 'p95': 8.934567427801259e-07, 'p99': 2.1483445769424035e-06} {'max': 1.0378973596458785e-05, 'p95': 8.683142772386577e-07, 'p99': 2.0885651703678167e-06} 0 True
+<repo>/out/v17/repack-source_original 2615101 8.125450221996289e-06 e3cfac25a7195569aab3b186d5cc306f7a5488d8836e46f7209a659afbb9f559
+<repo>/out/v17/repack-source_original/cleanup 2615101 8.125450221996289e-06 0568c242444d50af2e5283debba8ba9a038201a1f9f6243a8b0a0d3a4f9d8117
+repack-LOD0 0 [1579166, 2568854, 0, 0, 0, 46284, 0] {'code': 0, 'wall_s': 3.3154715830000003, 'native_peak_bytes': 340967424}
+repack-LOD0 {'max': 7.636791976128876e-06, 'p95': 6.740652974332462e-07, 'p99': 1.6178707234859504e-06} {'max': 7.347020494763434e-06, 'p95': 6.532626044622456e-07, 'p99': 1.5437956120012404e-06} 0 True
+<repo>/out/v17/repack-LOD0 2615101 0.0019733444787561893 d6daf5e6a0bc4666072050daf0f9b8f81432771f65af39f3c20a416b4c104419
+<repo>/out/v17/repack-LOD0/cleanup 2615101 0.0019733444787561893 fa0eabfbdb6b88cd7d764f76d1a103188334cc46129aa5589474117b40e54ddc
+constant True []
+packed True []
+split True []
+panel True []
+mask True []
+packed True []
+split True []
+mask True []
+Khronos, exact bindings, geometry/intersection, independent RGB/ORM and two lighting rigs passed; swapped G/B vetoed
+{"codirected": {"states": [960, 0, 0, 3136, 0, 0, 0], "wrong_sheet_ids": 0, "wrong_colors": 0, "reasons": {"independent_codirected_sheet": 1}}, "independent": {"states": [960, 0, 0, 3136, 0, 0, 0], "wrong_sheet_ids": 0, "wrong_colors": 0, "reasons": {"independent_codirected_sheet": 1}}, "opposite_near": {"states": [272, 0, 3136, 0, 0, 688, 0], "wrong_sheet_ids": 0, "wrong_colors": 0, "reasons": {"compatible_bounded_ray": 1}}, "opposite_far": {"states": [960, 0, 0, 3136, 0, 0, 0], "wrong_sheet_ids": 0, "wrong_colors": 0, "reasons": {"opposite_sheet_in_cage": 1}}, "tapered": {"states": [272, 0, 3136, 0, 0, 688, 0], "wrong_sheet_ids": 0, "wrong_colors": 0, "reasons": {"compatible_bounded_ray": 1}}, "curved": {"states": [272, 0, 3136, 0, 0, 688, 0], "wrong_sheet_ids": 0, "wrong_colors": 0, "reasons": {"compatible_bounded_ray": 1}}, "variable_gap": {"states": [272, 0, 3136, 0, 0, 688, 0], "wrong_sheet_ids": 0, "wrong_colors": 0, "reasons": {"compatible_bounded_ray": 1}}, "unknown": {"states": [960, 0, 0, 0, 3136, 0, 0], "wrong_sheet_ids": 0, "wrong_colors": 0, "reasons": {"no_compatible_ray": 1}}, "different_payload_same_material": {"material": 0, "veto": "incompatible_texture_resources", "source": "e975061a12a69bc9e1bdec2b967d5cd555b615178cbb39e776baa6eb61640f1d", "target": "237029e23b0729db98e240c5edef364e30989457592d45509cfb0b82ded0bbe1"}, "boundaries": [{"edge": -0.4000000059604645, "dx": -0.003, "material": 0, "status": "PROJECTED", "selected": 0}, {"edge": -0.4000000059604645, "dx": 0, "material": 0, "status": "AMBIGUOUS", "selected": -1}, {"edge": -0.4000000059604645, "dx": 0.003, "material": 0, "status": "PROJECTED", "selected": 3}, {"edge": 0.20000000298023224, "dx": -0.003, "material": 0, "status": "PROJECTED", "selected": 2}, {"edge": 0.20000000298023224, "dx": -0.003, "material": 1, "status": "UNMAPPED", "selected": -1}, {"edge": 0.20000000298023224, "dx": 0, "material": 0, "status": "AMBIGUOUS", "selected": -1}, {"edge": 0.20000000298023224, "dx": 0, "material": 1, "status": "AMBIGUOUS", "selected": -1}, {"edge": 0.20000000298023224, "dx": 0.003, "material": 0, "status": "UNMAPPED", "selected": -1}, {"edge": 0.20000000298023224, "dx": 0.003, "material": 1, "status": "PROJECTED", "selected": 5}]}
+STATUS Installed "assetopt"
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+11:24:09 | INFO: Data are loaded, start creating Blender stuff
+11:24:09 | INFO: Blender create Mesh node Panel
+11:24:09 | INFO: glTF import finished in 0.01s
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+11:24:09 | INFO: Starting glTF 2.0 export
+11:24:09 | INFO: Extracting primitive: Panel
+11:24:09 | INFO: Primitives created: 1
+11:24:09 | INFO: Finished glTF 2.0 export in 0.04477095603942871 s
+
+11:24:18 | INFO: Data are loaded, start creating Blender stuff
+11:24:18 | INFO: Blender create Mesh node Panel
+11:24:18 | INFO: glTF import finished in 0.01s
+11:24:18 | INFO: Data are loaded, start creating Blender stuff
+11:24:18 | INFO: Blender create Mesh node Panel
+11:24:19 | INFO: glTF import finished in 0.00s
+11:24:19 | INFO: Data are loaded, start creating Blender stuff
+11:24:19 | INFO: Blender create Mesh node Panel
+11:24:19 | INFO: glTF import finished in 0.00s
+11:24:19 | INFO: Data are loaded, start creating Blender stuff
+11:24:19 | INFO: Blender create Mesh node Panel
+11:24:19 | INFO: glTF import finished in 0.00s
+ASSETOPT_BLENDER_PASS 5.2.0 LTS 4 3276
+11:24:19 | INFO: Starting glTF 2.0 export
+11:24:19 | INFO: Extracting primitive: Panel
+11:24:19 | INFO: Primitives created: 1
+11:24:19 | INFO: Finished glTF 2.0 export in 0.006981849670410156 s
+
+ASSETOPT_BLENDER_CANCEL_PASS 5.2.0 LTS
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+
+Blender quit
+STATUS Installed "assetopt"
+Blender 5.2.0 LTS (hash fbe6228777e7 built 2026-07-14 01:31:22)
+11:24:20 | INFO: Data are loaded, start creating Blender stuff
+11:24:20 | INFO: Blender create Mesh node Panel
+11:24:20 | INFO: glTF import finished in 0.01s
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+11:24:21 | INFO: Starting glTF 2.0 export
+11:24:21 | INFO: Extracting primitive: Panel
+11:24:21 | INFO: Primitives created: 1
+11:24:21 | INFO: Finished glTF 2.0 export in 0.013519287109375 s
+
+11:24:31 | INFO: Data are loaded, start creating Blender stuff
+11:24:31 | INFO: Blender create Mesh node Panel
+11:24:31 | INFO: glTF import finished in 0.01s
+11:24:31 | INFO: Data are loaded, start creating Blender stuff
+11:24:31 | INFO: Blender create Mesh node Panel
+11:24:31 | INFO: glTF import finished in 0.00s
+11:24:31 | INFO: Data are loaded, start creating Blender stuff
+11:24:31 | INFO: Blender create Mesh node Panel
+11:24:31 | INFO: glTF import finished in 0.00s
+11:24:31 | INFO: Data are loaded, start creating Blender stuff
+11:24:31 | INFO: Blender create Mesh node Panel
+11:24:31 | INFO: glTF import finished in 0.00s
+00:10.727  operator         | Imported 4 validated LODs
+11:24:31 | INFO: Starting glTF 2.0 export
+11:24:31 | INFO: Extracting primitive: Panel
+11:24:31 | INFO: Primitives created: 1
+11:24:31 | INFO: Finished glTF 2.0 export in 0.006522178649902344 s
+
+11:24:31 | INFO: Data are loaded, start creating Blender stuff
+11:24:31 | INFO: Blender create Mesh node Panel
+11:24:31 | INFO: glTF import finished in 0.00s
+11:24:31 | INFO: Starting glTF 2.0 export
+11:24:31 | INFO: Extracting primitive: Panel.005
+11:24:31 | INFO: Primitives created: 1
+11:24:31 | INFO: Finished glTF 2.0 export in 0.002763986587524414 s
+
+11:24:35 | INFO: Data are loaded, start creating Blender stuff
+11:24:35 | INFO: Blender create Mesh node Panel.005
+11:24:35 | INFO: glTF import finished in 0.00s
+00:15.417  operator         | WARNING Imported verified fallback LOD0 (original-compatible mesh). See report for reason
+00:15.526  blend            | Saved session recovery to "<temp>/assetopt-blender-fq6k67kt/temp/quit.blend"
+
+Blender quit
+ASSETOPT_BLENDER_MODAL_PASS 5.2.0 LTS import, cancellation, fallback warning and content verification

@@ -1,0 +1,8 @@
+Full patch exactly reconstructs implementation tree aadc044cdaab5e2d1a9fad052fe494bd5b105f09 from 2a6fe06.
+OK: v1, v10, v11, v12, v13, v14, v15, v16, v17, v2, v3, v4, v5, v6, v7, v8, v9
+OK: v17
+OK: 48 file digests, 46 source identities, 16 graphs, 15 decisions, 46 timed records, professional corner signatures, RGBA and independent triangle crossing.
+Original task byte sequence preserved. SHA-256 9de67fc14059b76d9e065d44381ab8896159e1622d5a9419c01ceae783b2625a.
+Negative control rejected a p95 of 0.01 even after refreshing the modified evidence digest.
+Tracked historical v1-v16 archive trees are identical to the starting commit.
+Owner inputs, private binaries and unrelated workspace files are absent from staged changes.

@@ -1,0 +1,8 @@
+[1/6] Building CXX object placement_study/CMakeFiles/placement_kernel.dir/placement_kernel.cpp.o
+[2/6] Linking CXX static library placement_study/libplacement_kernel.a
+[3/6] Building CXX object placement_study/CMakeFiles/placement.dir/placement.cpp.o
+[4/6] Linking CXX executable placement_study/placement
+[5/6] Building CXX object CMakeFiles/component_study.dir/study.cpp.o
+[6/6] Linking CXX executable component_study
+Component smoke passed: Unicode paths, boundary inventory, readback, original identity, overwrite refusal.
+88c65ca64ac8ab2da4250a6a837321fdbda042079445d5decf9eb8bacf741d58  out/v17/build-sanitized/final-buterfly.glb

@@ -1,0 +1,67 @@
+{
+ "strategies": 30,
+ "decisions": {
+  "affineframe": {
+   "selected": null,
+   "sha": null
+  },
+  "buterfly": {
+   "selected": "endpoint",
+   "sha": "88c65ca64ac8ab2da4250a6a837321fdbda042079445d5decf9eb8bacf741d58"
+  },
+  "cargo": {
+   "selected": null,
+   "sha": null
+  },
+  "closed": {
+   "selected": "mixed",
+   "sha": "b1f332cad12428e03ba5f9f327ee44a43510f0eb2c8d2172a53f8402368c32f1"
+  },
+  "cross": {
+   "selected": null,
+   "sha": null
+  },
+  "damaged": {
+   "selected": null,
+   "sha": null
+  },
+  "gap": {
+   "selected": null,
+   "sha": null
+  },
+  "materials": {
+   "selected": "mixed",
+   "sha": "bb64b7798d64d1ffa582d46ab7bd0358ab7497e86669f5434a38011df590511f"
+  },
+  "mauser": {
+   "selected": null,
+   "sha": null
+  },
+  "normalframe": {
+   "selected": "mixed",
+   "sha": "24cbf13856ad72d796decc945eab2a0b52f438d5d2a6f5707ac81c2ea12d8ae7"
+  },
+  "open": {
+   "selected": "mixed",
+   "sha": "54632959103b1f5e245444cb026f1b3ef969d9619ff4400cbc999334ebe3dfaf"
+  },
+  "pet_bed": {
+   "selected": null,
+   "sha": null
+  },
+  "probe": {
+   "selected": null,
+   "sha": null
+  },
+  "touch": {
+   "selected": null,
+   "sha": null
+  },
+  "wall": {
+   "selected": "mixed",
+   "sha": "eb8b645a0d964c72f3ee3c081f53b1cc32113ef5f81f6e9b3946637410af441e"
+  }
+ },
+ "matched_sdk_decimate_baselines": 8,
+ "matched_external_decimate": 2
+}

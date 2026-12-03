@@ -1,0 +1,6 @@
+{
+ "texture": "only scalar specularFactor in [0,1] is supported",
+ "range": "only scalar specularFactor in [0,1] is supported",
+ "color": "only scalar specularFactor in [0,1] is supported",
+ "undeclared": "undeclared specular material extension"
+}

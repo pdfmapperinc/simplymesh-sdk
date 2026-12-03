@@ -1,0 +1,23 @@
+[1/6] Building CXX object CMakeFiles/assetopt_core.dir/sdk/src/io/glb.cpp.o
+[2/6] Linking CXX static library libassetopt_core.a
+[3/6] Linking CXX executable assetopt_tests
+[4/6] Linking CXX executable assetopt_replay_tests
+[5/6] Linking CXX executable assetopt_worker
+[6/6] Linking CXX executable assetopt
+Test project <repo>/build/mac-arm64-cpu-sanitized
+    Start 1: core
+1/6 Test #1: core .............................   Passed    0.29 sec
+    Start 2: v6_replay_index
+2/6 Test #2: v6_replay_index ..................   Passed    0.22 sec
+    Start 3: v5_intersections
+3/6 Test #3: v5_intersections .................   Passed   12.12 sec
+    Start 4: v3_topology_visual_contract
+4/6 Test #4: v3_topology_visual_contract ......   Passed   11.58 sec
+    Start 5: v4_bounded_selection
+5/6 Test #5: v4_bounded_selection .............   Passed   21.81 sec
+    Start 6: cli_roundtrip_lods
+6/6 Test #6: cli_roundtrip_lods ...............   Passed   67.08 sec
+
+100% tests passed out of 6
+
+Total Test time (real) = 113.09 sec

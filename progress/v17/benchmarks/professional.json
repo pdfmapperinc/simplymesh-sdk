@@ -1,0 +1,1463 @@
+{
+ "cargo": {
+  "inspect": {
+   "mode": "inspect",
+   "source_sha": "8cc5b8aa6112967dafe7101f7717060df3f829b4a3bd0743af6da1402ab23db6",
+   "native_s": 0.15853116599999995,
+   "status": "inventory",
+   "before": {
+    "file": 3972564,
+    "geometry_view_bytes": 662904,
+    "active_image_bytes": 3307672,
+    "active_image_sha": [
+     "b917693740c8718fb1c4040fe905356e3e0b26ee477cee46dc9ab50f7ccf7b73",
+     "8dd49355620aaa29b0750df6812a03c4ee8acf878cf221d4f3d7908cf6181128",
+     "1922bb44d36d5e14156014dfc9d087843727b50aa7c8cdaf11873a4f307ec9a8"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "name": "cargo_container_mat_PBS",
+      "normalTexture": {
+       "index": 0
+      },
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 1
+       },
+       "metallicRoughnessTexture": {
+        "index": 2
+       }
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 1
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 2
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ]
+   },
+   "input_triangles": 17444,
+   "changed": 0,
+   "admitted_endpoint": 0,
+   "admitted_update": 0,
+   "parts": 84,
+   "elapsed_s": 0.170667625
+  },
+  "endpoint": {
+   "mode": "endpoint",
+   "source_sha": "8cc5b8aa6112967dafe7101f7717060df3f829b4a3bd0743af6da1402ab23db6",
+   "native_s": 0.16610179199999997,
+   "status": "no_change",
+   "before": {
+    "file": 3972564,
+    "geometry_view_bytes": 662904,
+    "active_image_bytes": 3307672,
+    "active_image_sha": [
+     "b917693740c8718fb1c4040fe905356e3e0b26ee477cee46dc9ab50f7ccf7b73",
+     "8dd49355620aaa29b0750df6812a03c4ee8acf878cf221d4f3d7908cf6181128",
+     "1922bb44d36d5e14156014dfc9d087843727b50aa7c8cdaf11873a4f307ec9a8"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "name": "cargo_container_mat_PBS",
+      "normalTexture": {
+       "index": 0
+      },
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 1
+       },
+       "metallicRoughnessTexture": {
+        "index": 2
+       }
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 1
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 2
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 17445
+   },
+   "input_triangles": 17444,
+   "changed": 0,
+   "admitted_endpoint": 0,
+   "admitted_update": 0,
+   "parts": 84,
+   "elapsed_s": 0.17812154099999994
+  },
+  "mixed": {
+   "mode": "mixed",
+   "source_sha": "8cc5b8aa6112967dafe7101f7717060df3f829b4a3bd0743af6da1402ab23db6",
+   "native_s": 0.16630412500000002,
+   "status": "no_change",
+   "before": {
+    "file": 3972564,
+    "geometry_view_bytes": 662904,
+    "active_image_bytes": 3307672,
+    "active_image_sha": [
+     "b917693740c8718fb1c4040fe905356e3e0b26ee477cee46dc9ab50f7ccf7b73",
+     "8dd49355620aaa29b0750df6812a03c4ee8acf878cf221d4f3d7908cf6181128",
+     "1922bb44d36d5e14156014dfc9d087843727b50aa7c8cdaf11873a4f307ec9a8"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "name": "cargo_container_mat_PBS",
+      "normalTexture": {
+       "index": 0
+      },
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 1
+       },
+       "metallicRoughnessTexture": {
+        "index": 2
+       }
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 1
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 2
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 17445
+   },
+   "input_triangles": 17444,
+   "changed": 0,
+   "admitted_endpoint": 0,
+   "admitted_update": 0,
+   "parts": 84,
+   "elapsed_s": 0.17870858300000003
+  }
+ },
+ "buterfly": {
+  "inspect": {
+   "mode": "inspect",
+   "source_sha": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
+   "native_s": 0.008493000000000028,
+   "status": "inventory",
+   "before": {
+    "file": 145584,
+    "geometry_view_bytes": 22536,
+    "active_image_bytes": 121284,
+    "active_image_sha": [
+     "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "extensions": {
+       "KHR_materials_specular": {
+        "specularFactor": 0
+       }
+      },
+      "name": "Material01",
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 0
+       },
+       "metallicFactor": 0
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ]
+   },
+   "input_triangles": 476,
+   "changed": 0,
+   "admitted_endpoint": 1,
+   "admitted_update": 0,
+   "parts": 6,
+   "elapsed_s": 0.009928417000000023
+  },
+  "endpoint": {
+   "mode": "endpoint",
+   "source_sha": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
+   "native_s": 0.022825333999999975,
+   "status": "verified_reduction",
+   "before": {
+    "file": 145584,
+    "geometry_view_bytes": 22536,
+    "active_image_bytes": 121284,
+    "active_image_sha": [
+     "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "extensions": {
+       "KHR_materials_specular": {
+        "specularFactor": 0
+       }
+      },
+      "name": "Material01",
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 0
+       },
+       "metallicFactor": 0
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 410
+   },
+   "input_triangles": 476,
+   "changed": 1,
+   "admitted_endpoint": 1,
+   "admitted_update": 0,
+   "parts": 6,
+   "candidate_sha": "88c65ca64ac8ab2da4250a6a837321fdbda042079445d5decf9eb8bacf741d58",
+   "after": {
+    "file": 145524,
+    "geometry_view_bytes": 22476,
+    "active_image_bytes": 121284,
+    "active_image_sha": [
+     "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "extensions": {
+       "KHR_materials_specular": {
+        "specularFactor": 0
+       }
+      },
+      "name": "Material01",
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 0
+       },
+       "metallicFactor": 0
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 409
+   },
+   "triangles": 474,
+   "binding_identity": true,
+   "corner_witness": [
+    {
+     "primitive": 0,
+     "unchanged_faces": 389,
+     "before": "904a03020cef85dc7d033f65e978cae80cb90e93cc8857cee5d1024af8f0e502",
+     "after": "904a03020cef85dc7d033f65e978cae80cb90e93cc8857cee5d1024af8f0e502",
+     "streams": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "selection": [
+    {
+     "iou": 1.0,
+     "reference_pixels": 79,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "front",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 80,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "rear",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 423,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "left",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 422,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "right",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 12988,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 1.5812730680409004e-07,
+     "view": "above",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 12994,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 5.687876836191208e-08,
+     "view": "below",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 5386,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "diagonal",
+     "holdout": true
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 5415,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "lower-diagonal",
+     "holdout": true
+    }
+   ],
+   "selection_s": 2.080113083,
+   "final": [
+    {
+     "iou": 1.0,
+     "reference_pixels": 5386,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "diagonal",
+     "holdout": true
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 5415,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "lower-diagonal",
+     "holdout": true
+    }
+   ],
+   "final_s": 2.0829752920000004,
+   "elapsed_s": 4.190489707999999
+  },
+  "mixed": {
+   "mode": "mixed",
+   "source_sha": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
+   "native_s": 0.02225591699999996,
+   "status": "verified_reduction",
+   "before": {
+    "file": 145584,
+    "geometry_view_bytes": 22536,
+    "active_image_bytes": 121284,
+    "active_image_sha": [
+     "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "extensions": {
+       "KHR_materials_specular": {
+        "specularFactor": 0
+       }
+      },
+      "name": "Material01",
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 0
+       },
+       "metallicFactor": 0
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 410
+   },
+   "input_triangles": 476,
+   "changed": 1,
+   "admitted_endpoint": 1,
+   "admitted_update": 0,
+   "parts": 6,
+   "candidate_sha": "88c65ca64ac8ab2da4250a6a837321fdbda042079445d5decf9eb8bacf741d58",
+   "after": {
+    "file": 145524,
+    "geometry_view_bytes": 22476,
+    "active_image_bytes": 121284,
+    "active_image_sha": [
+     "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "extensions": {
+       "KHR_materials_specular": {
+        "specularFactor": 0
+       }
+      },
+      "name": "Material01",
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 0
+       },
+       "metallicFactor": 0
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 409
+   },
+   "triangles": 474,
+   "binding_identity": true,
+   "corner_witness": [
+    {
+     "primitive": 0,
+     "unchanged_faces": 389,
+     "before": "904a03020cef85dc7d033f65e978cae80cb90e93cc8857cee5d1024af8f0e502",
+     "after": "904a03020cef85dc7d033f65e978cae80cb90e93cc8857cee5d1024af8f0e502",
+     "streams": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "selection": [
+    {
+     "iou": 1.0,
+     "reference_pixels": 79,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "front",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 80,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "rear",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 423,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "left",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 422,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "right",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 12988,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 1.5812730680409004e-07,
+     "view": "above",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 12994,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 5.687876836191208e-08,
+     "view": "below",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 5386,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "diagonal",
+     "holdout": true
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 5415,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "lower-diagonal",
+     "holdout": true
+    }
+   ],
+   "selection_s": 2.030646416,
+   "final": [
+    {
+     "iou": 1.0,
+     "reference_pixels": 5386,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "diagonal",
+     "holdout": true
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 5415,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "lower-diagonal",
+     "holdout": true
+    }
+   ],
+   "final_s": 2.0831468749999997,
+   "elapsed_s": 4.140462458
+  },
+  "passthrough": {
+   "mode": "passthrough",
+   "source_sha": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
+   "native_s": 0.01755245900000002,
+   "status": "verified_identity",
+   "before": {
+    "file": 145584,
+    "geometry_view_bytes": 22536,
+    "active_image_bytes": 121284,
+    "active_image_sha": [
+     "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "extensions": {
+       "KHR_materials_specular": {
+        "specularFactor": 0
+       }
+      },
+      "name": "Material01",
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 0
+       },
+       "metallicFactor": 0
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 410
+   },
+   "input_triangles": 476,
+   "changed": 0,
+   "admitted_endpoint": 1,
+   "admitted_update": 0,
+   "parts": 6,
+   "candidate_sha": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
+   "after": {
+    "file": 145584,
+    "geometry_view_bytes": 22536,
+    "active_image_bytes": 121284,
+    "active_image_sha": [
+     "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "extensions": {
+       "KHR_materials_specular": {
+        "specularFactor": 0
+       }
+      },
+      "name": "Material01",
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 0
+       },
+       "metallicFactor": 0
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 410
+   },
+   "triangles": 476,
+   "binding_identity": true,
+   "corner_witness": [
+    {
+     "primitive": 0,
+     "unchanged_faces": 476,
+     "before": "d6638f43d5c115234932a795b6a0d8060e86da3627e9b9cb9b86d4b9d8265b5c",
+     "after": "d6638f43d5c115234932a795b6a0d8060e86da3627e9b9cb9b86d4b9d8265b5c",
+     "streams": [
+      "NORMAL",
+      "POSITION",
+      "TANGENT",
+      "TEXCOORD_0"
+     ]
+    }
+   ],
+   "selection": [
+    {
+     "iou": 1.0,
+     "reference_pixels": 79,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "front",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 80,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "rear",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 423,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "left",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 422,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "right",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 12988,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "above",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 12994,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "below",
+     "holdout": false
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 5386,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "diagonal",
+     "holdout": true
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 5415,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "lower-diagonal",
+     "holdout": true
+    }
+   ],
+   "selection_s": 2.092422917,
+   "final": [
+    {
+     "iou": 1.0,
+     "reference_pixels": 5386,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "diagonal",
+     "holdout": true
+    },
+    {
+     "iou": 1.0,
+     "reference_pixels": 5415,
+     "lost_pixels": 0,
+     "gained_pixels": 0,
+     "new_enclosed_background_pixels": 0,
+     "masked_rgb_mae_linear": 0.0,
+     "view": "lower-diagonal",
+     "holdout": true
+    }
+   ],
+   "final_s": 2.089273416,
+   "elapsed_s": 4.203240292
+  }
+ },
+ "pet_bed": {
+  "inspect": {
+   "mode": "inspect",
+   "source_sha": "f030260592c7e604f58a23834894e16752489fedd9bec050a299fd88e4aa0838",
+   "native_s": 0.06759312500000003,
+   "status": "inventory",
+   "before": {
+    "file": 12175192,
+    "geometry_view_bytes": 287776,
+    "active_image_bytes": 11885523,
+    "active_image_sha": [
+     "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+     "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+     "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "name": "m_pet_bed.001",
+      "normalTexture": {
+       "index": 0
+      },
+      "occlusionTexture": {
+       "index": 1
+      },
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 2
+       },
+       "metallicRoughnessTexture": {
+        "index": 1
+       }
+      }
+     }
+    ],
+    "textures": [
+     {
+      "sampler": 0,
+      "source": 0
+     },
+     {
+      "sampler": 0,
+      "source": 1
+     },
+     {
+      "sampler": 0,
+      "source": 2
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ]
+   },
+   "input_triangles": 12448,
+   "changed": 0,
+   "admitted_endpoint": 0,
+   "admitted_update": 0,
+   "parts": 8,
+   "elapsed_s": 0.087197042
+  },
+  "endpoint": {
+   "mode": "endpoint",
+   "source_sha": "f030260592c7e604f58a23834894e16752489fedd9bec050a299fd88e4aa0838",
+   "native_s": 0.07050558399999995,
+   "status": "no_change",
+   "before": {
+    "file": 12175192,
+    "geometry_view_bytes": 287776,
+    "active_image_bytes": 11885523,
+    "active_image_sha": [
+     "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+     "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+     "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "name": "m_pet_bed.001",
+      "normalTexture": {
+       "index": 0
+      },
+      "occlusionTexture": {
+       "index": 1
+      },
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 2
+       },
+       "metallicRoughnessTexture": {
+        "index": 1
+       }
+      }
+     }
+    ],
+    "textures": [
+     {
+      "sampler": 0,
+      "source": 0
+     },
+     {
+      "sampler": 0,
+      "source": 1
+     },
+     {
+      "sampler": 0,
+      "source": 2
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 6659
+   },
+   "input_triangles": 12448,
+   "changed": 0,
+   "admitted_endpoint": 0,
+   "admitted_update": 0,
+   "parts": 8,
+   "elapsed_s": 0.090848292
+  },
+  "mixed": {
+   "mode": "mixed",
+   "source_sha": "f030260592c7e604f58a23834894e16752489fedd9bec050a299fd88e4aa0838",
+   "native_s": 0.07066470800000002,
+   "status": "no_change",
+   "before": {
+    "file": 12175192,
+    "geometry_view_bytes": 287776,
+    "active_image_bytes": 11885523,
+    "active_image_sha": [
+     "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+     "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+     "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "name": "m_pet_bed.001",
+      "normalTexture": {
+       "index": 0
+      },
+      "occlusionTexture": {
+       "index": 1
+      },
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 2
+       },
+       "metallicRoughnessTexture": {
+        "index": 1
+       }
+      }
+     }
+    ],
+    "textures": [
+     {
+      "sampler": 0,
+      "source": 0
+     },
+     {
+      "sampler": 0,
+      "source": 1
+     },
+     {
+      "sampler": 0,
+      "source": 2
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 6659
+   },
+   "input_triangles": 12448,
+   "changed": 0,
+   "admitted_endpoint": 0,
+   "admitted_update": 0,
+   "parts": 8,
+   "elapsed_s": 0.09072695799999997
+  }
+ },
+ "mauser": {
+  "inspect": {
+   "mode": "inspect",
+   "source_sha": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
+   "native_s": 0.046775500000000025,
+   "status": "inventory",
+   "before": {
+    "file": 5913164,
+    "geometry_view_bytes": 307566,
+    "active_image_bytes": 5603442,
+    "active_image_sha": [
+     "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+     "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+     "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+    ],
+    "materials": [
+     {
+      "name": "Mauser98K_Dielectric",
+      "normalTexture": {
+       "index": 0
+      },
+      "occlusionTexture": {
+       "index": 1
+      },
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 2
+       },
+       "metallicRoughnessTexture": {
+        "index": 1
+       }
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 1
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 2
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ]
+   },
+   "input_triangles": 5381,
+   "changed": 0,
+   "admitted_endpoint": 0,
+   "admitted_update": 0,
+   "parts": 70,
+   "elapsed_s": 0.06122845800000004
+  },
+  "endpoint": {
+   "mode": "endpoint",
+   "source_sha": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
+   "native_s": 0.047937209000000036,
+   "status": "no_change",
+   "before": {
+    "file": 5913164,
+    "geometry_view_bytes": 307566,
+    "active_image_bytes": 5603442,
+    "active_image_sha": [
+     "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+     "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+     "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+    ],
+    "materials": [
+     {
+      "name": "Mauser98K_Dielectric",
+      "normalTexture": {
+       "index": 0
+      },
+      "occlusionTexture": {
+       "index": 1
+      },
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 2
+       },
+       "metallicRoughnessTexture": {
+        "index": 1
+       }
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 1
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 2
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 5735
+   },
+   "input_triangles": 5381,
+   "changed": 0,
+   "admitted_endpoint": 0,
+   "admitted_update": 0,
+   "parts": 70,
+   "elapsed_s": 0.06267504200000001
+  },
+  "mixed": {
+   "mode": "mixed",
+   "source_sha": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
+   "native_s": 0.047755332999999955,
+   "status": "no_change",
+   "before": {
+    "file": 5913164,
+    "geometry_view_bytes": 307566,
+    "active_image_bytes": 5603442,
+    "active_image_sha": [
+     "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+     "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+     "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+    ],
+    "materials": [
+     {
+      "name": "Mauser98K_Dielectric",
+      "normalTexture": {
+       "index": 0
+      },
+      "occlusionTexture": {
+       "index": 1
+      },
+      "pbrMetallicRoughness": {
+       "baseColorTexture": {
+        "index": 2
+       },
+       "metallicRoughnessTexture": {
+        "index": 1
+       }
+      }
+     }
+    ],
+    "textures": [
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 0
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 1
+       }
+      },
+      "sampler": 0
+     },
+     {
+      "extensions": {
+       "EXT_texture_webp": {
+        "source": 2
+       }
+      },
+      "sampler": 0
+     }
+    ],
+    "samplers": [
+     {
+      "magFilter": 9729,
+      "minFilter": 9987
+     }
+    ],
+    "render_vertex_entries": 5735
+   },
+   "input_triangles": 5381,
+   "changed": 0,
+   "admitted_endpoint": 0,
+   "admitted_update": 0,
+   "parts": 70,
+   "elapsed_s": 0.06246945800000003
+  }
+ },
+ "metla": {
+  "bounded": {
+   "mode": "bounded",
+   "source_sha": "06c241331382153667f3477df3da1cfd46f8182f5781f8260b823015b5aee801",
+   "native_s": 0.267267375,
+   "status": "inventory",
+   "before": {
+    "file": 74025060,
+    "geometry_view_bytes": 1195584,
+    "active_image_bytes": 72824811,
+    "active_image_sha": [
+     "4d3ed1207d69abb25db52b899e68691213beb1b14c36d27f6fce86483998b4c1",
+     "c127a4d73b96044e5597c93029d1260fb4497571727d91682f28efb796f55cd6",
+     "26b9ee1a879db7675f318abfd1de0ece16d02f35cdfb41cf62233137bdc1bae0",
+     "5e35bebea1947438d8d07eaa7e50cf80dfd41b29cd25521627e4a5c819137d61",
+     "b5c604ceed1484cbe7d1f50122f4d6ccac17a8499f0eb33c16319dc078e70524",
+     "43ec8287ba4085fef503dda16e2f3cc97fe0e4b64bde05806d1e2aeea5ec2a96",
+     "f7fa936983a8a55c153faf2d9ae15f02b0f18fb44bab821ace1afcf6542faee6"
+    ],
+    "materials": [
+     {
+      "doubleSided": true,
+      "name": "broom_base",
+      "normalTexture": {
+       "index": 1
+      },
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "baseColorTexture": {
+        "index": 0
+       },
+       "metallicFactor": 0,
+       "roughnessFactor": 0.53369140625
+      }
+     },
+     {
+      "doubleSided": true,
+      "name": "rope",
+      "normalTexture": {
+       "index": 3
+      },
+      "occlusionTexture": {
+       "index": 4
+      },
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "baseColorTexture": {
+        "index": 2
+       },
+       "metallicRoughnessTexture": {
+        "index": 4
+       }
+      }
+     },
+     {
+      "doubleSided": true,
+      "name": "broom_stick",
+      "normalTexture": {
+       "index": 6
+      },
+      "pbrMetallicRoughness": {
+       "baseColorFactor": [
+        1,
+        1,
+        1,
+        1
+       ],
+       "baseColorTexture": {
+        "index": 5
+       },
+       "metallicFactor": 0,
+       "roughnessFactor": 0.53369140625
+      }
+     }
+    ],
+    "textures": [
+     {
+      "source": 0
+     },
+     {
+      "source": 1
+     },
+     {
+      "source": 2
+     },
+     {
+      "source": 3
+     },
+     {
+      "source": 4
+     },
+     {
+      "source": 5
+     },
+     {
+      "source": 6
+     }
+    ],
+    "samplers": [],
+    "render_vertex_entries": 32034
+   },
+   "input_triangles": 28416,
+   "changed": 0,
+   "admitted_endpoint": 0,
+   "admitted_update": 0,
+   "parts": 295,
+   "elapsed_s": 0.569928625
+  }
+ }
+}

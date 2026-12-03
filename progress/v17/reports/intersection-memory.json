@@ -1,0 +1,64 @@
+{
+ "bounds_payload_bytes": 24576,
+ "coverage_object_bytes": 4144,
+ "empty_map_allocation": 0,
+ "map_node_requested_bytes": 61440,
+ "map_value_bytes": 88,
+ "out_of_line_string_capacity_bytes": 24576,
+ "retained": 512,
+ "scan": {
+  "address_fields": [
+   "node_part",
+   "mesh",
+   "primitive",
+   "face"
+  ],
+  "allowed_contacts": 3506,
+  "broad_ms": 1.8332949999997117,
+  "build_ms": 7.2395,
+  "complete": false,
+  "confirmed": 91,
+  "degenerate_faces": 0,
+  "diagnostics_truncated": true,
+  "index_capacity_bytes": 13613056,
+  "inherited_findings": 0,
+  "inherited_semantic": 0,
+  "inherited_split_simplex": 0,
+  "narrow_ms": 1.77628900000029,
+  "new_forbidden": 0,
+  "new_uncertain": 0,
+  "numerically_ambiguous": false,
+  "pair_tests": 23487,
+  "potential_pairs": 23487,
+  "prepare_ms": 13.186041,
+  "remaining_source_forbidden": 0,
+  "semantic_unknown": 421,
+  "status": "incomplete",
+  "stop_reason": "finding_memory_limit",
+  "total_ms": 24.035125,
+  "triangles_indexed": 28416,
+  "types": {
+   "disjoint": 19468,
+   "proper_intersection": 513,
+   "shared_edge": 1410,
+   "shared_vertex": 2096
+  },
+  "unmatched_forbidden": 0
+ },
+ "v16_reference": {
+  "complete": false,
+  "stop_reason": "finding_memory_limit",
+  "confirmed": 2563,
+  "semantic_unknown": 62973,
+  "potential_pairs": 2190978,
+  "pair_tests": 2190978,
+  "index_capacity_bytes": 13613056,
+  "types": {
+   "disjoint": 2014236,
+   "proper_intersection": 65537,
+   "shared_edge": 29139,
+   "shared_vertex": 82066
+  },
+  "numerically_ambiguous": false
+ }
+}

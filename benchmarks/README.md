@@ -82,3 +82,7 @@ python3 benchmarks/compare.py \
 ### Профессиональные GLB и vertex placement v16
 
 Из 46 инвентаризованных пользовательских моделей восемь входят в Models. Выбраны пять GLB и один FBX для ступенчатого исследования. На профессиональных GLB только два исходных fallback прошли общий QA. На сфере при одинаковых 2560 треугольниках p95 уменьшился с 0,001263 до 0,000450 после перемещения вершин. [Таблицы](../progress/v16/benchmarks/) · [Воспроизведение](../progress/v16/code-review/reproduce.md)
+
+### v17. Допуск отдельных компонентов
+
+Для четырёх компактных профессиональных GLB повторены SDK 0.6.0 и Blender Decimate с тем же reference. Два селективных режима сравнены по фактическому размеру и общим строгим gates. Принят один development-объект. Граф metla частичный с лимитом 512 findings. [Сводка и условия](../progress/v17/progress-v17.md) · [Runtime и sampled peak RSS](../progress/v17/benchmarks/resources.json)

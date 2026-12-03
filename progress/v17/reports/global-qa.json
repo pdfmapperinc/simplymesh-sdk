@@ -1,0 +1,1072 @@
+{
+ "closed": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "assembled_intersection": {
+    "address_fields": [
+     "node_part",
+     "mesh",
+     "primitive",
+     "face"
+    ],
+    "allowed_contacts": 15897,
+    "broad_ms": 0.9297080000000995,
+    "build_ms": 0.570625,
+    "complete": true,
+    "confirmed": 0,
+    "degenerate_faces": 0,
+    "diagnostics_truncated": false,
+    "finding_bounds_payload_bytes": 0,
+    "finding_value_size_bytes": 88,
+    "index_capacity_bytes": 1254752,
+    "inherited_findings": 0,
+    "inherited_semantic": 0,
+    "inherited_split_simplex": 0,
+    "narrow_ms": 0.8768749999998999,
+    "new_forbidden": 0,
+    "new_uncertain": 0,
+    "numerically_ambiguous": false,
+    "pair_tests": 16119,
+    "potential_pairs": 16119,
+    "prepare_ms": 1.18375,
+    "remaining_source_forbidden": 0,
+    "retained_findings": 0,
+    "semantic_unknown": 0,
+    "status": "passed",
+    "stop_reason": "complete",
+    "total_ms": 3.560958,
+    "triangles_indexed": 2572,
+    "types": {
+     "disjoint": 222,
+     "shared_edge": 3858,
+     "shared_vertex": 12039
+    },
+    "unmatched_forbidden": 0
+   },
+   "exact_assembled_readback": true,
+   "global": {
+    "geometry": [
+     {
+      "bounds_delta": 0.0,
+      "max": 0.0007612178648435409,
+      "normal_p95": 4.16552513876899,
+      "p95": 0.00026539172142320906,
+      "uv_p95": null,
+      "violations": []
+     }
+    ],
+    "intersection": {
+     "address_fields": [
+      "node_part",
+      "mesh",
+      "primitive",
+      "face"
+     ],
+     "allowed_contacts": 15897,
+     "broad_ms": 0.9276050000001222,
+     "build_ms": 0.535,
+     "complete": true,
+     "confirmed": 0,
+     "degenerate_faces": 0,
+     "diagnostics_truncated": false,
+     "finding_bounds_payload_bytes": 0,
+     "finding_value_size_bytes": 88,
+     "index_capacity_bytes": 1254752,
+     "inherited_findings": 0,
+     "inherited_semantic": 0,
+     "inherited_split_simplex": 0,
+     "narrow_ms": 0.8971449999998776,
+     "new_forbidden": 0,
+     "new_uncertain": 0,
+     "numerically_ambiguous": false,
+     "pair_tests": 16119,
+     "potential_pairs": 16119,
+     "prepare_ms": 1.126292,
+     "remaining_source_forbidden": 0,
+     "retained_findings": 0,
+     "semantic_unknown": 0,
+     "status": "passed",
+     "stop_reason": "complete",
+     "total_ms": 3.486042,
+     "triangles_indexed": 2572,
+     "types": {
+      "disjoint": 222,
+      "shared_edge": 3858,
+      "shared_vertex": 12039
+     },
+     "unmatched_forbidden": 0
+    },
+    "passed": true,
+    "same_payload": true,
+    "same_pivots": true,
+    "world_bounds_delta": 0.0
+   },
+   "status": "needs_visual"
+  }
+ },
+ "open": {
+  "endpoint": {
+   "assembled_intersection": {
+    "address_fields": [
+     "node_part",
+     "mesh",
+     "primitive",
+     "face"
+    ],
+    "allowed_contacts": 32042,
+    "broad_ms": 1.8955339999990253,
+    "build_ms": 1.249375,
+    "complete": true,
+    "confirmed": 0,
+    "degenerate_faces": 0,
+    "diagnostics_truncated": false,
+    "finding_bounds_payload_bytes": 0,
+    "finding_value_size_bytes": 88,
+    "index_capacity_bytes": 2615296,
+    "inherited_findings": 0,
+    "inherited_semantic": 0,
+    "inherited_split_simplex": 0,
+    "narrow_ms": 2.2533000000009746,
+    "new_forbidden": 0,
+    "new_uncertain": 0,
+    "numerically_ambiguous": false,
+    "pair_tests": 33002,
+    "potential_pairs": 33002,
+    "prepare_ms": 2.502583,
+    "remaining_source_forbidden": 0,
+    "retained_findings": 0,
+    "semantic_unknown": 0,
+    "status": "passed",
+    "stop_reason": "complete",
+    "total_ms": 7.900792,
+    "triangles_indexed": 5376,
+    "types": {
+     "disjoint": 960,
+     "shared_edge": 8032,
+     "shared_vertex": 24010
+    },
+    "unmatched_forbidden": 0
+   },
+   "exact_assembled_readback": true,
+   "global": {
+    "geometry": [
+     {
+      "bounds_delta": 0.0,
+      "max": 7.851420543320938e-17,
+      "normal_p95": 0.0,
+      "p95": 3.925231146709437e-17,
+      "uv_p95": null,
+      "violations": []
+     },
+     {
+      "bounds_delta": 0.0,
+      "max": 2.7569917507762497e-16,
+      "normal_p95": 0.0,
+      "p95": 1.33111064485123e-16,
+      "uv_p95": null,
+      "violations": []
+     }
+    ],
+    "intersection": {
+     "address_fields": [
+      "node_part",
+      "mesh",
+      "primitive",
+      "face"
+     ],
+     "allowed_contacts": 32042,
+     "broad_ms": 1.8610239999990017,
+     "build_ms": 1.288333,
+     "complete": true,
+     "confirmed": 0,
+     "degenerate_faces": 0,
+     "diagnostics_truncated": false,
+     "finding_bounds_payload_bytes": 0,
+     "finding_value_size_bytes": 88,
+     "index_capacity_bytes": 2615296,
+     "inherited_findings": 0,
+     "inherited_semantic": 0,
+     "inherited_split_simplex": 0,
+     "narrow_ms": 2.2528510000009985,
+     "new_forbidden": 0,
+     "new_uncertain": 0,
+     "numerically_ambiguous": false,
+     "pair_tests": 33002,
+     "potential_pairs": 33002,
+     "prepare_ms": 2.534792,
+     "remaining_source_forbidden": 0,
+     "retained_findings": 0,
+     "semantic_unknown": 0,
+     "status": "passed",
+     "stop_reason": "complete",
+     "total_ms": 7.937,
+     "triangles_indexed": 5376,
+     "types": {
+      "disjoint": 960,
+      "shared_edge": 8032,
+      "shared_vertex": 24010
+     },
+     "unmatched_forbidden": 0
+    },
+    "passed": true,
+    "same_payload": true,
+    "same_pivots": true,
+    "world_bounds_delta": 0.0
+   },
+   "status": "needs_visual"
+  },
+  "mixed": {
+   "assembled_intersection": {
+    "address_fields": [
+     "node_part",
+     "mesh",
+     "primitive",
+     "face"
+    ],
+    "allowed_contacts": 17198,
+    "broad_ms": 1.0029579999997682,
+    "build_ms": 0.621083,
+    "complete": true,
+    "confirmed": 0,
+    "degenerate_faces": 0,
+    "diagnostics_truncated": false,
+    "finding_bounds_payload_bytes": 0,
+    "finding_value_size_bytes": 88,
+    "index_capacity_bytes": 1366016,
+    "inherited_findings": 0,
+    "inherited_semantic": 0,
+    "inherited_split_simplex": 0,
+    "narrow_ms": 1.3726670000002317,
+    "new_forbidden": 0,
+    "new_uncertain": 0,
+    "numerically_ambiguous": false,
+    "pair_tests": 17883,
+    "potential_pairs": 17883,
+    "prepare_ms": 1.297917,
+    "remaining_source_forbidden": 0,
+    "retained_findings": 0,
+    "semantic_unknown": 0,
+    "status": "passed",
+    "stop_reason": "complete",
+    "total_ms": 4.294625,
+    "triangles_indexed": 2816,
+    "types": {
+     "disjoint": 685,
+     "shared_edge": 4192,
+     "shared_vertex": 13006
+    },
+    "unmatched_forbidden": 0
+   },
+   "exact_assembled_readback": true,
+   "global": {
+    "geometry": [
+     {
+      "bounds_delta": 0.0,
+      "max": 7.851420543320938e-17,
+      "normal_p95": 0.0,
+      "p95": 3.925231146709437e-17,
+      "uv_p95": null,
+      "violations": []
+     },
+     {
+      "bounds_delta": 0.0,
+      "max": 0.0009993369331562341,
+      "normal_p95": 4.378865850649672,
+      "p95": 0.0004573419678750582,
+      "uv_p95": null,
+      "violations": []
+     }
+    ],
+    "intersection": {
+     "address_fields": [
+      "node_part",
+      "mesh",
+      "primitive",
+      "face"
+     ],
+     "allowed_contacts": 17198,
+     "broad_ms": 0.9951169999997853,
+     "build_ms": 0.607959,
+     "complete": true,
+     "confirmed": 0,
+     "degenerate_faces": 0,
+     "diagnostics_truncated": false,
+     "finding_bounds_payload_bytes": 0,
+     "finding_value_size_bytes": 88,
+     "index_capacity_bytes": 1366016,
+     "inherited_findings": 0,
+     "inherited_semantic": 0,
+     "inherited_split_simplex": 0,
+     "narrow_ms": 1.3532570000002144,
+     "new_forbidden": 0,
+     "new_uncertain": 0,
+     "numerically_ambiguous": false,
+     "pair_tests": 17883,
+     "potential_pairs": 17883,
+     "prepare_ms": 1.268167,
+     "remaining_source_forbidden": 0,
+     "retained_findings": 0,
+     "semantic_unknown": 0,
+     "status": "passed",
+     "stop_reason": "complete",
+     "total_ms": 4.2245,
+     "triangles_indexed": 2816,
+     "types": {
+      "disjoint": 685,
+      "shared_edge": 4192,
+      "shared_vertex": 13006
+     },
+     "unmatched_forbidden": 0
+    },
+    "passed": true,
+    "same_payload": true,
+    "same_pivots": true,
+    "world_bounds_delta": 0.0
+   },
+   "status": "needs_visual"
+  }
+ },
+ "gap": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "status": "no_change"
+  }
+ },
+ "cargo": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "status": "no_change"
+  }
+ },
+ "buterfly": {
+  "endpoint": {
+   "assembled_intersection": {
+    "address_fields": [
+     "node_part",
+     "mesh",
+     "primitive",
+     "face"
+    ],
+    "allowed_contacts": 7352,
+    "broad_ms": 0.48296000000004424,
+    "build_ms": 0.063584,
+    "complete": true,
+    "confirmed": 6,
+    "degenerate_faces": 0,
+    "diagnostics_truncated": true,
+    "finding_bounds_payload_bytes": 5520,
+    "finding_value_size_bytes": 88,
+    "index_capacity_bytes": 226384,
+    "inherited_findings": 115,
+    "inherited_semantic": 109,
+    "inherited_split_simplex": 0,
+    "narrow_ms": 0.9168309999999558,
+    "new_forbidden": 0,
+    "new_uncertain": 0,
+    "numerically_ambiguous": false,
+    "pair_tests": 7672,
+    "potential_pairs": 7672,
+    "prepare_ms": 0.680666,
+    "remaining_source_forbidden": 6,
+    "retained_findings": 115,
+    "semantic_unknown": 109,
+    "status": "passed",
+    "stop_reason": "complete",
+    "total_ms": 2.144041,
+    "triangles_indexed": 474,
+    "types": {
+     "boundary_contact": 14,
+     "disjoint": 205,
+     "point_contact": 101,
+     "shared_edge": 587,
+     "shared_vertex": 6765
+    },
+    "unmatched_forbidden": 0
+   },
+   "exact_assembled_readback": true,
+   "global": {
+    "geometry": [
+     {
+      "bounds_delta": 0.0,
+      "max": 4.334761980692699e-09,
+      "normal_p95": 0.0,
+      "p95": 3.3649521570834658e-16,
+      "uv_p95": 5.551115123125783e-16,
+      "violations": []
+     }
+    ],
+    "intersection": {
+     "address_fields": [
+      "node_part",
+      "mesh",
+      "primitive",
+      "face"
+     ],
+     "allowed_contacts": 7352,
+     "broad_ms": 0.4730160000000433,
+     "build_ms": 0.064667,
+     "complete": true,
+     "confirmed": 6,
+     "degenerate_faces": 0,
+     "diagnostics_truncated": true,
+     "finding_bounds_payload_bytes": 5520,
+     "finding_value_size_bytes": 88,
+     "index_capacity_bytes": 226384,
+     "inherited_findings": 115,
+     "inherited_semantic": 109,
+     "inherited_split_simplex": 0,
+     "narrow_ms": 0.918150999999957,
+     "new_forbidden": 0,
+     "new_uncertain": 0,
+     "numerically_ambiguous": false,
+     "pair_tests": 7672,
+     "potential_pairs": 7672,
+     "prepare_ms": 0.69175,
+     "remaining_source_forbidden": 6,
+     "retained_findings": 115,
+     "semantic_unknown": 109,
+     "status": "passed",
+     "stop_reason": "complete",
+     "total_ms": 2.147584,
+     "triangles_indexed": 474,
+     "types": {
+      "boundary_contact": 14,
+      "disjoint": 205,
+      "point_contact": 101,
+      "shared_edge": 587,
+      "shared_vertex": 6765
+     },
+     "unmatched_forbidden": 0
+    },
+    "passed": true,
+    "same_payload": true,
+    "same_pivots": true,
+    "world_bounds_delta": 0.0
+   },
+   "status": "needs_visual"
+  },
+  "mixed": {
+   "assembled_intersection": {
+    "address_fields": [
+     "node_part",
+     "mesh",
+     "primitive",
+     "face"
+    ],
+    "allowed_contacts": 7352,
+    "broad_ms": 0.4639450000000501,
+    "build_ms": 0.063041,
+    "complete": true,
+    "confirmed": 6,
+    "degenerate_faces": 0,
+    "diagnostics_truncated": true,
+    "finding_bounds_payload_bytes": 5520,
+    "finding_value_size_bytes": 88,
+    "index_capacity_bytes": 226384,
+    "inherited_findings": 115,
+    "inherited_semantic": 109,
+    "inherited_split_simplex": 0,
+    "narrow_ms": 0.90805499999995,
+    "new_forbidden": 0,
+    "new_uncertain": 0,
+    "numerically_ambiguous": false,
+    "pair_tests": 7672,
+    "potential_pairs": 7672,
+    "prepare_ms": 0.689209,
+    "remaining_source_forbidden": 6,
+    "retained_findings": 115,
+    "semantic_unknown": 109,
+    "status": "passed",
+    "stop_reason": "complete",
+    "total_ms": 2.12425,
+    "triangles_indexed": 474,
+    "types": {
+     "boundary_contact": 14,
+     "disjoint": 205,
+     "point_contact": 101,
+     "shared_edge": 587,
+     "shared_vertex": 6765
+    },
+    "unmatched_forbidden": 0
+   },
+   "exact_assembled_readback": true,
+   "global": {
+    "geometry": [
+     {
+      "bounds_delta": 0.0,
+      "max": 4.334761980692699e-09,
+      "normal_p95": 0.0,
+      "p95": 3.3649521570834658e-16,
+      "uv_p95": 5.551115123125783e-16,
+      "violations": []
+     }
+    ],
+    "intersection": {
+     "address_fields": [
+      "node_part",
+      "mesh",
+      "primitive",
+      "face"
+     ],
+     "allowed_contacts": 7352,
+     "broad_ms": 0.4719970000000494,
+     "build_ms": 0.063625,
+     "complete": true,
+     "confirmed": 6,
+     "degenerate_faces": 0,
+     "diagnostics_truncated": true,
+     "finding_bounds_payload_bytes": 5520,
+     "finding_value_size_bytes": 88,
+     "index_capacity_bytes": 226384,
+     "inherited_findings": 115,
+     "inherited_semantic": 109,
+     "inherited_split_simplex": 0,
+     "narrow_ms": 0.9107109999999506,
+     "new_forbidden": 0,
+     "new_uncertain": 0,
+     "numerically_ambiguous": false,
+     "pair_tests": 7672,
+     "potential_pairs": 7672,
+     "prepare_ms": 0.695084,
+     "remaining_source_forbidden": 6,
+     "retained_findings": 115,
+     "semantic_unknown": 109,
+     "status": "passed",
+     "stop_reason": "complete",
+     "total_ms": 2.141417,
+     "triangles_indexed": 474,
+     "types": {
+      "boundary_contact": 14,
+      "disjoint": 205,
+      "point_contact": 101,
+      "shared_edge": 587,
+      "shared_vertex": 6765
+     },
+     "unmatched_forbidden": 0
+    },
+    "passed": true,
+    "same_payload": true,
+    "same_pivots": true,
+    "world_bounds_delta": 0.0
+   },
+   "status": "needs_visual"
+  },
+  "passthrough": {
+   "exact_assembled_readback": true,
+   "global": {
+    "geometry": [
+     {
+      "bounds_delta": 0.0,
+      "max": 3.820366609581518e-15,
+      "normal_p95": 0.0,
+      "p95": 2.1006179031354332e-16,
+      "uv_p95": 3.3766115072321297e-16,
+      "violations": []
+     }
+    ],
+    "intersection": {
+     "address_fields": [
+      "node_part",
+      "mesh",
+      "primitive",
+      "face"
+     ],
+     "allowed_contacts": 7463,
+     "broad_ms": 0.5406170000000418,
+     "build_ms": 0.06575,
+     "complete": true,
+     "confirmed": 6,
+     "degenerate_faces": 0,
+     "diagnostics_truncated": true,
+     "finding_bounds_payload_bytes": 5520,
+     "finding_value_size_bytes": 88,
+     "index_capacity_bytes": 227296,
+     "inherited_findings": 115,
+     "inherited_semantic": 109,
+     "inherited_split_simplex": 0,
+     "narrow_ms": 0.9578419999999582,
+     "new_forbidden": 0,
+     "new_uncertain": 0,
+     "numerically_ambiguous": false,
+     "pair_tests": 7786,
+     "potential_pairs": 7786,
+     "prepare_ms": 0.691291,
+     "remaining_source_forbidden": 6,
+     "retained_findings": 115,
+     "semantic_unknown": 109,
+     "status": "passed",
+     "stop_reason": "complete",
+     "total_ms": 2.2555,
+     "triangles_indexed": 476,
+     "types": {
+      "boundary_contact": 14,
+      "disjoint": 208,
+      "point_contact": 101,
+      "shared_edge": 590,
+      "shared_vertex": 6873
+     },
+     "unmatched_forbidden": 0
+    },
+    "passed": true,
+    "same_payload": true,
+    "same_pivots": true,
+    "world_bounds_delta": 0.0
+   },
+   "status": "needs_visual"
+  }
+ },
+ "touch": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "status": "no_change"
+  }
+ },
+ "cross": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "status": "no_change"
+  }
+ },
+ "damaged": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "assembled_intersection": {
+    "address_fields": [
+     "node_part",
+     "mesh",
+     "primitive",
+     "face"
+    ],
+    "allowed_contacts": 15901,
+    "broad_ms": 0.983323000000104,
+    "build_ms": 0.534792,
+    "complete": true,
+    "confirmed": 1,
+    "degenerate_faces": 0,
+    "diagnostics_truncated": false,
+    "finding_bounds_payload_bytes": 48,
+    "finding_value_size_bytes": 88,
+    "index_capacity_bytes": 1255208,
+    "inherited_findings": 0,
+    "inherited_semantic": 0,
+    "inherited_split_simplex": 0,
+    "narrow_ms": 0.8894679999998959,
+    "new_forbidden": 0,
+    "new_uncertain": 0,
+    "numerically_ambiguous": false,
+    "pair_tests": 16132,
+    "potential_pairs": 16132,
+    "prepare_ms": 1.1935,
+    "remaining_source_forbidden": 0,
+    "retained_findings": 1,
+    "semantic_unknown": 0,
+    "status": "rejected",
+    "stop_reason": "complete",
+    "total_ms": 3.601083,
+    "triangles_indexed": 2573,
+    "types": {
+     "coincident_triangles": 1,
+     "disjoint": 230,
+     "shared_edge": 3861,
+     "shared_vertex": 12040
+    },
+    "unmatched_forbidden": 1
+   },
+   "status": "native_intersection_veto"
+  }
+ },
+ "materials": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "assembled_intersection": {
+    "address_fields": [
+     "node_part",
+     "mesh",
+     "primitive",
+     "face"
+    ],
+    "allowed_contacts": 15892,
+    "broad_ms": 0.8943850000001026,
+    "build_ms": 0.541208,
+    "complete": true,
+    "confirmed": 0,
+    "degenerate_faces": 0,
+    "diagnostics_truncated": false,
+    "finding_bounds_payload_bytes": 0,
+    "finding_value_size_bytes": 88,
+    "index_capacity_bytes": 1254752,
+    "inherited_findings": 0,
+    "inherited_semantic": 0,
+    "inherited_split_simplex": 0,
+    "narrow_ms": 0.863697999999897,
+    "new_forbidden": 0,
+    "new_uncertain": 0,
+    "numerically_ambiguous": false,
+    "pair_tests": 16129,
+    "potential_pairs": 16129,
+    "prepare_ms": 1.250709,
+    "remaining_source_forbidden": 0,
+    "retained_findings": 0,
+    "semantic_unknown": 0,
+    "status": "passed",
+    "stop_reason": "complete",
+    "total_ms": 3.55,
+    "triangles_indexed": 2572,
+    "types": {
+     "disjoint": 237,
+     "shared_edge": 3858,
+     "shared_vertex": 12034
+    },
+    "unmatched_forbidden": 0
+   },
+   "exact_assembled_readback": true,
+   "global": {
+    "geometry": [
+     {
+      "bounds_delta": 0.0,
+      "max": 0.0009993369331562341,
+      "normal_p95": 4.378865850649672,
+      "p95": 0.0004573419678750582,
+      "uv_p95": null,
+      "violations": []
+     },
+     {
+      "bounds_delta": 0.0,
+      "max": 1.2919517348320736e-16,
+      "normal_p95": 8.537736462515939e-07,
+      "p95": 5.551115123125783e-17,
+      "uv_p95": 1.2412670766236366e-16,
+      "violations": []
+     }
+    ],
+    "intersection": {
+     "address_fields": [
+      "node_part",
+      "mesh",
+      "primitive",
+      "face"
+     ],
+     "allowed_contacts": 15892,
+     "broad_ms": 0.8871570000000988,
+     "build_ms": 0.531792,
+     "complete": true,
+     "confirmed": 0,
+     "degenerate_faces": 0,
+     "diagnostics_truncated": false,
+     "finding_bounds_payload_bytes": 0,
+     "finding_value_size_bytes": 88,
+     "index_capacity_bytes": 1254752,
+     "inherited_findings": 0,
+     "inherited_semantic": 0,
+     "inherited_split_simplex": 0,
+     "narrow_ms": 0.8333429999999014,
+     "new_forbidden": 0,
+     "new_uncertain": 0,
+     "numerically_ambiguous": false,
+     "pair_tests": 16129,
+     "potential_pairs": 16129,
+     "prepare_ms": 1.135208,
+     "remaining_source_forbidden": 0,
+     "retained_findings": 0,
+     "semantic_unknown": 0,
+     "status": "passed",
+     "stop_reason": "complete",
+     "total_ms": 3.3875,
+     "triangles_indexed": 2572,
+     "types": {
+      "disjoint": 237,
+      "shared_edge": 3858,
+      "shared_vertex": 12034
+     },
+     "unmatched_forbidden": 0
+    },
+    "passed": true,
+    "same_payload": true,
+    "same_pivots": true,
+    "world_bounds_delta": 0.0
+   },
+   "status": "needs_visual"
+  }
+ },
+ "wall": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "assembled_intersection": {
+    "address_fields": [
+     "node_part",
+     "mesh",
+     "primitive",
+     "face"
+    ],
+    "allowed_contacts": 18161,
+    "broad_ms": 1.07294,
+    "build_ms": 0.583583,
+    "complete": true,
+    "confirmed": 0,
+    "degenerate_faces": 0,
+    "diagnostics_truncated": false,
+    "finding_bounds_payload_bytes": 0,
+    "finding_value_size_bytes": 88,
+    "index_capacity_bytes": 1424384,
+    "inherited_findings": 0,
+    "inherited_semantic": 0,
+    "inherited_split_simplex": 0,
+    "narrow_ms": 3.030144,
+    "new_forbidden": 0,
+    "new_uncertain": 0,
+    "numerically_ambiguous": false,
+    "pair_tests": 19165,
+    "potential_pairs": 19165,
+    "prepare_ms": 1.376042,
+    "remaining_source_forbidden": 0,
+    "retained_findings": 0,
+    "semantic_unknown": 0,
+    "status": "passed",
+    "stop_reason": "complete",
+    "total_ms": 6.062709,
+    "triangles_indexed": 2944,
+    "types": {
+     "disjoint": 1004,
+     "shared_edge": 4416,
+     "shared_vertex": 13745
+    },
+    "unmatched_forbidden": 0
+   },
+   "exact_assembled_readback": true,
+   "global": {
+    "geometry": [
+     {
+      "bounds_delta": 0.0,
+      "max": 9.107920290387689e-17,
+      "normal_p95": 0.0,
+      "p95": 5.631349722619397e-17,
+      "uv_p95": null,
+      "violations": []
+     },
+     {
+      "bounds_delta": 0.0,
+      "max": 0.0009994069872591774,
+      "normal_p95": 4.4297880349109455,
+      "p95": 0.0004700974312000366,
+      "uv_p95": null,
+      "violations": []
+     }
+    ],
+    "intersection": {
+     "address_fields": [
+      "node_part",
+      "mesh",
+      "primitive",
+      "face"
+     ],
+     "allowed_contacts": 18161,
+     "broad_ms": 1.090936999999991,
+     "build_ms": 0.656959,
+     "complete": true,
+     "confirmed": 0,
+     "degenerate_faces": 0,
+     "diagnostics_truncated": false,
+     "finding_bounds_payload_bytes": 0,
+     "finding_value_size_bytes": 88,
+     "index_capacity_bytes": 1424384,
+     "inherited_findings": 0,
+     "inherited_semantic": 0,
+     "inherited_split_simplex": 0,
+     "narrow_ms": 3.0817290000000095,
+     "new_forbidden": 0,
+     "new_uncertain": 0,
+     "numerically_ambiguous": false,
+     "pair_tests": 19165,
+     "potential_pairs": 19165,
+     "prepare_ms": 1.397709,
+     "remaining_source_forbidden": 0,
+     "retained_findings": 0,
+     "semantic_unknown": 0,
+     "status": "passed",
+     "stop_reason": "complete",
+     "total_ms": 6.227334,
+     "triangles_indexed": 2944,
+     "types": {
+      "disjoint": 1004,
+      "shared_edge": 4416,
+      "shared_vertex": 13745
+     },
+     "unmatched_forbidden": 0
+    },
+    "passed": true,
+    "same_payload": true,
+    "same_pivots": true,
+    "world_bounds_delta": 0.0
+   },
+   "status": "needs_visual"
+  }
+ },
+ "probe": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "status": "no_change"
+  }
+ },
+ "pet_bed": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "status": "no_change"
+  }
+ },
+ "mauser": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "status": "no_change"
+  }
+ },
+ "normalframe": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "assembled_intersection": {
+    "address_fields": [
+     "node_part",
+     "mesh",
+     "primitive",
+     "face"
+    ],
+    "allowed_contacts": 20428,
+    "broad_ms": 1.3885909999988542,
+    "build_ms": 0.742333,
+    "complete": true,
+    "confirmed": 0,
+    "degenerate_faces": 0,
+    "diagnostics_truncated": false,
+    "finding_bounds_payload_bytes": 0,
+    "finding_value_size_bytes": 88,
+    "index_capacity_bytes": 1599488,
+    "inherited_findings": 0,
+    "inherited_semantic": 0,
+    "inherited_split_simplex": 0,
+    "narrow_ms": 3.6517430000011455,
+    "new_forbidden": 0,
+    "new_uncertain": 0,
+    "numerically_ambiguous": false,
+    "pair_tests": 22555,
+    "potential_pairs": 22555,
+    "prepare_ms": 1.630458,
+    "remaining_source_forbidden": 0,
+    "retained_findings": 0,
+    "semantic_unknown": 0,
+    "status": "passed",
+    "stop_reason": "complete",
+    "total_ms": 7.413125,
+    "triangles_indexed": 3328,
+    "types": {
+     "disjoint": 2127,
+     "shared_edge": 4992,
+     "shared_vertex": 15436
+    },
+    "unmatched_forbidden": 0
+   },
+   "exact_assembled_readback": true,
+   "global": {
+    "geometry": [
+     {
+      "bounds_delta": 0.0,
+      "max": 0.0009993369331562341,
+      "normal_p95": 4.378865850649672,
+      "p95": 0.0004573419678750582,
+      "uv_p95": null,
+      "violations": []
+     },
+     {
+      "bounds_delta": 0.0,
+      "max": 7.177647665660287e-17,
+      "normal_p95": 0.0,
+      "p95": 3.2049378106392736e-17,
+      "uv_p95": 1.2412670766236366e-16,
+      "violations": []
+     }
+    ],
+    "intersection": {
+     "address_fields": [
+      "node_part",
+      "mesh",
+      "primitive",
+      "face"
+     ],
+     "allowed_contacts": 20428,
+     "broad_ms": 1.3115969999988897,
+     "build_ms": 0.73425,
+     "complete": true,
+     "confirmed": 0,
+     "degenerate_faces": 0,
+     "diagnostics_truncated": false,
+     "finding_bounds_payload_bytes": 0,
+     "finding_value_size_bytes": 88,
+     "index_capacity_bytes": 1599488,
+     "inherited_findings": 0,
+     "inherited_semantic": 0,
+     "inherited_split_simplex": 0,
+     "narrow_ms": 3.5839860000011097,
+     "new_forbidden": 0,
+     "new_uncertain": 0,
+     "numerically_ambiguous": false,
+     "pair_tests": 22555,
+     "potential_pairs": 22555,
+     "prepare_ms": 1.588959,
+     "remaining_source_forbidden": 0,
+     "retained_findings": 0,
+     "semantic_unknown": 0,
+     "status": "passed",
+     "stop_reason": "complete",
+     "total_ms": 7.218792,
+     "triangles_indexed": 3328,
+     "types": {
+      "disjoint": 2127,
+      "shared_edge": 4992,
+      "shared_vertex": 15436
+     },
+     "unmatched_forbidden": 0
+    },
+    "passed": true,
+    "same_payload": true,
+    "same_pivots": true,
+    "world_bounds_delta": 0.0
+   },
+   "status": "needs_visual"
+  }
+ },
+ "affineframe": {
+  "endpoint": {
+   "status": "no_change"
+  },
+  "mixed": {
+   "status": "no_change"
+  }
+ },
+ "metla": {
+  "bounded": {
+   "status": "inventory"
+  }
+ }
+}

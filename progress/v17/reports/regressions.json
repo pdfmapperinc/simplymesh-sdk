@@ -1,0 +1,388 @@
+{
+ "Scoop-independent": [
+  {
+   "bytes": 236596,
+   "candidate_id": "LOD0-plan-0",
+   "fallback": false,
+   "file": "LOD0.glb",
+   "kind": "optimized",
+   "lod": 0,
+   "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+   "target_met": false,
+   "triangle_reduction_fraction": 0.2614309106940421,
+   "triangles": 23454,
+   "verification": "sampled_visual"
+  }
+ ],
+ "Scoop-staged": [
+  {
+   "bytes": 236596,
+   "candidate_id": "LOD0-plan-0",
+   "fallback": false,
+   "file": "LOD0.glb",
+   "kind": "optimized",
+   "lod": 0,
+   "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+   "target_met": false,
+   "triangle_reduction_fraction": 0.2614309106940421,
+   "triangles": 23454,
+   "verification": "sampled_visual"
+  },
+  {
+   "bytes": 209596,
+   "candidate_id": "LOD1-plan-0",
+   "fallback": false,
+   "file": "LOD1.glb",
+   "kind": "optimized",
+   "lod": 1,
+   "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d",
+   "target_met": false,
+   "triangle_reduction_fraction": 0.34645421337699966,
+   "triangles": 20754,
+   "verification": "sampled_visual"
+  }
+ ],
+ "rock-3": [
+  {
+   "bytes": 513264,
+   "candidate_id": "LOD0-plan-2",
+   "fallback": false,
+   "file": "LOD0.glb",
+   "kind": "optimized",
+   "lod": 0,
+   "sha256": "dcec7fc3b73a93232295bd71df0654acfa57bb5604b5a548ad3649c5fc015645",
+   "target_met": false,
+   "triangle_reduction_fraction": 0.10009496676163343,
+   "triangles": 9476,
+   "verification": "sampled_visual"
+  }
+ ],
+ "webp": [
+  {
+   "bytes": 60664,
+   "candidate_id": "LOD0-plan-1",
+   "fallback": false,
+   "file": "LOD0.glb",
+   "kind": "optimized",
+   "lod": 0,
+   "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+   "target_met": false,
+   "triangle_reduction_fraction": 0.19999999999999996,
+   "triangles": 2560,
+   "verification": "sampled_visual"
+  }
+ ],
+ "webp-atlas": "bc413308bde3f841925f91bfa3e38b4cced2e78433a8a55e2dc887821c264921",
+ "webp-clean": "e6c72d5ef6d02fc0e4d9d1ca8fbb2fe2a84bdc92c119c0890498878dfa83f1dd",
+ "repack-original": "0568c242444d50af2e5283debba8ba9a038201a1f9f6243a8b0a0d3a4f9d8117",
+ "repack-LOD0": "fa0eabfbdb6b88cd7d764f76d1a103188334cc46129aa5589474117b40e54ddc",
+ "pbr-dev": {
+  "constant": "828e87cbeaeaf0a65ba2d182f6106121e107cfef5fa600311dcc963129b230cc",
+  "packed": "699720a4d5f6b20d88c6dab0aaf091a25dc5295e653ad3b9d638ad6466bdfaf5",
+  "split": "dd21c655141e8c7c0a01157c4f8e740e0b12cee0224b4d3d7f6c3d7a9bef48a3",
+  "panel": "55883431e8036c21de66a70080edc077bee0e6d5b46a8a377386e92124204675",
+  "mask": "09f3b2b1788b6f0267ad05ddb32acf1cd6efcdbb82f5f5a7ec1dc86753970ca7"
+ },
+ "pbr-validation": {
+  "packed": "17b0629a8e3d5379b7b99f629111f3a684a4a15502b1118099f6c8dcc74e3732",
+  "split": "2478a760a7ea219cd3c42c7fb98d3d6e4c94de507a255e7b08262a65d2019719",
+  "mask": "e29b46de2a1e7fd041d93f1945d1e8f1223192711df49f9c59527a2405399f79"
+ },
+ "swap": [
+  "linear_metallic",
+  "linear_roughness"
+ ],
+ "sheets": {
+  "codirected": [
+   960,
+   0,
+   0,
+   3136,
+   0,
+   0,
+   0
+  ],
+  "independent": [
+   960,
+   0,
+   0,
+   3136,
+   0,
+   0,
+   0
+  ],
+  "opposite_near": [
+   272,
+   0,
+   3136,
+   0,
+   0,
+   688,
+   0
+  ],
+  "opposite_far": [
+   960,
+   0,
+   0,
+   3136,
+   0,
+   0,
+   0
+  ],
+  "tapered": [
+   272,
+   0,
+   3136,
+   0,
+   0,
+   688,
+   0
+  ],
+  "curved": [
+   272,
+   0,
+   3136,
+   0,
+   0,
+   688,
+   0
+  ],
+  "variable_gap": [
+   272,
+   0,
+   3136,
+   0,
+   0,
+   688,
+   0
+  ],
+  "unknown": [
+   960,
+   0,
+   0,
+   0,
+   3136,
+   0,
+   0
+  ]
+ },
+ "weld": {
+  "gap": {
+   "B": {
+    "vertices": 8,
+    "triangles": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      3
+     ],
+     [
+      4,
+      5,
+      6
+     ],
+     [
+      4,
+      6,
+      7
+     ]
+    ],
+    "materials": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "C": {
+    "vertices": 6,
+    "triangles": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      3
+     ],
+     [
+      1,
+      4,
+      5
+     ],
+     [
+      1,
+      5,
+      2
+     ]
+    ],
+    "materials": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "D": {
+    "vertices": 6,
+    "triangles": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      3
+     ],
+     [
+      1,
+      4,
+      5
+     ],
+     [
+      1,
+      5,
+      2
+     ]
+    ],
+    "materials": [
+     0,
+     0,
+     1,
+     1
+    ]
+   }
+  },
+  "layers": {
+   "B": {
+    "vertices": 8,
+    "triangles": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      3
+     ],
+     [
+      4,
+      6,
+      5
+     ],
+     [
+      4,
+      7,
+      6
+     ]
+    ],
+    "materials": [
+     0,
+     0,
+     1,
+     1
+    ]
+   },
+   "C": {
+    "vertices": 4,
+    "triangles": [
+     [
+      0,
+      2,
+      1
+     ],
+     [
+      0,
+      3,
+      2
+     ]
+    ],
+    "materials": [
+     1,
+     1
+    ]
+   },
+   "D": {
+    "vertices": 4,
+    "triangles": [
+     [
+      0,
+      1,
+      2
+     ],
+     [
+      0,
+      2,
+      3
+     ]
+    ],
+    "materials": [
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "shell": [
+  {
+   "accepted_moves": 240,
+   "budget": 1148,
+   "guard": false,
+   "locally_blocked": 0,
+   "new_forbidden": 12,
+   "new_uncertain": 0,
+   "triangles": 1160
+  },
+  {
+   "accepted_moves": 235,
+   "budget": 1148,
+   "guard": true,
+   "locally_blocked": 33,
+   "new_forbidden": 0,
+   "new_uncertain": 0,
+   "triangles": 1170
+  }
+ ],
+ "ctest-release": 6,
+ "ctest-debug": 6,
+ "ctest-sanitized": 6,
+ "blender-4.5.17": [
+  "ASSETOPT_BLENDER_PASS 4.5.17 LTS 4 3276",
+  "ASSETOPT_BLENDER_CANCEL_PASS 4.5.17 LTS",
+  "ASSETOPT_BLENDER_MODAL_PASS 4.5.17 LTS import, cancellation, fallback warning and content verification"
+ ],
+ "blender-5.2.0": [
+  "ASSETOPT_BLENDER_PASS 5.2.0 LTS 4 3276",
+  "ASSETOPT_BLENDER_CANCEL_PASS 5.2.0 LTS",
+  "ASSETOPT_BLENDER_MODAL_PASS 5.2.0 LTS import, cancellation, fallback warning and content verification"
+ ],
+ "update-sphere": {
+  "sha": "695013a0b4fe77a787acf84d9b9cd6906f91c376cbcfe513509b186e95824423",
+  "triangles": 2560,
+  "iou": 0.9991062783942802,
+  "mae": 0.013658336363732815
+ },
+ "update-ellipsoid": {
+  "sha": "1cc79204b60f56ca7b3a56a8c77502de97430b6f9566368d1d16c96eaf62b1df",
+  "triangles": 2560,
+  "iou": 0.9982307692307693,
+  "mae": 0.013015033677220345
+ },
+ "update-curvature": {
+  "sha": "f393ee774b479a9434e64853dc61aade6eec344d3200d597f816c11f658b15e8",
+  "triangles": 2560,
+  "iou": 0.998750567923671,
+  "mae": 0.008044537156820297
+ }
+}

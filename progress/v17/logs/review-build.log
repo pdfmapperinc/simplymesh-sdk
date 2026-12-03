@@ -1,0 +1,6 @@
+[1/6] Building CXX object placement_study/CMakeFiles/placement_kernel.dir/placement_kernel.cpp.o
+[2/6] Linking CXX static library placement_study/libplacement_kernel.a
+[3/6] Building CXX object placement_study/CMakeFiles/placement.dir/placement.cpp.o
+[4/6] Linking CXX executable placement_study/placement
+[5/6] Building CXX object CMakeFiles/component_study.dir/study.cpp.o
+[6/6] Linking CXX executable component_study
