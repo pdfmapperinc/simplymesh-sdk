@@ -21,6 +21,7 @@ HOLDOUT = (
     "pet_bed",
     "mauser",
 )
+EXTRA = ("normalframe", "affineframe")
 PRO = ("cargo", "buterfly", "pet_bed", "mauser", "metla")
 
 
@@ -80,7 +81,7 @@ def run(work, binary, sphere):
     expected = {
         Path(r["path"]).stem: r["after"] for r in ids if r["path"].startswith("Models/")
     }
-    for name in (*DEV, *HOLDOUT, "metla"):
+    for name in (*DEV, *HOLDOUT, *EXTRA, "metla"):
         src = (MODELS if name in PRO else work / "fixtures") / (name + ".glb")
         if name in PRO and digest(src) != expected[name]:
             raise ValueError("INPUT_CHANGED " + name)

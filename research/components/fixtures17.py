@@ -75,8 +75,60 @@ def emit(path, pieces, normal_index=None):
     save(path, d, b)
 
 
+def generate_frames(dest):
+    """Post-freeze controls: clean per-face UV charts and explicit tangent handedness."""
+    from fixtures import decode_glb
+
+    for name, mapped in (
+        ("normalframe", trimesh.creation.box().subdivide().subdivide().subdivide()),
+        ("affineframe", grid()),
+    ):
+        path = dest / (name + ".glb")
+        partner = (
+            trimesh.creation.icosphere(subdivisions=4)
+            if name == "normalframe"
+            else trimesh.creation.box()
+        )
+        emit(path, [shift(partner, [3, 0, 0]), mapped], 1)
+        doc, blob = decode_glb(path)
+        blob = bytearray(blob)
+        pr = doc["meshes"][0]["primitives"][1]
+        pos = []
+        normals = []
+        uv = []
+        tangent = []
+        indices = []
+        rows = {}
+        for face, n in zip(mapped.faces, mapped.face_normals):
+            axis = int(np.argmin(abs(n)))
+            t = np.eye(3)[axis]
+            v = np.cross(n, t)
+            for idx in face:
+                pt = mapped.vertices[idx]
+                key = (int(idx), tuple(n))
+                if key not in rows:
+                    rows[key] = len(pos)
+                    pos.append(pt)
+                    normals.append(n)
+                    tangent.append([*t, 1])
+                    uv.append([np.dot(pt, t) * 0.25 + 0.5, np.dot(pt, v) * 0.25 + 0.5])
+                indices.append(rows[key])
+        pr["attributes"] = {
+            k: accessor(doc, blob, a, position=k == "POSITION")
+            for k, a in (
+                ("POSITION", pos),
+                ("NORMAL", normals),
+                ("TEXCOORD_0", uv),
+                ("TANGENT", tangent),
+            )
+        }
+        pr["indices"] = accessor(doc, blob, indices, indices=True)
+        save(path, doc, blob)
+
+
 def generate(dest, probe_candidate):
     dest.mkdir(parents=True, exist_ok=True)
+    generate_frames(dest)
     ball = trimesh.creation.icosphere(subdivisions=4)
     box = trimesh.creation.box()
     sheet = grid()

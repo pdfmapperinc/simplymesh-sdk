@@ -4,7 +4,8 @@ import hashlib, json, re, subprocess, sys
 from pathlib import Path
 from collections import Counter
 from run import ROOT, digest, save
-from series import DEV, HOLDOUT, PRO
+from evidence16 import layout
+from series import DEV, HOLDOUT, EXTRA, PRO
 
 sys.path.insert(0, str(ROOT / "tools"))
 from asset_corpus import ROOT as ASSETS, sha256
@@ -104,7 +105,7 @@ def collect(work, archive):
         {},
         {},
     )
-    for n in (*DEV, *HOLDOUT, "metla"):
+    for n in (*DEV, *HOLDOUT, *EXTRA, "metla"):
         folder = work / "full" / n
         modes = ["bounded"] if n == "metla" else ["endpoint", "mixed"]
         if n == "buterfly":
@@ -121,6 +122,20 @@ def collect(work, archive):
             else:
                 graphs[n] = graph_file
             table[mode] = read(folder / mode / "result.json")
+            src = (
+                ASSETS / "Models" / (n + ".glb")
+                if n in PRO
+                else work / "full/fixtures" / (n + ".glb")
+            )
+            for side, glb in (
+                ("before", src),
+                ("after", folder / mode / "candidate.glb"),
+            ):
+                if side in table[mode]:
+                    accessors = layout(glb)["accessors"]
+                    table[mode][side]["render_vertex_entries"] = sum(
+                        v["count"] for v in accessors if v["semantic"] == "POSITION"
+                    )
             parts.setdefault(n, {})[mode] = r["parts"]
             quality.setdefault(n, {})[mode] = {
                 k: v
@@ -204,7 +219,9 @@ def collect(work, archive):
     if historical_job.exists():
         prev = read(historical_job)["intersections"]["original"]
     else:
-        prev = read(ROOT / "progress/v17/reports/intersection-memory.json")["v16_reference"]
+        prev = read(ROOT / "progress/v17/reports/intersection-memory.json")[
+            "v16_reference"
+        ]
     memory["v16_reference"] = {
         k: prev[k]
         for k in (
