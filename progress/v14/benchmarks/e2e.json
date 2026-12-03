@@ -1,0 +1,30 @@
+{
+ "E-1024": {
+  "code": 0,
+  "elapsed": 6.2917485420000006,
+  "sampled_tree_rss_bytes": 655474688,
+  "samples": 62,
+  "interval_s": 0.075
+ },
+ "E-2048": {
+  "code": 0,
+  "elapsed": 11.528388458,
+  "sampled_tree_rss_bytes": 651116544,
+  "samples": 113,
+  "interval_s": 0.075
+ },
+ "E-512": {
+  "code": 0,
+  "elapsed": 4.788212124999999,
+  "sampled_tree_rss_bytes": 642744320,
+  "samples": 47,
+  "interval_s": 0.075
+ },
+ "repack": {
+  "code": 0,
+  "elapsed": 24.917324208,
+  "sampled_tree_rss_bytes": 917094400,
+  "samples": 248,
+  "interval_s": 0.075
+ }
+}

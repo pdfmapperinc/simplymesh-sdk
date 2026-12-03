@@ -103,3 +103,13 @@ build/mac-arm64-cpu-release/assetopt validate out/scoop-staged/manifest.json
 ### Реальные текстурированные модели и линейный PBR
 
 На четырёх компактных моделях из локального корпуса штатный SDK сохранил материал на уменьшенном LOD0 камня. Для трёх других моделей получены один проверенный резерв и два обоснованных отказа. Исследовательская команда отдельно проверяет исходную UV, xatlas и линейные Roughness/Metallic/Occlusion. Для повторного запуска на выбранных SHA, сборки лаборатории и автономной проверки архива используйте [команды v13](progress/v13/code-review/reproduce.md). [Сравнение рендеров](progress/v13/comparisons/real-renders.png)
+
+### Атлас rock-3 на новой UV
+
+Для macOS ARM64 исследовательский режим переносит существующие UV-острова на целое число texels и проверяет весь footprint билинейного фильтра. На ранее принятом rock-3 LOD0 получен GLB с 9476 гранями, атласом 2048² и 2 615 101 проверенным texel. Размер 3 413 568 байт, исходный pass-through LOD0 занимает 513 264 байта. Кнопка Optimize Asset использует SDK 0.6.0. Лабораторный результат воспроизводится отдельной командой из корня checkout.
+
+```sh
+sh progress/v14/code-review/reproduce-rock.sh "путь/к/rock-3.glb" out/v13/baseline/rock-3/LOD0.glb out/my-material-run
+```
+
+[Сборка и запуск](progress/v14/code-review/reproduce.md) · [Сравнение исходника и обоих принятых результатов](progress/v14/comparisons/accepted-repacks.png)

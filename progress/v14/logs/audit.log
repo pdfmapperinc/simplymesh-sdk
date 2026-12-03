@@ -1,0 +1,7 @@
+OK: 76 digests, 26 source identities, 49 spatial vetoes, 12 trials, 256 decoded landmarks, 1367 analytic texels, 3 Babylon framebuffer comparisons, 8 PBR cases
+OK: v14
+OK: v1, v10, v11, v12, v13, v14, v2, v3, v4, v5, v6, v7, v8, v9
+OK: 76 digests, 26 source identities, 49 spatial vetoes, 12 trials, 256 decoded landmarks, 1367 analytic texels, 3 Babylon framebuffer comparisons, 8 PBR cases
+Negative: exchanged R/B in the archived synthetic PNG and recomputed its manifest hash. The analytic texel test rejected it: AssertionError: ('synthetic texel', 2, 2)
+Original user task found verbatim in report.
+Checked clean index archive, portable copy, and isolated negative fixture.

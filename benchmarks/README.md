@@ -70,3 +70,7 @@ python3 benchmarks/compare.py \
 ### v13 · Реальные текстуры
 
 Для 26 GLB выполнена инвентаризация, для четырёх — production baseline и ограниченные касты. В таблицах раздельно приведены native RSS, полное время, стоимость активных payloads и расчётная RGBA8. На одинаковой геометрии rock-3 исходная UV дала 513 264 байта, новый отклонённый 512² atlas — 921 980 байт. [Все варианты](../progress/v13/benchmarks/real-world.json) · [Разбивка времени](../progress/v13/benchmarks/phase-timing.json) · [PBR holdout](../progress/v13/benchmarks/pbr-validation.json)
+
+### Плотность Base Color v14
+
+Сравнение двенадцати xatlas-прогонов на неизменённых source/LOD с одинаковыми порогами, двух прошедших exact repack и ранее не использованного rock-4. Native RSS и sampled process-tree RSS приведены отдельно. [Лестница](../progress/v14/benchmarks/resolution-ladder.json) · [Весь процесс](../progress/v14/benchmarks/e2e.json) · [Стоимость, контроль каждого texel и повторный QA](../progress/v14/benchmarks/repack.json)

@@ -1,0 +1,104 @@
+[
+ {
+  "target": 852,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 1
+ },
+ {
+  "target": 927,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 7
+ },
+ {
+  "target": 1414,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 9
+ },
+ {
+  "target": 2678,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 3
+ },
+ {
+  "target": 3999,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 2
+ },
+ {
+  "target": 4113,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 3
+ },
+ {
+  "target": 4965,
+  "identical_oriented_geometry": [
+   5601
+  ],
+  "also_identical_effective_corner_uv": [],
+  "count": 2
+ },
+ {
+  "target": 6064,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 1
+ },
+ {
+  "target": 7434,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 1
+ },
+ {
+  "target": 7480,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 1
+ },
+ {
+  "target": 7528,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 7
+ },
+ {
+  "target": 7617,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 4
+ },
+ {
+  "target": 7894,
+  "identical_oriented_geometry": [
+   8838
+  ],
+  "also_identical_effective_corner_uv": [],
+  "count": 1
+ },
+ {
+  "target": 8039,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 2
+ },
+ {
+  "target": 8913,
+  "identical_oriented_geometry": [],
+  "also_identical_effective_corner_uv": [],
+  "count": 2
+ },
+ {
+  "target": 9453,
+  "identical_oriented_geometry": [
+   10503
+  ],
+  "also_identical_effective_corner_uv": [],
+  "count": 3
+ }
+]

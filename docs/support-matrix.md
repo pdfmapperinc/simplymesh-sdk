@@ -34,3 +34,7 @@ CGAL 6.2.1, отдельный C++ probe, анализ Python и аудит на
 ### Проверка лаборатории материалов v13
 
 На текущем Mac прошли 6/6 CTest в Release, Debug и ASan/UBSan, тесты существующего пакета в фоне и GUI Blender 4.5.17/5.2.0, реальный пилот и три новых ORM holdout. Независимый GLTFLoader Three.js r180 работал в Chrome с программным WebGL2. Windows x64, реальный ORM, GPU backend и VRAM NOT_TESTED. [Отчёт v13](../progress/v13/progress-v13.md)
+
+### Проверка v14
+
+macOS 15.6.1 ARM64 — Release, Debug, ASan/UBSan SDK по 6/6, отдельный native material cast в каждой сборке, background и GUI Blender 4.5.17 и 5.2.0. Третий glTF renderer — Babylon.js 8.38.0 в Chrome/SwiftShader. Лабораторное покрытие Base Color до 2048² и linear ORM до 128². Для Windows x64 нативная проверка по-прежнему NOT_TESTED. [Журнал платформ](../progress/v14/progress-v14.md)

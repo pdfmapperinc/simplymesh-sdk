@@ -1,0 +1,18 @@
+new-512 4 [75041, 157813, 0, 0, 0, 29283, 7] {'code': 4, 'wall_s': 0.571591625, 'native_peak_bytes': 90062848}
+new-512 {'max': 0.48806487834358436, 'p95': 0.04669041366164254, 'p99': 0.10236448677264062} {'max': 0.4867580290321628, 'p95': 0.048356418440126926, 'p99': 0.1089709899770566} 1 False
+new-2048 4 [1547810, 2525197, 0, 0, 0, 121184, 113] {'code': 4, 'wall_s': 3.5271243749999996, 'native_peak_bytes': 335577088}
+new-2048 {'max': 0.11478283121061766, 'p95': 0.00593339512609148, 'p99': 0.01381629522409968} {'max': 0.14748420781996074, 'p95': 0.006747896887544754, 'p99': 0.01744913740914188} 1 False
+Traceback (most recent call last):
+  File "<PROJECT>/research/material/density/trial.py", line 57, in <module>
+    cast(a.source, a.target, a.folder, a.size, a.layout, a.radius, a.pack, a.strategy)
+  File "<PROJECT>/research/material/density/trial.py", line 42, in cast
+    raise RuntimeError(p.stderr[:400])
+RuntimeError: lattice_no_collision_free_placement
+        0.17 real         0.15 user         0.01 sys
+            72843264  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                5544  page reclaims
+                   3  page faults
+                   0  swaps

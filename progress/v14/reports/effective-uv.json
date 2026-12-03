@@ -1,0 +1,123 @@
+{
+ "source": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+ "flattened": "dcb8bcf1a66c8129a9f1447fb5bab12425c812e96f6be59aa1b368f3c54ab3d6",
+ "image_identical": true,
+ "vertices_identical": true,
+ "probes": 73710,
+ "rgba": {
+  "max": 1.0578148202766702e-05,
+  "p95": 6.650943057240342e-07,
+  "p99": 1.725363550194314e-06
+ },
+ "visual": {
+  "seconds": 2.9119323329999998,
+  "passed": true,
+  "iou": 1.0,
+  "mae": 7.941567673697136e-06,
+  "views": [
+   {
+    "iou": 1.0,
+    "reference_pixels": 11299,
+    "lost_pixels": 0,
+    "gained_pixels": 0,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 6.889721589686815e-06,
+    "view": "front",
+    "holdout": false
+   },
+   {
+    "iou": 1.0,
+    "reference_pixels": 11301,
+    "lost_pixels": 0,
+    "gained_pixels": 0,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 5.138796041137539e-06,
+    "view": "rear",
+    "holdout": false
+   },
+   {
+    "iou": 1.0,
+    "reference_pixels": 10652,
+    "lost_pixels": 0,
+    "gained_pixels": 0,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 5.316296210367e-06,
+    "view": "left",
+    "holdout": false
+   },
+   {
+    "iou": 1.0,
+    "reference_pixels": 10656,
+    "lost_pixels": 0,
+    "gained_pixels": 0,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 6.750660304533085e-06,
+    "view": "right",
+    "holdout": false
+   },
+   {
+    "iou": 1.0,
+    "reference_pixels": 15934,
+    "lost_pixels": 0,
+    "gained_pixels": 0,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 7.941567673697136e-06,
+    "view": "above",
+    "holdout": false
+   },
+   {
+    "iou": 1.0,
+    "reference_pixels": 15942,
+    "lost_pixels": 0,
+    "gained_pixels": 0,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 1.1916175708392984e-06,
+    "view": "below",
+    "holdout": false
+   },
+   {
+    "iou": 1.0,
+    "reference_pixels": 14094,
+    "lost_pixels": 0,
+    "gained_pixels": 0,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 6.854105777165387e-06,
+    "view": "diagonal",
+    "holdout": true
+   },
+   {
+    "iou": 1.0,
+    "reference_pixels": 13497,
+    "lost_pixels": 0,
+    "gained_pixels": 0,
+    "new_enclosed_background_pixels": 0,
+    "masked_rgb_mae_linear": 2.941113962151576e-06,
+    "view": "lower-diagonal",
+    "holdout": true
+   }
+  ]
+ },
+ "validator": {
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "messages": [
+   {
+    "code": "UNUSED_OBJECT",
+    "message": "This object may be unused.",
+    "severity": 2,
+    "pointer": "/accessors/1"
+   }
+  ]
+ },
+ "cost": {
+  "file": 510192,
+  "sha": "dcb8bcf1a66c8129a9f1447fb5bab12425c812e96f6be59aa1b368f3c54ab3d6",
+  "materials": 1,
+  "textures": 1,
+  "active_image_bytes": 299638,
+  "inactive_image_bytes": 0,
+  "rgba8_estimate": 16777216,
+  "render_vertices": 6069
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "tiny": {
+  "accepted_mapping": false,
+  "subpixel": 1,
+  "centroid_checks": [
+   {
+    "bary": [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3333333333333333
+    ],
+    "error": 2.7755575615628914e-17,
+    "face": 1,
+    "known": true,
+    "source": 1
+   }
+  ],
+  "max_edge_error": 4.6629367034256575e-15,
+  "source": "a1f54084df8f6e0f0d3882dc06fe6549d9e83492cd0e63c57fbb3152e7010b39"
+ },
+ "uneven": {
+  "accepted_mapping": true,
+  "subpixel": 0,
+  "centroid_checks": [],
+  "max_edge_error": 5.551115123125783e-17,
+  "source": "7dad432734b8daad46ceaca1f222cb08e594800996228677c2b574084bce3148"
+ },
+ "near-edge": {
+  "accepted_mapping": true,
+  "subpixel": 0,
+  "centroid_checks": [],
+  "max_edge_error": 4.163336342344337e-17,
+  "source": "0c3a1e2a3686b81babb3cdef43d015abe6f8c1deeb8f9f8cf37a4e56a3d33a4e"
+ },
+ "foreign_padding_control": {
+  "modified": 296,
+  "verified_taps": 1367,
+  "rejected": true
+ },
+ "scale16": {
+  "accepted_mapping": true,
+  "subpixel": 0,
+  "centroid_checks": [],
+  "max_edge_error": 4.163336342344337e-17,
+  "source": "3488a0912ed77e0e9fbf4f6b9214fd0eed998499bb0515a1b26c02ab2f407553"
+ },
+ "short": {
+  "valid_neighbors": 62,
+  "empty_inside": 744,
+  "state": 4,
+  "published": false
+ },
+ "sheet": {
+  "valid_neighbors": 124,
+  "empty_inside": 1364,
+  "state": 3,
+  "published": false
+ },
+ "linear_padding": {
+  "passed": true,
+  "violations": [],
+  "limits": {
+   "stored_max": 0.00197078431372549,
+   "surface_max": 0.00393156862745098,
+   "surface_p95": 0.00197078431372549
+  },
+  "primitives": [
+   {
+    "material": 0,
+    "coverage": 1.0,
+    "channels": {
+     "occlusion": {
+      "surface": {
+       "max": 0.0007372549019607488,
+       "p95": 0.0006487843137254921,
+       "p99": 0.0007195607843136974
+      },
+      "stored_max": 0.0019397511201746653,
+      "chart": {
+       "0": {
+        "max": 0.0007372549019607488,
+        "p95": 0.0006487843137254921,
+        "p99": 0.0007195607843136974
+       }
+      },
+      "edge": {
+       "max": 0.0004423529411765603,
+       "p95": 0.0004423529411765603,
+       "p99": 0.0004423529411765603
+      },
+      "threshold_flips": 0
+     },
+     "roughness": {
+      "surface": {
+       "max": 0.0008806655880282954,
+       "p95": 0.0008556815978943143,
+       "p99": 0.0008756687900014991
+      },
+      "stored_max": 0.0019333486463510297,
+      "chart": {
+       "0": {
+        "max": 0.0008806655880282954,
+        "p95": 0.0008556815978943143,
+        "p99": 0.0008756687900014991
+       }
+      },
+      "edge": {
+       "max": 0.0007654901960784111,
+       "p95": 0.000727215686274496,
+       "p99": 0.000757835294117628
+      },
+      "threshold_flips": 0
+     },
+     "metallic": {
+      "surface": {
+       "max": 1.1102230246251565e-16,
+       "p95": 1.1102230246251565e-16,
+       "p99": 1.1102230246251565e-16
+      },
+      "stored_max": 2.220446049250313e-16,
+      "chart": {
+       "0": {
+        "max": 1.1102230246251565e-16,
+        "p95": 1.1102230246251565e-16,
+        "p99": 1.1102230246251565e-16
+       }
+      },
+      "edge": {
+       "max": 0.0,
+       "p95": 0.0,
+       "p99": 0.0
+      },
+      "threshold_flips": 0
+     }
+    }
+   }
+  ],
+  "candidate_sha": "e8560f266755a8291ae0c29a633f792beb5daaed7f8c28702ef9eed57a178125"
+ },
+ "memory": "atlas_memory_preflight",
+ "cancel": "cancelled",
+ "tamper": "identity_changed",
+ "orm_limit": "linear_atlas_limit",
+ "tile_halo": 844
+}

@@ -1,0 +1,54 @@
+-- The CXX compiler identification is AppleClang 17.0.0.17000604
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Git: /usr/bin/git (found version "2.50.1 (Apple Git-155)")
+-- Found ZLIB: /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/libz.tbd (found version "1.2.12")
+-- Found PNG: /opt/homebrew/lib/libpng.dylib (found version "1.6.50")
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Found nlohmann_json: <PROJECT>/build/mac-arm64-cpu-release/vcpkg_installed/arm64-osx/share/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.12.0")
+-- Configuring done (0.9s)
+-- Generating done (0.0s)
+-- Build files have been written to: <PROJECT>/out/v14/build
+[1/25] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/predicates.cpp.o
+[2/25] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/scene/scene.cpp.o
+[3/25] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/replay_index.cpp.o
+[4/25] Building CXX object sdk/CMakeFiles/assetopt_application.dir/sdk/src/pipeline/content_identity.cpp.o
+[5/25] Building CXX object sdk/CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/simplify.cpp.o
+[6/25] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/quality/quality.cpp.o
+[7/25] Building CXX object sdk/CMakeFiles/assetopt_backend_cpu.dir/sdk/src/backends/cpu/guarded.cpp.o
+[8/25] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/topology.cpp.o
+[9/25] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/repair/repair.cpp.o
+[10/25] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/protection.cpp.o
+[11/25] Building CXX object sdk/CMakeFiles/assetopt_application.dir/sdk/src/pipeline/visual.cpp.o
+[12/25] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/geometry/intersections.cpp.o
+[13/25] Building CXX object CMakeFiles/material.dir/linear_maps.cpp.o
+[14/25] Building CXX object CMakeFiles/material.dir/color.cpp.o
+[15/25] Building CXX object CMakeFiles/material.dir/surface.cpp.o
+[16/25] Building CXX object CMakeFiles/material.dir/main.cpp.o
+[17/25] Building CXX object sdk/CMakeFiles/assetopt_application.dir/sdk/src/pipeline/diagnostics.cpp.o
+[18/25] Building CXX object CMakeFiles/material.dir<USER>/Desktop/Projects/Simplygon_SDK/.deps/material-v11/xatlas/source/xatlas/xatlas.cpp.o
+[19/25] Building CXX object CMakeFiles/material.dir/bake.cpp.o
+[20/25] Building CXX object sdk/CMakeFiles/assetopt_core.dir/sdk/src/io/glb.cpp.o
+[21/25] Linking CXX static library sdk/libassetopt_core.a
+[22/25] Linking CXX static library sdk/libassetopt_backend_cpu.a
+[23/25] Building CXX object sdk/CMakeFiles/assetopt_application.dir/sdk/src/pipeline/job.cpp.o
+[24/25] Linking CXX static library sdk/libassetopt_application.a
+[25/25] Linking CXX executable material
+[0/1] Re-running CMake...
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: <PROJECT>/out/v14/build
+[1/4] Building CXX object CMakeFiles/material.dir/lattice.cpp.o
+[2/4] Building CXX object CMakeFiles/material.dir/bake.cpp.o
+[3/4] Linking CXX executable material
+[1/2] Building CXX object CMakeFiles/material.dir/lattice.cpp.o
+[2/2] Linking CXX executable material
+[1/4] Building CXX object CMakeFiles/material.dir/lattice.cpp.o
+[2/4] Building CXX object CMakeFiles/material.dir/main.cpp.o
+[3/4] Building CXX object CMakeFiles/material.dir/bake.cpp.o
+[4/4] Linking CXX executable material

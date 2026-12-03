@@ -1,6 +1,6 @@
 # Индекс отчётов AI Asset Optimizer SDK
 
-**Последний отчёт** — [Progress Report v13](progress/v13/progress-v13.md), SDK 0.6.0. Из четырёх реальных моделей получен один уменьшенный LOD с исходной текстурой. На новых UV все 16 реальных попыток отклонены. Линейный PBR прошёл три синтетических holdout.
+**Последний отчёт** — [Progress Report v14](progress/v14/progress-v14.md), SDK 0.6.0. Два проверенных варианта rock-3 с новыми UV, отказ spatial original→LOD и отказ на новом rock-4.
 
 | Папка | Отчёт | SDK | Этап | Статус | Проверенный commit |
 |---|---|---|---|---|---|
@@ -17,6 +17,7 @@
 | [v11](progress/v11/) | [Отчёт v11](progress/v11/progress-v11.md) | 0.6.0 | M5, UV и Base Color на CPU | COMPLETED | `c49b3f4` |
 | [v12](progress/v12/) | [Отчёт v12](progress/v12/progress-v12.md) | 0.6.0 | M5, координаты текстуры, безопасная проекция и очистка GLB | COMPLETED | `d750125` |
 | [v13](progress/v13/) | [Отчёт v13](progress/v13/progress-v13.md) | 0.6.0 | M5, реальная текстура, стратегия UV и линейный ORM | COMPLETED | `aa66407` |
+| [v14](progress/v14/) | [Отчёт v14](progress/v14/progress-v14.md) | 0.6.0 | M5, плотность атласа и exact REPACK | COMPLETED | `d0a00a9` |
 
 - [Обязательная структура и правила архива](progress/README.md)
 - [Точная копия предыдущего PROGRESS.md](progress/v1/archive/PROGRESS-before-migration.md)
