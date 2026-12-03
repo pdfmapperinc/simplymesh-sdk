@@ -1,0 +1,11 @@
+{
+ "path": "rock - 4/meshy-2026-11-28T18-58-31-202Z.glb",
+ "sha256": "32c714925eb71bdb08d50972b9afacb12cd110f1ffb59d4917905d5eb1f96724",
+ "triangles": 10527,
+ "components": 1,
+ "geometry_vertices": 5266,
+ "render_vertices": 6108,
+ "freeze": "3d87ca42f086eb73d78cf10074621b0651e1bd61",
+ "eligible": 20,
+ "plan": "2048 exact lattice + 512/2048 fixed-512 xatlas exact control, no parameter changes"
+}
