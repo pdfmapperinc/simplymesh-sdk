@@ -1,7 +1,6 @@
 """Blind volume proposals first, then independent native, oracle and rendered QA."""
 import argparse
 import json
-import os
 from pathlib import Path
 try:
     import resource
@@ -124,9 +123,16 @@ def experiment(src,dest,original=None,mapping=None,protection=None,confidence=No
     output=candidate_dir/"candidate.glb" if accepted else src
     post=None
     if accepted:
-        new_surf,new_raw,new_rows=analyze(output)
+        try:
+            joined(output,chosen,rec,[],dest/"stale-attempt",sha)
+        except ValueError as exc:
+            if str(exc)!="inadmissible_or_stale":
+                raise
+        else:
+            raise AssertionError("old mask unexpectedly accepted on a different reference")
+        _,new_raw,new_rows=analyze(output)
         post=dict(sha=digest(output),regions=[r["id"] for r in new_rows],conflicts=conflicts(new_rows),
-                  remaining=new_raw["metrics"]["confirmed"],stale_plan_blocked=sha!=digest(output))
+                  remaining=new_raw["metrics"]["confirmed"],stale_plan_blocked=True)
     probes=[];rays=[]
     if oracle:
         qp=np.asarray([p["point"] for p in oracle["probes"]])
