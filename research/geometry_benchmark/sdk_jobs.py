@@ -10,6 +10,8 @@ from fixture import grid
 def jobs(kind):
     if kind == "clean":
         clean = ROOT / "Test Clean glb models"
+        for category in ("Hard Surface", "Organic", "Thin Geometry", "Multi Material", "PBR", "High Poly"):
+            (clean / category).mkdir(parents=True, exist_ok=True)
         files = sorted(p for p in clean.rglob("*") if p.is_file() and p.suffix.lower() == ".glb")
         save(
             BASE / "inventory-clean.json",
