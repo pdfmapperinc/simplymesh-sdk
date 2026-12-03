@@ -7,11 +7,10 @@ import struct
 import sys
 from collections import Counter
 import numpy as np
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT / "research/material/real"), str(ROOT / "research/material")]
-from asset_corpus import ROOT as ASSETS, MODELS, sha256
+from asset_corpus import ROOT as ASSETS, sha256
 import importlib.util
 
 spec = importlib.util.spec_from_file_location(
@@ -24,11 +23,10 @@ spec.loader.exec_module(mat)
 def fbx_meta(path):
     counts = Counter()
     arrays = Counter()
-    coords = {}
     props = {}
     with path.open("rb") as f:
         if not f.read(23).startswith(b"Kaydara FBX Binary"):
-            return {"status": "unsupported_ascii_fbx"}
+            return ascii_meta(path)
         version = struct.unpack("<I", f.read(4))[0]
         fmt = "<QQQB" if version >= 7500 else "<IIIB"
         h = struct.calcsize(fmt)
@@ -144,6 +142,84 @@ def glb_meta(path):
     )
 
 
+def cheap_topology(path):
+    """Count exact coordinate equivalence and connected triangle islands, independently per primitive."""
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from oracle import Raw
+
+    raw = Raw(path)
+    rows = []
+    try:
+        for m in raw.d["meshes"]:
+            for p in m["primitives"]:
+                if p.get("mode", 4) != 4:
+                    return {"topology_screen": "unsupported_primitive_mode"}
+                pos = raw.acc(p["attributes"]["POSITION"])
+                ix = (
+                    raw.acc(p["indices"]).reshape(-1, 3)
+                    if "indices" in p
+                    else np.arange(len(pos)).reshape(-1, 3)
+                )
+                xyz, inv = np.unique(pos[ix.ravel()], axis=0, return_inverse=True)
+                tri = inv.reshape(-1, 3)
+                edge = np.sort(np.vstack([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1)
+                edge, count = np.unique(edge, axis=0, return_counts=True)
+                g = coo_matrix((np.ones(len(edge), dtype="u1"), edge.T), shape=(len(xyz), len(xyz)))
+                rows.append(
+                    dict(
+                        vertices=len(xyz),
+                        components=int(connected_components(g, directed=False, return_labels=False)),
+                        boundary=int(sum(count == 1)),
+                        nonmanifold=int(sum(count > 2)),
+                    )
+                )
+        world = []
+        for i, matx in raw.world.items():
+            node = raw.d["nodes"][i]
+            if "mesh" not in node:
+                continue
+            for p in raw.d["meshes"][node["mesh"]]["primitives"]:
+                v = raw.acc(p["attributes"]["POSITION"]) @ matx[:3, :3].T + matx[:3, 3]
+                world.extend([v.min(0), v.max(0)])
+        return dict(
+            geometry_vertices=sum(x["vertices"] for x in rows),
+            components=sum(x["components"] for x in rows),
+            position_equivalence="exact per primitive, possible coincident independent parts",
+            topology_screen=rows,
+            bounds_world_m=[np.min(world, 0).tolist(), np.max(world, 0).tolist()] if world else None,
+        )
+    finally:
+        raw.acc.cache_clear()
+
+
+def ascii_meta(path):
+    import re
+
+    s = path.read_text(errors="replace")
+
+    def records(k):
+        return len(re.findall(r"^\s*" + k + r":", s, re.M))
+
+    def lengths(k):
+        return sum(map(int, re.findall(r"^\s*" + k + r":\s*\*(\d+)", s, re.M)))
+
+    return dict(
+        encoding="ASCII",
+        version=int(re.search(r"FBXVersion:\s*(\d+)", s)[1]),
+        objects=records("Model"),
+        mesh_nodes=records("Geometry"),
+        vertices=lengths("Vertices") // 3,
+        polygon_corners=lengths("PolygonVertexIndex"),
+        textures=records("Texture"),
+        materials=records("Material"),
+        uv_layers=records("LayerElementUV"),
+        animation_stacks=records("AnimationStack"),
+        deformers=records("Deformer"),
+        embedded_content_records=records("Content"),
+    )
+
+
 def collect(dest):
     rows = []
     for f in sorted(ASSETS.rglob("*")):
@@ -162,6 +238,15 @@ def collect(dest):
             if row["format"] == "GLB"
             else dict(fbx=fbx_meta(f), classification="EXTERNAL_IMPORT_REQUIRED")
         )
+        if row["format"] == "GLB":
+            heavy = key.parts[0] == "AI Models by Levels" and key.parts[1] != "Low level"
+            row["decoded_rgba8_image_bytes"] = sum(
+                np.prod(im.get("dimensions", [0]), dtype=np.int64).item() * 4 for im in row["images"]
+            )
+            if not heavy and row["triangles"] <= 65536 and row["bytes"] <= 96 * 1024**2:
+                row.update(cheap_topology(f))
+            else:
+                row["topology_screen"] = "DEFERRED_metadata_only"
         rows.append(row)
     (dest / "reports/corpus-inventory.json").write_text(json.dumps(rows, indent=1) + "\n")
     with (dest / "benchmarks/corpus-summary.csv").open("w", newline="") as f:

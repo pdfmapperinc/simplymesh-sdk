@@ -1,6 +1,5 @@
 """Independent deterministic validation surfaces; no owner data."""
 
-from pathlib import Path
 import sys
 import trimesh
 import numpy as np
@@ -46,6 +45,13 @@ def textured(path):
     )
     d["meshes"][0]["primitives"] = [pr]
     save(path, d, b)
+
+
+def historic_fixture(name, path):
+    if name == "sphere":
+        write(path, trimesh.creation.icosphere(subdivisions=4))
+    else:
+        grid(path, size=32, curvature=0.09 if name == "relief" else 0, seam=name == "relief")
 
 
 def generate():

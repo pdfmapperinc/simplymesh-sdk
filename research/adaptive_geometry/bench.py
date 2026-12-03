@@ -1,21 +1,19 @@
 """Run immutable production and offline geometry candidates on a common decoded reference."""
 
-import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 import time
-from collections import Counter
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "research/geometry_benchmark"))
-from common import CLI, BLENDER, LAB, MODELS, native, save, read, digest, run, visual_job
+from common import BLENDER, LAB, MODELS, native, save, read, digest, run, visual_job
 from compare import geometry
 
 WORK = Path(os.environ.get("V16_WORK", ROOT / "out/v16")).resolve()
-ADAPTER = Path(os.environ.get("V16_BASELINES", ROOT / "out/v15/build/baselines"))
-UPDATE = WORK / "build/placement"
+ADAPTER = Path(os.environ.get("V16_BASELINES", ROOT / "out/v16/build/baseline_study/baselines"))
+UPDATE = Path(os.environ.get("V16_PLACEMENT", WORK / "build/placement"))
 
 
 def call(args, log, codes=(0,), timeout=300):
@@ -164,7 +162,18 @@ def case(src, name, method, pct):
 
 def source(name):
     if name in ("sphere", "plane", "relief"):
-        return ROOT / "out/v15/clean" / name / "original.glb"
+        p = ROOT / "out/v15/clean" / name / "original.glb"
+        if not p.exists():
+            p = WORK / "fixtures" / (name + ".glb")
+            if not p.exists():
+                from fixtures16 import historic_fixture
+
+                p.parent.mkdir(parents=True, exist_ok=True)
+                historic_fixture(name, p)
+        expected = read(ROOT / "progress/v15/reports/inventory.json")["synthetic"][name]["sha"]
+        if digest(p) != expected:
+            raise ValueError("INPUT_CHANGED: v15 reference " + name)
+        return p
     if (MODELS / (name + ".glb")).exists():
         return MODELS / (name + ".glb")
     return WORK / "fixtures" / (name + ".glb")

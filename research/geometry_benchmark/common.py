@@ -3,14 +3,13 @@
 from pathlib import Path
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from asset_corpus import historical, MODELS, LEVELS, TEXTURES
+from asset_corpus import historical, MODELS as MODELS, LEVELS as LEVELS, TEXTURES as TEXTURES
 
 import hashlib
 import json
 import os
 import re
 import subprocess
-import sys
 import time
 
 ROOT = Path(__file__).resolve().parents[2]

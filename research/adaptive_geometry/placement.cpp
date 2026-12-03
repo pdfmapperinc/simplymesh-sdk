@@ -236,6 +236,19 @@ static void generate(const std::string &method, const char *source,
 int main(int argc, char **argv) {
   if (argc != 6)
     return 2;
+  namespace fs = std::filesystem;
+  try {
+    const fs::path dst = argv[3], log = argv[5];
+    if (fs::weakly_canonical(dst) == fs::weakly_canonical(log) ||
+        fs::symlink_status(dst).type() != fs::file_type::not_found ||
+        fs::symlink_status(log).type() != fs::file_type::not_found) {
+      std::cerr << "Provide two distinct new output paths.\n";
+      return 2;
+    }
+  } catch (const fs::filesystem_error &e) {
+    std::cerr << e.what() << '\n';
+    return 2;
+  }
   Json report;
   int code = 0;
   try {

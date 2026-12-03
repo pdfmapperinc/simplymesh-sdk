@@ -1,4 +1,5 @@
 """Read-only paths for owner-provided assets. Synthetic tests have no corpus dependency."""
+
 import hashlib
 import json
 import os
@@ -33,6 +34,9 @@ def historical(name):
     files = sorted(f for f in directory.glob("*") if f.suffix.casefold() == ".glb")
     for f in files:
         if sha256(f) == expected:
+            return f
+    for f in sorted(directory.parent.rglob("*")):
+        if f not in files and f.is_file() and f.suffix.casefold() == ".glb" and sha256(f) == expected:
             return f
     raise ValueError(f"{'INPUT_CHANGED' if files else 'BLOCKED'}: {directory}, expected {expected}")
 

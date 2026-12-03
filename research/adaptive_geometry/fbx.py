@@ -104,6 +104,11 @@ def snapshot():
 
 
 dest = Path(sys.argv[-1])
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from asset_corpus import ROOT as owner_root
+
+if dest.resolve().is_relative_to(owner_root):
+    raise ValueError("Derived FBX files belong in the job workspace")
 dest.mkdir(parents=True, exist_ok=True)
 source = Path(sys.argv[-2])
 reset()
