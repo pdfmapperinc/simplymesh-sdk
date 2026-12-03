@@ -82,12 +82,16 @@ Paint paint(const GlbAsset &asset, int id) {
     }
     auto texture = d.at("textures").at(bind.at("index").get<int>());
     int source = texture.value("source", -1);
-    if (texture.contains("extensions"))
-        source = texture.at("extensions").at("EXT_texture_webp").at("source");
+    if (texture.contains("extensions")) {
+        const auto& ext = texture.at("extensions");
+        need(ext.size()==1 && ext.contains("EXT_texture_webp"), "unsupported_texture_extension");
+        source = ext.at("EXT_texture_webp").at("source");
+    }
     out.image = decode(asset.images.at(source), d.at("images").at(source).at("mimeType"));
     if (texture.contains("sampler")) {
         auto sampler = d.at("samplers").at(texture["sampler"].get<int>());
-        int mag = sampler.value("magFilter", 9729), min = sampler.value("minFilter", mag);
+        need(!sampler.contains("extensions"), "unsupported_sampler_extension");
+        const int mag=sampler.value("magFilter",9729), min=sampler.value("minFilter",9729);
         need((mag == 9728 || mag == 9729) && min == mag, "unsupported_mip_or_mixed_filter");
         out.nearest = mag == 9728;
         out.wrapS = sampler.value("wrapS", 10497);
@@ -103,10 +107,14 @@ static int wrap(int x, int n, int mode) {
     int t = (x % size + size) % size;
     return t < n ? t : 2 * n - t - 1;
 }
-RGBA sample(const Paint &p, UV uv) {
+UV image_uv(const Paint &p, UV uv) {
     double c = std::cos(p.rotation), s = std::sin(p.rotation);
     UV a = uv.cwiseProduct(p.scale);
-    UV t = p.offset + UV(c * a.x() - s * a.y(), s * a.x() + c * a.y());
+    // T increases downwards. The extension's positive angle points right towards up.
+    return p.offset + UV(c * a.x() + s * a.y(), -s * a.x() + c * a.y());
+}
+RGBA sample(const Paint &p, UV uv) {
+    UV t=image_uv(p,uv);
     need(t.allFinite() && t.cwiseAbs().maxCoeff() < 1.e5, "unsupported_uv_extent");
     const auto &im = p.image;
     auto pixel = [&](int x, int y) {
@@ -128,7 +136,7 @@ RGBA sample(const Paint &p, UV uv) {
     return (1 - i) * (1 - j) * pixel(u, v) + i * (1 - j) * pixel(u + 1, v) + (1 - i) * j * pixel(u, v + 1) +
            i * j * pixel(u + 1, v + 1);
 }
-RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &p) {
+RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &p, UV* corner_uv) {
     weights_ok(bary);
     const auto &pr = asset.scene.meshes[f.mesh].primitives[f.prim];
     auto *tex = pr.attribute("TEXCOORD_" + std::to_string(p.set));
@@ -148,6 +156,7 @@ RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &p) 
                 k[i] = color->values.at(w)[i];
         tint += bary[j] * k;
     }
+    if(corner_uv)*corner_uv=uv;
     return sample(p, uv).cwiseProduct(tint).cwiseProduct(p.factor);
 }
 } // namespace material

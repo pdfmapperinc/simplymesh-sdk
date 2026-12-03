@@ -12,9 +12,9 @@ import time
 from check import evaluate, LIMITS
 from oracle import read, save, digest
 
-CLI = Path("build/mac-arm64-cpu-release/assetopt")
-BLENDER = Path("/Applications/Blender.app/Contents/MacOS/Blender")
-NATIVE = Path("out/v11/material")
+CLI = Path(os.environ.get("ASSETOPT_CLI","build/mac-arm64-cpu-release/assetopt"))
+BLENDER = Path(os.environ.get("ASSETOPT_BLENDER","/Applications/Blender.app/Contents/MacOS/Blender"))
+NATIVE = Path(os.environ.get("ASSETOPT_MATERIAL","out/v11/material"))
 
 
 def publish(source, target, candidate, verified, dest, cancel):
@@ -23,13 +23,17 @@ def publish(source, target, candidate, verified, dest, cancel):
     data = candidate.read_bytes()
     if [digest(source), digest(target), hashlib.sha256(data).hexdigest()] != verified["hashes"]:
         raise ValueError("identity_changed")
-    with tempfile.NamedTemporaryFile(dir=dest.parent) as tmp:
-        tmp.write(data)
-        tmp.flush()
-        os.fsync(tmp.fileno())
+    fd,name=tempfile.mkstemp(dir=dest.parent)
+    try:
+        with os.fdopen(fd,"wb") as tmp:
+            tmp.write(data)
+            tmp.flush()
+            os.fsync(tmp.fileno())
         if cancel.exists():
             raise ValueError("cancelled")
-        os.link(tmp.name, dest)  # Atomic and no overwrite, including a concurrent publication.
+        os.link(name,dest)
+    finally:
+        os.unlink(name)
     assert digest(dest) == verified["hashes"][-1]
 
 
@@ -82,8 +86,9 @@ def one(source, target, work, strategy, size, project=False, lod=None):
     packet = dict(source_sha=before[0], target_sha=before[1], size=size, strategy=strategy, project=project)
     save(work / "plan.json", dict(packet, cancel_file=str(work / "cancel")))
     stage = work / "stage"
+    timer=["/usr/bin/time","-l"] if sys.platform=="darwin" else []
     proc = subprocess.run(
-        ["/usr/bin/time", "-l", NATIVE, "cast", source, target, work / "plan.json", stage],
+        [*timer, NATIVE, "cast", source, target, work / "plan.json", stage],
         capture_output=True,
         text=True,
         timeout=75,
@@ -97,7 +102,7 @@ def one(source, target, work, strategy, size, project=False, lod=None):
         plan=packet,
         cast=native,
         limits=LIMITS,
-        peak_native_rss_bytes=int(rss[1]),
+        peak_native_rss_bytes=int(rss[1]) if rss else None,
         source_bytes=source.stat().st_size,
         target_bytes=target.stat().st_size,
         published=False,

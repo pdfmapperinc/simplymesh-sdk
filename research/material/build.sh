@@ -3,7 +3,7 @@
 set -eu
 lab=research/material
 config=${1:-release}
-out=out/v11
+out=${ASSETOPT_BUILD_DIR:-out/v11}
 atlas_repo=.deps/material-v11/xatlas
 atlas="$atlas_repo/source/xatlas"
 test "$(git -C "$atlas_repo" rev-parse HEAD)" = f700c7790aaa030e794b52ba7791a05c085faf0c

@@ -9,6 +9,27 @@ int main(int argc, char **argv) {
             J plan = J::parse(in);
             need(std::filesystem::create_directory(argv[5]), "fresh_directory_required");
             return bake(argv[2], argv[3], argv[5], plan) ? 0 : 4;
+        } else if (std::string(argv[1]) == "trace") {
+            need(argc==5,"trace SOURCE TARGET SAMPLES_JSON");
+            auto source=read_glb(argv[2]),target=read_glb(argv[3]);
+            Source index(source.scene),surface(target.scene);
+            bool exact=sha256_file(argv[2])==sha256_file(argv[3]);
+            std::ifstream in(argv[4]);J rows=J::array();
+            for(const auto& req:J::parse(in)){
+                const int id=req.at("id");const auto& face=surface.faces.at(id);
+                auto a=req.at("bary").get<std::array<double,3>>();V w(a.data());weights_ok(w);
+                V point=w[0]*face.p[0]+w[1]*face.p[1]+w[2]*face.p[2];
+                auto m=exact ? Mapping{"EXACT","ordered_source_corners",{id,w,0,false},1} : index.map(face,point,true);
+                J row={{"target",id},{"target_bary",vec(w)},{"world",vec(point)},{"normal",vec(face.normal)},{"status",m.status}};
+                if(m.status=="EXACT" || m.status=="PROJECTED"){
+                    const auto& f=index.faces.at(m.hit.id);auto texture=paint(source,f.mat);UV uv;
+                    auto color=shade(source,f,m.hit.weights,texture,&uv);UV image=image_uv(texture,uv);
+                    row.update(J{{"source",m.hit.id},{"source_bary",vec(m.hit.weights)},{"source_uv",vec(uv)},{"image_uv",vec(image)},
+                                {"image_pixel_edge_xy",{image.x()*texture.image.w,image.y()*texture.image.h}},{"rgba",vec(color)}});
+                }
+                rows.push_back(row);
+            }
+            std::cout<<rows.dump()<<"\n";
         } else if (std::string(argv[1]) == "probe") {
             need(argc == 4, "probe SOURCE REQUEST_JSON");
             auto asset = read_glb(argv[2]);
@@ -22,9 +43,10 @@ int main(int argc, char **argv) {
                 if (req.contains("bary")) {
                     auto v = req.at("bary").get<std::array<double, 3>>();
                     V w(v.data());
-                    rows.push_back({{"key", f.key(sha)},
+                    auto texture=paint(asset,f.mat); UV uv; auto rgba=shade(asset,f,w,texture,&uv);
+                    rows.push_back({{"uv",vec(uv)},{"image_uv",vec(image_uv(texture,uv))},{"key", f.key(sha)},
                                     {"normal", vec(f.normal)},
-                                    {"rgba_linear", vec(shade(asset, f, w, paint(asset, f.mat)))}});
+                                    {"rgba_linear", vec(rgba)}});
                 } else {
                     auto v = req.at("point").get<std::array<double, 3>>();
                     V point(v.data());

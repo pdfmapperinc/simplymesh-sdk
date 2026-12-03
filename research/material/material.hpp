@@ -77,8 +77,9 @@ struct Paint {
     RGBA factor = RGBA::Ones();
 };
 Paint paint(const GlbAsset &asset, int mat);
+UV image_uv(const Paint &paint, UV uv);
 RGBA sample(const Paint &paint, UV uv);
-RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &paint);
+RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &paint, UV* corner_uv=nullptr);
 std::vector<std::byte> png(const Image &im);
 inline double to_linear(double s) { return s <= .04045 ? s / 12.92 : std::pow((s + .055) / 1.055, 2.4); }
 inline double srgb(double l) { return l <= .0031308 ? 12.92 * l : 1.055 * std::pow(l, 1. / 2.4) - .055; }

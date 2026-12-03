@@ -155,11 +155,12 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
              revision == plan.at("target_sha").get<std::string>(),
          "stale_mapping");
     int n = plan.at("size");
-    need(n == 32 || n == 64 || n == 128, "atlas_limit");
+    need(n == 32 || n == 64 || n == 128 || n == 256 || n == 512, "atlas_limit");
     bool unwrap = plan.at("strategy") == "new";
     need(unwrap || plan.at("strategy") == "reuse", "unsupported_plan");
     need(fs::file_size(src) < 32 * 1024 * 1024 && fs::file_size(dst) < 32 * 1024 * 1024, "glb_limit");
     auto original = read_glb(src), out = read_glb(dst);
+    if(n>128)need(out.scene.meshes.size()==1 && out.scene.meshes[0].primitives.size()==1,"large_atlas_single_primitive");
     auto tick = Clock::now();
     Source index(original.scene), target(out.scene);
     double build_ms = ms(tick);
@@ -181,6 +182,7 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
             budget.check();
             need(++primitive_no <= 8, "primitive_limit");
             auto &pr = out.scene.meshes[mi].primitives[pi];
+            need(!unwrap || !pr.attribute("TANGENT"),"new_uv_requires_tangent_regeneration");
             int mat = pr.material;
             need(used_mats.insert(mat).second, "shared_material_atlas_unsupported");
             std::vector<int> nodes;
