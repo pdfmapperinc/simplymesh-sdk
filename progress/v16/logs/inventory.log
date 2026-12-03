@@ -1,0 +1,9 @@
+{'AI Models by Levels': 12, 'AI Tetures models': 26, 'Models': 8}
+Models/HumanHeart_FBX.fbx {'version': 7200, 'mesh_nodes': 8, 'objects': 9, 'vertices': 184379, 'polygon_corners': 737431, 'materials': 8, 'textures': 10, 'embedded_content_records': 10, 'uv_layers': 8, 'tangent_layers': 0, 'animation_stacks': 1, 'deformers': 0, 'transforms_units': {'UpAxis': 1, 'FrontAxis': 2, 'CoordAxis': 0, 'UnitScaleFactor': 1.0}} []
+Models/Soccer_Shirt.glb 111024 [[4096, 4096], [4096, 4096], [4096, 4096]]
+Models/buterfly.glb 476 [[1024, 1024]]
+Models/cargo.glb 17444 [[4096, 4096], [4096, 4096], [4096, 4096]]
+Models/mauser.glb 5381 [[4096, 4096], [4096, 4096], [4096, 4096]]
+Models/metla.glb 28416 [[1500, 1500], [1500, 1500], [4096, 4096], [4096, 4096], [4096, 4096], [3000, 3000], [3000, 3000]]
+Models/pet_bed.glb 12448 [[4096, 4096], [4096, 4096], [4096, 4096]]
+Models/robot.FBX {'encoding': 'ASCII', 'version': 7300, 'objects': 92, 'mesh_nodes': 4, 'vertices': 25320, 'polygon_corners': 144612, 'textures': 6, 'materials': 5, 'uv_layers': 10, 'animation_stacks': 1, 'deformers': 120, 'embedded_content_records': 5} []

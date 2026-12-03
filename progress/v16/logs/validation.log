@@ -1,0 +1,50 @@
+ellipsoid update 50 passed 2560
+ellipsoid sdk 50 passed 4694
+ellipsoid decimate 50 passed 2560
+torus update 50 veto 2048
+torus sdk 50 passed 3414
+torus decimate 50 veto 2048
+curvature update 50 passed 2560
+curvature sdk 50 passed 3840
+curvature decimate 50 passed 2560
+hard update 50 passed 384
+hard sdk 50 passed 384
+hard decimate 50 passed 384
+seam update 50 veto 2048
+seam sdk 50 passed 3072
+seam decimate 50 veto 2048
+thin update 50 unavailable None thin_extent
+thin sdk 50 passed 12
+thin decimate 50 veto 6
+sheets update 50 unavailable None multiple_components
+sheets sdk 50 passed 24
+sheets decimate 50 veto 12
+groups update 50 unavailable None multiple_meshes_primitives_or_instances
+groups sdk 50 passed 512
+groups decimate 50 veto 254
+damaged update 50 unavailable None defective_topology
+damaged sdk 50 passed 4694
+damaged decimate 50 veto 2559
+ellipsoid update 75 passed 3840
+torus update 75 passed 3072
+curvature update 75 passed 3840
+hard update 75 passed 576
+seam update 75 passed 3072
+pet_bed update 50 unavailable None open_boundary
+metla update 50 unavailable None multiple_meshes_primitives_or_instances
+plane sdk 50 passed 1962
+plane update 50 unavailable None open_boundary
+plane sdk 10 passed 204
+plane update 10 unavailable None open_boundary
+relief sdk 50 passed 1706
+relief update 50 unavailable None open_boundary
+relief sdk 10 passed 1434
+relief update 10 unavailable None open_boundary
+thin sdk 10 passed 12
+sheets sdk 10 passed 24
+groups sdk 10 passed 512
+damaged sdk 10 passed 4736
+cargo sdk 10 unavailable None no accepted LOD
+buterfly sdk 10 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+pet_bed sdk 10 passed 12448
+metla sdk 10 unavailable None no accepted LOD

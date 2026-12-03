@@ -1,0 +1,12 @@
+sphere sdk 75 passed 4694
+sphere raw 75 veto 3840
+sphere decimate 75 passed 3840
+sphere sdk 50 passed 4694
+sphere raw 50 veto 2560
+sphere decimate 50 passed 2560
+sphere sdk 25 passed 4800
+sphere raw 25 veto 1280
+sphere decimate 25 veto 1280
+sphere sdk 10 passed 4736
+sphere raw 10 veto 512
+sphere decimate 10 veto 512

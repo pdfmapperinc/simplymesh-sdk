@@ -42,3 +42,7 @@ macOS 15.6.1 ARM64 — Release, Debug, ASan/UBSan SDK по 6/6, отдельны
 ### Проверка v15
 
 macOS 15.6.1 ARM64, M2 Max. Проверены Release, Debug и ASan/UBSan (6/6 в каждой), Blender 4.5.17 и 5.2.0 в GUI и background. Сравнительный стенд с Decimate и meshoptimizer работал на CPU, повторены 36 отдельных заданий с замером дерева процессов. Валидация профессиональных clean GLB — BLOCKED, Windows x64 — NOT_TESTED. [Результаты](../progress/v15/progress-v15.md)
+
+### Проверка v16
+
+SDK 0.6.0. На macOS 15.6.1 ARM64 прошли Release, Debug и ASan/UBSan по 6/6, тесты расширения в GUI и background на Blender 4.5.17 и 5.2.0. Внешний `placement` собран и проверен на сфере в трёх конфигурациях. Blender 5.2 выполнил исследовательский статический FBX roundtrip на fixture и обнаружил rig у robot.FBX. Native FBX, Windows x64 и GPU для этой серии — NOT_TESTED. [Журналы v16](../progress/v16/logs/) · [FBX](../progress/v16/reports/fbx-workflow.md)

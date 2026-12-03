@@ -1,0 +1,4 @@
+same source/candidate: exit 2; input SHA and directory entries preserved
+same source/journal: exit 2; input SHA and directory entries preserved
+same candidate/journal: exit 2; input SHA and directory entries preserved
+symlink to source: exit 2; input SHA and directory entries preserved

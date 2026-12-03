@@ -1,0 +1,8 @@
+mauser sdk 50 passed 5381
+mauser raw 50 veto 2690
+mauser decimate 50 unavailable None unsupported Blender adapter attribute; preserve original
+mauser sdk 25 passed 5381
+mauser raw 25 veto 1343
+mauser decimate 25 unavailable None unsupported Blender adapter attribute; preserve original
+mauser update 50 unavailable None open_boundary
+mauser sdk 10 passed 5381

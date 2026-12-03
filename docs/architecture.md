@@ -82,3 +82,7 @@ Source index адресует instance, primitive и ordered corner оригин
 ### Исследовательский стенд v15
 
 `research/geometry_benchmark/` связывает native reader/writer с отдельными baseline-адаптерами. Операторы Blender работают на копиях, единый evaluator читает каждый GLB заново. Основное ядро продолжает различать topology, corners и render wedges. Инструментированный replay сохраняет исходный угол для каждого wedge результата. Для переноса точек нужен отдельный пространственный сертификат. [Контракт](../progress/v15/reports/provenance-contract.md)
+
+### Экспериментальное перемещение вершин v16
+
+Отдельный C++20 executable использует meshoptimizer 1.3. До допуска он проверяет компоненты, атрибуты и контакты. Независимая копия buffers сохраняет исходную SceneAsset. После генерации проверяются согласованность wedges, locks, ориентация, объём и повторно декодированный GLB. Python runner выбирает из максимум трёх предложений, повторно проверяет финалиста на удержанных ракурсах и сверяет SHA. Точный collapse lineage для staged отсутствует. [Контракт](../progress/v16/reports/placement-and-selection.md)

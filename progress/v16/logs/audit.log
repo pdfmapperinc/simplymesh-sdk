@@ -1,0 +1,8 @@
+OK: v1, v10, v11, v12, v13, v14, v15, v16, v2, v3, v4, v5, v6, v7, v8, v9
+OK: 56 files, 46 original identities, 139 records, 17 decisions, displacement, projected distances, RGBA IoU/MAE and regressions
+OK: v16
+OK: 56 files, 46 original identities, 139 records, 17 decisions, displacement, projected distances, RGBA IoU/MAE and regressions
+Tampered metric with matching manifest digest correctly failed independent gate check.
+Full patch applies to c1ff05d and reconstructs the exact f676aca Git tree d5ec5ab1e1d7e8b9d9e3b8c6a9acc45921f25cdb.
+Staged whitespace check passes excluding the literal archived patch (diff context and CSV line endings preserved).
+Historical reports and production SDK/CLI/worker/extension match base c1ff05d.

@@ -1,0 +1,565 @@
+{
+ "robot": {
+  "before": "1beb0a1eac68b4d15e8b9fa559aa4e24915cb6a19423e8cf966de609ae75533f",
+  "import_seconds": 0.10342254117131233,
+  "imported": {
+   "objects": {
+    "robo_160": {
+     "type": "ARMATURE",
+     "parent": null,
+     "world": [
+      [
+       0.0,
+       0.02539999969303608,
+       0.0,
+       -3.000000106112566e-07
+      ],
+      [
+       -0.02539999969303608,
+       0.0,
+       0.0,
+       0.12418880313634872
+      ],
+      [
+       0.0,
+       -0.0,
+       0.02539999969303608,
+       2.4254791736602783
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "robot left eye": {
+     "type": "MESH",
+     "parent": "robo_160",
+     "world": [
+      [
+       0.0024431999772787094,
+       0.02629300020635128,
+       -0.004451400134712458,
+       0.09201540052890778
+      ],
+      [
+       0.0017396999755874276,
+       0.0043033999390900135,
+       0.026373399421572685,
+       0.08646439760923386
+      ],
+      [
+       0.026610299944877625,
+       -0.002695400035008788,
+       -0.0013155000051483512,
+       4.589946269989014
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "data": "Mesh.002",
+     "vertices": 384,
+     "faces": 764,
+     "triangles": 764,
+     "uv": [
+      "UVChannel_1"
+     ],
+     "materials": [
+      "iron",
+      "transparent",
+      "Material #53954",
+      "Material #54065",
+      "Material #54066",
+      "iron"
+     ],
+     "custom_normals": true,
+     "sharp": 24,
+     "modifiers": []
+    },
+    "robot right eye": {
+     "type": "MESH",
+     "parent": "robo_160",
+     "world": [
+      [
+       0.0024431999772787094,
+       0.02629300020635128,
+       -0.004451400134712458,
+       -0.0860494002699852
+      ],
+      [
+       0.0017396999755874276,
+       0.0043033999390900135,
+       0.026373399421572685,
+       0.08607359975576401
+      ],
+      [
+       0.026610299944877625,
+       -0.002695400035008788,
+       -0.0013155000051483512,
+       4.589946269989014
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "data": "Mesh.003",
+     "vertices": 384,
+     "faces": 764,
+     "triangles": 764,
+     "uv": [
+      "UVChannel_1"
+     ],
+     "materials": [
+      "iron",
+      "transparent",
+      "Material #53954",
+      "Material #54065",
+      "Material #54066",
+      "iron"
+     ],
+     "custom_normals": true,
+     "sharp": 24,
+     "modifiers": []
+    },
+    "robo_160 Footsteps": {
+     "type": "EMPTY",
+     "parent": "robo_160",
+     "world": [
+      [
+       0.02539999969303608,
+       0.0,
+       0.0,
+       -3.000000106112566e-07
+      ],
+      [
+       0.0,
+       0.02539999969303608,
+       0.0,
+       0.12418880313634872
+      ],
+      [
+       -0.0,
+       -0.0,
+       0.02539999969303608,
+       -0.23572710156440735
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ]
+    },
+    "Body": {
+     "type": "MESH",
+     "parent": "robo_160",
+     "world": [
+      [
+       0.02539999969303608,
+       0.0,
+       0.0,
+       0.0032258001156151295
+      ],
+      [
+       -0.0,
+       0.025365199893712997,
+       -0.0013292999938130379,
+       0.16426190733909607
+      ],
+      [
+       -0.0,
+       0.0013292999938130379,
+       0.025365199893712997,
+       2.2693376541137695
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "data": "Mesh",
+     "vertices": 23336,
+     "faces": 44347,
+     "triangles": 44347,
+     "uv": [
+      "UVChannel_1",
+      "UVChannel_2",
+      "UVChannel_3",
+      "UVChannel_4",
+      "UVChannel_5",
+      "UVChannel_6",
+      "UVChannel_10"
+     ],
+     "materials": [
+      "iron",
+      "transparent",
+      "Material #53954",
+      "Material #54065",
+      "Material #54066",
+      "iron"
+     ],
+     "custom_normals": true,
+     "sharp": 6661,
+     "modifiers": [
+      "ARMATURE"
+     ]
+    },
+    "cables": {
+     "type": "MESH",
+     "parent": "robo_160",
+     "world": [
+      [
+       -0.017960499972105026,
+       0.0,
+       0.017960499972105026,
+       -0.016247199848294258
+      ],
+      [
+       0.017960499972105026,
+       0.0,
+       0.017960499972105026,
+       -2.0000000233721948e-07
+      ],
+      [
+       -0.0,
+       0.02539999969303608,
+       -0.0,
+       4.161201000213623
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "data": "Mesh.001",
+     "vertices": 1216,
+     "faces": 2328,
+     "triangles": 2328,
+     "uv": [
+      "UVChannel_1"
+     ],
+     "materials": [
+      "iron",
+      "transparent",
+      "Material #53954",
+      "Material #54065",
+      "Material #54066",
+      "iron"
+     ],
+     "custom_normals": true,
+     "sharp": 0,
+     "modifiers": [
+      "ARMATURE"
+     ]
+    }
+   },
+   "bindings": {
+    "iron": {
+     "blend": "DITHERED",
+     "images": [
+      {
+       "name": "plast.jpg",
+       "packed": true,
+       "size": [
+        800,
+        688
+       ],
+       "outputs": [
+        [
+         "Color",
+         "BSDF_PRINCIPLED",
+         "Specular Tint"
+        ]
+       ]
+      },
+      {
+       "name": "plast.jpg",
+       "packed": true,
+       "size": [
+        800,
+        688
+       ],
+       "outputs": [
+        [
+         "Color",
+         "NORMAL_MAP",
+         "Color"
+        ]
+       ]
+      }
+     ]
+    },
+    "Material #53954": {
+     "blend": "DITHERED",
+     "images": []
+    },
+    "Material #54065": {
+     "blend": "DITHERED",
+     "images": [
+      {
+       "name": "black.jpg",
+       "packed": true,
+       "size": [
+        20,
+        20
+       ],
+       "outputs": [
+        [
+         "Color",
+         "BSDF_PRINCIPLED",
+         "Base Color"
+        ]
+       ]
+      }
+     ]
+    },
+    "Material #54066": {
+     "blend": "DITHERED",
+     "images": [
+      {
+       "name": "brain.png",
+       "packed": true,
+       "size": [
+        1000,
+        1000
+       ],
+       "outputs": [
+        [
+         "Color",
+         "BSDF_PRINCIPLED",
+         "Base Color"
+        ]
+       ]
+      },
+      {
+       "name": "brain.png",
+       "packed": true,
+       "size": [
+        1000,
+        1000
+       ],
+       "outputs": [
+        [
+         "Color",
+         "NORMAL_MAP",
+         "Color"
+        ]
+       ]
+      }
+     ]
+    },
+    "transparent": {
+     "blend": "DITHERED",
+     "images": [
+      {
+       "name": "Image",
+       "packed": false,
+       "size": [
+        0,
+        0
+       ],
+       "outputs": [
+        [
+         "Color",
+         "BSDF_PRINCIPLED",
+         "Alpha"
+        ]
+       ]
+      }
+     ]
+    }
+   },
+   "world_bounds": [
+    [
+     -1.5598663091659546,
+     -0.2900693416595459,
+     -0.5942652821540833
+    ],
+    [
+     1.5663179159164429,
+     0.6458133459091187,
+     4.985836982727051
+    ]
+   ],
+   "world_hash": "25548c395af0efedde32f16b062ad7343f3e50211c939fef95c7eb4f1f0ccd4b",
+   "normals_hash": "e4f7efa4e1773745d14d48a87999e9d9d26b8c8a4b564be7b6a5d26971ef5527",
+   "uv_hash": "092b2e2ea0fc5404cfad2287f20ab24acdbd29451cbff2cca596cf0108a0a59f",
+   "scene_scale": 1.0,
+   "actions": 1,
+   "armatures": 1
+  },
+  "status": "unsupported",
+  "reason": "animated_or_skinned_FBX_outside_static_profile",
+  "after": "1beb0a1eac68b4d15e8b9fa559aa4e24915cb6a19423e8cf966de609ae75533f",
+  "wall_seconds": 4.27,
+  "process_peak_rss_bytes": 642891776
+ },
+ "fixture": {
+  "before": "a5c494a1f66ff9054f1c69b2cea50d79f3d1f6019b03f12d2f49931472390ef1",
+  "import_seconds": 0.0004471670836210251,
+  "imported": {
+   "oriented_corner_sha": "41f016c7c166e0d7b2434d69f436ab87003063a5be0a8560fa605892def54b9d",
+   "objects": {
+    "Cube": {
+     "type": "MESH",
+     "parent": null,
+     "world": [
+      [
+       0.5,
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       2.0000000233721948e-07,
+       2.0
+      ],
+      [
+       0.0,
+       -2.0000000233721948e-07,
+       1.5,
+       3.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "data": "Cube.001",
+     "vertices": 8,
+     "faces": 12,
+     "triangles": 12,
+     "uv": [
+      "UVMap"
+     ],
+     "materials": [
+      "Sample"
+     ],
+     "custom_normals": true,
+     "sharp": 12,
+     "modifiers": []
+    }
+   },
+   "bindings": {
+    "Sample": {
+     "blend": "DITHERED",
+     "images": []
+    }
+   },
+   "world_bounds": [
+    [
+     0.5,
+     0.9999997615814209,
+     1.4999998807907104
+    ],
+    [
+     1.5,
+     3.000000238418579,
+     4.5
+    ]
+   ],
+   "world_hash": "fa2dd110be64fbc77899056f16a04688c3f4b5c2aee87246e5db7248e552d3a8",
+   "normals_hash": "f7c3036da6108d5896129ee1b558cbb500597c0bc8333891d9ea763ab413a7c7",
+   "uv_hash": "b1152ab96b53a001d1ac82b70004aa138b5730fb04a3ebbd1982d4348857896c",
+   "scene_scale": 1.0,
+   "actions": 0,
+   "armatures": 0
+  },
+  "export_seconds": 0.0155071672052145,
+  "decoded": {
+   "oriented_corner_sha": "41f016c7c166e0d7b2434d69f436ab87003063a5be0a8560fa605892def54b9d",
+   "objects": {
+    "Cube": {
+     "type": "MESH",
+     "parent": null,
+     "world": [
+      [
+       0.5,
+       0.0,
+       0.0,
+       1.0
+      ],
+      [
+       0.0,
+       1.0,
+       0.0,
+       2.0
+      ],
+      [
+       0.0,
+       0.0,
+       1.5,
+       3.0
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       1.0
+      ]
+     ],
+     "data": "Cube.001",
+     "vertices": 24,
+     "faces": 12,
+     "triangles": 12,
+     "uv": [
+      "UVMap"
+     ],
+     "materials": [
+      "Sample"
+     ],
+     "custom_normals": true,
+     "sharp": 0,
+     "modifiers": []
+    }
+   },
+   "bindings": {
+    "Sample": {
+     "blend": "DITHERED",
+     "images": []
+    }
+   },
+   "world_bounds": [
+    [
+     0.5,
+     1.0,
+     1.5
+    ],
+    [
+     1.5,
+     3.0,
+     4.5
+    ]
+   ],
+   "world_hash": "7ae2f6b42a1e9382c69f3e7ef89bb2c01f521ca2a5087c371425da0b877e044c",
+   "normals_hash": "f7c3036da6108d5896129ee1b558cbb500597c0bc8333891d9ea763ab413a7c7",
+   "uv_hash": "b1152ab96b53a001d1ac82b70004aa138b5730fb04a3ebbd1982d4348857896c",
+   "scene_scale": 1.0,
+   "actions": 0,
+   "armatures": 0
+  },
+  "status": "verified_control",
+  "sha": "c97311cc9f92c24f7f8ca14ca3d769b3c77ce96b2838f866bc08cb313933da52",
+  "after": "a5c494a1f66ff9054f1c69b2cea50d79f3d1f6019b03f12d2f49931472390ef1",
+  "wall_seconds": 0.72,
+  "process_peak_rss_bytes": 268697600
+ }
+}

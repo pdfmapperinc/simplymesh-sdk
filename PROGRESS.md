@@ -19,6 +19,7 @@
 | [v13](progress/v13/) | [Отчёт v13](progress/v13/progress-v13.md) | 0.6.0 | M5, реальная текстура, стратегия UV и линейный ORM | COMPLETED | `aa66407` |
 | [v14](progress/v14/) | [Отчёт v14](progress/v14/progress-v14.md) | 0.6.0 | M5, плотность атласа и exact REPACK | COMPLETED | `d0a00a9` |
 | [v15](progress/v15/) | [Отчёт v15](progress/v15/progress-v15.md) | 0.6.0 | M2/M3, clean benchmark и аудит ремонта, дополнительный M5 | PARTIAL | `0e01389` |
+| [v16](progress/v16/) | [Отчёт v16](progress/v16/progress-v16.md) | 0.6.0 | M2/M3, placement и профессиональный корпус | PARTIAL | `f676aca` |
 
 - [Обязательная структура и правила архива](progress/README.md)
 - [Точная копия предыдущего PROGRESS.md](progress/v1/archive/PROGRESS-before-migration.md)

@@ -117,3 +117,7 @@ sh progress/v14/code-review/reproduce-rock.sh "путь/к/rock-3.glb" out/v13/b
 ### Сравнение упрощения и первоначального ремонта
 
 Лаборатория сравнивает SDK, Blender Decimate и upstream meshoptimizer на одном входе при бюджетах 75/50/25/10% и одинаковой QA. На синтетической плоскости SDK принял 204 из 2048 треугольников, на сфере при запросе 50% принял 4694 из 5120, Decimate прошёл с 2560. На момент v15 профессиональный корпус был пуст. Действующий корпус v16 находится в `3D Models For Tests/Models/`. [Отчёт и измерения](progress/v15/progress-v15.md) · [Команды запуска](progress/v15/code-review/reproduce.md)
+
+### Экспериментальное упрощение v16
+
+Для повторения sphere 5120 → 2560 используйте отдельный CMake target `placement`. Данные и команды включают внешнюю проверку после записи GLB и два независимых ракурса. Для пользовательских входов путь задаёт `TEST_ASSET_ROOT`. [Инструкция](progress/v16/code-review/reproduce.md) · [Результаты на профессиональных моделях](progress/v16/reports/corpus-classification.md)

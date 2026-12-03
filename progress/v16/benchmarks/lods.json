@@ -1,0 +1,374 @@
+{
+ "pet_bed": {
+  "independent": {
+   "lods": [
+    {
+     "bytes": 12175192,
+     "candidate_id": "LOD0-original_compatible",
+     "fallback": true,
+     "fallback_reason": "INTERSECTION_NATIVE_REJECTED",
+     "file": "LOD0.glb",
+     "kind": "original_compatible",
+     "lod": 0,
+     "sha256": "f030260592c7e604f58a23834894e16752489fedd9bec050a299fd88e4aa0838",
+     "target_met": false,
+     "triangle_reduction_fraction": 0.0,
+     "triangles": 12448,
+     "verification": "sampled_visual"
+    }
+   ],
+   "candidates": [
+    {
+     "decoded_quality": [
+      {
+       "directional_p95_over_diagonal": [
+        4.20753977244285e-17,
+        4.20753977244285e-17
+       ],
+       "limits": {
+        "normal_p95_degrees": 20.0,
+        "sampled_max_over_diagonal": 0.002,
+        "surface_p95_over_diagonal": 0.0005,
+        "uv_p95": 0.015
+       },
+       "local_bounds_delta_over_diagonal": 0.0,
+       "normal_p95_degrees": 8.537736462515939e-07,
+       "rms_over_diagonal": 2.2286129346694427e-17,
+       "sampled_max_over_diagonal": 1.074243369359925e-16,
+       "samples": 6144,
+       "surface_p95_over_diagonal": 4.20753977244285e-17,
+       "surface_p99_over_diagonal": 5.6100530299238e-17,
+       "uv_p95": 1.5700924586837752e-16,
+       "violations": []
+      }
+     ],
+     "lod": 0,
+     "metrics": {
+      "boundary_edges": 432,
+      "components": 8,
+      "degenerate_triangles": 0,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 11885523,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 1,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 6659,
+      "textures": 3,
+      "topology_vertices": 6447,
+      "triangles": 12448,
+      "world_bounds_m": {
+       "diagonal": 148.42413503534695,
+       "max": [
+        50.19626021385193,
+        43.296465277671814,
+        50.1908540725708
+       ],
+       "min": [
+        -50.19623041152954,
+        -5.2122793192665995e-06,
+        -50.1908540725708
+       ]
+      }
+     },
+     "quality_reference": "repaired",
+     "status": "fallback",
+     "target_met": false,
+     "working_surface": "repaired"
+    }
+   ],
+   "package_lod_bytes": 12175192,
+   "performance": {
+    "analyze_and_repair_ms": 150.282458,
+    "input_ms": 14.975458,
+    "native_ms": 515.2538329999988,
+    "total_before_publish_ms": 15512.01125,
+    "visual_wait_ms": 14996.75725
+   },
+   "peak": {
+    "method": "getrusage/RUSAGE_SELF; process peak RSS",
+    "peak_rss_bytes": 110755840
+   }
+  },
+  "staged": {
+   "lods": [
+    {
+     "bytes": 12175192,
+     "candidate_id": "LOD0-original_compatible",
+     "fallback": true,
+     "fallback_reason": "INTERSECTION_NATIVE_REJECTED",
+     "file": "LOD0.glb",
+     "kind": "original_compatible",
+     "lod": 0,
+     "sha256": "f030260592c7e604f58a23834894e16752489fedd9bec050a299fd88e4aa0838",
+     "target_met": false,
+     "triangle_reduction_fraction": 0.0,
+     "triangles": 12448,
+     "verification": "sampled_visual"
+    }
+   ],
+   "candidates": [
+    {
+     "decoded_quality": [
+      {
+       "directional_p95_over_diagonal": [
+        4.20753977244285e-17,
+        4.20753977244285e-17
+       ],
+       "limits": {
+        "normal_p95_degrees": 20.0,
+        "sampled_max_over_diagonal": 0.002,
+        "surface_p95_over_diagonal": 0.0005,
+        "uv_p95": 0.015
+       },
+       "local_bounds_delta_over_diagonal": 0.0,
+       "normal_p95_degrees": 8.537736462515939e-07,
+       "rms_over_diagonal": 2.2286129346694427e-17,
+       "sampled_max_over_diagonal": 1.074243369359925e-16,
+       "samples": 6144,
+       "surface_p95_over_diagonal": 4.20753977244285e-17,
+       "surface_p99_over_diagonal": 5.6100530299238e-17,
+       "uv_p95": 1.5700924586837752e-16,
+       "violations": []
+      }
+     ],
+     "lod": 0,
+     "metrics": {
+      "boundary_edges": 432,
+      "components": 8,
+      "degenerate_triangles": 0,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 11885523,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 1,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 6659,
+      "textures": 3,
+      "topology_vertices": 6447,
+      "triangles": 12448,
+      "world_bounds_m": {
+       "diagonal": 148.42413503534695,
+       "max": [
+        50.19626021385193,
+        43.296465277671814,
+        50.1908540725708
+       ],
+       "min": [
+        -50.19623041152954,
+        -5.2122793192665995e-06,
+        -50.1908540725708
+       ]
+      }
+     },
+     "quality_reference": "repaired",
+     "status": "fallback",
+     "target_met": false,
+     "working_surface": "repaired"
+    }
+   ],
+   "package_lod_bytes": 12175192,
+   "performance": {
+    "analyze_and_repair_ms": 150.70075,
+    "input_ms": 12.885917,
+    "native_ms": 520.5724589999991,
+    "total_before_publish_ms": 16509.426459,
+    "visual_wait_ms": 15988.853875
+   },
+   "peak": {
+    "method": "getrusage/RUSAGE_SELF; process peak RSS",
+    "peak_rss_bytes": 127778816
+   }
+  }
+ },
+ "mauser": {
+  "independent": {
+   "lods": [
+    {
+     "bytes": 5913164,
+     "candidate_id": "LOD0-original_compatible",
+     "fallback": true,
+     "fallback_reason": "INTERSECTION_NATIVE_REJECTED",
+     "file": "LOD0.glb",
+     "kind": "original_compatible",
+     "lod": 0,
+     "sha256": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
+     "target_met": false,
+     "triangle_reduction_fraction": 0.0,
+     "triangles": 5381,
+     "verification": "sampled_visual"
+    }
+   ],
+   "candidates": [
+    {
+     "decoded_quality": [
+      {
+       "directional_p95_over_diagonal": [
+        3.870760614451542e-16,
+        3.870760614451542e-16
+       ],
+       "limits": {
+        "normal_p95_degrees": 20.0,
+        "sampled_max_over_diagonal": 0.002,
+        "surface_p95_over_diagonal": 0.0005,
+        "uv_p95": 0.015
+       },
+       "local_bounds_delta_over_diagonal": 0.0,
+       "normal_p95_degrees": 8.537736462515939e-07,
+       "rms_over_diagonal": 3.24596873176969e-16,
+       "sampled_max_over_diagonal": 5.457832377166394e-15,
+       "samples": 6144,
+       "surface_p95_over_diagonal": 3.870760614451542e-16,
+       "surface_p99_over_diagonal": 1.3744653482651531e-15,
+       "uv_p95": 5.978733960281817e-16,
+       "violations": []
+      }
+     ],
+     "lod": 0,
+     "metrics": {
+      "boundary_edges": 771,
+      "components": 70,
+      "degenerate_triangles": 0,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 5603442,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 1,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 5735,
+      "textures": 3,
+      "topology_vertices": 3137,
+      "triangles": 5381,
+      "world_bounds_m": {
+       "diagonal": 113.9745320546794,
+       "max": [
+        56.404742658138275,
+        15.157011032104492,
+        -0.7455213069915771
+       ],
+       "min": [
+        -54.832859575748444,
+        -8.79623031616211,
+        -7.2748425006866455
+       ]
+      }
+     },
+     "quality_reference": "repaired",
+     "status": "fallback",
+     "target_met": false,
+     "working_surface": "repaired"
+    }
+   ],
+   "package_lod_bytes": 5913164,
+   "performance": {
+    "analyze_and_repair_ms": 97.627916,
+    "input_ms": 7.905917,
+    "native_ms": 434.79916700000103,
+    "total_before_publish_ms": 8850.891292,
+    "visual_wait_ms": 8416.091957999999
+   },
+   "peak": {
+    "method": "getrusage/RUSAGE_SELF; process peak RSS",
+    "peak_rss_bytes": 82690048
+   }
+  },
+  "staged": {
+   "lods": [
+    {
+     "bytes": 5913164,
+     "candidate_id": "LOD0-original_compatible",
+     "fallback": true,
+     "fallback_reason": "INTERSECTION_NATIVE_REJECTED",
+     "file": "LOD0.glb",
+     "kind": "original_compatible",
+     "lod": 0,
+     "sha256": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
+     "target_met": false,
+     "triangle_reduction_fraction": 0.0,
+     "triangles": 5381,
+     "verification": "sampled_visual"
+    }
+   ],
+   "candidates": [
+    {
+     "decoded_quality": [
+      {
+       "directional_p95_over_diagonal": [
+        3.870760614451542e-16,
+        3.870760614451542e-16
+       ],
+       "limits": {
+        "normal_p95_degrees": 20.0,
+        "sampled_max_over_diagonal": 0.002,
+        "surface_p95_over_diagonal": 0.0005,
+        "uv_p95": 0.015
+       },
+       "local_bounds_delta_over_diagonal": 0.0,
+       "normal_p95_degrees": 8.537736462515939e-07,
+       "rms_over_diagonal": 3.24596873176969e-16,
+       "sampled_max_over_diagonal": 5.457832377166394e-15,
+       "samples": 6144,
+       "surface_p95_over_diagonal": 3.870760614451542e-16,
+       "surface_p99_over_diagonal": 1.3744653482651531e-15,
+       "uv_p95": 5.978733960281817e-16,
+       "violations": []
+      }
+     ],
+     "lod": 0,
+     "metrics": {
+      "boundary_edges": 771,
+      "components": 70,
+      "degenerate_triangles": 0,
+      "degenerate_uv_triangles": 0,
+      "embedded_image_bytes": 5603442,
+      "inconsistent_winding_edges": 0,
+      "instances": 1,
+      "materials": 1,
+      "mesh_count": 1,
+      "nonmanifold_edges": 0,
+      "primitive_count": 1,
+      "render_vertices": 5735,
+      "textures": 3,
+      "topology_vertices": 3137,
+      "triangles": 5381,
+      "world_bounds_m": {
+       "diagonal": 113.9745320546794,
+       "max": [
+        56.404742658138275,
+        15.157011032104492,
+        -0.7455213069915771
+       ],
+       "min": [
+        -54.832859575748444,
+        -8.79623031616211,
+        -7.2748425006866455
+       ]
+      }
+     },
+     "quality_reference": "repaired",
+     "status": "fallback",
+     "target_met": false,
+     "working_surface": "repaired"
+    }
+   ],
+   "package_lod_bytes": 5913164,
+   "performance": {
+    "analyze_and_repair_ms": 90.31150000000001,
+    "input_ms": 7.154417,
+    "native_ms": 464.1179169999996,
+    "total_before_publish_ms": 8983.929542,
+    "visual_wait_ms": 8519.8115
+   },
+   "peak": {
+    "method": "getrusage/RUSAGE_SELF; process peak RSS",
+    "peak_rss_bytes": 79577088
+   }
+  }
+ }
+}

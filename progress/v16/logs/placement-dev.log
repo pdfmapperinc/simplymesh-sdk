@@ -1,0 +1,36 @@
+sphere update 50 passed 2560
+sphere endpoints 50 veto 2560
+sphere attr 50 veto 2560
+sphere update 75 passed 3840
+sphere endpoints 75 veto 3840
+sphere attr 75 veto 3840
+sphere update 25 veto 1280
+sphere endpoints 25 veto 1280
+sphere attr 25 veto 1280
+sphere update 10 veto 1164
+sphere endpoints 10 veto 1164
+sphere attr 10 veto 1164
+cargo update 50 unavailable None open_boundary
+cargo endpoints 50 unavailable None open_boundary
+cargo attr 50 unavailable None open_boundary
+cargo update 75 unavailable None open_boundary
+cargo endpoints 75 unavailable None open_boundary
+cargo attr 75 unavailable None open_boundary
+cargo update 25 unavailable None open_boundary
+cargo endpoints 25 unavailable None open_boundary
+cargo attr 25 unavailable None open_boundary
+cargo update 10 unavailable None open_boundary
+cargo endpoints 10 unavailable None open_boundary
+cargo attr 10 unavailable None open_boundary
+buterfly update 50 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly endpoints 50 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly attr 50 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly update 75 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly endpoints 75 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly attr 75 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly update 25 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly endpoints 25 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly attr 25 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly update 10 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly endpoints 10 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly attr 10 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"

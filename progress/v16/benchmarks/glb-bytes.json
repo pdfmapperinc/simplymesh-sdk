@@ -1,0 +1,8409 @@
+{
+ "buterfly": {
+  "original": {
+   "file": 145584,
+   "json": 1736,
+   "bin": 143820,
+   "geometry_view_bytes": 22536,
+   "active_image_bytes": 121284,
+   "active_image_sha": [
+    "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "extensions": {
+      "KHR_materials_specular": {
+       "specularFactor": 0
+      }
+     },
+     "name": "Material01",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 4920
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 4920
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 3280
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TANGENT"
+     ],
+     "bytes": 6560
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 2856
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 410,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 410,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 410,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "TANGENT",
+     "component": 5126,
+     "normalized": false,
+     "count": 410,
+     "type": "VEC4",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 1428,
+     "type": "SCALAR",
+     "view": 4
+    }
+   ]
+  }
+ },
+ "cargo": {
+  "original": {
+   "file": 3972564,
+   "json": 1956,
+   "bin": 3970580,
+   "geometry_view_bytes": 662904,
+   "active_image_bytes": 3307672,
+   "active_image_sha": [
+    "b917693740c8718fb1c4040fe905356e3e0b26ee477cee46dc9ab50f7ccf7b73",
+    "8dd49355620aaa29b0750df6812a03c4ee8acf878cf221d4f3d7908cf6181128",
+    "1922bb44d36d5e14156014dfc9d087843727b50aa7c8cdaf11873a4f307ec9a8"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "cargo_container_mat_PBS",
+     "normalTexture": {
+      "index": 0
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 1
+      },
+      "metallicRoughnessTexture": {
+       "index": 2
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 209340
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 209340
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 139560
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 104664
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 17445,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 17445,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 17445,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 52332,
+     "type": "SCALAR",
+     "view": 3
+    }
+   ]
+  },
+  "decimate-25": {
+   "file": 3560864,
+   "json": 1968,
+   "bin": 3558868,
+   "geometry_view_bytes": 251190,
+   "active_image_bytes": 3307672,
+   "active_image_sha": [
+    "b917693740c8718fb1c4040fe905356e3e0b26ee477cee46dc9ab50f7ccf7b73",
+    "8dd49355620aaa29b0750df6812a03c4ee8acf878cf221d4f3d7908cf6181128",
+    "1922bb44d36d5e14156014dfc9d087843727b50aa7c8cdaf11873a4f307ec9a8"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "cargo_container_mat_PBS",
+     "normalTexture": {
+      "index": 0
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 1
+      },
+      "metallicRoughnessTexture": {
+       "index": 2
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 84384
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 84384
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 56256
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 26166
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 7032,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 7032,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 7032,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 13083,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 3721756,
+   "json": 1976,
+   "bin": 3719752,
+   "geometry_view_bytes": 412076,
+   "active_image_bytes": 3307672,
+   "active_image_sha": [
+    "b917693740c8718fb1c4040fe905356e3e0b26ee477cee46dc9ab50f7ccf7b73",
+    "8dd49355620aaa29b0750df6812a03c4ee8acf878cf221d4f3d7908cf6181128",
+    "1922bb44d36d5e14156014dfc9d087843727b50aa7c8cdaf11873a4f307ec9a8"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "cargo_container_mat_PBS",
+     "normalTexture": {
+      "index": 0
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 1
+      },
+      "metallicRoughnessTexture": {
+       "index": 2
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 134904
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 134904
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 89936
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 52332
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 11242,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 11242,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 11242,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 26166,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-25": {
+   "file": 3570476,
+   "json": 1952,
+   "bin": 3568496,
+   "geometry_view_bytes": 260820,
+   "active_image_bytes": 3307672,
+   "active_image_sha": [
+    "b917693740c8718fb1c4040fe905356e3e0b26ee477cee46dc9ab50f7ccf7b73",
+    "8dd49355620aaa29b0750df6812a03c4ee8acf878cf221d4f3d7908cf6181128",
+    "1922bb44d36d5e14156014dfc9d087843727b50aa7c8cdaf11873a4f307ec9a8"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "cargo_container_mat_PBS",
+     "normalTexture": {
+      "index": 0
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 1
+      },
+      "metallicRoughnessTexture": {
+       "index": 2
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 87984
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 87984
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 58656
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 26196
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 7332,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 7332,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 7332,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 13098,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-50": {
+   "file": 3720868,
+   "json": 1956,
+   "bin": 3718884,
+   "geometry_view_bytes": 411206,
+   "active_image_bytes": 3307672,
+   "active_image_sha": [
+    "b917693740c8718fb1c4040fe905356e3e0b26ee477cee46dc9ab50f7ccf7b73",
+    "8dd49355620aaa29b0750df6812a03c4ee8acf878cf221d4f3d7908cf6181128",
+    "1922bb44d36d5e14156014dfc9d087843727b50aa7c8cdaf11873a4f307ec9a8"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "cargo_container_mat_PBS",
+     "normalTexture": {
+      "index": 0
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 1
+      },
+      "metallicRoughnessTexture": {
+       "index": 2
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 134580
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 134580
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 89720
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 52326
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 11215,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 11215,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 11215,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 26163,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  }
+ },
+ "curvature": {
+  "original": {
+   "file": 92808,
+   "json": 596,
+   "bin": 92184,
+   "geometry_view_bytes": 92184,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 30744
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 61440
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2562,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 15360,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 31380,
+   "json": 608,
+   "bin": 30744,
+   "geometry_view_bytes": 30744,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 15384
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 15360
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1282,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 7680,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 46744,
+   "json": 612,
+   "bin": 46104,
+   "geometry_view_bytes": 46104,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 23064
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 23040
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1922,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 11520,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-50": {
+   "file": 31380,
+   "json": 608,
+   "bin": 30744,
+   "geometry_view_bytes": 30744,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 15384
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 15360
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1282,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 7680,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-75": {
+   "file": 46744,
+   "json": 612,
+   "bin": 46104,
+   "geometry_view_bytes": 46104,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 23064
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 23040
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1922,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 11520,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  }
+ },
+ "damaged": {
+  "original": {
+   "file": 92792,
+   "json": 568,
+   "bin": 92196,
+   "geometry_view_bytes": 92196,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 30744
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 61452
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2562,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 15363,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 31368,
+   "json": 612,
+   "bin": 30728,
+   "geometry_view_bytes": 30726,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 15372
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 15354
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1281,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 7677,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-10": {
+   "file": 57468,
+   "json": 584,
+   "bin": 56856,
+   "geometry_view_bytes": 56856,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28440
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28416
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2370,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14208,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 56964,
+   "json": 584,
+   "bin": 56352,
+   "geometry_view_bytes": 56352,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28188
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28164
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2349,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14082,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  }
+ },
+ "ellipsoid": {
+  "original": {
+   "file": 92780,
+   "json": 568,
+   "bin": 92184,
+   "geometry_view_bytes": 92184,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 30744
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 61440
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2562,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 15360,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 31384,
+   "json": 612,
+   "bin": 30744,
+   "geometry_view_bytes": 30744,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 15384
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 15360
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1282,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 7680,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 56964,
+   "json": 584,
+   "bin": 56352,
+   "geometry_view_bytes": 56352,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28188
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28164
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2349,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14082,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-50": {
+   "file": 31356,
+   "json": 584,
+   "bin": 30744,
+   "geometry_view_bytes": 30744,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 15384
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 15360
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1282,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 7680,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-75": {
+   "file": 46716,
+   "json": 584,
+   "bin": 46104,
+   "geometry_view_bytes": 46104,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 23064
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 23040
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1922,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 11520,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  }
+ },
+ "groups": {
+  "original": {
+   "file": 18256,
+   "json": 2080,
+   "bin": 16148,
+   "geometry_view_bytes": 15936,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    },
+    {
+     "name": "Second PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "roughnessFactor": 0.22
+     }
+    }
+   ],
+   "textures": [
+    {
+     "source": 0,
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 1224
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 3072
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 5,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 6,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 1224
+    },
+    {
+     "id": 7,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 3072
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 768,
+     "type": "SCALAR",
+     "view": 3
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 4
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 5
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC2",
+     "view": 6
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 768,
+     "type": "SCALAR",
+     "view": 7
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 8828,
+   "json": 2068,
+   "bin": 6732,
+   "geometry_view_bytes": 6516,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    },
+    {
+     "name": "Second PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "roughnessFactor": 0.22
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 936
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 936
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 624
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 762
+    },
+    {
+     "id": 6,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 936
+    },
+    {
+     "id": 5,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 936
+    },
+    {
+     "id": 7,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 624
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 762
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 78,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 78,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 78,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 381,
+     "type": "SCALAR",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 78,
+     "type": "VEC3",
+     "view": 6
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 78,
+     "type": "VEC3",
+     "view": 5
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 78,
+     "type": "VEC2",
+     "view": 7
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 381,
+     "type": "SCALAR",
+     "view": 4
+    }
+   ]
+  },
+  "sdk-10": {
+   "file": 18256,
+   "json": 2080,
+   "bin": 16148,
+   "geometry_view_bytes": 15936,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    },
+    {
+     "name": "Second PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "roughnessFactor": 0.22
+     }
+    }
+   ],
+   "textures": [
+    {
+     "source": 0,
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 1224
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 3072
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 5,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 6,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 1224
+    },
+    {
+     "id": 7,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 3072
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 768,
+     "type": "SCALAR",
+     "view": 3
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 4
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 5
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC2",
+     "view": 6
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 768,
+     "type": "SCALAR",
+     "view": 7
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 18256,
+   "json": 2080,
+   "bin": 16148,
+   "geometry_view_bytes": 15936,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    },
+    {
+     "name": "Second PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "roughnessFactor": 0.22
+     }
+    }
+   ],
+   "textures": [
+    {
+     "source": 0,
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 1224
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 3072
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 5,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 1836
+    },
+    {
+     "id": 6,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 1224
+    },
+    {
+     "id": 7,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 3072
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 768,
+     "type": "SCALAR",
+     "view": 3
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 4
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC3",
+     "view": 5
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 153,
+     "type": "VEC2",
+     "view": 6
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 768,
+     "type": "SCALAR",
+     "view": 7
+    }
+   ]
+  }
+ },
+ "hard": {
+  "original": {
+   "file": 14376,
+   "json": 500,
+   "bin": 13848,
+   "geometry_view_bytes": 13848,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 4632
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 9216
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 386,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 2304,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 5176,
+   "json": 516,
+   "bin": 4632,
+   "geometry_view_bytes": 4632,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 2328
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 2304
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 194,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 1152,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 5176,
+   "json": 516,
+   "bin": 4632,
+   "geometry_view_bytes": 4632,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 2328
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 2304
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 194,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 1152,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-50": {
+   "file": 5176,
+   "json": 516,
+   "bin": 4632,
+   "geometry_view_bytes": 4632,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 2328
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 2304
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 194,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 1152,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-75": {
+   "file": 7480,
+   "json": 516,
+   "bin": 6936,
+   "geometry_view_bytes": 6936,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 3480
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 3456
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 290,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 1728,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  }
+ },
+ "mauser": {
+  "original": {
+   "file": 5913164,
+   "json": 2124,
+   "bin": 5911012,
+   "geometry_view_bytes": 307566,
+   "active_image_bytes": 5603442,
+   "active_image_sha": [
+    "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+    "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+    "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+   ],
+   "materials": [
+    {
+     "name": "Mauser98K_Dielectric",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 68820
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 68820
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 45880
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TANGENT"
+     ],
+     "bytes": 91760
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 32286
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "TANGENT",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC4",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 16143,
+     "type": "SCALAR",
+     "view": 4
+    }
+   ]
+  },
+  "raw-25": {
+   "file": 5725016,
+   "json": 2124,
+   "bin": 5722864,
+   "geometry_view_bytes": 119418,
+   "active_image_bytes": 5603442,
+   "active_image_sha": [
+    "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+    "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+    "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+   ],
+   "materials": [
+    {
+     "name": "Mauser98K_Dielectric",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 27840
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 27840
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TANGENT"
+     ],
+     "bytes": 37120
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 18560
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 8058
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 2320,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2320,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TANGENT",
+     "component": 5126,
+     "normalized": false,
+     "count": 2320,
+     "type": "VEC4",
+     "view": 3
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 2320,
+     "type": "VEC2",
+     "view": 4
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 4029,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-50": {
+   "file": 5792472,
+   "json": 2124,
+   "bin": 5790320,
+   "geometry_view_bytes": 186876,
+   "active_image_bytes": 5603442,
+   "active_image_sha": [
+    "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+    "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+    "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+   ],
+   "materials": [
+    {
+     "name": "Mauser98K_Dielectric",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 42684
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 42684
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TANGENT"
+     ],
+     "bytes": 56912
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 28456
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 16140
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 3557,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 3557,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TANGENT",
+     "component": 5126,
+     "normalized": false,
+     "count": 3557,
+     "type": "VEC4",
+     "view": 3
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 3557,
+     "type": "VEC2",
+     "view": 4
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 8070,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-10": {
+   "file": 5913164,
+   "json": 2124,
+   "bin": 5911012,
+   "geometry_view_bytes": 307566,
+   "active_image_bytes": 5603442,
+   "active_image_sha": [
+    "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+    "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+    "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+   ],
+   "materials": [
+    {
+     "name": "Mauser98K_Dielectric",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 68820
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 68820
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 45880
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TANGENT"
+     ],
+     "bytes": 91760
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 32286
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "TANGENT",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC4",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 16143,
+     "type": "SCALAR",
+     "view": 4
+    }
+   ]
+  },
+  "sdk-25": {
+   "file": 5913164,
+   "json": 2124,
+   "bin": 5911012,
+   "geometry_view_bytes": 307566,
+   "active_image_bytes": 5603442,
+   "active_image_sha": [
+    "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+    "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+    "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+   ],
+   "materials": [
+    {
+     "name": "Mauser98K_Dielectric",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 68820
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 68820
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 45880
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TANGENT"
+     ],
+     "bytes": 91760
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 32286
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "TANGENT",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC4",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 16143,
+     "type": "SCALAR",
+     "view": 4
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 5913164,
+   "json": 2124,
+   "bin": 5911012,
+   "geometry_view_bytes": 307566,
+   "active_image_bytes": 5603442,
+   "active_image_sha": [
+    "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+    "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+    "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772"
+   ],
+   "materials": [
+    {
+     "name": "Mauser98K_Dielectric",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 0
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 1
+      }
+     },
+     "sampler": 0
+    },
+    {
+     "extensions": {
+      "EXT_texture_webp": {
+       "source": 2
+      }
+     },
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 68820
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 68820
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 45880
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TANGENT"
+     ],
+     "bytes": 91760
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 32286
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "TANGENT",
+     "component": 5126,
+     "normalized": false,
+     "count": 5735,
+     "type": "VEC4",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 16143,
+     "type": "SCALAR",
+     "view": 4
+    }
+   ]
+  }
+ },
+ "metla": {
+  "original": {
+   "file": 74025060,
+   "json": 4628,
+   "bin": 74020404,
+   "geometry_view_bytes": 1195584,
+   "active_image_bytes": 72824811,
+   "active_image_sha": [
+    "4d3ed1207d69abb25db52b899e68691213beb1b14c36d27f6fce86483998b4c1",
+    "c127a4d73b96044e5597c93029d1260fb4497571727d91682f28efb796f55cd6",
+    "26b9ee1a879db7675f318abfd1de0ece16d02f35cdfb41cf62233137bdc1bae0",
+    "5e35bebea1947438d8d07eaa7e50cf80dfd41b29cd25521627e4a5c819137d61",
+    "b5c604ceed1484cbe7d1f50122f4d6ccac17a8499f0eb33c16319dc078e70524",
+    "43ec8287ba4085fef503dda16e2f3cc97fe0e4b64bde05806d1e2aeea5ec2a96",
+    "f7fa936983a8a55c153faf2d9ae15f02b0f18fb44bab821ace1afcf6542faee6"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "broom_base",
+     "normalTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0,
+      "roughnessFactor": 0.53369140625
+     }
+    },
+    {
+     "doubleSided": true,
+     "name": "rope",
+     "normalTexture": {
+      "index": 3
+     },
+     "occlusionTexture": {
+      "index": 4
+     },
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 4
+      }
+     }
+    },
+    {
+     "doubleSided": true,
+     "name": "broom_stick",
+     "normalTexture": {
+      "index": 6
+     },
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "baseColorTexture": {
+       "index": 5
+      },
+      "metallicFactor": 0,
+      "roughnessFactor": 0.53369140625
+     }
+    }
+   ],
+   "textures": [
+    {
+     "source": 0
+    },
+    {
+     "source": 1
+    },
+    {
+     "source": 2
+    },
+    {
+     "source": 3
+    },
+    {
+     "source": 4
+    },
+    {
+     "source": 5
+    },
+    {
+     "source": 6
+    }
+   ],
+   "samplers": [],
+   "image_count": 7,
+   "views": [
+    {
+     "id": 3,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 384408
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 384408
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 256272
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 170496
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 28780,
+     "type": "VEC3",
+     "view": 3
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 28780,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 28780,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 72576,
+     "type": "SCALAR",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 702,
+     "type": "VEC3",
+     "view": 3
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 702,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 702,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 3456,
+     "type": "SCALAR",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 2552,
+     "type": "VEC3",
+     "view": 3
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2552,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 2552,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 9216,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-25": {
+   "file": 73364376,
+   "json": 4276,
+   "bin": 73360072,
+   "geometry_view_bytes": 535252,
+   "active_image_bytes": 72824811,
+   "active_image_sha": [
+    "4d3ed1207d69abb25db52b899e68691213beb1b14c36d27f6fce86483998b4c1",
+    "c127a4d73b96044e5597c93029d1260fb4497571727d91682f28efb796f55cd6",
+    "26b9ee1a879db7675f318abfd1de0ece16d02f35cdfb41cf62233137bdc1bae0",
+    "5e35bebea1947438d8d07eaa7e50cf80dfd41b29cd25521627e4a5c819137d61",
+    "b5c604ceed1484cbe7d1f50122f4d6ccac17a8499f0eb33c16319dc078e70524",
+    "43ec8287ba4085fef503dda16e2f3cc97fe0e4b64bde05806d1e2aeea5ec2a96",
+    "f7fa936983a8a55c153faf2d9ae15f02b0f18fb44bab821ace1afcf6542faee6"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "broom_base",
+     "normalTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0,
+      "roughnessFactor": 0.53369140625
+     }
+    },
+    {
+     "doubleSided": true,
+     "name": "rope",
+     "normalTexture": {
+      "index": 3
+     },
+     "occlusionTexture": {
+      "index": 4
+     },
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 4
+      }
+     }
+    },
+    {
+     "doubleSided": true,
+     "name": "broom_stick",
+     "normalTexture": {
+      "index": 6
+     },
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "baseColorTexture": {
+       "index": 5
+      },
+      "metallicFactor": 0,
+      "roughnessFactor": 0.53369140625
+     }
+    }
+   ],
+   "textures": [
+    {
+     "source": 0
+    },
+    {
+     "source": 1
+    },
+    {
+     "source": 2
+    },
+    {
+     "source": 3
+    },
+    {
+     "source": 4
+    },
+    {
+     "source": 5
+    },
+    {
+     "source": 6
+    }
+   ],
+   "samplers": [],
+   "image_count": 7,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 160824
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 160824
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 107216
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 52884
+    },
+    {
+     "id": 6,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 2784
+    },
+    {
+     "id": 5,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 2784
+    },
+    {
+     "id": 7,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 1856
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 1728
+    },
+    {
+     "id": 10,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 14904
+    },
+    {
+     "id": 9,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 14904
+    },
+    {
+     "id": 11,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 9936
+    },
+    {
+     "id": 8,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 4608
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 13402,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 13402,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 13402,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 26442,
+     "type": "SCALAR",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 232,
+     "type": "VEC3",
+     "view": 6
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 232,
+     "type": "VEC3",
+     "view": 5
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 232,
+     "type": "VEC2",
+     "view": 7
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 864,
+     "type": "SCALAR",
+     "view": 4
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1242,
+     "type": "VEC3",
+     "view": 10
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1242,
+     "type": "VEC3",
+     "view": 9
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1242,
+     "type": "VEC2",
+     "view": 11
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 2304,
+     "type": "SCALAR",
+     "view": 8
+    }
+   ]
+  },
+  "raw-50": {
+   "file": 73515944,
+   "json": 4280,
+   "bin": 73511636,
+   "geometry_view_bytes": 686816,
+   "active_image_bytes": 72824811,
+   "active_image_sha": [
+    "4d3ed1207d69abb25db52b899e68691213beb1b14c36d27f6fce86483998b4c1",
+    "c127a4d73b96044e5597c93029d1260fb4497571727d91682f28efb796f55cd6",
+    "26b9ee1a879db7675f318abfd1de0ece16d02f35cdfb41cf62233137bdc1bae0",
+    "5e35bebea1947438d8d07eaa7e50cf80dfd41b29cd25521627e4a5c819137d61",
+    "b5c604ceed1484cbe7d1f50122f4d6ccac17a8499f0eb33c16319dc078e70524",
+    "43ec8287ba4085fef503dda16e2f3cc97fe0e4b64bde05806d1e2aeea5ec2a96",
+    "f7fa936983a8a55c153faf2d9ae15f02b0f18fb44bab821ace1afcf6542faee6"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "broom_base",
+     "normalTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0,
+      "roughnessFactor": 0.53369140625
+     }
+    },
+    {
+     "doubleSided": true,
+     "name": "rope",
+     "normalTexture": {
+      "index": 3
+     },
+     "occlusionTexture": {
+      "index": 4
+     },
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 4
+      }
+     }
+    },
+    {
+     "doubleSided": true,
+     "name": "broom_stick",
+     "normalTexture": {
+      "index": 6
+     },
+     "pbrMetallicRoughness": {
+      "baseColorFactor": [
+       1,
+       1,
+       1,
+       1
+      ],
+      "baseColorTexture": {
+       "index": 5
+      },
+      "metallicFactor": 0,
+      "roughnessFactor": 0.53369140625
+     }
+    }
+   ],
+   "textures": [
+    {
+     "source": 0
+    },
+    {
+     "source": 1
+    },
+    {
+     "source": 2
+    },
+    {
+     "source": 3
+    },
+    {
+     "source": 4
+    },
+    {
+     "source": 5
+    },
+    {
+     "source": 6
+    }
+   ],
+   "samplers": [],
+   "image_count": 7,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 200208
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 200208
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 133472
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 72576
+    },
+    {
+     "id": 6,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 4728
+    },
+    {
+     "id": 5,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 4728
+    },
+    {
+     "id": 7,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 3152
+    },
+    {
+     "id": 4,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 3456
+    },
+    {
+     "id": 10,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 20652
+    },
+    {
+     "id": 9,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 20652
+    },
+    {
+     "id": 11,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 13768
+    },
+    {
+     "id": 8,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 9216
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 16684,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 16684,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 16684,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 36288,
+     "type": "SCALAR",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 394,
+     "type": "VEC3",
+     "view": 6
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 394,
+     "type": "VEC3",
+     "view": 5
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 394,
+     "type": "VEC2",
+     "view": 7
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 1728,
+     "type": "SCALAR",
+     "view": 4
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1721,
+     "type": "VEC3",
+     "view": 10
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1721,
+     "type": "VEC3",
+     "view": 9
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1721,
+     "type": "VEC2",
+     "view": 11
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 4608,
+     "type": "SCALAR",
+     "view": 8
+    }
+   ]
+  }
+ },
+ "pet_bed": {
+  "original": {
+   "file": 12175192,
+   "json": 1860,
+   "bin": 12173304,
+   "geometry_view_bytes": 287776,
+   "active_image_bytes": 11885523,
+   "active_image_sha": [
+    "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+    "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+    "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "m_pet_bed.001",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    },
+    {
+     "sampler": 0,
+     "source": 1
+    },
+    {
+     "sampler": 0,
+     "source": 2
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 79908
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 53272
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 79908
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 74688
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC2",
+     "view": 1
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 37344,
+     "type": "SCALAR",
+     "view": 3
+    }
+   ]
+  },
+  "decimate-25": {
+   "file": 11963932,
+   "json": 1852,
+   "bin": 11962052,
+   "geometry_view_bytes": 76522,
+   "active_image_bytes": 11885523,
+   "active_image_sha": [
+    "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+    "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+    "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "m_pet_bed.001",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    },
+    {
+     "sampler": 0,
+     "source": 1
+    },
+    {
+     "sampler": 0,
+     "source": 2
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 21696
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 21696
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 14464
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 18666
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1808,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1808,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1808,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 9333,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 12036372,
+   "json": 1856,
+   "bin": 12034488,
+   "geometry_view_bytes": 148960,
+   "active_image_bytes": 11885523,
+   "active_image_sha": [
+    "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+    "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+    "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "m_pet_bed.001",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    },
+    {
+     "sampler": 0,
+     "source": 1
+    },
+    {
+     "sampler": 0,
+     "source": 2
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 41856
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 41856
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 27904
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 37344
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 3488,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 3488,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 3488,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 18672,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-25": {
+   "file": 11962748,
+   "json": 1852,
+   "bin": 11960868,
+   "geometry_view_bytes": 75338,
+   "active_image_bytes": 11885523,
+   "active_image_sha": [
+    "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+    "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+    "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "m_pet_bed.001",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    },
+    {
+     "sampler": 0,
+     "source": 1
+    },
+    {
+     "sampler": 0,
+     "source": 2
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 21252
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 21252
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 14168
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 18666
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1771,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1771,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1771,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 9333,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-50": {
+   "file": 12034128,
+   "json": 1856,
+   "bin": 12032244,
+   "geometry_view_bytes": 146714,
+   "active_image_bytes": 11885523,
+   "active_image_sha": [
+    "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+    "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+    "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "m_pet_bed.001",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    },
+    {
+     "sampler": 0,
+     "source": 1
+    },
+    {
+     "sampler": 0,
+     "source": 2
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 41016
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 41016
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 27344
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 37338
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 3418,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 3418,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 3418,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 18669,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-10": {
+   "file": 12175192,
+   "json": 1860,
+   "bin": 12173304,
+   "geometry_view_bytes": 287776,
+   "active_image_bytes": 11885523,
+   "active_image_sha": [
+    "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+    "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+    "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "m_pet_bed.001",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    },
+    {
+     "sampler": 0,
+     "source": 1
+    },
+    {
+     "sampler": 0,
+     "source": 2
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 79908
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 53272
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 79908
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 74688
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC2",
+     "view": 1
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 37344,
+     "type": "SCALAR",
+     "view": 3
+    }
+   ]
+  },
+  "sdk-25": {
+   "file": 12175192,
+   "json": 1860,
+   "bin": 12173304,
+   "geometry_view_bytes": 287776,
+   "active_image_bytes": 11885523,
+   "active_image_sha": [
+    "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+    "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+    "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "m_pet_bed.001",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    },
+    {
+     "sampler": 0,
+     "source": 1
+    },
+    {
+     "sampler": 0,
+     "source": 2
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 79908
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 53272
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 79908
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 74688
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC2",
+     "view": 1
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 37344,
+     "type": "SCALAR",
+     "view": 3
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 12175192,
+   "json": 1860,
+   "bin": 12173304,
+   "geometry_view_bytes": 287776,
+   "active_image_bytes": 11885523,
+   "active_image_sha": [
+    "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+    "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+    "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca"
+   ],
+   "materials": [
+    {
+     "doubleSided": true,
+     "name": "m_pet_bed.001",
+     "normalTexture": {
+      "index": 0
+     },
+     "occlusionTexture": {
+      "index": 1
+     },
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 2
+      },
+      "metallicRoughnessTexture": {
+       "index": 1
+      }
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    },
+    {
+     "sampler": 0,
+     "source": 1
+    },
+    {
+     "sampler": 0,
+     "source": 2
+    }
+   ],
+   "samplers": [
+    {
+     "magFilter": 9729,
+     "minFilter": 9987
+    }
+   ],
+   "image_count": 3,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 79908
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 53272
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 79908
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 74688
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC2",
+     "view": 1
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 6659,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 37344,
+     "type": "SCALAR",
+     "view": 3
+    }
+   ]
+  }
+ },
+ "plane": {
+  "original": {
+   "file": 61016,
+   "json": 1352,
+   "bin": 59636,
+   "geometry_view_bytes": 59424,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "source": 0,
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 13068
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 13068
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 8712
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 24576
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1089,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1089,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1089,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 6144,
+     "type": "SCALAR",
+     "view": 3
+    }
+   ]
+  },
+  "sdk-10": {
+   "file": 8148,
+   "json": 1340,
+   "bin": 6780,
+   "geometry_view_bytes": 6568,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 2004
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 2004
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 1336
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 1224
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 167,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 167,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 167,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 612,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-25": {
+   "file": 45912,
+   "json": 1352,
+   "bin": 44532,
+   "geometry_view_bytes": 44320,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 12300
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 12300
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 8200
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 11520
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1025,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1025,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1025,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 5760,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 46836,
+   "json": 1352,
+   "bin": 45456,
+   "geometry_view_bytes": 45244,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 12552
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 12552
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 8368
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 11772
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1046,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1046,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1046,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 5886,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-75": {
+   "file": 46836,
+   "json": 1352,
+   "bin": 45456,
+   "geometry_view_bytes": 45244,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 12552
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 12552
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 8368
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 11772
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1046,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1046,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1046,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 5886,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  }
+ },
+ "relief": {
+  "original": {
+   "file": 62104,
+   "json": 1384,
+   "bin": 60692,
+   "geometry_view_bytes": 60480,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "source": 0,
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 13464
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 13464
+    },
+    {
+     "id": 2,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 8976
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 24576
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1122,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1122,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1122,
+     "type": "VEC2",
+     "view": 2
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 6144,
+     "type": "SCALAR",
+     "view": 3
+    }
+   ]
+  },
+  "sdk-10": {
+   "file": 36304,
+   "json": 1380,
+   "bin": 34896,
+   "geometry_view_bytes": 34684,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 9780
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 9780
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 6520
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 8604
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 815,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 815,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 815,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 4302,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-25": {
+   "file": 32916,
+   "json": 1380,
+   "bin": 31508,
+   "geometry_view_bytes": 31296,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 8856
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 8856
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 5904
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 7680
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 738,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 738,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 738,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 3840,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 42292,
+   "json": 1384,
+   "bin": 40880,
+   "geometry_view_bytes": 40668,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 11412
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 11412
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 7608
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 10236
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 951,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 951,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 951,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 5118,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-75": {
+   "file": 38548,
+   "json": 1380,
+   "bin": 37140,
+   "geometry_view_bytes": 36928,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 10392
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 10392
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 6928
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 9216
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 866,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 866,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 866,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 4608,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  }
+ },
+ "seam": {
+  "original": {
+   "file": 120400,
+   "json": 1984,
+   "bin": 118388,
+   "geometry_view_bytes": 117792,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "source": 0,
+     "sampler": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 5,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 25740
+    },
+    {
+     "id": 6,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 25740
+    },
+    {
+     "id": 7,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 17160
+    },
+    {
+     "id": 8,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 49152
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2145,
+     "type": "VEC3",
+     "view": 5
+    },
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 2145,
+     "type": "VEC3",
+     "view": 6
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 2145,
+     "type": "VEC2",
+     "view": 7
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 12288,
+     "type": "SCALAR",
+     "view": 8
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 49808,
+   "json": 1440,
+   "bin": 48340,
+   "geometry_view_bytes": 48128,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 13440
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 13440
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 8960
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 12288
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1120,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1120,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1120,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 6144,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 72376,
+   "json": 1448,
+   "bin": 70900,
+   "geometry_view_bytes": 70688,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 19596
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 19596
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 13064
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 18432
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1633,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1633,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1633,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 9216,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-50": {
+   "file": 49844,
+   "json": 1444,
+   "bin": 48372,
+   "geometry_view_bytes": 48160,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 13452
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 13452
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 8968
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 12288
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1121,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1121,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1121,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 6144,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-75": {
+   "file": 72372,
+   "json": 1444,
+   "bin": 70900,
+   "geometry_view_bytes": 70688,
+   "active_image_bytes": 210,
+   "active_image_sha": [
+    "2b2a227e66a3752bc7cedf55b288042ec9fe912248f781bd8e46ed1f9a8105a1"
+   ],
+   "materials": [
+    {
+     "name": "Checker PBR",
+     "pbrMetallicRoughness": {
+      "baseColorTexture": {
+       "index": 0
+      },
+      "metallicFactor": 0.0,
+      "roughnessFactor": 0.75
+     }
+    }
+   ],
+   "textures": [
+    {
+     "sampler": 0,
+     "source": 0
+    }
+   ],
+   "samplers": [
+    {
+     "wrapS": 33071,
+     "wrapT": 33071
+    }
+   ],
+   "image_count": 1,
+   "views": [
+    {
+     "id": 2,
+     "semantics": [
+      "NORMAL"
+     ],
+     "bytes": 19596
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 19596
+    },
+    {
+     "id": 3,
+     "semantics": [
+      "TEXCOORD_0"
+     ],
+     "bytes": 13064
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 18432
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "NORMAL",
+     "component": 5126,
+     "normalized": false,
+     "count": 1633,
+     "type": "VEC3",
+     "view": 2
+    },
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1633,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "TEXCOORD_0",
+     "component": 5126,
+     "normalized": false,
+     "count": 1633,
+     "type": "VEC2",
+     "view": 3
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 9216,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  }
+ },
+ "sheets": {
+  "original": {
+   "file": 1036,
+   "json": 528,
+   "bin": 480,
+   "geometry_view_bytes": 480,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 192
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 288
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 16,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 72,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 764,
+   "json": 544,
+   "bin": 192,
+   "geometry_view_bytes": 192,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 120
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 72
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 10,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 36,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-10": {
+   "file": 1036,
+   "json": 528,
+   "bin": 480,
+   "geometry_view_bytes": 480,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 192
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 288
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 16,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 72,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 1036,
+   "json": 528,
+   "bin": 480,
+   "geometry_view_bytes": 480,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 192
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 288
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 16,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 72,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  }
+ },
+ "sphere": {
+  "original": {
+   "file": 92720,
+   "json": 508,
+   "bin": 92184,
+   "geometry_view_bytes": 92184,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 30744
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 61440
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2562,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 15360,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  },
+  "attr-10": {
+   "file": 14536,
+   "json": 516,
+   "bin": 13992,
+   "geometry_view_bytes": 13992,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 7008
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 6984
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 584,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 3492,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "attr-25": {
+   "file": 15928,
+   "json": 516,
+   "bin": 15384,
+   "geometry_view_bytes": 15384,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 7704
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 7680
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 642,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 3840,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "attr-50": {
+   "file": 31292,
+   "json": 520,
+   "bin": 30744,
+   "geometry_view_bytes": 30744,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 15384
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 15360
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1282,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 7680,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "attr-75": {
+   "file": 46652,
+   "json": 520,
+   "bin": 46104,
+   "geometry_view_bytes": 46104,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 23064
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 23040
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1922,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 11520,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "attr-91.6796875": {
+   "file": 56900,
+   "json": 520,
+   "bin": 56352,
+   "geometry_view_bytes": 56352,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28188
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28164
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2349,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14082,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "decimate-10": {
+   "file": 6800,
+   "json": 604,
+   "bin": 6168,
+   "geometry_view_bytes": 6168,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 3096
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 3072
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 258,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 1536,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "decimate-25": {
+   "file": 16020,
+   "json": 608,
+   "bin": 15384,
+   "geometry_view_bytes": 15384,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 7704
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 7680
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 642,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 3840,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 31384,
+   "json": 612,
+   "bin": 30744,
+   "geometry_view_bytes": 30744,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 15384
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 15360
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1282,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 7680,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "decimate-75": {
+   "file": 46744,
+   "json": 612,
+   "bin": 46104,
+   "geometry_view_bytes": 46104,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 23064
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 23040
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1922,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 11520,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "decimate-91.6796875": {
+   "file": 56992,
+   "json": 612,
+   "bin": 56352,
+   "geometry_view_bytes": 56352,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28188
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28164
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2349,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14082,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "endpoints-10": {
+   "file": 14536,
+   "json": 516,
+   "bin": 13992,
+   "geometry_view_bytes": 13992,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 7008
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 6984
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 584,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 3492,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "endpoints-25": {
+   "file": 15928,
+   "json": 516,
+   "bin": 15384,
+   "geometry_view_bytes": 15384,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 7704
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 7680
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 642,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 3840,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "endpoints-50": {
+   "file": 31292,
+   "json": 520,
+   "bin": 30744,
+   "geometry_view_bytes": 30744,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 15384
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 15360
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1282,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 7680,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "endpoints-75": {
+   "file": 46652,
+   "json": 520,
+   "bin": 46104,
+   "geometry_view_bytes": 46104,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 23064
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 23040
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1922,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 11520,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "endpoints-91.6796875": {
+   "file": 56900,
+   "json": 520,
+   "bin": 56352,
+   "geometry_view_bytes": 56352,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28188
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28164
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2349,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14082,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-10": {
+   "file": 6800,
+   "json": 604,
+   "bin": 6168,
+   "geometry_view_bytes": 6168,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 3096
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 3072
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 258,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 1536,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-25": {
+   "file": 16020,
+   "json": 608,
+   "bin": 15384,
+   "geometry_view_bytes": 15384,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 7704
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 7680
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 642,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 3840,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-50": {
+   "file": 31352,
+   "json": 580,
+   "bin": 30744,
+   "geometry_view_bytes": 30744,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 15384
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 15360
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1282,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 7680,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-75": {
+   "file": 46712,
+   "json": 580,
+   "bin": 46104,
+   "geometry_view_bytes": 46104,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 23064
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 23040
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1922,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 11520,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "raw-91.6796875": {
+   "file": 56916,
+   "json": 536,
+   "bin": 56352,
+   "geometry_view_bytes": 56352,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28188
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28164
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2349,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14082,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-10": {
+   "file": 57404,
+   "json": 520,
+   "bin": 56856,
+   "geometry_view_bytes": 56856,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28440
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28416
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2370,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14208,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-25": {
+   "file": 58172,
+   "json": 520,
+   "bin": 57624,
+   "geometry_view_bytes": 57624,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28824
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28800
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2402,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14400,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 56900,
+   "json": 520,
+   "bin": 56352,
+   "geometry_view_bytes": 56352,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28188
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28164
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2349,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14082,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-75": {
+   "file": 56900,
+   "json": 520,
+   "bin": 56352,
+   "geometry_view_bytes": 56352,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28188
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28164
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2349,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14082,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-10": {
+   "file": 14536,
+   "json": 516,
+   "bin": 13992,
+   "geometry_view_bytes": 13992,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 7008
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 6984
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 584,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 3492,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-25": {
+   "file": 15928,
+   "json": 516,
+   "bin": 15384,
+   "geometry_view_bytes": 15384,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 7704
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 7680
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 642,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 3840,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-50": {
+   "file": 31292,
+   "json": 520,
+   "bin": 30744,
+   "geometry_view_bytes": 30744,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 15384
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 15360
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1282,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 7680,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-75": {
+   "file": 46652,
+   "json": 520,
+   "bin": 46104,
+   "geometry_view_bytes": 46104,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 23064
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 23040
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1922,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 11520,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-91.6796875": {
+   "file": 56900,
+   "json": 520,
+   "bin": 56352,
+   "geometry_view_bytes": 56352,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 28188
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 28164
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2349,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 14082,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  }
+ },
+ "thin": {
+  "original": {
+   "file": 796,
+   "json": 528,
+   "bin": 240,
+   "geometry_view_bytes": 240,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 96
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 144
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 8,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 36,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 664,
+   "json": 540,
+   "bin": 96,
+   "geometry_view_bytes": 96,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 60
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 36
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 5,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 18,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-10": {
+   "file": 796,
+   "json": 528,
+   "bin": 240,
+   "geometry_view_bytes": 240,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 96
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 144
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 8,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 36,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 796,
+   "json": 528,
+   "bin": 240,
+   "geometry_view_bytes": 240,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 96
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 144
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 8,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 36,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  }
+ },
+ "torus": {
+  "original": {
+   "file": 74356,
+   "json": 600,
+   "bin": 73728,
+   "geometry_view_bytes": 73728,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 0,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 24576
+    },
+    {
+     "id": 1,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 49152
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 2048,
+     "type": "VEC3",
+     "view": 0
+    },
+    {
+     "semantic": "indices",
+     "component": 5125,
+     "normalized": false,
+     "count": 12288,
+     "type": "SCALAR",
+     "view": 1
+    }
+   ]
+  },
+  "decimate-50": {
+   "file": 25216,
+   "json": 612,
+   "bin": 24576,
+   "geometry_view_bytes": 24576,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 12288
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 12288
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1024,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 6144,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "sdk-50": {
+   "file": 41608,
+   "json": 612,
+   "bin": 40968,
+   "geometry_view_bytes": 40968,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 20484
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 20484
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1707,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 10242,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-50": {
+   "file": 25216,
+   "json": 612,
+   "bin": 24576,
+   "geometry_view_bytes": 24576,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 12288
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 12288
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1024,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 6144,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  },
+  "update-75": {
+   "file": 37504,
+   "json": 612,
+   "bin": 36864,
+   "geometry_view_bytes": 36864,
+   "active_image_bytes": 0,
+   "active_image_sha": [],
+   "materials": [],
+   "textures": [],
+   "samplers": [],
+   "image_count": 0,
+   "views": [
+    {
+     "id": 1,
+     "semantics": [
+      "POSITION"
+     ],
+     "bytes": 18432
+    },
+    {
+     "id": 0,
+     "semantics": [
+      "indices"
+     ],
+     "bytes": 18432
+    }
+   ],
+   "accessors": [
+    {
+     "semantic": "POSITION",
+     "component": 5126,
+     "normalized": false,
+     "count": 1536,
+     "type": "VEC3",
+     "view": 1
+    },
+    {
+     "semantic": "indices",
+     "component": 5123,
+     "normalized": false,
+     "count": 9216,
+     "type": "SCALAR",
+     "view": 0
+    }
+   ]
+  }
+ }
+}

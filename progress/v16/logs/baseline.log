@@ -1,0 +1,24 @@
+buterfly sdk 50 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly raw 50 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly decimate 50 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly sdk 25 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly raw 25 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+buterfly decimate 25 unavailable None INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: "KHR_materials_specular"
+cargo sdk 50 unavailable None no accepted LOD
+cargo raw 50 veto 8721
+cargo decimate 50 veto 8722
+cargo sdk 25 unavailable None no accepted LOD
+cargo raw 25 veto 4366
+cargo decimate 25 veto 4361
+pet_bed sdk 50 passed 12448
+pet_bed raw 50 veto 6223
+pet_bed decimate 50 veto 6224
+pet_bed sdk 25 passed 12448
+pet_bed raw 25 veto 3111
+pet_bed decimate 25 veto 3111
+metla sdk 50 unavailable None no accepted LOD
+metla raw 50 veto 14208
+metla decimate 50 unavailable None <checkout>/out/v15/build/baselines exit 2 at <user>/Desktop/Projects/Simplygo
+metla sdk 25 unavailable None no accepted LOD
+metla raw 25 veto 9870
+metla decimate 25 unavailable None <checkout>/out/v15/build/baselines exit 2 at <user>/Desktop/Projects/Simplygo

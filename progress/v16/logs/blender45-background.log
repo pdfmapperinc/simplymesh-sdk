@@ -1,0 +1,33 @@
+STATUS Installed "assetopt"
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+10:24:30 | INFO: Data are loaded, start creating Blender stuff
+10:24:30 | INFO: Blender create Mesh node Panel
+10:24:30 | INFO: glTF import finished in 0.01s
+INFO Draco mesh compression is available, use library at <checkout>/out/v16/blender45/Blender.app/Contents/Resources/4.5/scripts/addons_core/io_scene_gltf2/libextern_draco.dylib
+10:24:30 | INFO: Starting glTF 2.0 export
+10:24:30 | INFO: Extracting primitive: Panel
+10:24:30 | INFO: Primitives created: 1
+10:24:30 | INFO: Finished glTF 2.0 export in 0.05204200744628906 s
+
+10:24:39 | INFO: Data are loaded, start creating Blender stuff
+10:24:39 | INFO: Blender create Mesh node Panel
+10:24:39 | INFO: glTF import finished in 0.00s
+10:24:39 | INFO: Data are loaded, start creating Blender stuff
+10:24:39 | INFO: Blender create Mesh node Panel
+10:24:39 | INFO: glTF import finished in 0.00s
+10:24:39 | INFO: Data are loaded, start creating Blender stuff
+10:24:39 | INFO: Blender create Mesh node Panel
+10:24:39 | INFO: glTF import finished in 0.00s
+10:24:39 | INFO: Data are loaded, start creating Blender stuff
+10:24:39 | INFO: Blender create Mesh node Panel
+10:24:39 | INFO: glTF import finished in 0.00s
+ASSETOPT_BLENDER_PASS 4.5.17 LTS 4 3276
+10:24:39 | INFO: Starting glTF 2.0 export
+10:24:39 | INFO: Extracting primitive: Panel
+10:24:39 | INFO: Primitives created: 1
+10:24:39 | INFO: Finished glTF 2.0 export in 0.007096052169799805 s
+
+ASSETOPT_BLENDER_CANCEL_PASS 4.5.17 LTS
+Blender 4.5.17 LTS (hash 2f5ec98689b8 built 2026-11-24 01:48:15)
+
+Blender quit

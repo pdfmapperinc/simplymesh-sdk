@@ -1,0 +1,983 @@
+{
+ "mauser": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
+    "selection": true,
+    "triangles": 5381,
+    "bytes": 5913164,
+    "render_vertices": 5735
+   },
+   {
+    "key": "update-50",
+    "reason": "open_boundary"
+   },
+   {
+    "key": "sdk-10",
+    "sha": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
+    "selection": true,
+    "triangles": 5381,
+    "bytes": 5913164,
+    "render_vertices": 5735
+   }
+  ],
+  "order": [
+   "sdk-10",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "sdk-10",
+    "sha": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 1.0,
+      "reference_pixels": 2667,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 1.0,
+      "reference_pixels": 1687,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 4.5857571660000005,
+     "max_process_rss_bytes": 1077002240,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "sdk-10",
+  "fallback": true
+ },
+ "sheets": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "f660c1479b54c9cfb3f651bf508ceb6dbdfa7474311bef34175a01164d2d17cd",
+    "selection": true,
+    "triangles": 24,
+    "bytes": 1036,
+    "render_vertices": 16
+   },
+   {
+    "key": "update-50",
+    "reason": "multiple_components"
+   },
+   {
+    "key": "sdk-10",
+    "sha": "f660c1479b54c9cfb3f651bf508ceb6dbdfa7474311bef34175a01164d2d17cd",
+    "selection": true,
+    "triangles": 24,
+    "bytes": 1036,
+    "render_vertices": 16
+   }
+  ],
+  "order": [
+   "sdk-10",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "sdk-10",
+    "sha": "f660c1479b54c9cfb3f651bf508ceb6dbdfa7474311bef34175a01164d2d17cd",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 1.0,
+      "reference_pixels": 21107,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 1.0,
+      "reference_pixels": 10578,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.23689375,
+     "max_process_rss_bytes": 519602176,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "sdk-10",
+  "fallback": true
+ },
+ "torus": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "7b6d1b27056e8c7e0523163cf4eac6785448c272ee4fef3ef9a3afeec2010118",
+    "selection": true,
+    "triangles": 3414,
+    "bytes": 41608,
+    "render_vertices": 1707
+   },
+   {
+    "key": "update-50",
+    "sha": "6aa72489929698250db7d61e4f992d8335b05d951378dc68ed19394262fdf7e9",
+    "selection": false,
+    "triangles": 2048,
+    "bytes": 25216,
+    "render_vertices": 1024
+   },
+   {
+    "key": "update-75",
+    "sha": "07b5de8dad550577c0c6f0e2f185f50036efdb8990f1cf420e621a9caccb8350",
+    "selection": true,
+    "triangles": 3072,
+    "bytes": 37504,
+    "render_vertices": 1536
+   }
+  ],
+  "order": [
+   "update-75",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "update-75",
+    "sha": "07b5de8dad550577c0c6f0e2f185f50036efdb8990f1cf420e621a9caccb8350",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 1.0,
+      "reference_pixels": 12692,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.003182723419740796,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 0.9983352918135526,
+      "reference_pixels": 10200,
+      "lost_pixels": 5,
+      "gained_pixels": 12,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.008070234209299088,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.407311332999999,
+     "max_process_rss_bytes": 527843328,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "update-75",
+  "fallback": false
+ },
+ "ellipsoid": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "ccd0d36f1dd79f66c5425d34c9d363136109e5a0dd597041aff285786da6bf7c",
+    "selection": true,
+    "triangles": 4694,
+    "bytes": 56964,
+    "render_vertices": 2349
+   },
+   {
+    "key": "update-50",
+    "sha": "1cc79204b60f56ca7b3a56a8c77502de97430b6f9566368d1d16c96eaf62b1df",
+    "selection": true,
+    "triangles": 2560,
+    "bytes": 31356,
+    "render_vertices": 1282
+   },
+   {
+    "key": "update-75",
+    "sha": "e04788a14711afec726fb83a1d27798960ff56422e574710b1c38338da6cb341",
+    "selection": true,
+    "triangles": 3840,
+    "bytes": 46716,
+    "render_vertices": 1922
+   }
+  ],
+  "order": [
+   "update-50",
+   "update-75",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "update-50",
+    "sha": "1cc79204b60f56ca7b3a56a8c77502de97430b6f9566368d1d16c96eaf62b1df",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 0.9992941342556646,
+      "reference_pixels": 14165,
+      "lost_pixels": 8,
+      "gained_pixels": 2,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.005620160140097141,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 0.9987601842012044,
+      "reference_pixels": 11286,
+      "lost_pixels": 8,
+      "gained_pixels": 6,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.011512265540659428,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.5678308330000004,
+     "max_process_rss_bytes": 531628032,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "update-50",
+  "fallback": false
+ },
+ "buterfly": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "reason": "INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: \"KHR_materials_specular\""
+   },
+   {
+    "key": "update-50",
+    "reason": "INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: \"KHR_materials_specular\""
+   },
+   {
+    "key": "sdk-10",
+    "reason": "INVALID_OR_UNSUPPORTED_INPUT: unsupported GLB extension: \"KHR_materials_specular\""
+   }
+  ],
+  "order": [],
+  "final": [],
+  "selected": null
+ },
+ "cargo": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "reason": "no accepted LOD"
+   },
+   {
+    "key": "update-50",
+    "reason": "open_boundary"
+   },
+   {
+    "key": "sdk-10",
+    "reason": "no accepted LOD"
+   }
+  ],
+  "order": [],
+  "final": [],
+  "selected": null
+ },
+ "hard": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "b3746586c4ee68f83366124ad9eb2dd9298f9914dfd01ee986fffbd349c7c9fa",
+    "selection": true,
+    "triangles": 384,
+    "bytes": 5176,
+    "render_vertices": 194
+   },
+   {
+    "key": "update-50",
+    "sha": "e5fb21857a5f1df7dec76f9c10883b43341ef3797edb4ae55797dce9c63dfbdc",
+    "selection": true,
+    "triangles": 384,
+    "bytes": 5176,
+    "render_vertices": 194
+   },
+   {
+    "key": "update-75",
+    "sha": "f748feae3ef75b9f20a5fbec0967103452eb1ad02ebcfee9cfd298e4abe70b5f",
+    "selection": true,
+    "triangles": 576,
+    "bytes": 7480,
+    "render_vertices": 290
+   }
+  ],
+  "order": [
+   "sdk-50",
+   "update-50",
+   "update-75"
+  ],
+  "final": [
+   {
+    "key": "sdk-50",
+    "sha": "b3746586c4ee68f83366124ad9eb2dd9298f9914dfd01ee986fffbd349c7c9fa",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 1.0,
+      "reference_pixels": 28001,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 1.0,
+      "reference_pixels": 28001,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 3.5168527574569453e-06,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.527038874999999,
+     "max_process_rss_bytes": 517308416,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "sdk-50",
+  "fallback": false
+ },
+ "curvature": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "620f1631094a135fcc09eabd5143a1ba577d3c4779c55bae88852f29465a2248",
+    "selection": true,
+    "triangles": 3840,
+    "bytes": 46744,
+    "render_vertices": 1922
+   },
+   {
+    "key": "update-50",
+    "sha": "f393ee774b479a9434e64853dc61aade6eec344d3200d597f816c11f658b15e8",
+    "selection": true,
+    "triangles": 2560,
+    "bytes": 31380,
+    "render_vertices": 1282
+   },
+   {
+    "key": "update-75",
+    "sha": "303720ffd62a95544d1e4e5a04b6cf33a0e313ac8a51904bfdc2deccf87632ed",
+    "selection": true,
+    "triangles": 3840,
+    "bytes": 46744,
+    "render_vertices": 1922
+   }
+  ],
+  "order": [
+   "update-50",
+   "sdk-50",
+   "update-75"
+  ],
+  "final": [
+   {
+    "key": "update-50",
+    "sha": "f393ee774b479a9434e64853dc61aade6eec344d3200d597f816c11f658b15e8",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 0.9995538701762213,
+      "reference_pixels": 13444,
+      "lost_pixels": 1,
+      "gained_pixels": 5,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0031925803050398827,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 0.999721706864564,
+      "reference_pixels": 10779,
+      "lost_pixels": 2,
+      "gained_pixels": 1,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.005211412440985441,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.354165042,
+     "max_process_rss_bytes": 523649024,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "update-50",
+  "fallback": false
+ },
+ "pet_bed": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "f030260592c7e604f58a23834894e16752489fedd9bec050a299fd88e4aa0838",
+    "selection": true,
+    "triangles": 12448,
+    "bytes": 12175192,
+    "render_vertices": 6659
+   },
+   {
+    "key": "update-50",
+    "reason": "open_boundary"
+   },
+   {
+    "key": "sdk-10",
+    "sha": "f030260592c7e604f58a23834894e16752489fedd9bec050a299fd88e4aa0838",
+    "selection": true,
+    "triangles": 12448,
+    "bytes": 12175192,
+    "render_vertices": 6659
+   }
+  ],
+  "order": [
+   "sdk-10",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "sdk-10",
+    "sha": "f030260592c7e604f58a23834894e16752489fedd9bec050a299fd88e4aa0838",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 1.0,
+      "reference_pixels": 13443,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 1.0,
+      "reference_pixels": 12938,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 10.496301541999998,
+     "max_process_rss_bytes": 1439989760,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "sdk-10",
+  "fallback": true
+ },
+ "sphere": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "fb08f8c2aaa4bda06b2e1980da444ed986619b3e37dfd77644cec346d3a194d5",
+    "selection": true,
+    "triangles": 4694,
+    "bytes": 56900,
+    "render_vertices": 2349
+   },
+   {
+    "key": "update-50",
+    "sha": "695013a0b4fe77a787acf84d9b9cd6906f91c376cbcfe513509b186e95824423",
+    "selection": true,
+    "triangles": 2560,
+    "bytes": 31292,
+    "render_vertices": 1282
+   },
+   {
+    "key": "update-75",
+    "sha": "a71601dbe6224264cc2e3d4fb261199398705ea42b980f067417e1b445532073",
+    "selection": true,
+    "triangles": 3840,
+    "bytes": 46652,
+    "render_vertices": 1922
+   }
+  ],
+  "order": [
+   "update-50",
+   "update-75",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "update-50",
+    "sha": "695013a0b4fe77a787acf84d9b9cd6906f91c376cbcfe513509b186e95824423",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 0.9997019818208911,
+      "reference_pixels": 13420,
+      "lost_pixels": 2,
+      "gained_pixels": 2,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.005899795796722174,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 0.9991808162049449,
+      "reference_pixels": 13424,
+      "lost_pixels": 7,
+      "gained_pixels": 4,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.01211670134216547,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.567310209,
+     "max_process_rss_bytes": 526368768,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "update-50",
+  "fallback": false
+ },
+ "seam": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "22bb41ba15f8ba70e6f30f097906d978aeecb1203c4b231685cb0ccd41307bdb",
+    "selection": true,
+    "triangles": 3072,
+    "bytes": 72376,
+    "render_vertices": 1633
+   },
+   {
+    "key": "update-50",
+    "sha": "c47ab0091a88adde5beb704d14595c9b1c1e2cbf9bfaae97f8913e68a4263a8d",
+    "selection": false,
+    "triangles": 2048,
+    "bytes": 49844,
+    "render_vertices": 1121
+   },
+   {
+    "key": "update-75",
+    "sha": "8e836a1dd9cb84b9207c48fda583b61d181ddf619f44b0ff36757d8665558370",
+    "selection": true,
+    "triangles": 3072,
+    "bytes": 72372,
+    "render_vertices": 1633
+   }
+  ],
+  "order": [
+   "update-75",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "update-75",
+    "sha": "8e836a1dd9cb84b9207c48fda583b61d181ddf619f44b0ff36757d8665558370",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 0.9992808629644426,
+      "reference_pixels": 12507,
+      "lost_pixels": 1,
+      "gained_pixels": 8,
+      "new_enclosed_background_pixels": 1,
+      "masked_rgb_mae_linear": 0.005926347337663174,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 0.9988936013276785,
+      "reference_pixels": 10842,
+      "lost_pixels": 8,
+      "gained_pixels": 4,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.004317771643400192,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.3556762499999984,
+     "max_process_rss_bytes": 526221312,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "update-75",
+  "fallback": false
+ },
+ "groups": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "e5f5d683a6c670c04dc4f08741494ffb9265d9a0ad7cd939645f230df1b1196e",
+    "selection": true,
+    "triangles": 512,
+    "bytes": 18256,
+    "render_vertices": 306
+   },
+   {
+    "key": "update-50",
+    "reason": "multiple_meshes_primitives_or_instances"
+   },
+   {
+    "key": "sdk-10",
+    "sha": "e5f5d683a6c670c04dc4f08741494ffb9265d9a0ad7cd939645f230df1b1196e",
+    "selection": true,
+    "triangles": 512,
+    "bytes": 18256,
+    "render_vertices": 306
+   }
+  ],
+  "order": [
+   "sdk-10",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "sdk-10",
+    "sha": "e5f5d683a6c670c04dc4f08741494ffb9265d9a0ad7cd939645f230df1b1196e",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 1.0,
+      "reference_pixels": 18524,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 1.0,
+      "reference_pixels": 9201,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.432496499999999,
+     "max_process_rss_bytes": 532709376,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "sdk-10",
+  "fallback": true
+ },
+ "damaged": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "ccd0d36f1dd79f66c5425d34c9d363136109e5a0dd597041aff285786da6bf7c",
+    "selection": true,
+    "triangles": 4694,
+    "bytes": 56964,
+    "render_vertices": 2349
+   },
+   {
+    "key": "update-50",
+    "reason": "defective_topology"
+   },
+   {
+    "key": "sdk-10",
+    "sha": "92f7c2ca6c9326e116a003ce7ad2bc965642cd7031a07e223bbf3a6aa101fb0a",
+    "selection": true,
+    "triangles": 4736,
+    "bytes": 57468,
+    "render_vertices": 2370
+   }
+  ],
+  "order": [
+   "sdk-50",
+   "sdk-10"
+  ],
+  "final": [
+   {
+    "key": "sdk-50",
+    "sha": "ccd0d36f1dd79f66c5425d34c9d363136109e5a0dd597041aff285786da6bf7c",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 1.0,
+      "reference_pixels": 14165,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0025364786852151155,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 1.0,
+      "reference_pixels": 11286,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0026485095731914043,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.3524502080000005,
+     "max_process_rss_bytes": 526057472,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "sdk-50",
+  "fallback": false
+ },
+ "thin": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "41e44f35911545ca4099dd7596e41f616188b8f1e6f3a3133202cd7e045d9d11",
+    "selection": true,
+    "triangles": 12,
+    "bytes": 796,
+    "render_vertices": 8
+   },
+   {
+    "key": "update-50",
+    "reason": "thin_extent"
+   },
+   {
+    "key": "sdk-10",
+    "sha": "41e44f35911545ca4099dd7596e41f616188b8f1e6f3a3133202cd7e045d9d11",
+    "selection": true,
+    "triangles": 12,
+    "bytes": 796,
+    "render_vertices": 8
+   }
+  ],
+  "order": [
+   "sdk-10",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "sdk-10",
+    "sha": "41e44f35911545ca4099dd7596e41f616188b8f1e6f3a3133202cd7e045d9d11",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 1.0,
+      "reference_pixels": 21085,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 1.0,
+      "reference_pixels": 10553,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.334105832999999,
+     "max_process_rss_bytes": 530137088,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "sdk-10",
+  "fallback": true
+ },
+ "plane": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "8eabc49a45b93227b1cfd558308a456065ecbc730239da92fdbac003f69ba204",
+    "selection": true,
+    "triangles": 1962,
+    "bytes": 46836,
+    "render_vertices": 1046
+   },
+   {
+    "key": "update-50",
+    "reason": "open_boundary"
+   },
+   {
+    "key": "sdk-10",
+    "sha": "bfda0a7159792205536b846258205acd5b1118e00ee6cd069544e48ac26bf555",
+    "selection": true,
+    "triangles": 204,
+    "bytes": 8148,
+    "render_vertices": 167
+   }
+  ],
+  "order": [
+   "sdk-10",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "sdk-10",
+    "sha": "bfda0a7159792205536b846258205acd5b1118e00ee6cd069544e48ac26bf555",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 1.0,
+      "reference_pixels": 18524,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 3.398860144443461e-07,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 1.0,
+      "reference_pixels": 9201,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 3.9747226310282713e-07,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.4648070410000003,
+     "max_process_rss_bytes": 531202048,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "sdk-10",
+  "fallback": false
+ },
+ "metla": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "reason": "no accepted LOD"
+   },
+   {
+    "key": "update-50",
+    "reason": "multiple_meshes_primitives_or_instances"
+   },
+   {
+    "key": "sdk-10",
+    "reason": "no accepted LOD"
+   }
+  ],
+  "order": [],
+  "final": [],
+  "selected": null
+ },
+ "relief": {
+  "shortlist": [
+   {
+    "key": "sdk-50",
+    "sha": "9a978641f8395c5cd87134d6b963a030b015a1c7429ca4b5ad781499a7177278",
+    "selection": true,
+    "triangles": 1706,
+    "bytes": 42292,
+    "render_vertices": 951
+   },
+   {
+    "key": "update-50",
+    "reason": "open_boundary"
+   },
+   {
+    "key": "sdk-10",
+    "sha": "bf695ce38a17dfb86d6a7a79155fc0cf7205c768dc6169808c954bd566066c6d",
+    "selection": true,
+    "triangles": 1434,
+    "bytes": 36304,
+    "render_vertices": 815
+   }
+  ],
+  "order": [
+   "sdk-10",
+   "sdk-50"
+  ],
+  "final": [
+   {
+    "key": "sdk-10",
+    "sha": "bf695ce38a17dfb86d6a7a79155fc0cf7205c768dc6169808c954bd566066c6d",
+    "passed": true,
+    "holdout": [
+     {
+      "iou": 1.0,
+      "reference_pixels": 17829,
+      "lost_pixels": 0,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0009766194270923734,
+      "view": "diagonal",
+      "holdout": true
+     },
+     {
+      "iou": 0.9997808219178083,
+      "reference_pixels": 9125,
+      "lost_pixels": 2,
+      "gained_pixels": 0,
+      "new_enclosed_background_pixels": 0,
+      "masked_rgb_mae_linear": 0.0013639946701005101,
+      "view": "lower-diagonal",
+      "holdout": true
+     }
+    ],
+    "timing": {
+     "seconds": 2.4436094169999993,
+     "max_process_rss_bytes": 528941056,
+     "code": 0
+    }
+   }
+  ],
+  "selected": "sdk-10",
+  "fallback": false
+ }
+}
