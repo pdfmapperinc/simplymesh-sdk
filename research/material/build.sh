@@ -21,6 +21,6 @@ cxx=${CXX:-c++}
 "$cxx" -std=c++20 "$@" -fno-fast-math -ffp-contract=off \
   -I"$atlas" -I.deps/feature-v9/eigen-5.0.1 -Isdk/include -Isdk/src/pipeline \
   -I"$prefix/vcpkg_installed/arm64-osx/include" -I/opt/homebrew/include \
-  "$lab/main.cpp" "$lab/surface.cpp" "$lab/color.cpp" "$lab/linear_maps.cpp" "$lab/bake.cpp" \
+  "$lab/main.cpp" "$lab/surface.cpp" "$lab/lattice.cpp" "$lab/color.cpp" "$lab/linear_maps.cpp" "$lab/bake.cpp" \
   sdk/src/pipeline/content_identity.cpp "$out/xatlas.o" "$prefix/libassetopt_core.a" \
   -L/opt/homebrew/lib -lpng -lwebp -o "$out/material"

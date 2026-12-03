@@ -53,9 +53,14 @@ int main(int argc, char **argv) {
                         for (size_t h = 0; h < std::min<size_t>(hits.size(), 16); ++h) {
                             const auto &hit = hits[h];
                             const auto &f = index.faces[hit.id];
-                            list.push_back({{"triangle", hit.id}, {"distance", hit.distance}, {"bary", vec(hit.weights)},
-                                 {"normal", vec(f.normal)}, {"dot", face.normal.dot(f.normal)}, {"material", f.mat},
-                                 {"component", f.component}, {"wedges", f.wedge}});
+                            list.push_back({{"triangle", hit.id},
+                                            {"distance", hit.distance},
+                                            {"bary", vec(hit.weights)},
+                                            {"normal", vec(f.normal)},
+                                            {"dot", face.normal.dot(f.normal)},
+                                            {"material", f.mat},
+                                            {"component", f.component},
+                                            {"wedges", f.wedge}});
                         }
                         row[ray ? "ray_count" : "closest_count"] = hits.size();
                     }

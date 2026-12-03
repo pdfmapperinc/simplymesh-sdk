@@ -1,4 +1,5 @@
 #include "linear_maps.hpp"
+#include "lattice.hpp"
 #include "material.hpp"
 #include "xatlas.h"
 #include <memory>
@@ -177,7 +178,8 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
          "stale_mapping");
     int n = plan.at("size");
     const bool density = plan.value("density_study", false);
-    need(n == 32 || n == 64 || n == 128 || n == 256 || n == 512 || (density && (n == 1024 || n == 2048)), "atlas_limit");
+    need(n == 32 || n == 64 || n == 128 || n == 256 || n == 512 || (density && (n == 1024 || n == 2048)),
+         "atlas_limit");
     const int layout_size = density ? plan.value("layout_size", n) : n;
     const int pad = density ? plan.value("padding_radius", 3) : 3;
     const int pack_pad = density ? plan.value("pack_padding", 3) : 3;
@@ -188,7 +190,9 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
              "atlas_memory_preflight");
     const bool linear_pbr = plan.value("linear_pbr", false);
     need(!linear_pbr || n <= 128, "linear_atlas_limit");
-    bool unwrap = plan.at("strategy") == "new";
+    const bool lattice = density && plan.at("strategy") == "lattice";
+    need(!lattice || (sha == revision && !linear_pbr), "lattice_requires_exact_source");
+    bool unwrap = plan.at("strategy") == "new" || lattice;
     need(unwrap || plan.at("strategy") == "reuse", "unsupported_plan");
     need(fs::file_size(src) < 32 * 1024 * 1024 && fs::file_size(dst) < 32 * 1024 * 1024, "glb_limit");
     auto tick = Clock::now();
@@ -246,7 +250,15 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
             Paint texture = paint(original, mat, linear_pbr);
             LinearMaps linear_maps(original, mat, n, linear_pbr);
             auto before_wedges = pr.wedge_count;
-            auto uv = layout(pr, unwrap, layout_size, budget, pack_pad);
+            auto uv = layout(pr, unwrap && !lattice, layout_size, budget, pack_pad);
+            LatticePlan grid_plan;
+            if (lattice) {
+                need(doc["materials"][mat].value("alphaMode", std::string("OPAQUE")) == "OPAQUE" &&
+                         !pr.attribute("TANGENT") && nodes.size() == 1,
+                     "lattice_material_or_instance");
+                grid_plan = place_lattice_islands(pr, texture, n, uv.charts, [&] { budget.check(); });
+                uv.uv = grid_plan.target_uv;
+            }
             if (density)
                 store(uv.charts, dir / ("p" + std::to_string(primitive_no - 1) + ".charts.json"));
             std::vector<Pixel> pixels(n * n);
@@ -256,6 +268,7 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
             int overlap = 0, degenerate = 0, subpixel = 0;
             std::map<std::string, int> reasons;
             std::vector<int> chart_hits(uv.count);
+            std::vector<int> no_centers;
             bool tiled = false;
             auto start = Clock::now();
             for (size_t t = 0; t < pr.corners.size() / 3; ++t) {
@@ -293,7 +306,9 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                 UV lo = ab[0].cwiseMin(ab[1]).cwiseMin(ab[2]), hi = ab[0].cwiseMax(ab[1]).cwiseMax(ab[2]);
                 int count = 0;
                 for (int y = std::max(0, int(std::ceil(lo.y() - .5)));
-                     y <= std::min(n - 1, int(std::floor(hi.y() - .5))); ++y)
+                     y <= std::min(n - 1, int(std::floor(hi.y() - .5))); ++y) {
+                    if (n > 512 && y % 64 == 0)
+                        budget.check();
                     for (int x = std::max(0, int(std::ceil(lo.x() - .5)));
                          x <= std::min(n - 1, int(std::floor(hi.x() - .5))); ++x) {
                         UV pt(x + .5, y + .5);
@@ -358,13 +373,17 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                                 std::lround(255 * std::clamp(k == 3 ? col[k] : srgb(col[k]), 0., 1.));
                         encode_ms += ms(t0);
                     }
-                if (!count)
+                }
+                if (!count) {
                     ++subpixel;
+                    no_centers.push_back(int(t));
+                }
             }
             // Veto a projected discontinuity within a connected target chart.
             std::vector<unsigned char> uncertain(pixels.size());
             for (int y = 0; y < n; ++y) {
-                if (y % 32 == 0) budget.check();
+                if (y % 32 == 0)
+                    budget.check();
                 for (int x = 0; x < n; ++x) {
                     int i = x + n * y;
                     for (int j : {x + 1 < n ? i + 1 : -1, y + 1 < n ? i + n : -1}) {
@@ -382,7 +401,8 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                 }
             }
             for (int i = 0; i < n * n; ++i) {
-                if (!uncertain[i]) continue;
+                if (!uncertain[i])
+                    continue;
                 pixels[i].state = 3;
                 linear_maps.clear_pixel(i);
                 pixels[i].source = -1;
@@ -394,39 +414,93 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
             tick = Clock::now();
             int padding_ties = 0;
             // Padding is never a donor. Preserve the original interior in-place, including unknowns.
-            for (int y = 0; y < n; ++y) {
-                if (y % 32 == 0) budget.check();
-                for (int x = 0; x < n; ++x) {
-                    auto &p = pixels[x + n * y];
-                    if (p.state)
-                        continue;
-                    int best = pad * pad + 1, source = -1;
-                    bool tie = false;
-                    for (int dy = -pad; dy <= pad; ++dy)
-                        for (int dx = -pad; dx <= pad; ++dx) {
-                            int xx = x + dx, yy = y + dy, d = dx * dx + dy * dy;
-                            if (xx < 0 || xx >= n || yy < 0 || yy >= n || d > pad * pad || d > best)
+            bool lattice_ok = true;
+            J face_probes = J::array(), island_shifts = J::array();
+            if (lattice) {
+                // Each span contains precisely one chart owner established by the planner.
+                // Fill only authenticated source-grid pixels. Unknown interior states are immutable.
+                for (int id = 0; id < int(grid_plan.islands.size()); ++id) {
+                    budget.check();
+                    const auto &is = grid_plan.islands[id];
+                    island_shifts.push_back({is.dx, is.dy});
+                    for (const auto &r : is.runs)
+                        for (int x = r.x0; x <= r.x1; ++x) {
+                            int i = (r.y + is.dy) * n + x + is.dx;
+                            auto &p = pixels[i];
+                            if (p.state == 0) {
+                                p.state = 5;
+                                p.chart = id;
+                            }
+                            if ((p.state != 1 && p.state != 5) || p.chart != id) {
+                                lattice_ok = false;
                                 continue;
-                            int j = xx + n * yy;
-                            const auto &other = pixels[j];
-                            if (other.state != 1 && other.state != 2)
-                                continue;
-                            if (d < best) {
-                                best = d;
-                                source = j;
-                                tie = false;
-                            } else if (other.chart != pixels[source].chart)
-                                tie = true;
+                            }
+                            int j =
+                                lattice_index(r.y, n, texture.wrapT) * n + lattice_index(x, n, texture.wrapS);
+                            std::copy_n(texture.image.bytes.begin() + 4 * j, 4, img.bytes.begin() + 4 * i);
                         }
-                    padding_ties += tie;
-                    if (source >= 0 && !tie) {
-                        p.state = 5;
-                        linear_maps.copy_pixel(x + n * y, source);
-                        p.chart = pixels[source].chart;
-                        std::copy_n(img.bytes.begin() + 4 * source, 4, img.bytes.begin() + 4 * (x + n * y));
+                }
+                // For triangles with no raster centre, verify a real interior sample, its source
+                // face and the decoded-linear bilinear value; never relabel it a centre hit.
+                for (int t : no_centers) {
+                    const V w = V::Constant(1. / 3);
+                    const int fid = index.lookup.at({nodes[0], mi, pi, t});
+                    RGBA expected = shade(original, index.faces[fid], w, texture), actual = RGBA::Zero();
+                    UV q = (uv.uv[3 * t] + uv.uv[3 * t + 1] + uv.uv[3 * t + 2]) * (n / 3.) - UV(.5, .5);
+                    int x = int(std::floor(q.x())), y = int(std::floor(q.y()));
+                    bool known = true;
+                    for (int dy = 0; dy <= 1; ++dy)
+                        for (int dx = 0; dx <= 1; ++dx) {
+                            int i = std::clamp(y + dy, 0, n - 1) * n + std::clamp(x + dx, 0, n - 1);
+                            auto &p = pixels[i];
+                            known &= p.chart == uv.charts[t] && (p.state == 1 || p.state == 5);
+                            double a = q.x() - x, b = q.y() - y, weight = (dx ? a : 1 - a) * (dy ? b : 1 - b);
+                            for (int k = 0; k < 4; ++k) {
+                                double v = img.bytes[4 * i + k] / 255.;
+                                actual[k] += weight * (k == 3 ? v : to_linear(v));
+                            }
+                        }
+                    double error = (expected - actual).cwiseAbs().maxCoeff();
+                    lattice_ok &= known && error <= 1. / 255.;
+                    face_probes.push_back(
+                        {{"face", t}, {"source", fid}, {"bary", vec(w)}, {"known", known}, {"error", error}});
+                }
+            } else
+                for (int y = 0; y < n; ++y) {
+                    if (y % 32 == 0)
+                        budget.check();
+                    for (int x = 0; x < n; ++x) {
+                        auto &p = pixels[x + n * y];
+                        if (p.state)
+                            continue;
+                        int best = pad * pad + 1, source = -1;
+                        bool tie = false;
+                        for (int dy = -pad; dy <= pad; ++dy)
+                            for (int dx = -pad; dx <= pad; ++dx) {
+                                int xx = x + dx, yy = y + dy, d = dx * dx + dy * dy;
+                                if (xx < 0 || xx >= n || yy < 0 || yy >= n || d > pad * pad || d > best)
+                                    continue;
+                                int j = xx + n * yy;
+                                const auto &other = pixels[j];
+                                if (other.state != 1 && other.state != 2)
+                                    continue;
+                                if (d < best) {
+                                    best = d;
+                                    source = j;
+                                    tie = false;
+                                } else if (other.chart != pixels[source].chart)
+                                    tie = true;
+                            }
+                        padding_ties += tie;
+                        if (source >= 0 && !tie) {
+                            p.state = 5;
+                            linear_maps.copy_pixel(x + n * y, source);
+                            p.chart = pixels[source].chart;
+                            std::copy_n(img.bytes.begin() + 4 * source, 4,
+                                        img.bytes.begin() + 4 * (x + n * y));
+                        }
                     }
                 }
-            }
             double padding_ms = ms(tick);
             std::array<int, 7> states{};
             for (const auto &p : pixels)
@@ -479,7 +553,13 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                 stats["padding_radius"] = pad;
                 stats["padding_conflicts"] = padding_ties;
                 // A chart with some pixels does not prove that each face has a sample.
-                if (subpixel > 0) ok = false;
+                if (lattice) {
+                    stats["island_shifts"] = island_shifts;
+                    stats["subpixel_source_probes"] = face_probes;
+                    stats["lattice_ok"] = lattice_ok;
+                }
+                if ((subpixel > 0 && !lattice) || !lattice_ok)
+                    ok = false;
                 stats["ok"] = ok;
             }
             if (!ok)
@@ -527,6 +607,7 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
         report["diagnostic_export_ms"] = ms(tick);
         report["diagnostic_sha"] = sha256_file(path);
     }
+    budget.check();
     report["total_ms"] = ms(budget.start);
     store(report, dir / "cast.json");
     return report.at("accepted_mapping").get<bool>();
