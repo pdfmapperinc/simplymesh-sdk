@@ -66,6 +66,10 @@ jobs:
           cmake --build --preset "$PRESET"
           ctest --preset "$PRESET"
           "./build/$PRESET/assetopt" capabilities --json
+          cmake -S research/components -B "build/study-$PRESET" -G Ninja -DBUILD_TESTING=OFF \
+            -DCMAKE_BUILD_TYPE=${{ matrix.configuration }} "-DCMAKE_PREFIX_PATH=$PWD/build/$PRESET/vcpkg_installed/arm64-osx"
+          cmake --build "build/study-$PRESET" --target component_study finding_cost
+          python3 research/components/smoke.py "build/study-$PRESET/component_study"
 
       - name: Bootstrap and test MSVC x64
         if: runner.os == 'Windows'
@@ -79,4 +83,7 @@ jobs:
           cmake --preset "%PRESET%" || exit /b 1
           cmake --build --preset "%PRESET%" || exit /b 1
           ctest --preset "%PRESET%" || exit /b 1
-          "build\%PRESET%\assetopt.exe" capabilities --json || exit /b 1
+          "build\%PRESET%\assetopt.exe" capabilities --json
+          cmake -S research/components -B "build/study-%PRESET%" -G Ninja -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=${{ matrix.configuration }} "-DCMAKE_PREFIX_PATH=%CD%/build/%PRESET%/vcpkg_installed/x64-windows-static" "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded$<$<CONFIG:Debug>:Debug>" || exit /b 1
+          cmake --build "build/study-%PRESET%" --target component_study finding_cost || exit /b 1
+          py -3 research/components/smoke.py "build/study-%PRESET%/component_study.exe" || exit /b 1

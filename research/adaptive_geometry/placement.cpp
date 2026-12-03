@@ -11,14 +11,10 @@
 #include <cmath>
 #include <fstream>
 #include <iostream>
-#include <meshoptimizer.h>
-#include <numeric>
-#include <set>
 
 using namespace assetopt;
 using Json = nlohmann::json;
 using Clock = std::chrono::steady_clock;
-using D3 = std::array<double, 3>;
 static double ms(Clock::time_point t) {
   return std::chrono::duration<double, std::milli>(Clock::now() - t).count();
 }
@@ -33,8 +29,10 @@ static void contacts(const SceneAsset &s) {
               r.report.at("numerically_ambiguous") == false,
           "source_or_result_contacts");
 }
-static void generate(const std::string &method, const char *source,
-                     const char *destination, double ratio, Json &r) {
+static void generate(const std::string &method,
+                     const std::filesystem::path &source,
+                     const std::filesystem::path &destination, double ratio,
+                     Json &r) {
   require(method == "update" || method == "endpoints" || method == "attr",
           "unknown_method");
   require(std::isfinite(ratio) && ratio > 0 && ratio < 1, "invalid_ratio");
@@ -46,9 +44,14 @@ static void generate(const std::string &method, const char *source,
           "multiple_meshes_primitives_or_instances");
   auto &p = asset.scene.meshes[0].primitives[0];
   require(p.corners.size() / 3 <= 65536, "face_resource_limit");
+  check_placement_topology(analyze(p));
   for (auto &m : asset.document.value("materials", Json::array()))
     require(!m.contains("normalTexture"), "tangent_frame_unverified");
   t = Clock::now();
+  for (const auto &a : p.attributes)
+    require((a.semantic == "NORMAL" && a.width == 3) ||
+                (a.semantic == "TEXCOORD_0" && a.width == 2),
+            "unsupported_corner_attribute");
   contacts(asset.scene);
   r["input_intersection_ms"] = ms(t);
   auto scene = asset.scene;
@@ -59,6 +62,7 @@ static void generate(const std::string &method, const char *source,
   t = Clock::now();
   auto decoded = read_glb(destination);
   require(equivalent_payload(asset, decoded), "payload_changed");
+  check_placement_topology(analyze(decoded.scene.meshes[0].primitives[0]));
   require(equivalent_geometry(scene, decoded.scene),
           "placement_readback_changed");
   r["decoded_ms"] = ms(t);
@@ -68,7 +72,11 @@ static void generate(const std::string &method, const char *source,
   r["stage"] = "diagnostic_only";
   r["exact_face_lineage"] = false;
 }
+#ifdef _WIN32
+int wmain(int argc, wchar_t **argv) {
+#else
 int main(int argc, char **argv) {
+#endif
   if (argc != 6)
     return 2;
   namespace fs = std::filesystem;
@@ -87,12 +95,13 @@ int main(int argc, char **argv) {
   Json report;
   int code = 0;
   try {
-    generate(argv[1], argv[2], argv[3], std::stod(argv[4]), report);
+    generate(fs::path(argv[1]).string(), argv[2], argv[3],
+             std::stod(fs::path(argv[4]).string()), report);
   } catch (const std::exception &e) {
     report["reason"] = e.what();
     code = 4;
   }
-  std::ofstream f(argv[5]);
+  std::ofstream f{fs::path(argv[5])};
   f << report.dump(2) << "\n";
   return f ? code : 2;
 }

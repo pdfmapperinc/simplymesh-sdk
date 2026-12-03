@@ -48,7 +48,7 @@ static double volume(const Primitive &p) {
          6;
   return x;
 }
-static void clean(const MeshAnalysis &a) {
+void assetopt::check_placement_topology(const MeshAnalysis &a) {
   require(!a.geometry.boundary_edges, "open_boundary");
   require(a.edge_components == 1 && a.geometry.components == 1,
           "multiple_components");
@@ -66,7 +66,7 @@ Primitive assetopt::place_component(const Primitive &p,
           "invalid_placement_budget");
   auto t = Clock::now();
   auto topo = analyze(p);
-  clean(topo);
+  check_placement_topology(topo);
   for (auto &a : p.attributes)
     require((a.semantic == "NORMAL" && a.width == 3) ||
                 (a.semantic == "TEXCOORD_0" && a.width == 2),
@@ -197,6 +197,6 @@ Primitive assetopt::place_component(const Primitive &p,
   require(v0 * v1 > 0, "signed_volume_flip");
   r["volume_relative_change"] = std::abs(v1 / v0 - 1);
   require(std::abs(v1 / v0 - 1) < .02, "volume_change");
-  clean(analyze(dst));
+  check_placement_topology(analyze(dst));
   return dst;
 }

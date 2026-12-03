@@ -473,6 +473,29 @@ static Json verify(const GlbAsset &input, const GlbAsset &candidate,
           {"passed", ok && bound_delta <= .002}};
 }
 
+// Private staging and a same-volume hard link give the standalone generator
+// no-replace semantics even if two jobs race for the same final pathname.
+class DiagnosticOutput {
+public:
+  explicit DiagnosticOutput(fs::path out)
+      : target(std::move(out)), folder(target) {
+    folder += ".component-staging";
+    require(fs::create_directory(folder), "staging destination busy");
+  }
+  DiagnosticOutput(const DiagnosticOutput &) = delete;
+  DiagnosticOutput &operator=(const DiagnosticOutput &) = delete;
+  ~DiagnosticOutput() {
+    std::error_code ignored;
+    fs::remove(file(), ignored);
+    fs::remove(folder, ignored);
+  }
+  fs::path file() const { return folder / "candidate.glb"; }
+  void finish() const { fs::create_hard_link(file(), target); }
+
+private:
+  fs::path target, folder;
+};
+
 static Json study(const std::string &mode, const fs::path &input,
                   const fs::path &output) {
   require(mode == "inspect" || mode == "bounded" || mode == "endpoint" ||
@@ -567,9 +590,10 @@ static Json study(const std::string &mode, const fs::path &input,
   }
   require(fs::symlink_status(output).type() == fs::file_type::not_found,
           "new destination required");
+  DiagnosticOutput destination(output);
   auto scene = source;
   if (mode == "passthrough") {
-    require(fs::copy_file(input, output), "copy failed");
+    require(fs::copy_file(input, destination.file()), "copy failed");
   } else {
     auto &parts = scene.meshes.at(0).primitives;
     for (size_t i = 0; i < parts.size(); ++i)
@@ -581,9 +605,10 @@ static Json study(const std::string &mode, const fs::path &input,
       result["status"] = "native_intersection_veto";
       return result;
     }
-    write_glb(asset, scene, output, PositionEncoding::preserve_exact_u16);
+    write_glb(asset, scene, destination.file(),
+              PositionEncoding::preserve_exact_u16);
   }
-  auto decoded = read_glb_scalar_specular(output);
+  auto decoded = read_glb_scalar_specular(destination.file());
   result["exact_assembled_readback"] =
       equivalent_geometry(scene, decoded.scene);
   result["global"] = verify(asset, decoded, base);
@@ -591,14 +616,19 @@ static Json study(const std::string &mode, const fs::path &input,
                              result["global"]["passed"] == true
                          ? "needs_visual"
                          : "veto";
+  destination.finish();
   return result;
 }
 
+#ifdef _WIN32
+int wmain(int argc, wchar_t **argv) {
+#else
 int main(int argc, char **argv) {
+#endif
   try {
     if (argc < 3 || argc > 4)
       throw InputError("MODE INPUT [OUTPUT]");
-    std::string mode = argv[1];
+    std::string mode = fs::path(argv[1]).string();
     require((mode == "bounded" || mode == "inspect") ? argc == 3 : argc == 4,
             "invalid output arguments");
     auto result =
