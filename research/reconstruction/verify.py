@@ -2,6 +2,10 @@
 import argparse
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from asset_corpus import historical
+
 import numpy as np
 from corpus import CASES
 from reconstruct import WRAPS
@@ -69,8 +73,8 @@ def verify(work,archive,cli):
             assert digest==lod["sha256"]==baseline_sha and not lod["fallback"]
             assert lod["verification"]=="sampled_visual"
             proof[s+"/"+name]=digest
-    for key,path in [("scoop",next(Path("Test AI glb models/Low level/Scoop").glob("*.glb"))),
-                     ("fish",next(Path("Test AI glb models/Medium level/fish-drying rack").glob("*.glb"))),
+    for key,path in [("scoop",historical("Scoop")),
+                     ("fish",historical("fish")),
                      ("webp",work/"regress/webp/webp.glb"),("shell",Path("out/v6/release/shell.glb"))]:
         proof[key]=sha(path)
         assert proof[key]==baseline[key]["current_sha256"]

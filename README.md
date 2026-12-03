@@ -77,7 +77,7 @@ python3 tools/run_visual_job.py --worker build/mac-arm64-cpu-release/assetopt_wo
 python3 tools/run_visual_job.py \
   --worker build/mac-arm64-cpu-release/assetopt_worker \
   --blender /Applications/Blender.app/Contents/MacOS/Blender \
-  "Test AI glb models/Low level/Scoop/meshy-2026-11-30T16-09-31-033Z.glb" \
+  "$(python3 tools/asset_corpus.py Scoop)" \
   --levels 2 --lod-strategy staged --out out/scoop-staged
 build/mac-arm64-cpu-release/assetopt validate out/scoop-staged/manifest.json
 ```
@@ -116,4 +116,4 @@ sh progress/v14/code-review/reproduce-rock.sh "путь/к/rock-3.glb" out/v13/b
 
 ### Сравнение упрощения и первоначального ремонта
 
-Лаборатория сравнивает SDK, Blender Decimate и upstream meshoptimizer на одном входе при бюджетах 75/50/25/10% и одинаковой QA. На синтетической плоскости SDK принял 204 из 2048 треугольников, на сфере при запросе 50% принял 4694 из 5120, Decimate прошёл с 2560. Для проверки профессиональных моделей предусмотрен локальный каталог `Test Clean glb models/`. В v15 он пуст. [Отчёт и измерения](progress/v15/progress-v15.md) · [Команды запуска](progress/v15/code-review/reproduce.md)
+Лаборатория сравнивает SDK, Blender Decimate и upstream meshoptimizer на одном входе при бюджетах 75/50/25/10% и одинаковой QA. На синтетической плоскости SDK принял 204 из 2048 треугольников, на сфере при запросе 50% принял 4694 из 5120, Decimate прошёл с 2560. На момент v15 профессиональный корпус был пуст. Действующий корпус v16 находится в `3D Models For Tests/Models/`. [Отчёт и измерения](progress/v15/progress-v15.md) · [Команды запуска](progress/v15/code-review/reproduce.md)

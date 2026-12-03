@@ -1,6 +1,10 @@
 """Shared measurements for the v15 offline CPU research bench."""
 
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from asset_corpus import historical, MODELS, LEVELS, TEXTURES
+
 import hashlib
 import json
 import os
@@ -77,12 +81,4 @@ def visual_job(source, dest, *options):
 
 
 def ai_sources():
-    base = ROOT / "Test AI glb models"
-    return {
-        name: next((base / folder).glob("*.glb"))
-        for name, folder in (
-            ("Scoop", "Low level/Scoop"),
-            ("rock-3", "Textures models/rock - 3"),
-            ("bottle-3", "Textures models/bottle - 3"),
-        )
-    }
+    return {name: historical(name) for name in ("Scoop", "rock-3", "bottle-3")}

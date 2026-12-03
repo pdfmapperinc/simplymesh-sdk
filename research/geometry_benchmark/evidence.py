@@ -6,7 +6,7 @@ import sys
 import struct
 import numpy as np
 from PIL import Image, ImageDraw
-from common import ROOT, BASE, ai_sources, read, save, digest
+from common import TEXTURES, LEVELS, ROOT, BASE, ai_sources, read, save, digest
 
 sys.path.insert(0, str(ROOT / "research/material"))
 from fixtures import decode_glb
@@ -329,12 +329,12 @@ def suite(archive):
     source = read(ROOT / "progress/v14/reports/source-identity.json")
     for row in source:
         assert (
-            row["before"] == row["after"] == digest(ROOT / "Test AI glb models/Textures models" / row["path"])
+            row["before"] == row["after"] == digest(TEXTURES / row["path"])
         )
     scoop = ai_sources()["Scoop"]
     before = read(ROOT / "progress/v8/benchmarks/scoop.json")["original_sha"]
     assert before == digest(scoop)
-    source.append(dict(path=str(scoop.relative_to(ROOT / "Test AI glb models")), before=before, after=before))
+    source.append(dict(path=str(scoop.relative_to(LEVELS)), before=before, after=before))
     save(r / "source-identities.json", source)
     original_jobs = {}
     for name in ai_sources():

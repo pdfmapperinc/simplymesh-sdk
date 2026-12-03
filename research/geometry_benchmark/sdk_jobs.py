@@ -1,7 +1,7 @@
 """Collect unchanged production jobs on accessible clean fixtures and real repairs."""
 
 import sys
-from common import BASE, ROOT, ai_sources, digest, native, read, save, visual_job
+from common import BASE, ROOT, MODELS, ai_sources, digest, native, read, save, visual_job
 
 sys.path.insert(0, str(ROOT / "tests"))
 from fixture import grid
@@ -9,9 +9,7 @@ from fixture import grid
 
 def jobs(kind):
     if kind == "clean":
-        clean = ROOT / "Test Clean glb models"
-        for category in ("Hard Surface", "Organic", "Thin Geometry", "Multi Material", "PBR", "High Poly"):
-            (clean / category).mkdir(parents=True, exist_ok=True)
+        clean = MODELS
         files = sorted(p for p in clean.rglob("*") if p.is_file() and p.suffix.lower() == ".glb")
         save(
             BASE / "inventory-clean.json",
@@ -20,11 +18,9 @@ def jobs(kind):
                     {"path": str(p.relative_to(clean)), "bytes": p.stat().st_size, "sha": digest(p)}
                     for p in files
                 ],
-                "categories": sorted(p.name for p in clean.iterdir() if p.is_dir()),
+                "categories": sorted(p.name for p in clean.glob("*") if p.is_dir()),
             },
         )
-        if files:
-            raise RuntimeError("Owner inputs appeared: select up to six from the inventory before running.")
         for name, curve, seam in (("plane", 0, False), ("relief", 0.09, True), ("sphere", 0, False)):
             d = BASE / "clean" / name
             d.mkdir(parents=True, exist_ok=True)

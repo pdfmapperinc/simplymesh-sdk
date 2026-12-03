@@ -1,0 +1,5819 @@
+[
+ {
+  "path": "AI Models by Levels/Low level/Scoop/meshy-2026-11-30T16-09-31-033Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 318180,
+  "sha256": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 31756,
+  "instance_triangles": 31756,
+  "render_vertex_entries": 15848,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.79690568e-05,
+     5.79690568e-05,
+     5.79690568e-05
+    ],
+    "translation": [
+     -0.474853516,
+     -0.223388672,
+     -0.164306641
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     7707,
+     5660
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Medium UP Level/Ship Repair/1/meshy-2026-11-30T16-12-51-128Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 311312,
+  "sha256": "aef23f4ddf476e989ca23431fdea5545b3df4d785027083c38c93054a95126ce",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 30570,
+  "instance_triangles": 30570,
+  "render_vertex_entries": 15879,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.82372923e-05,
+     5.82372923e-05,
+     5.82372923e-05
+    ],
+    "translation": [
+     -0.477294922,
+     -0.218505859,
+     -0.305908203
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     7487,
+     10455
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Medium UP Level/alcove/meshy-2026-11-29T17-40-01-612Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 101405948,
+  "sha256": "2e350b8b6df98c86350c10ea50767162b1b0db313daac034121bf1a06d82afef",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 4849416,
+  "instance_triangles": 4849416,
+  "render_vertex_entries": 2673496,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     0.000116141673,
+     0.000116141673,
+     0.000116141673
+    ],
+    "translation": [
+     -0.951795995,
+     -0.754441977,
+     -0.757966995
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     13001,
+     13015
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.000731999986
+       ],
+       "scale": [
+        15.9880428,
+        15.9880428
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 435276,
+    "sha256": "d2ebb8a0945f573af579f59e1f843d874e8e619edd78942d9d68b3a0ca2986e9",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Medium UP Level/food counter/meshy-2026-11-30T16-09-19-696Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 300544,
+  "sha256": "91964d231e438cbe08c5d9f1f7bbd39fe763156002a4dbf93e13eef54834988b",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 28854,
+  "instance_triangles": 28854,
+  "render_vertex_entries": 15820,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.79690568e-05,
+     5.79690568e-05,
+     5.79690568e-05
+    ],
+    "translation": [
+     -0.474853516,
+     -0.291259766,
+     -0.167724609
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     10057,
+     5694
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Medium UP Level/woodshed/1/meshy-2026-11-30T16-16-29-662Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 311644,
+  "sha256": "0ef5125e6bb12be46ca36cb211a6617651d7c7c4960ddc0bd719b4b89ef990b9",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 30764,
+  "instance_triangles": 30764,
+  "render_vertex_entries": 15775,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.79690568e-05,
+     5.79690568e-05,
+     5.79690568e-05
+    ],
+    "translation": [
+     -0.474853516,
+     -0.368408203,
+     -0.239501953
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     12618,
+     8330
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Medium UP Level/woodshed/2/meshy-2026-11-30T16-16-46-712Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 299536,
+  "sha256": "9c2821bdacea69d5c6d7cacb815514fd7bacd929412b245caa8df530993c5ccf",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 29114,
+  "instance_triangles": 29114,
+  "render_vertex_entries": 15499,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.80882734e-05,
+     5.80882734e-05,
+     5.80882734e-05
+    ],
+    "translation": [
+     -0.476806641,
+     -0.256103516,
+     -0.169189453
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     8801,
+     5850
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Medium level/drying rack with laundry/meshy-2026-11-30T16-07-40-836Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 316556,
+  "sha256": "f8ddea1d42d66db634dc97efad0f36838d2fc2ddf1ed5f99944c694d18509467",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 31566,
+  "instance_triangles": 31566,
+  "render_vertex_entries": 15788,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.7760426e-05,
+     5.7760426e-05,
+     5.7760426e-05
+    ],
+    "translation": [
+     -0.471435547,
+     -0.334716797,
+     -0.0349121094
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     11556,
+     1226
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Medium level/fish-drying rack/meshy-2026-11-30T16-07-50-775Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 307552,
+  "sha256": "7d60f037732a40e42b42151fa1dbe1be31fb315e6b8636f622970c921bd99d52",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 30226,
+  "instance_triangles": 30226,
+  "render_vertex_entries": 15667,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.78796426e-05,
+     5.78796426e-05,
+     5.78796426e-05
+    ],
+    "translation": [
+     -0.473388672,
+     -0.278076172,
+     -0.209228516
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     9558,
+     7238
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Medium level/ships/1/meshy-2026-11-30T16-14-48-295Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 306788,
+  "sha256": "2f3e3574c1fe1e30f29e845e1c680f40e25a6f420953be2af8be4dbe0a283b0d",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 30140,
+  "instance_triangles": 30140,
+  "render_vertex_entries": 15636,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.79988591e-05,
+     5.79988591e-05,
+     5.79988591e-05
+    ],
+    "translation": [
+     -0.475341797,
+     -0.113037109,
+     -0.176513672
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     3889,
+     6120
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Medium level/ships/2/meshy-2026-11-30T16-14-56-772Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 312936,
+  "sha256": "aa97e0d7235558fb6d06fbaaff1c97d4beddb17a8cbd053f2e9b9b250d086d41",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 30831,
+  "instance_triangles": 30831,
+  "render_vertex_entries": 15886,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.79690568e-05,
+     5.79690568e-05,
+     5.79690568e-05
+    ],
+    "translation": [
+     -0.474853516,
+     -0.0876464844,
+     -0.128662109
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     3015,
+     4439
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Medium level/stump with an axe/meshy-2026-11-30T16-15-43-940Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 317508,
+  "sha256": "d2f548d25b07fe2e257ae0d630e80a924e978a089a32d57d4ca2cc4011aca30e",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 31617,
+  "instance_triangles": 31617,
+  "render_vertex_entries": 15868,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.84459231e-05,
+     5.84459231e-05,
+     5.84459231e-05
+    ],
+    "translation": [
+     -0.478759766,
+     -0.471923828,
+     -0.431884766
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     16149,
+     14796
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Models by Levels/Top level - Ship repair/meshy-2026-11-30T16-14-38-349Z.glb",
+  "category": "AI Models by Levels",
+  "format": "GLB",
+  "bytes": 532340,
+  "sha256": "cb55d39919864810942571498831a93cd120205797ffaf8181a434579e882752",
+  "mesh_count": 1,
+  "object_count": 1,
+  "instance_count": 1,
+  "triangles": 28559,
+  "instance_triangles": 28559,
+  "render_vertex_entries": 15742,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     -0.266845703125,
+     -0.155029296875,
+     -0.478759765625
+    ],
+    "max": [
+     0.264404296875,
+     0.149169921875,
+     0.478271484375
+    ]
+   }
+  ],
+  "attributes": [
+   "POSITION"
+  ],
+  "uv_sets": [],
+  "materials": [],
+  "material_extensions": [],
+  "texture_count": 0,
+  "images": [],
+  "primitive_materials": [
+   null
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5126
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/bag/meshy-2026-11-28T18-45-52-964Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 512844,
+  "sha256": "04db84c82071c931c57c991fbdc6631195dd7292735d33a20454d6ac9fd4c8b1",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10531,
+  "instance_triangles": 10531,
+  "render_vertex_entries": 7731,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.78796316e-05,
+     5.78796316e-05,
+     5.78796316e-05
+    ],
+    "translation": [
+     -0.439696997,
+     -0.245849997,
+     -0.475342005
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     15269,
+     8478,
+     16383
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00170899997
+       ],
+       "scale": [
+        15.980217,
+        15.9724073
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 324252,
+    "sha256": "334f60649bd653893383ca0cfe0c1427d714de80d499cedfa09444295f79d792",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/boards - 1/meshy-2026-11-28T18-54-36-505Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 629352,
+  "sha256": "7df6c12b2724fb8c2bd50ef26674934fff5c086973e9edd9d1b56e7143541b31",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10518,
+  "instance_triangles": 10518,
+  "render_vertex_entries": 8463,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.83565306e-05,
+     5.83565306e-05,
+     5.83565306e-05
+    ],
+    "translation": [
+     -0.320556998,
+     -0.0437010005,
+     -0.477295011
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     10877,
+     1531,
+     16383
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00756799988
+       ],
+       "scale": [
+        15.777051,
+        15.8786421
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 429118,
+    "sha256": "7196fa17d0f8809b398d6886da39435b4117efed3e8e4f010fbca7f60e77f5aa",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/bottle - 1/meshy-2026-11-28T18-53-29-756Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 491136,
+  "sha256": "014ee34567a04f45c771313903d79ab7d178f9a1e4ad665e2cf4693ac3b0ab63",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10470,
+  "instance_triangles": 10470,
+  "render_vertex_entries": 6905,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.79989028e-05,
+     5.79989028e-05,
+     5.79989028e-05
+    ],
+    "translation": [
+     -0.178955004,
+     -0.475342005,
+     -0.177001998
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     6230,
+     16383,
+     6053
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.000731999986
+       ],
+       "scale": [
+        15.620759,
+        15.9880428
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 316126,
+    "sha256": "c0b18b6b15a11f413572bbb14adcdef2cbad2c066a2c3ede96120acd8bd3b88d",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/bottle - 2/meshy-2026-11-28T18-53-54-828Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 563008,
+  "sha256": "76be56760a4a1f9f6ce0269010012578b1b29ceac2b54d98fd1c57b638eda222",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 9653,
+  "instance_triangles": 9653,
+  "render_vertex_entries": 6991,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.80584747e-05,
+     5.80584747e-05,
+     5.80584747e-05
+    ],
+    "translation": [
+     -0.343017995,
+     -0.475829989,
+     -0.299071997
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     11774,
+     16383,
+     10311
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.000243999995
+       ],
+       "scale": [
+        15.4488478,
+        15.9958525
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 391524,
+    "sha256": "53e4da55608d127cfa2369ff74b1757a7037950fa80ba0d6ab592f97edace719",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/bottle - 3/meshy-2026-11-28T18-55-00-351Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 604800,
+  "sha256": "426e20f4c652071f0986543a40f13c309dbc7942b3bd9de4ae2314cf399dd8ad",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10101,
+  "instance_triangles": 10101,
+  "render_vertex_entries": 8006,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.80286905e-05,
+     5.80286905e-05,
+     5.80286905e-05
+    ],
+    "translation": [
+     -0.296631008,
+     -0.475342005,
+     -0.287842005
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     10198,
+     16383,
+     9904
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.0227049999
+       ],
+       "scale": [
+        15.9411526,
+        15.6363945
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 414386,
+    "sha256": "5f5968a407770c617051bc16784da8b03e983474c1d965b178e5aa2894003172",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/bottle - 4/meshy-2026-11-28T18-56-17-271Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 640452,
+  "sha256": "e42c19fce0d931ef09214b49caec931673f0336b8ef3d3158f2b973af56a63b7",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 9969,
+  "instance_triangles": 9969,
+  "render_vertex_entries": 8043,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.81180466e-05,
+     5.81180466e-05,
+     5.81180466e-05
+    ],
+    "translation": [
+     -0.168212995,
+     -0.475829989,
+     -0.165282995
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     5637,
+     16383,
+     5721
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.000243999995
+       ],
+       "scale": [
+        15.9880428,
+        15.9958525
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 450238,
+    "sha256": "10cace24a3f914e7604f496b9b32ec96fe89ed843dc50322495fb42456206405",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/broken barrel - 1/meshy-2026-11-28T18-56-07-492Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 600336,
+  "sha256": "78885716b84f0a0591be0334ca19ee5abdaf72b5833af177eec7a1b4486e993e",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10288,
+  "instance_triangles": 10288,
+  "render_vertex_entries": 8961,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.79690568e-05,
+     5.79690568e-05,
+     5.79690568e-05
+    ],
+    "translation": [
+     -0.425049007,
+     -0.231200993,
+     -0.472900003
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     14715,
+     8002,
+     16383
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00610399991
+       ],
+       "scale": [
+        15.9645977,
+        15.902072
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 393522,
+    "sha256": "4f4ca8c03c9f9de9cec205de934644e3655ab089bc40a702c8b535e7d91422c9",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/broken box - 1/meshy-2026-11-28T18-46-51-430Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 517844,
+  "sha256": "8509b5744fa126c35656a6f23777975f9708cb146d8166afd283439b861d63ff",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10378,
+  "instance_triangles": 10378,
+  "render_vertex_entries": 9036,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.83863148e-05,
+     5.83863148e-05,
+     5.83863148e-05
+    ],
+    "translation": [
+     -0.477782995,
+     -0.171142995,
+     -0.351806998
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     5821,
+     12001
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.0197749995
+       ],
+       "scale": [
+        15.9724073,
+        15.6832857
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 309290,
+    "sha256": "c394e6f125fe35933203eea1c1820dd79ddcb192e0b9a80dad2bb710938d46d1",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/broken box - 2/meshy-2026-11-28T20-29-14-851Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 558452,
+  "sha256": "00e229fefa845a6b9b2830a218eebd4cc126ea978b3dc843a080efb1dca513e8",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 9386,
+  "instance_triangles": 9386,
+  "render_vertex_entries": 8440,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.84161025e-05,
+     5.84161025e-05,
+     5.84161025e-05
+    ],
+    "translation": [
+     -0.459228992,
+     -0.364014,
+     -0.478760004
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     15781,
+     12446,
+     16383
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00952100009
+       ],
+       "scale": [
+        15.5113583,
+        15.8473864
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 365392,
+    "sha256": "e8a9d46eae9865a712a56b27d401854a74e0c17b5e480c3a59dfddd1669b3c60",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/broken carpet/meshy-2026-11-28T18-44-02-088Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 787348,
+  "sha256": "83bf5f873e3cc43739662a61b3b8d52a9219b7357f273857bf3a3bdc0454f007",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 16186,
+  "instance_triangles": 16186,
+  "render_vertex_entries": 13487,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.74921578e-05,
+     5.74921578e-05,
+     5.74921578e-05
+    ],
+    "translation": [
+     -0.470946997,
+     -0.0319820009,
+     -0.341064006
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     1104,
+     11703
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00122099998
+       ],
+       "scale": [
+        15.8708162,
+        15.980217
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 472726,
+    "sha256": "b66d0a86fe739973eb30ecce9d3a17521a3cba2cda7c853d8fac3cb69efcbe32",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/carpet - 1/meshy-2026-11-28T20-12-41-819Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 416092,
+  "sha256": "3b88dd06d40cd55cb16ebdde50b5713d39b0f77fabbcba1d5a2ae77d10920c78",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10739,
+  "instance_triangles": 10739,
+  "render_vertex_entries": 8232,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.8177684e-05,
+     5.8177684e-05,
+     5.8177684e-05
+    ],
+    "translation": [
+     -0.478760004,
+     -0.0373539999,
+     -0.471924007
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     1251,
+     16198
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00122099998
+       ],
+       "scale": [
+        15.1284704,
+        15.980217
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 218240,
+    "sha256": "35d6beb34b27754e3c6601170ce3aa407d3d30ed240e669f5e0aee24a0acbdeb",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/carpet - 2/meshy-2026-11-28T20-17-55-041Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 775224,
+  "sha256": "ee0f151500e92abed5eb759ff1efab218adec4f5ddae47107b3e4844e6102c96",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10726,
+  "instance_triangles": 10726,
+  "render_vertex_entries": 9492,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.77007886e-05,
+     5.77007886e-05,
+     5.77007886e-05
+    ],
+    "translation": [
+     -0.471435994,
+     -0.0285640005,
+     -0.470946997
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16315,
+     931,
+     16383
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00366199994
+       ],
+       "scale": [
+        15.980217,
+        15.9411526
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 557288,
+    "sha256": "eea70ba384b8b84e15c0d6efc38a8e145fe881085b05f47705fb3d9b26280c9d",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/carpet - 3/meshy-2026-11-28T20-19-20-847Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 533480,
+  "sha256": "f25bd7f865f888ff51ced4d31b088f17a0ee8d1bfde22244ad7184a2ed405fc9",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10718,
+  "instance_triangles": 10718,
+  "render_vertex_entries": 9172,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.79989028e-05,
+     5.79989028e-05,
+     5.79989028e-05
+    ],
+    "translation": [
+     -0.475342005,
+     -0.0295410007,
+     -0.468993992
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     951,
+     16063
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00952100009
+       ],
+       "scale": [
+        15.9958525,
+        15.8473864
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 320710,
+    "sha256": "1cf67451060abfd9d58018eef91b5a834ce1c0dba7dfcfc768b27b98dae53222",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/cart/meshy-2026-11-28T20-24-31-103Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 759248,
+  "sha256": "1874c604ed308c6880038e2977cc3b9a311016e72a6b13540b269ebdeb1109bb",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10318,
+  "instance_triangles": 10318,
+  "render_vertex_entries": 9617,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.80286905e-05,
+     5.80286905e-05,
+     5.80286905e-05
+    ],
+    "translation": [
+     -0.421142995,
+     -0.475342005,
+     -0.318603992
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     14355,
+     16383,
+     10930
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00219699997
+       ],
+       "scale": [
+        15.8942623,
+        15.9645977
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 541760,
+    "sha256": "19d2f49610d18226bcd00ff5cd13c1a0f14e9ae4cee026e82cd39565ff609748",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/rock - 1/meshy-2026-11-28T18-49-49-685Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 540516,
+  "sha256": "737e160f284dd65bf6354d9dfe45acf0d722f8b2e6999cf36c9257c670a9deed",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10498,
+  "instance_triangles": 10498,
+  "render_vertex_entries": 6946,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.83564652e-05,
+     5.83564652e-05,
+     5.83564652e-05
+    ],
+    "translation": [
+     -0.478271008,
+     -0.354247987,
+     -0.440674007
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     12149,
+     15069
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.0139159998
+       ],
+       "scale": [
+        15.4097824,
+        15.777051
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 364684,
+    "sha256": "43b8396d5082a7da9ee93706339bc4d64dc910ebb1163000be504b49756b667a",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/rock - 2/meshy-2026-11-28T18-57-44-895Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 542916,
+  "sha256": "d63775c8f01f41d30e3a561e925155f10024602cd798e858e65e702a2fdc909e",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 15349,
+  "instance_triangles": 15349,
+  "render_vertex_entries": 8937,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.84161025e-05,
+     5.84161025e-05,
+     5.84161025e-05
+    ],
+    "translation": [
+     -0.478271008,
+     -0.320068002,
+     -0.421631008
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     10900,
+     14435
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00219699997
+       ],
+       "scale": [
+        15.7223501,
+        15.9645977
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 306118,
+    "sha256": "fe9c3c69c31f6bc76bbe3ec4446fbec3a2e71bc3a52f6253fa97fcb0a388df5e",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/rock - 3/meshy-2026-11-28T18-58-23-840Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 461632,
+  "sha256": "3cbe5b5b97b3772b8696453ee1fcebe7f78551c518a42692fe4ea9fc2f0f6e4f",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10530,
+  "instance_triangles": 10530,
+  "render_vertex_entries": 6069,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.82373214e-05,
+     5.82373214e-05,
+     5.82373214e-05
+    ],
+    "translation": [
+     -0.478760004,
+     -0.328368992,
+     -0.445556998
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     11185,
+     15377
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00366199994
+       ],
+       "scale": [
+        15.9567719,
+        15.9411526
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 299638,
+    "sha256": "78c7f8c7868cbaf38369c5e4a4ac655903593ba85e0cc3b2bb57bf261dbba908",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/rock - 4/meshy-2026-11-28T18-58-31-202Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 515116,
+  "sha256": "32c714925eb71bdb08d50972b9afacb12cd110f1ffb59d4917905d5eb1f96724",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10527,
+  "instance_triangles": 10527,
+  "render_vertex_entries": 6108,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.84161025e-05,
+     5.84161025e-05,
+     5.84161025e-05
+    ],
+    "translation": [
+     -0.405517995,
+     -0.336181998,
+     -0.478271008
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     13809,
+     11527,
+     16383
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.000731999986
+       ],
+       "scale": [
+        14.9799881,
+        15.9880428
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 352514,
+    "sha256": "c799447afa18b30e2d64ee309e676a9ee62cb6531d2a9e94218c1e5475d858d7",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/rope - 1/meshy-2026-11-28T19-06-22-479Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 669568,
+  "sha256": "085aad77396c5588c1331e315efccd4e8253001031a5c8e00a8f073383e48736",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10274,
+  "instance_triangles": 10274,
+  "render_vertex_entries": 8623,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.8177684e-05,
+     5.8177684e-05,
+     5.8177684e-05
+    ],
+    "translation": [
+     -0.477782995,
+     -0.0280760005,
+     -0.235107005
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     915,
+     8133
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00463900017
+       ],
+       "scale": [
+        15.9567719,
+        15.9255161
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 468250,
+    "sha256": "a2c419927e0dfc9bf75846ce6992f92a077de06ad34bb8489a6ad3f6aff5fef3",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/scroll/meshy-2026-11-28T19-04-48-221Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 487380,
+  "sha256": "057b8a691ed59d4289ef51e1b05599362b1b5a46677bbc6eb85583acb22718af",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10441,
+  "instance_triangles": 10441,
+  "render_vertex_entries": 8459,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.79690568e-05,
+     5.79690568e-05,
+     5.79690568e-05
+    ],
+    "translation": [
+     -0.476806998,
+     -0.110106997,
+     -0.115966998
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     3765,
+     4068
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00463900017
+       ],
+       "scale": [
+        15.1206446,
+        15.9255161
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 287680,
+    "sha256": "34f5ebf45f9cdeb8cbefcece5e3fb1784859626587e7fdf4bc7b3895a8fd0191",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/stump/meshy-2026-11-28T20-20-44-448Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 606260,
+  "sha256": "a83b7765df5a7c799da9d287fd94194d56d38505f2f128fb2209e68be8a1e139",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 7553,
+  "instance_triangles": 7553,
+  "render_vertex_entries": 7325,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.81181121e-05,
+     5.81181121e-05,
+     5.81181121e-05
+    ],
+    "translation": [
+     -0.477295011,
+     -0.230712995,
+     -0.442627013
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     7830,
+     15198
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00366199994
+       ],
+       "scale": [
+        15.9333429,
+        15.9411526
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 442032,
+    "sha256": "3e78e7fd9c5b6063267f8a33d827c45c9e5b18786b47905fd7971947ffa84ea8",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/things/1/meshy-2026-11-28T19-07-57-913Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 510424,
+  "sha256": "87c2245a122b31af1753b1bed29fb7f0af587035f81db172d90b50a5e8a277ae",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10393,
+  "instance_triangles": 10393,
+  "render_vertex_entries": 8536,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.83863148e-05,
+     5.83863148e-05,
+     5.83863148e-05
+    ],
+    "translation": [
+     -0.477782995,
+     -0.177001998,
+     -0.400146008
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     6055,
+     13966
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.000731999986
+       ],
+       "scale": [
+        15.9880428,
+        15.9880428
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 309780,
+    "sha256": "8ed0d57ff4af32678fa42780a963da9d0d45f49ff756ecc366dfeea7dc080c01",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/wood - 1/meshy-2026-11-28T18-51-10-469Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 579908,
+  "sha256": "9b5d3ac32290522deb7f0335cabf10b46b90292992529e9ada266df608ee50a7",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10543,
+  "instance_triangles": 10543,
+  "render_vertex_entries": 7484,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.82373214e-05,
+     5.82373214e-05,
+     5.82373214e-05
+    ],
+    "translation": [
+     -0.475342005,
+     -0.147217005,
+     -0.104248002
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     5022,
+     3597
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00122099998
+       ],
+       "scale": [
+        15.7223501,
+        15.980217
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 395198,
+    "sha256": "a0e90aac71f5f5af0f9d27038a81335e872248e2f81469f18a13d184258bca20",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/wood - 2/meshy-2026-11-28T18-51-18-621Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 516900,
+  "sha256": "effd32f149928c79a82588f59e03d8969d1ca1a51c042876a4ee113491e174fe",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10550,
+  "instance_triangles": 10550,
+  "render_vertex_entries": 7832,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.83267429e-05,
+     5.83267429e-05,
+     5.83267429e-05
+    ],
+    "translation": [
+     -0.476806998,
+     -0.0725099966,
+     -0.0725099966
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     2453,
+     2478
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00756799988
+       ],
+       "scale": [
+        15.7145405,
+        15.8786421
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 326580,
+    "sha256": "b6ccb8e89fc5ab0c81001981d320e07b37a4fb79a06b90f5b0315ad63452b594",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/wood - 3/meshy-2026-11-28T19-01-15-306Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 618996,
+  "sha256": "07f20959e4b81ea524ee5bc27d703c3dc9bf62c59a7e98b8e69a767c3e9cff30",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10566,
+  "instance_triangles": 10566,
+  "render_vertex_entries": 8051,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.83564652e-05,
+     5.83564652e-05,
+     5.83564652e-05
+    ],
+    "translation": [
+     -0.478271008,
+     -0.224854007,
+     -0.174071997
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     7706,
+     5916
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.00414999994
+       ],
+       "scale": [
+        15.9880428,
+        15.9333429
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 425076,
+    "sha256": "3384e7597d172601ad6739c67d7e837b8312daa06abb419c3aaa1181a2483dde",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "AI Tetures models/wood - 4/meshy-2026-11-28T19-01-20-156Z.glb",
+  "category": "AI Tetures models",
+  "format": "GLB",
+  "bytes": 654836,
+  "sha256": "4ed21fbcbaef569bbd012d9c090053ad389466197cb44fa698ada9ea6b261769",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 10567,
+  "instance_triangles": 10567,
+  "render_vertex_entries": 8125,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "scale": [
+     5.83863148e-05,
+     5.83863148e-05,
+     5.83863148e-05
+    ],
+    "translation": [
+     -0.477782995,
+     -0.161864996,
+     -0.153075993
+    ]
+   },
+   {
+    "children": [
+     0
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     0,
+     0,
+     0
+    ],
+    "max": [
+     16383,
+     5545,
+     5386
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {
+       "offset": [
+        0.000243999995,
+        0.000731999986
+       ],
+       "scale": [
+        15.9567719,
+        15.9880428
+       ]
+      },
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 459724,
+    "sha256": "b5c448e84f946d8e47d64260142cadd1f997ad64394c6c883aa2e68f41a4c0b7",
+    "dimensions": [
+     2048,
+     2048
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "KHR_mesh_quantization",
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "NORMAL": 5120,
+    "POSITION": 5123,
+    "TEXCOORD_0": 5123
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "Models/HumanHeart_FBX.fbx",
+  "category": "Models",
+  "format": "FBX",
+  "bytes": 110186624,
+  "sha256": "dcefc9bb739c2d21721d9bb88ce9668e6c5596a234237adee4411d1399e42ec3",
+  "fbx": {
+   "version": 7200,
+   "mesh_nodes": 8,
+   "objects": 9,
+   "vertices": 184379,
+   "polygon_corners": 737431,
+   "materials": 8,
+   "textures": 10,
+   "embedded_content_records": 10,
+   "uv_layers": 8,
+   "tangent_layers": 0,
+   "animation_stacks": 1,
+   "deformers": 0,
+   "transforms_units": {
+    "UpAxis": 1,
+    "FrontAxis": 2,
+    "CoordAxis": 0,
+    "UnitScaleFactor": 1.0
+   }
+  },
+  "classification": "EXTERNAL_IMPORT_REQUIRED"
+ },
+ {
+  "path": "Models/Soccer_Shirt.glb",
+  "category": "Models",
+  "format": "GLB",
+  "bytes": 76164348,
+  "sha256": "03088f4f16a9e9e5d3c72ec5808efbff7b8721176ea1871fb6bb9f4db773db73",
+  "mesh_count": 1,
+  "object_count": 1,
+  "instance_count": 1,
+  "triangles": 111024,
+  "instance_triangles": 111024,
+  "render_vertex_entries": 57706,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "rotation": [
+     0.7071068286895752,
+     0,
+     0,
+     0.7071068286895752
+    ],
+    "scale": [
+     0.009999999776482582,
+     0.009999999776482582,
+     0.009999999776482582
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     -27.176973342895508,
+     -13.28261661529541,
+     -63.75889205932617
+    ],
+    "max": [
+     27.176973342895508,
+     13.282617568969727,
+     -0.197210431098938
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 1,
+      "image": 1,
+      "fallback": 1,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "metallicRoughnessTexture": {
+      "semantic": "G roughness; B metallic; linear",
+      "texture": 2,
+      "image": 2,
+      "fallback": 2,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "normalTexture": {
+      "semantic": "normal XYZ linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": 0,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 3,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 36136462,
+    "dimensions": [
+     4096,
+     4096
+    ]
+   },
+   {
+    "index": 1,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 22829748,
+    "dimensions": [
+     4096,
+     4096
+    ]
+   },
+   {
+    "index": 2,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 14683482,
+    "sha256": "d473b2eed234f73e9061ce8f28f64600c091fb7a8372416a77ecfb2d2b99f00a",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "PNG"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5126,
+    "NORMAL": 5126,
+    "TEXCOORD_0": 5126
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "Models/buterfly.glb",
+  "category": "Models",
+  "format": "GLB",
+  "bytes": 145584,
+  "sha256": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
+  "mesh_count": 1,
+  "object_count": 1,
+  "instance_count": 1,
+  "triangles": 476,
+  "instance_triangles": 476,
+  "render_vertex_entries": 410,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "rotation": [
+     0.7071068286895752,
+     0,
+     0,
+     0.7071068286895752
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     -117.67303466796875,
+     -74.94364166259766,
+     -36.08293533325195
+    ],
+    "max": [
+     110.71160888671875,
+     73.20323944091797,
+     5.06889009475708
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TANGENT",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   [
+    "KHR_materials_specular"
+   ]
+  ],
+  "texture_count": 1,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 121284,
+    "sha256": "7ab8732fb00863cf2eda4df5902a77f3b7f4f819a50b949ffde581977c4148ce",
+    "dimensions": [
+     1024,
+     1024
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5126,
+    "NORMAL": 5126,
+    "TEXCOORD_0": 5126,
+    "TANGENT": 5126
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "Models/cargo.glb",
+  "category": "Models",
+  "format": "GLB",
+  "bytes": 3972564,
+  "sha256": "8cc5b8aa6112967dafe7101f7717060df3f829b4a3bd0743af6da1402ab23db6",
+  "mesh_count": 1,
+  "object_count": 1,
+  "instance_count": 1,
+  "triangles": 17444,
+  "instance_triangles": 17444,
+  "render_vertex_entries": 17445,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     -3.2580482959747314,
+     0,
+     -1.3937009572982788
+    ],
+    "max": [
+     3.2580482959747314,
+     2.816917657852173,
+     1.3937009572982788
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 1,
+      "image": 1,
+      "fallback": null,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "metallicRoughnessTexture": {
+      "semantic": "G roughness; B metallic; linear",
+      "texture": 2,
+      "image": 2,
+      "fallback": null,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "normalTexture": {
+      "semantic": "normal XYZ linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 3,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 54844,
+    "sha256": "b917693740c8718fb1c4040fe905356e3e0b26ee477cee46dc9ab50f7ccf7b73",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "WEBP"
+   },
+   {
+    "index": 1,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 1038198,
+    "sha256": "8dd49355620aaa29b0750df6812a03c4ee8acf878cf221d4f3d7908cf6181128",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "WEBP"
+   },
+   {
+    "index": 2,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 2214630,
+    "sha256": "1922bb44d36d5e14156014dfc9d087843727b50aa7c8cdaf11873a4f307ec9a8",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5126,
+    "NORMAL": 5126,
+    "TEXCOORD_0": 5126
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "Models/mauser.glb",
+  "category": "Models",
+  "format": "GLB",
+  "bytes": 5913164,
+  "sha256": "b72ffa95b935957afc3048b5e2b1b286780b3bb45a083f787374da7053217fbe",
+  "mesh_count": 1,
+  "object_count": 1,
+  "instance_count": 1,
+  "triangles": 5381,
+  "instance_triangles": 5381,
+  "render_vertex_entries": 5735,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "translation": [
+     0.7859415411949158,
+     3.1803903579711914,
+     -4.010181903839111
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     -55.61880111694336,
+     -11.9766206741333,
+     -3.264660596847534
+    ],
+    "max": [
+     55.61880111694336,
+     11.9766206741333,
+     3.264660596847534
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TANGENT",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": false,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 2,
+      "image": 2,
+      "fallback": null,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "metallicRoughnessTexture": {
+      "semantic": "G roughness; B metallic; linear",
+      "texture": 1,
+      "image": 1,
+      "fallback": null,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "normalTexture": {
+      "semantic": "normal XYZ linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": null,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "occlusionTexture": {
+      "semantic": "R occlusion linear",
+      "texture": 1,
+      "image": 1,
+      "fallback": null,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 3,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 1713916,
+    "sha256": "fc8c7586f9787e06598d929a807dab0c0ed387f3a8136f24ee8292e62a2b6c18",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "WEBP"
+   },
+   {
+    "index": 1,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 1811772,
+    "sha256": "3d25ffcd29ce5690867bfd922820638be2550f810c94c33aa9065f1a0b5e4f92",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "WEBP"
+   },
+   {
+    "index": 2,
+    "mime": "image/webp",
+    "embedded": true,
+    "bytes": 2077754,
+    "sha256": "91a0127f9d0665f24b1fb0c0356f4dc3e40714ecc55dd7c44850fea752de7772",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "WEBP"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [
+   "EXT_texture_webp"
+  ],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5126,
+    "NORMAL": 5126,
+    "TEXCOORD_0": 5126,
+    "TANGENT": 5126
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "Models/metla.glb",
+  "category": "Models",
+  "format": "GLB",
+  "bytes": 74025060,
+  "sha256": "06c241331382153667f3477df3da1cfd46f8182f5781f8260b823015b5aee801",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 28416,
+  "instance_triangles": 28416,
+  "render_vertex_entries": 32034,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "children": [
+     1
+    ],
+    "matrix": [
+     0.01,
+     0,
+     0,
+     0,
+     0,
+     -2.220446049250313e-18,
+     -0.010000000000000002,
+     0,
+     0,
+     0.010000000000000002,
+     -2.220446049250313e-18,
+     0,
+     -0.0025207901000976612,
+     1.2808104841313557,
+     0.043456946178779654,
+     1
+    ]
+   },
+   {
+    "matrix": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0.965926,
+     -0.258819,
+     0,
+     0,
+     0.258819,
+     0.965926,
+     0,
+     0,
+     0,
+     -29.8488,
+     1
+    ],
+    "mesh": 0
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     -20.027568817138672,
+     -20.618305206298828,
+     -102.54778289794922
+    ],
+    "max": [
+     20.531726837158203,
+     18.303237915039062,
+     28.59965705871582
+    ]
+   },
+   {
+    "min": [
+     -6.188058853149414,
+     -6.600521087646484,
+     -0.1709613800048828
+    ],
+    "max": [
+     6.188058853149414,
+     6.60052490234375,
+     19.211166381835938
+    ]
+   },
+   {
+    "min": [
+     -6.596518516540527,
+     -6.596523284912109,
+     12.470983505249023
+    ],
+    "max": [
+     4.113332748413086,
+     4.113399505615234,
+     204.1557159423828
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.53369140625
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": 0,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "normalTexture": {
+      "semantic": "normal XYZ linear",
+      "texture": 1,
+      "image": 1,
+      "fallback": 1,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   },
+   {
+    "index": 1,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 2,
+      "image": 2,
+      "fallback": 2,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "metallicRoughnessTexture": {
+      "semantic": "G roughness; B metallic; linear",
+      "texture": 4,
+      "image": 4,
+      "fallback": 4,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "normalTexture": {
+      "semantic": "normal XYZ linear",
+      "texture": 3,
+      "image": 3,
+      "fallback": 3,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "occlusionTexture": {
+      "semantic": "R occlusion linear",
+      "texture": 4,
+      "image": 4,
+      "fallback": 4,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   },
+   {
+    "index": 2,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 0,
+     "roughnessFactor": 0.53369140625
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 5,
+      "image": 5,
+      "fallback": 5,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "normalTexture": {
+      "semantic": "normal XYZ linear",
+      "texture": 6,
+      "image": 6,
+      "fallback": 6,
+      "sampler": null,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   [],
+   [],
+   []
+  ],
+  "texture_count": 7,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 2758382,
+    "sha256": "4d3ed1207d69abb25db52b899e68691213beb1b14c36d27f6fce86483998b4c1",
+    "dimensions": [
+     1500,
+     1500
+    ],
+    "format": "PNG"
+   },
+   {
+    "index": 1,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 2814419,
+    "sha256": "c127a4d73b96044e5597c93029d1260fb4497571727d91682f28efb796f55cd6",
+    "dimensions": [
+     1500,
+     1500
+    ],
+    "format": "PNG"
+   },
+   {
+    "index": 2,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 16232663,
+    "sha256": "26b9ee1a879db7675f318abfd1de0ece16d02f35cdfb41cf62233137bdc1bae0",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "PNG"
+   },
+   {
+    "index": 3,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 23966777,
+    "dimensions": [
+     4096,
+     4096
+    ]
+   },
+   {
+    "index": 4,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 25915,
+    "sha256": "b5c604ceed1484cbe7d1f50122f4d6ccac17a8499f0eb33c16319dc078e70524",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "PNG"
+   },
+   {
+    "index": 5,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 10956524,
+    "sha256": "43ec8287ba4085fef503dda16e2f3cc97fe0e4b64bde05806d1e2aeea5ec2a96",
+    "dimensions": [
+     3000,
+     3000
+    ],
+    "format": "PNG"
+   },
+   {
+    "index": 6,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 16070131,
+    "sha256": "f7fa936983a8a55c153faf2d9ae15f02b0f18fb44bab821ace1afcf6542faee6",
+    "dimensions": [
+     3000,
+     3000
+    ],
+    "format": "PNG"
+   }
+  ],
+  "primitive_materials": [
+   0,
+   1,
+   2
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [],
+  "primitive_count": 3,
+  "accessor_formats": [
+   {
+    "NORMAL": 5126,
+    "POSITION": 5126,
+    "TEXCOORD_0": 5126
+   },
+   {
+    "NORMAL": 5126,
+    "POSITION": 5126,
+    "TEXCOORD_0": 5126
+   },
+   {
+    "NORMAL": 5126,
+    "POSITION": 5126,
+    "TEXCOORD_0": 5126
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "Models/pet_bed.glb",
+  "category": "Models",
+  "format": "GLB",
+  "bytes": 12175192,
+  "sha256": "f030260592c7e604f58a23834894e16752489fedd9bec050a299fd88e4aa0838",
+  "mesh_count": 1,
+  "object_count": 2,
+  "instance_count": 1,
+  "triangles": 12448,
+  "instance_triangles": 12448,
+  "render_vertex_entries": 6659,
+  "geometry_vertices": "NOT_MEASURED",
+  "components": "NOT_MEASURED",
+  "units": "glTF metres, right-handed Y-up",
+  "nodes": [
+   {
+    "mesh": 0,
+    "translation": [
+     0,
+     0,
+     -0.0005372166633605957
+    ]
+   },
+   {
+    "children": [
+     0
+    ],
+    "scale": [
+     100,
+     100,
+     100
+    ]
+   }
+  ],
+  "local_bounds": [
+   {
+    "min": [
+     -0.5019623041152954,
+     -5.2122793192665995e-08,
+     -0.5013713240623474
+    ],
+    "max": [
+     0.5019626021385193,
+     0.43296465277671814,
+     0.5024457573890686
+    ]
+   }
+  ],
+  "attributes": [
+   "NORMAL",
+   "POSITION",
+   "TEXCOORD_0"
+  ],
+  "uv_sets": [
+   "TEXCOORD_0"
+  ],
+  "materials": [
+   {
+    "index": 0,
+    "alpha": "OPAQUE",
+    "double_sided": true,
+    "factors": {
+     "baseColorFactor": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "metallicFactor": 1,
+     "roughnessFactor": 1
+    },
+    "emissive_factor": [
+     0,
+     0,
+     0
+    ],
+    "alpha_cutoff": 0.5,
+    "bindings": {
+     "baseColorTexture": {
+      "semantic": "BaseColor RGB/sRGB, A/linear",
+      "texture": 2,
+      "image": 2,
+      "fallback": 2,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "metallicRoughnessTexture": {
+      "semantic": "G roughness; B metallic; linear",
+      "texture": 1,
+      "image": 1,
+      "fallback": 1,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "normalTexture": {
+      "semantic": "normal XYZ linear",
+      "texture": 0,
+      "image": 0,
+      "fallback": 0,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     },
+     "occlusionTexture": {
+      "semantic": "R occlusion linear",
+      "texture": 1,
+      "image": 1,
+      "fallback": 1,
+      "sampler": 0,
+      "texcoord": 0,
+      "transform": {},
+      "scale": 1,
+      "strength": 1
+     }
+    }
+   }
+  ],
+  "material_extensions": [
+   []
+  ],
+  "texture_count": 3,
+  "images": [
+   {
+    "index": 0,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 4153833,
+    "sha256": "0cfa02bdaf9adad9bd5b0335ff8687f2c2dc8da06123ed4b54114f64ea62d96c",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "PNG"
+   },
+   {
+    "index": 1,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 7604271,
+    "sha256": "78c23459ae33c90dc9fef869aa8ebe6ccbd3524646479dfa20bf0c9634d1dff7",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "PNG"
+   },
+   {
+    "index": 2,
+    "mime": "image/png",
+    "embedded": true,
+    "bytes": 127419,
+    "sha256": "7c13ea2ff0f106cd4aeef6d964a4a5c560ba36c06a95f407e7a9c895da3493ca",
+    "dimensions": [
+     4096,
+     4096
+    ],
+    "format": "PNG"
+   }
+  ],
+  "primitive_materials": [
+   0
+  ],
+  "skins": 0,
+  "animations": 0,
+  "morph_targets": 0,
+  "required": [],
+  "primitive_count": 1,
+  "accessor_formats": [
+   {
+    "POSITION": 5126,
+    "TEXCOORD_0": 5126,
+    "NORMAL": 5126
+   }
+  ],
+  "classification": "STRUCTURAL_ONLY"
+ },
+ {
+  "path": "Models/robot.FBX",
+  "category": "Models",
+  "format": "FBX",
+  "bytes": 29207683,
+  "sha256": "1beb0a1eac68b4d15e8b9fa559aa4e24915cb6a19423e8cf966de609ae75533f",
+  "fbx": {
+   "status": "unsupported_ascii_fbx"
+  },
+  "classification": "EXTERNAL_IMPORT_REQUIRED"
+ }
+]

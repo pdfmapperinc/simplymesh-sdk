@@ -3,6 +3,10 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from asset_corpus import historical
+
 
 
 def sha(path):
@@ -12,8 +16,8 @@ def sha(path):
 def verify(work):
     expected=json.loads(Path("progress/v7/reports/regression-sha.json").read_text())
     paths={
-        "scoop":next(Path("Test AI glb models/Low level/Scoop").glob("*.glb")),
-        "fish":next(Path("Test AI glb models/Medium level/fish-drying rack").glob("*.glb")),
+        "scoop":historical("Scoop"),
+        "fish":historical("fish"),
         "webp":work/"regress/webp/webp.glb",
         "shell":Path("out/v6/release/shell.glb"),"extension":Path("out/dist/assetopt-0.6.0-macos_arm64.zip")}
     jobs={}

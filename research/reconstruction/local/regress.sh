@@ -7,7 +7,7 @@ mkdir -p "$work" "$logs"
 cli=build/mac-arm64-cpu-release/assetopt
 worker=build/mac-arm64-cpu-release/assetopt_worker
 blender=/Applications/Blender.app/Contents/MacOS/Blender
-scoop='Test AI glb models/Low level/Scoop/meshy-2026-11-30T16-09-31-033Z.glb'
+scoop=$(python3 tools/asset_corpus.py Scoop)
 for mode in independent staged; do
     status=0
     python3 tools/run_visual_job.py --worker "$worker" --blender "$blender" "$scoop" --out "$work/$mode" --levels 2 --lod-strategy "$mode" >"$logs/$mode.jsonl" || status=$?

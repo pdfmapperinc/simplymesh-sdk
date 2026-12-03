@@ -2,6 +2,10 @@
 
 import shutil, sys
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "tools"))
+from asset_corpus import TEXTURES
+
 from collections import defaultdict
 import numpy as np
 from PIL import Image
@@ -255,7 +259,7 @@ def collect(work, archive, src, target, holdout):
     shutil.copyfile(work / "density-controls/checks.json", r / "synthetic.json")
     sources = read(Path("progress/v13/reports/source-identity.json"))
     for row in sources:
-        p = Path("Test AI glb models/Textures models") / row["path"]
+        p = TEXTURES / row["path"]
         assert row["before"] == row["after"] == digest(p)
     save(r / "source-identity.json", sources)
 
