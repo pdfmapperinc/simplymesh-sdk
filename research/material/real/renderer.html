@@ -1,0 +1,75 @@
+<!doctype html><meta charset="utf-8"><script type="importmap">
+{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}
+</script><script type="module">
+import * as THREE from "three";
+import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
+
+const renderer = new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,alpha:true});
+const side=512;
+renderer.setSize(side,side);
+renderer.setClearColor(0x191d22,0);
+document.body.append(renderer.domElement);
+
+function pixels(scene,camera) {
+  renderer.render(scene,camera);
+  const gl=renderer.getContext(), bytes=new Uint8Array(side*side*4);
+  gl.readPixels(0,0,side,side,gl.RGBA,gl.UNSIGNED_BYTE,bytes);
+  return bytes;
+}
+function metrics(ref,b) {
+  let sum=0,n=0,max=0,changed=0;
+  for(let i=0;i<b.length;i+=4) {
+    if(!ref[i+3] || !b[i+3]) continue;
+    n++; let d=0;
+    for (let c=0;c<3;c++) {let e=Math.abs(ref[i+c]-b[i+c]);sum+=e;d=Math.max(d,e);}
+    max=Math.max(max,d); changed+=Number(d>0);
+  }
+  if (!n) throw Error("no visible surface");
+  return {pixels:n, mean_rgb8:sum/(3*n),max_rgb8:max,changed};
+}
+
+window.compare = async function(url) {
+  const model=await new GLTFLoader().loadAsync(url);
+  const scene=model.scene, parser=model.parser, meshes=[];
+  const config = model.parser.json;
+  scene.traverse(mesh=>{
+    if(!mesh.isMesh)return;
+    const m=mesh.material, id=parser.associations.get(m)?.materials;
+    if(id===undefined || !m.map) return;
+    const binding=config.materials[id].pbrMetallicRoughness.baseColorTexture;
+    mesh.geometry=mesh.geometry.clone();
+    mesh.material=new THREE.MeshBasicMaterial({map:m.map,side:THREE.DoubleSide});
+    meshes.push({mesh,bind:binding,original:m.map});
+  });
+  const box=new THREE.Box3().setFromObject(scene),center=box.getCenter(new THREE.Vector3()),size=box.getSize(new THREE.Vector3());
+  const extent=Math.max(size.x,size.y,size.z)*.55;
+  const camera=new THREE.OrthographicCamera(-extent,extent,extent,-extent,.001,extent*15);
+  camera.position.copy(center).add(new THREE.Vector3(0,0,extent*4));camera.lookAt(center);
+  const source=pixels(scene,camera), panels=[renderer.domElement.toDataURL()];
+  const results={};
+  for(const [mode,sign] of [["correct",-1],["reversed",1],["scale_after_rotation",-1],["ignore_override",-1]]) {
+    for(const {mesh,bind,original} of meshes) {
+      const t=bind.extensions?.KHR_texture_transform||{},channel=(mode==="ignore_override"?undefined:t.texCoord)??bind.texCoord??0;
+      const a=mesh.geometry.getAttribute(channel?"uv"+channel:"uv");
+      const [sx,sy]=t.scale??[1,1],[ox,oy]=t.offset??[0,0],angle=sign*(t.rotation??0);
+      const data=new Float32Array(a.count*2);
+      for(let i=0;i<a.count;i++) {
+        const x=sx*a.getX(i),y=sy*a.getY(i);
+        if(mode==="scale_after_rotation") {
+          data[2*i]=ox+sx*(Math.cos(angle)*a.getX(i)-Math.sin(angle)*a.getY(i));
+          data[2*i+1]=oy+sy*(Math.sin(angle)*a.getX(i)+Math.cos(angle)*a.getY(i));
+          continue;
+        }
+        data[2*i]=ox+Math.cos(angle)*x-Math.sin(angle)*y;
+        data[2*i+1]=oy+Math.sin(angle)*x+Math.cos(angle)*y;
+      }
+      mesh.geometry.setAttribute("uv3",new THREE.BufferAttribute(data,2));
+      const tex=original.clone();tex.channel=3;tex.matrix.identity();tex.matrixAutoUpdate=false;
+      mesh.material.map=tex;mesh.material.needsUpdate=true;
+    }
+    results[mode]=metrics(source,pixels(scene,camera));
+    panels.push(renderer.domElement.toDataURL());
+  }
+  return {metrics:results,panels,version:THREE.REVISION,bindings:meshes.map(v=>v.bind)};
+}
+</script>

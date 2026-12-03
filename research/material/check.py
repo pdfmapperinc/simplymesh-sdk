@@ -64,7 +64,7 @@ def metrics(diff):
     )
 
 
-def evaluate(src, dst, work):
+def evaluate(src, dst, work, linear_pbr=False):
     native = read(work / "cast.json")
     n = native["size"]
     keys = read(work / "keys.json")
@@ -92,10 +92,15 @@ def evaluate(src, dst, work):
         oldmat = target.d["materials"][mat]
         newmat = out.d["materials"][mat]
         pbr = newmat["pbrMetallicRoughness"]
-        assert {k: v for k, v in oldmat.items() if k != "pbrMetallicRoughness"} == {
-            k: v for k, v in newmat.items() if k != "pbrMetallicRoughness"
+        metadata_skip = (
+            {"pbrMetallicRoughness", "occlusionTexture"} if linear_pbr else {"pbrMetallicRoughness"}
+        )
+        assert {k: v for k, v in oldmat.items() if k not in metadata_skip} == {
+            k: v for k, v in newmat.items() if k not in metadata_skip
         }
-        skip = ("baseColorTexture", "baseColorFactor")
+        skip = {"baseColorTexture", "baseColorFactor"}
+        if linear_pbr:
+            skip.add("metallicRoughnessTexture")
         assert {k: v for k, v in oldmat["pbrMetallicRoughness"].items() if k not in skip} == {
             k: v for k, v in pbr.items() if k not in skip
         }

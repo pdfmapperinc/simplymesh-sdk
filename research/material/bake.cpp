@@ -1,4 +1,5 @@
 #include "material.hpp"
+#include "linear_maps.hpp"
 #include "xatlas.h"
 #include <memory>
 #if defined(_WIN32)
@@ -176,6 +177,8 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
          "stale_mapping");
     int n = plan.at("size");
     need(n == 32 || n == 64 || n == 128 || n == 256 || n == 512, "atlas_limit");
+    const bool linear_pbr = plan.value("linear_pbr", false);
+    need(!linear_pbr || n <= 128, "linear_atlas_limit");
     bool unwrap = plan.at("strategy") == "new";
     need(unwrap || plan.at("strategy") == "reuse", "unsupported_plan");
     need(fs::file_size(src) < 32 * 1024 * 1024 && fs::file_size(dst) < 32 * 1024 * 1024, "glb_limit");
@@ -221,7 +224,8 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                 if (int(inst.mesh) == mi)
                     nodes.push_back(int(inst.node));
             need(!nodes.empty() && (sha == revision || nodes.size() == 1), "projected_instances_unsupported");
-            Paint texture = paint(original, mat);
+            Paint texture = paint(original, mat, linear_pbr);
+            LinearMaps linear_maps(original, mat, n, linear_pbr);
             auto before_wedges = pr.wedge_count;
             auto uv = layout(pr, unwrap, n, budget);
             std::vector<Pixel> pixels(n * n);
@@ -324,6 +328,8 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                         p.distance = hit.distance;
                         t0 = Clock::now();
                         RGBA col = shade(original, index.faces[hit.id], hit.weights, texture);
+                        if (linear_pbr)
+                            linear_maps.sample_at(x + n * y, original, index.faces[hit.id], hit.weights);
                         sample_ms += ms(t0);
                         t0 = Clock::now();
                         for (int k = 0; k < 4; ++k)
@@ -354,6 +360,7 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                 }
             for (int i : uncertain) {
                 pixels[i].state = 3;
+                linear_maps.clear_pixel(i);
                 pixels[i].source = -1;
                 pixels[i].reason =
                     reasons.emplace("adjacent_component_conflict", int(reasons.size() + 1)).first->second;
@@ -387,6 +394,7 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                         }
                     if (source >= 0 && !tie) {
                         p.state = 5;
+                        linear_maps.copy_pixel(x + n * y, source);
                         p.chart = before[source].chart;
                         std::copy_n(img.bytes.begin() + 4 * source, 4, img.bytes.begin() + 4 * (x + n * y));
                     }
@@ -452,6 +460,8 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
             auto &pbr = doc["materials"][mat]["pbrMetallicRoughness"];
             pbr["baseColorFactor"] = {1, 1, 1, 1};
             pbr["baseColorTexture"] = {{"index", binding}, {"texCoord", 0}};
+            if (linear_pbr)
+                linear_maps.append(out, mat, samp);
             for (auto &a : pr.attributes)
                 if (a.semantic == "COLOR_0")
                     for (auto &v : a.values)

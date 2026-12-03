@@ -71,12 +71,13 @@ struct Image {
 struct Paint {
     Image image;
     int set = 0, wrapS = 10497, wrapT = 10497;
-    bool nearest = false;
+    bool nearest = false, linear_data = false;
     UV scale{1, 1}, offset{0, 0};
     double rotation = 0;
     RGBA factor = RGBA::Ones();
 };
-Paint paint(const GlbAsset &asset, int mat);
+Paint paint(const GlbAsset &asset, int mat, bool linear_pbr = false);
+Paint texture_binding(const GlbAsset &asset, const J &binding, bool linear_data);
 UV image_uv(const Paint &paint, UV uv);
 RGBA sample(const Paint &paint, UV uv);
 RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &paint, UV *corner_uv = nullptr);

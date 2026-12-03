@@ -118,7 +118,11 @@
        "tiling": false,
        "negative_winding_faces": 10531,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 17,
@@ -158,6 +162,7 @@
    "boundary_edges": 27,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -286,7 +291,11 @@
        "tiling": false,
        "negative_winding_faces": 10516,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 14,
@@ -326,6 +335,7 @@
    "boundary_edges": 70,
    "nonmanifold_edges": 5,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -454,7 +464,11 @@
        "tiling": false,
        "negative_winding_faces": 10469,
        "zero_area_faces": 1,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 2,
@@ -494,6 +508,9 @@
    "boundary_edges": 74,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -622,7 +639,11 @@
        "tiling": false,
        "negative_winding_faces": 9650,
        "zero_area_faces": 2,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 20,
@@ -662,6 +683,9 @@
    "boundary_edges": 911,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -790,7 +814,11 @@
        "tiling": false,
        "negative_winding_faces": 10101,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 18,
@@ -830,6 +858,7 @@
    "boundary_edges": 533,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -958,7 +987,11 @@
        "tiling": false,
        "negative_winding_faces": 9969,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 72,
@@ -998,6 +1031,7 @@
    "boundary_edges": 317,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -1126,7 +1160,11 @@
        "tiling": false,
        "negative_winding_faces": 10284,
        "zero_area_faces": 2,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 71,
@@ -1166,6 +1204,9 @@
    "boundary_edges": 78,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -1294,7 +1335,11 @@
        "tiling": false,
        "negative_winding_faces": 10375,
        "zero_area_faces": 1,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 55,
@@ -1334,6 +1379,9 @@
    "boundary_edges": 162,
    "nonmanifold_edges": 2,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -1462,7 +1510,11 @@
        "tiling": false,
        "negative_winding_faces": 9380,
        "zero_area_faces": 4,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 117,
@@ -1502,6 +1554,9 @@
    "boundary_edges": 936,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -1630,7 +1685,11 @@
        "tiling": false,
        "negative_winding_faces": 16183,
        "zero_area_faces": 1,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 6,
@@ -1670,6 +1729,9 @@
    "boundary_edges": 478,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -1798,7 +1860,14 @@
        "tiling": false,
        "negative_winding_faces": 10729,
        "zero_area_faces": 5,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": [
+         4201,
+         4300
+        ]
+       }
       }
      },
      "components": 3,
@@ -1838,6 +1907,10 @@
    "boundary_edges": 215,
    "nonmanifold_edges": 2,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout",
+    "positive_overlap_witness"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -1966,7 +2039,11 @@
        "tiling": false,
        "negative_winding_faces": 10722,
        "zero_area_faces": 2,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 4,
@@ -2006,6 +2083,9 @@
    "boundary_edges": 912,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -2134,7 +2214,11 @@
        "tiling": false,
        "negative_winding_faces": 10714,
        "zero_area_faces": 1,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 1,
@@ -2174,6 +2258,9 @@
    "boundary_edges": 900,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -2302,7 +2389,11 @@
        "tiling": false,
        "negative_winding_faces": 10316,
        "zero_area_faces": 2,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 85,
@@ -2342,6 +2433,9 @@
    "boundary_edges": 1038,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -2470,7 +2564,11 @@
        "tiling": false,
        "negative_winding_faces": 10497,
        "zero_area_faces": 1,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 9,
@@ -2510,6 +2608,9 @@
    "boundary_edges": 18,
    "nonmanifold_edges": 14,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -2638,7 +2739,11 @@
        "tiling": false,
        "negative_winding_faces": 15349,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 1,
@@ -2678,6 +2783,7 @@
    "boundary_edges": 25,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -2806,7 +2912,11 @@
        "tiling": false,
        "negative_winding_faces": 10530,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 1,
@@ -2846,6 +2956,7 @@
    "boundary_edges": 14,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -2974,7 +3085,11 @@
        "tiling": false,
        "negative_winding_faces": 10527,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 1,
@@ -3014,6 +3129,7 @@
    "boundary_edges": 5,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -3142,7 +3258,11 @@
        "tiling": false,
        "negative_winding_faces": 10273,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 27,
@@ -3182,6 +3302,7 @@
    "boundary_edges": 212,
    "nonmanifold_edges": 3,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -3310,7 +3431,11 @@
        "tiling": false,
        "negative_winding_faces": 10429,
        "zero_area_faces": 9,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 6,
@@ -3350,6 +3475,9 @@
    "boundary_edges": 521,
    "nonmanifold_edges": 2,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -3478,7 +3606,11 @@
        "tiling": false,
        "negative_winding_faces": 7551,
        "zero_area_faces": 1,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 224,
@@ -3518,6 +3650,9 @@
    "boundary_edges": 2495,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "SUPPORTED",
     "reasons": {
@@ -3644,7 +3779,11 @@
        "tiling": false,
        "negative_winding_faces": 10391,
        "zero_area_faces": 2,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 28,
@@ -3684,6 +3823,9 @@
    "boundary_edges": 135,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -3812,7 +3954,11 @@
        "tiling": false,
        "negative_winding_faces": 10543,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 1,
@@ -3852,6 +3998,7 @@
    "boundary_edges": 9,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -3980,7 +4127,11 @@
        "tiling": false,
        "negative_winding_faces": 10550,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 1,
@@ -4020,6 +4171,7 @@
    "boundary_edges": 10,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -4148,7 +4300,11 @@
        "tiling": false,
        "negative_winding_faces": 10566,
        "zero_area_faces": 0,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 1,
@@ -4188,6 +4344,7 @@
    "boundary_edges": 12,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {
@@ -4316,7 +4473,11 @@
        "tiling": false,
        "negative_winding_faces": 10566,
        "zero_area_faces": 1,
-       "positive_overlap_pairs": "NOT_MEASURED"
+       "positive_overlap_pairs": "NOT_MEASURED",
+       "bounded_overlap": {
+        "anchors": 24,
+        "witness": null
+       }
       }
      },
      "components": 1,
@@ -4356,6 +4517,9 @@
    "boundary_edges": 13,
    "nonmanifold_edges": 0,
    "degenerate_triangles": 0,
+   "reuse_raster_observations": [
+    "degenerate_uv_in_original_layout"
+   ],
    "admission_v12": {
     "status": "RESOURCE_LIMIT",
     "reasons": {

@@ -78,12 +78,16 @@ def cycles(source, target, candidate, work):
     return results, round(1000 * (time.monotonic() - start), 2)
 
 
-def one(source, target, work, strategy, size, project=False, lod=None, diagnostic_export=False):
+def one(
+    source, target, work, strategy, size, project=False, lod=None, diagnostic_export=False, linear_pbr=False
+):
     if not __debug__:
         raise RuntimeError("Independent QA requires Python assertions enabled")
     work.mkdir(parents=True, exist_ok=False)
     before = [digest(source), digest(target)]
     packet = dict(source_sha=before[0], target_sha=before[1], size=size, strategy=strategy, project=project)
+    if linear_pbr:
+        packet["linear_pbr"] = True
     if diagnostic_export:
         packet["diagnostic_export"] = True
     save(work / "plan.json", dict(packet, cancel_file=str(work / "cancel")))
@@ -117,7 +121,12 @@ def one(source, target, work, strategy, size, project=False, lod=None, diagnosti
         hashes = before + [digest(candidate)]
         assert hashes[-1] == native["candidate_sha"]
         t = time.monotonic()
-        row["material"] = evaluate(source, target, stage)
+        row["material"] = evaluate(source, target, stage, linear_pbr=linear_pbr)
+        if linear_pbr:
+            from pbr.qa import evaluate as linear_qa
+
+            row["linear_pbr"] = linear_qa(source, target, stage)
+            row["violations"] += row["linear_pbr"]["violations"]
         row["material_qa_ms"] = 1000 * (time.monotonic() - t)
         row["violations"] += row["material"]["violations"]
         quality = geometry([CLI, "quality", target, candidate])
@@ -175,6 +184,12 @@ def one(source, target, work, strategy, size, project=False, lod=None, diagnosti
         row["cycles"], row["visual_ms"] = cycles(source, target, candidate, work)
         if not all(v["passed"] for suite in row["cycles"].values() for v in suite.values()):
             row["violations"].append("cycles")
+        if linear_pbr:
+            from pbr.lighting import compare
+
+            row["alternate_lighting"] = compare(BLENDER, source, candidate, work / "light-rotated")
+            if not row["alternate_lighting"]["passed"]:
+                row["violations"].append("alternate_lighting")
         row["candidate_bytes"] = candidate.stat().st_size
         if not row["violations"]:
             verified = dict(passed=True, hashes=hashes)

@@ -47,17 +47,17 @@ std::vector<std::byte> png(const Image &im) {
     out.resize(n);
     return out;
 }
-Paint paint(const GlbAsset &asset, int id) {
+Paint paint(const GlbAsset &asset, int id, bool linear_pbr) {
     need(id >= 0, "implicit_material_unsupported");
     const auto &d = asset.document;
     const auto &mat = d.at("materials").at(id);
     auto mode = mat.value("alphaMode", std::string("OPAQUE"));
     need(mode == "OPAQUE" || mode == "MASK", "unsupported_alpha");
-    need(!mat.contains("extensions") && !mat.contains("normalTexture") && !mat.contains("occlusionTexture") &&
-             !mat.contains("emissiveTexture"),
+    need(!mat.contains("extensions") && !mat.contains("normalTexture") &&
+             (linear_pbr || !mat.contains("occlusionTexture")) && !mat.contains("emissiveTexture"),
          "unsupported_material_channel");
     const auto pbr = mat.value("pbrMetallicRoughness", J::object());
-    need(!pbr.contains("metallicRoughnessTexture"), "unsupported_pbr_texture");
+    need(linear_pbr || !pbr.contains("metallicRoughnessTexture"), "unsupported_pbr_texture");
     Paint out;
     if (pbr.contains("baseColorFactor"))
         for (int i = 0; i < 4; ++i)
@@ -67,7 +67,14 @@ Paint paint(const GlbAsset &asset, int id) {
         out.set = -1;
         return out;
     }
-    const auto &bind = pbr.at("baseColorTexture");
+    auto texture = texture_binding(asset, pbr.at("baseColorTexture"), false);
+    texture.factor = out.factor;
+    return texture;
+}
+Paint texture_binding(const GlbAsset &asset, const J &bind, bool linear_data) {
+    const auto &d = asset.document;
+    Paint out;
+    out.linear_data = linear_data;
     out.set = bind.value("texCoord", 0);
     if (bind.contains("extensions")) {
         const auto &ext = bind.at("extensions");
@@ -122,7 +129,7 @@ RGBA sample(const Paint &p, UV uv) {
         RGBA out;
         for (int j = 0; j < 4; ++j) {
             double v = im.bytes[i + j] / 255.;
-            out[j] = j == 3 ? v : to_linear(v);
+            out[j] = (j == 3 || p.linear_data) ? v : to_linear(v);
         }
         return out;
     };
@@ -158,6 +165,8 @@ RGBA shade(const GlbAsset &asset, const Face &f, const V &bary, const Paint &p, 
     }
     if (corner_uv)
         *corner_uv = uv;
+    if (p.linear_data)
+        return sample(p, uv);
     return sample(p, uv).cwiseProduct(tint).cwiseProduct(p.factor);
 }
 } // namespace material
