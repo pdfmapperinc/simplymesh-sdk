@@ -44,6 +44,22 @@ int main(int argc, char **argv) {
                           {"image_pixel_edge_xy", {image.x() * texture.image.w, image.y() * texture.image.h}},
                           {"rgba", vec(color)}});
                 }
+                if (req.value("diagnostic", false)) {
+                    row["reason"] = m.reason;
+                    row["cage"] = .30 * face.h;
+                    for (bool ray : {true, false}) {
+                        auto &list = row[ray ? "rays" : "closest"] = J::array();
+                        auto hits = index.query(point, face.normal, .30 * face.h, ray);
+                        for (size_t h = 0; h < std::min<size_t>(hits.size(), 16); ++h) {
+                            const auto &hit = hits[h];
+                            const auto &f = index.faces[hit.id];
+                            list.push_back({{"triangle", hit.id}, {"distance", hit.distance}, {"bary", vec(hit.weights)},
+                                 {"normal", vec(f.normal)}, {"dot", face.normal.dot(f.normal)}, {"material", f.mat},
+                                 {"component", f.component}, {"wedges", f.wedge}});
+                        }
+                        row[ray ? "ray_count" : "closest_count"] = hits.size();
+                    }
+                }
                 rows.push_back(row);
             }
             std::cout << rows.dump() << "\n";

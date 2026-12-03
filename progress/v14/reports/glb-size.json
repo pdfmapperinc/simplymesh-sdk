@@ -1,0 +1,170 @@
+{
+ "source": {
+  "file": 461632,
+  "header_and_chunk_headers": 28,
+  "json_chunk": 1680,
+  "bin_chunk": 459924,
+  "accessors": {
+   "NORMAL": {
+    "view": 3,
+    "count": 6069,
+    "component": 5120,
+    "normalized": true,
+    "type": "VEC3",
+    "stride": 4,
+    "bytes": 24276
+   },
+   "POSITION": {
+    "view": 1,
+    "count": 6069,
+    "component": 5123,
+    "normalized": false,
+    "type": "VEC3",
+    "stride": 8,
+    "bytes": 48552
+   },
+   "TEXCOORD_0": {
+    "view": 2,
+    "count": 6069,
+    "component": 5123,
+    "normalized": true,
+    "type": "VEC2",
+    "stride": 4,
+    "bytes": 24276
+   },
+   "indices": {
+    "view": 4,
+    "count": 31590,
+    "component": 5123,
+    "normalized": false,
+    "type": "SCALAR",
+    "stride": null,
+    "bytes": 63180
+   }
+  },
+  "views": [
+   {
+    "id": 0,
+    "offset": 0,
+    "bytes": 299638,
+    "consumed": true
+   },
+   {
+    "id": 1,
+    "offset": 299640,
+    "bytes": 48552,
+    "consumed": true
+   },
+   {
+    "id": 2,
+    "offset": 348192,
+    "bytes": 24276,
+    "consumed": true
+   },
+   {
+    "id": 3,
+    "offset": 372468,
+    "bytes": 24276,
+    "consumed": true
+   },
+   {
+    "id": 4,
+    "offset": 396744,
+    "bytes": 63180,
+    "consumed": true
+   }
+  ],
+  "images": [
+   [
+    0,
+    299638
+   ]
+  ],
+  "unreferenced_views": 0,
+  "alignment_or_unclaimed": 2
+ },
+ "lod0": {
+  "file": 513264,
+  "header_and_chunk_headers": 28,
+  "json_chunk": 1564,
+  "bin_chunk": 511672,
+  "accessors": {
+   "NORMAL": {
+    "view": 2,
+    "count": 5542,
+    "component": 5126,
+    "normalized": false,
+    "type": "VEC3",
+    "stride": null,
+    "bytes": 66504
+   },
+   "POSITION": {
+    "view": 1,
+    "count": 5542,
+    "component": 5123,
+    "normalized": false,
+    "type": "VEC3",
+    "stride": 8,
+    "bytes": 44336
+   },
+   "TEXCOORD_0": {
+    "view": 3,
+    "count": 5542,
+    "component": 5126,
+    "normalized": false,
+    "type": "VEC2",
+    "stride": null,
+    "bytes": 44336
+   },
+   "indices": {
+    "view": 0,
+    "count": 28428,
+    "component": 5123,
+    "normalized": false,
+    "type": "SCALAR",
+    "stride": null,
+    "bytes": 56856
+   }
+  },
+  "views": [
+   {
+    "id": 0,
+    "offset": 0,
+    "bytes": 56856,
+    "consumed": true
+   },
+   {
+    "id": 1,
+    "offset": 56856,
+    "bytes": 44336,
+    "consumed": true
+   },
+   {
+    "id": 2,
+    "offset": 101192,
+    "bytes": 66504,
+    "consumed": true
+   },
+   {
+    "id": 3,
+    "offset": 167696,
+    "bytes": 44336,
+    "consumed": true
+   },
+   {
+    "id": 4,
+    "offset": 212032,
+    "bytes": 299638,
+    "consumed": true
+   }
+  ],
+  "images": [
+   [
+    4,
+    299638
+   ]
+  ],
+  "unreferenced_views": 0,
+  "alignment_or_unclaimed": 2
+ }
+}

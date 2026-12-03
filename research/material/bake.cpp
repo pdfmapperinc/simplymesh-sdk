@@ -50,7 +50,7 @@ struct Layout {
     double chart_ms = 0, pack_ms = 0;
 };
 static double edge(UV a, UV b) { return a.x() * b.y() - a.y() * b.x(); }
-static Layout layout(Primitive &p, bool unwrap, int n, Budget &budget) {
+static Layout layout(Primitive &p, bool unwrap, int n, Budget &budget, int pack_padding = 3) {
     Layout l;
     auto *uv0 = p.attribute("TEXCOORD_0");
     need(uv0, "target_uv0_missing");
@@ -109,7 +109,7 @@ static Layout layout(Primitive &p, bool unwrap, int n, Budget &budget) {
     l.chart_ms = ms(t);
     xatlas::PackOptions options{};
     options.resolution = n;
-    options.padding = 3;
+    options.padding = pack_padding;
     options.bruteForce = true;
     t = Clock::now();
     xatlas::PackCharts(a.get(), options);
@@ -176,7 +176,16 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
              revision == plan.at("target_sha").get<std::string>(),
          "stale_mapping");
     int n = plan.at("size");
-    need(n == 32 || n == 64 || n == 128 || n == 256 || n == 512, "atlas_limit");
+    const bool density = plan.value("density_study", false);
+    need(n == 32 || n == 64 || n == 128 || n == 256 || n == 512 || (density && (n == 1024 || n == 2048)), "atlas_limit");
+    const int layout_size = density ? plan.value("layout_size", n) : n;
+    const int pad = density ? plan.value("padding_radius", 3) : 3;
+    const int pack_pad = density ? plan.value("pack_padding", 3) : 3;
+    need(layout_size >= 32 && layout_size <= n && (layout_size & (layout_size - 1)) == 0, "layout_size");
+    need(pad >= 1 && pad <= 6 && pack_pad >= 1 && pack_pad <= 6, "padding_limit");
+    if (density && n > 512)
+        need(144ull * 1024 * 1024 + 80ull * n * n <= size_t(budget.memory_mib) * 1024 * 1024,
+             "atlas_memory_preflight");
     const bool linear_pbr = plan.value("linear_pbr", false);
     need(!linear_pbr || n <= 128, "linear_atlas_limit");
     bool unwrap = plan.at("strategy") == "new";
@@ -237,7 +246,9 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
             Paint texture = paint(original, mat, linear_pbr);
             LinearMaps linear_maps(original, mat, n, linear_pbr);
             auto before_wedges = pr.wedge_count;
-            auto uv = layout(pr, unwrap, n, budget);
+            auto uv = layout(pr, unwrap, layout_size, budget, pack_pad);
+            if (density)
+                store(uv.charts, dir / ("p" + std::to_string(primitive_no - 1) + ".charts.json"));
             std::vector<Pixel> pixels(n * n);
             Image img{n, n, std::vector<unsigned char>(4 * n * n)};
             double ray_ms = 0, query_ms = 0, sample_ms = 0, encode_ms = 0, distortion_max = 1,
@@ -351,8 +362,9 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                     ++subpixel;
             }
             // Veto a projected discontinuity within a connected target chart.
-            std::set<int> uncertain;
-            for (int y = 0; y < n; ++y)
+            std::vector<unsigned char> uncertain(pixels.size());
+            for (int y = 0; y < n; ++y) {
+                if (y % 32 == 0) budget.check();
                 for (int x = 0; x < n; ++x) {
                     int i = x + n * y;
                     for (int j : {x + 1 < n ? i + 1 : -1, y + 1 < n ? i + n : -1}) {
@@ -361,14 +373,16 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                             continue;
                         if (index.faces[pixels[i].source].component !=
                             index.faces[pixels[j].source].component) {
-                            uncertain.insert(i);
-                            uncertain.insert(j);
+                            uncertain[i] = 1;
+                            uncertain[j] = 1;
                             pixels[i].other_hypothesis = pixels[j].source;
                             pixels[j].other_hypothesis = pixels[i].source;
                         }
                     }
                 }
-            for (int i : uncertain) {
+            }
+            for (int i = 0; i < n * n; ++i) {
+                if (!uncertain[i]) continue;
                 pixels[i].state = 3;
                 linear_maps.clear_pixel(i);
                 pixels[i].source = -1;
@@ -378,37 +392,41 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
             }
             double raster_ms = ms(start) - query_ms - sample_ms - encode_ms;
             tick = Clock::now();
-            auto before = pixels;
-            for (int y = 0; y < n; ++y)
+            int padding_ties = 0;
+            // Padding is never a donor. Preserve the original interior in-place, including unknowns.
+            for (int y = 0; y < n; ++y) {
+                if (y % 32 == 0) budget.check();
                 for (int x = 0; x < n; ++x) {
                     auto &p = pixels[x + n * y];
                     if (p.state)
                         continue;
-                    int best = 10, source = -1;
+                    int best = pad * pad + 1, source = -1;
                     bool tie = false;
-                    for (int dy = -3; dy <= 3; ++dy)
-                        for (int dx = -3; dx <= 3; ++dx) {
+                    for (int dy = -pad; dy <= pad; ++dy)
+                        for (int dx = -pad; dx <= pad; ++dx) {
                             int xx = x + dx, yy = y + dy, d = dx * dx + dy * dy;
-                            if (xx < 0 || xx >= n || yy < 0 || yy >= n || d > 9 || d > best)
+                            if (xx < 0 || xx >= n || yy < 0 || yy >= n || d > pad * pad || d > best)
                                 continue;
                             int j = xx + n * yy;
-                            auto other = before[j];
+                            const auto &other = pixels[j];
                             if (other.state != 1 && other.state != 2)
                                 continue;
                             if (d < best) {
                                 best = d;
                                 source = j;
                                 tie = false;
-                            } else if (other.chart != before[source].chart)
+                            } else if (other.chart != pixels[source].chart)
                                 tie = true;
                         }
+                    padding_ties += tie;
                     if (source >= 0 && !tie) {
                         p.state = 5;
                         linear_maps.copy_pixel(x + n * y, source);
-                        p.chart = before[source].chart;
+                        p.chart = pixels[source].chart;
                         std::copy_n(img.bytes.begin() + 4 * source, 4, img.bytes.begin() + 4 * (x + n * y));
                     }
                 }
+            }
             double padding_ms = ms(tick);
             std::array<int, 7> states{};
             for (const auto &p : pixels)
@@ -454,6 +472,16 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
                                             {"sample_ms", sample_ms},
                                             {"padding_ms", padding_ms},
                                             {"ok", ok}});
+            if (density) {
+                auto &stats = report["primitives"].back();
+                stats["layout_size"] = layout_size;
+                stats["pack_padding"] = pack_pad;
+                stats["padding_radius"] = pad;
+                stats["padding_conflicts"] = padding_ties;
+                // A chart with some pixels does not prove that each face has a sample.
+                if (subpixel > 0) ok = false;
+                stats["ok"] = ok;
+            }
             if (!ok)
                 report["accepted_mapping"] = false;
             int image = int(out.images.size());
