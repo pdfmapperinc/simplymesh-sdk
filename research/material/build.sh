@@ -17,7 +17,7 @@ case "$config" in
 esac
 mkdir -p "$out"
 cxx=${CXX:-c++}
-"$cxx" -std=c++20 "$@" -I"$atlas" -c "$atlas/xatlas.cpp" -o "$out/xatlas.o"
+"$cxx" -std=c++20 "$@" -fno-fast-math -ffp-contract=off -I"$atlas" -c "$atlas/xatlas.cpp" -o "$out/xatlas.o"
 "$cxx" -std=c++20 "$@" -fno-fast-math -ffp-contract=off \
   -I"$atlas" -I.deps/feature-v9/eigen-5.0.1 -Isdk/include -Isdk/src/pipeline \
   -I"$prefix/vcpkg_installed/arm64-osx/include" -I/opt/homebrew/include \

@@ -178,13 +178,15 @@ Mapping Source::map(const Face &target, const V &p, bool allowed, double *ray_ms
     Hit best = compatible.front();
     if (std::abs(best.distance) > opposite * .8)
         return {"AMBIGUOUS", "opposite_sheet_in_cage", best, int(hits.size()), opposite_id};
-    for(const auto& hit:hits){
-        if(hit.id==best.id)continue;
-        const auto& other=faces[hit.id];const auto& first=faces[best.id];
-        bool independent=other.node!=first.node || other.mesh!=first.mesh || other.prim!=first.prim ||
-                         other.component!=first.component;
-        if(independent && other.normal.dot(target.normal)>=.85)
-            return {"AMBIGUOUS","independent_codirected_sheet",best,int(hits.size()),hit.id};
+    for (const auto &hit : hits) {
+        if (hit.id == best.id)
+            continue;
+        const auto &other = faces[hit.id];
+        const auto &first = faces[best.id];
+        bool independent = other.node != first.node || other.mesh != first.mesh || other.prim != first.prim ||
+                           other.component != first.component;
+        if (independent && other.normal.dot(target.normal) >= .85)
+            return {"AMBIGUOUS", "independent_codirected_sheet", best, int(hits.size()), hit.id};
     }
     for (size_t i = 1; i < compatible.size(); ++i) {
         Hit other = compatible[i];

@@ -132,10 +132,10 @@ class Raw:
             "ij,ijk->ik", w, a["TEXCOORD_" + str(tf.get("texCoord", bind.get("texCoord", 0)))][tri]
         )
         t = tf.get("rotation", 0)
-        scaled=uv*tf.get("scale",[1,1])
+        scaled = uv * tf.get("scale", [1, 1])
         # Express rotation in Cartesian Y-up coordinates, then convert back to image T-down.
-        cartesian=(scaled[:,0]-1j*scaled[:,1])*np.exp(1j*t)
-        uv=np.column_stack((cartesian.real,-cartesian.imag))+tf.get("offset",[0,0])
+        cartesian = (scaled[:, 0] - 1j * scaled[:, 1]) * np.exp(1j * t)
+        uv = np.column_stack((cartesian.real, -cartesian.imag)) + tf.get("offset", [0, 0])
         img = self.image(
             tex.get("extensions", {}).get("EXT_texture_webp", {}).get("source", tex.get("source"))
         )[0]

@@ -57,7 +57,11 @@ def coverage(uv, n, ids, grid):
 
 
 def metrics(diff):
-    return dict(max=float(diff.max(initial=0)), p95=float(np.quantile(diff, 0.95)) if diff.size else 0.0, p99=float(np.quantile(diff,.99)) if diff.size else 0.0)
+    return dict(
+        max=float(diff.max(initial=0)),
+        p95=float(np.quantile(diff, 0.95)) if diff.size else 0.0,
+        p99=float(np.quantile(diff, 0.99)) if diff.size else 0.0,
+    )
 
 
 def evaluate(src, dst, work):
@@ -171,9 +175,15 @@ def evaluate(src, dst, work):
                 rgb_linear=metrics(np.abs(linear(atlas[covered][which, :3] / 255.0) - rgba[which, :3])),
                 near_edges=metrics(diff[sel & (np.min(weights, axis=1) < 0.03), :3]),
                 surface_rgb=metrics(diff[sel, :3]),
-                worst_samples=[dict(triangle=int(tri[j]),bary=weights[j].tolist(),
-                         reference=ref[j].tolist(),atlas=observed[j].tolist())
-                         for j in np.flatnonzero(sel)[np.argsort(diff[sel,:3].max(1))[-3:][::-1]]],
+                worst_samples=[
+                    dict(
+                        triangle=int(tri[j]),
+                        bary=weights[j].tolist(),
+                        reference=ref[j].tolist(),
+                        atlas=observed[j].tolist(),
+                    )
+                    for j in np.flatnonzero(sel)[np.argsort(diff[sel, :3].max(1))[-3:][::-1]]
+                ],
             )
         cutoff = oldmat.get("alphaCutoff", 0.5)
         flips = (

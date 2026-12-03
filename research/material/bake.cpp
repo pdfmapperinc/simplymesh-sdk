@@ -1,7 +1,13 @@
 #include "material.hpp"
 #include "xatlas.h"
 #include <memory>
-#if defined(__APPLE__)
+#if defined(_WIN32)
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#include <psapi.h>
+#else
 #include <sys/resource.h>
 #endif
 #include <bit>
@@ -11,18 +17,29 @@ namespace fs = std::filesystem;
 struct Budget {
     fs::path cancel;
     Clock::time_point start;
-    static bool within_memory() {
-#if defined(__APPLE__)
-        struct rusage memory{};
-        return getrusage(RUSAGE_SELF, &memory) == 0 && memory.ru_maxrss < 512ll * 1024 * 1024;
+    int timeout_ms;
+    int memory_mib;
+    bool within_memory() const {
+        const long long cap = static_cast<long long>(memory_mib) * 1024 * 1024;
+#if defined(_WIN32)
+        PROCESS_MEMORY_COUNTERS usage{};
+        return GetProcessMemoryInfo(GetCurrentProcess(), &usage, sizeof(usage)) &&
+               usage.PeakWorkingSetSize < static_cast<SIZE_T>(cap);
 #else
-        return true; // The structural limits also apply on other hosts.
+        struct rusage usage{};
+#if defined(__APPLE__)
+        constexpr long long unit = 1;
+#else
+        constexpr long long unit = 1024;
+#endif
+        return getrusage(RUSAGE_SELF, &usage) == 0 && usage.ru_maxrss * unit < cap;
 #endif
     }
-    bool active() const { return ms(start) < 60000 && !fs::exists(cancel) && within_memory(); }
+    bool active() const { return ms(start) < timeout_ms && !fs::exists(cancel) && within_memory(); }
     void check() const {
         need(within_memory(), "process_memory_budget");
-        need(active(), "cancelled_or_timeout");
+        need(!fs::exists(cancel), "cancelled");
+        need(ms(start) < timeout_ms, "time_budget");
     }
 };
 struct Layout {
@@ -148,7 +165,10 @@ static void store(J data, const fs::path &path) {
 bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J &plan) {
     Budget budget{plan.contains("cancel_file") ? fs::path(plan.at("cancel_file").get<std::string>())
                                                : dir / "cancel",
-                  Clock::now()};
+                  Clock::now(), plan.value("timeout_ms", 60000), plan.value("memory_mib", 512)};
+    need(budget.timeout_ms > 0 && budget.timeout_ms <= 60000 && budget.memory_mib > 0 &&
+             budget.memory_mib <= 512,
+         "invalid_resource_budget");
     budget.check();
     auto sha = sha256_file(src), revision = sha256_file(dst);
     need(sha == plan.at("source_sha").get<std::string>() &&
@@ -160,7 +180,9 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
     need(unwrap || plan.at("strategy") == "reuse", "unsupported_plan");
     need(fs::file_size(src) < 32 * 1024 * 1024 && fs::file_size(dst) < 32 * 1024 * 1024, "glb_limit");
     auto original = read_glb(src), out = read_glb(dst);
-    if(n>128)need(out.scene.meshes.size()==1 && out.scene.meshes[0].primitives.size()==1,"large_atlas_single_primitive");
+    if (n > 128)
+        need(out.scene.meshes.size() == 1 && out.scene.meshes[0].primitives.size() == 1,
+             "large_atlas_single_primitive");
     auto tick = Clock::now();
     Source index(original.scene), target(out.scene);
     double build_ms = ms(tick);
@@ -177,12 +199,21 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
     auto &doc = out.document;
     need(original.document.value("materials", J::array()) == doc.value("materials", J::array()),
          "incompatible_material_metadata");
+    // A material index is scoped to its document. Authorize transfer only between
+    // snapshots carrying the same source bindings and embedded image payloads.
+    need(original.document.value("textures", J::array()) == doc.value("textures", J::array()) &&
+             original.document.value("samplers", J::array()) == doc.value("samplers", J::array()) &&
+             original.images == out.images,
+         "incompatible_texture_resources");
+    for (size_t i = 0; i < original.images.size(); ++i)
+        need(original.document.at("images").at(i).at("mimeType") == doc.at("images").at(i).at("mimeType"),
+             "incompatible_texture_resources");
     for (int mi = 0; mi < int(out.scene.meshes.size()); ++mi)
         for (int pi = 0; pi < int(out.scene.meshes[mi].primitives.size()); ++pi) {
             budget.check();
             need(++primitive_no <= 8, "primitive_limit");
             auto &pr = out.scene.meshes[mi].primitives[pi];
-            need(!unwrap || !pr.attribute("TANGENT"),"new_uv_requires_tangent_regeneration");
+            need(!unwrap || !pr.attribute("TANGENT"), "new_uv_requires_tangent_regeneration");
             int mat = pr.material;
             need(used_mats.insert(mat).second, "shared_material_atlas_unsupported");
             std::vector<int> nodes;
