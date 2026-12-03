@@ -1,6 +1,5 @@
 """Download pinned public reference assets and author controlled nonuniform/override cases."""
 
-import argparse
 import json
 import sys
 import urllib.request

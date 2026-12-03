@@ -1,19 +1,17 @@
 """Decode entire real targets and veto artifacts independently. No publication from this path."""
 
-import argparse
 import json
 from pathlib import Path
 import subprocess
 import sys
 import time
 import hashlib
-import math
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 from inventory import Raw, sha, material_slots
 from oracle import encode, overlap_pairs, save, read, cross
-from check import DT, MASK, metrics, bary
+from check import DT, metrics, bary
 from study import NATIVE, CLI, BLENDER, geometry
 
 PROBES = np.array(
@@ -151,7 +149,9 @@ def diagnose(src, target, d, render=False):
     stage = d / "stage"
     candidate = stage / ("candidate.glb" if native["accepted_mapping"] else "diagnostic-only.glb")
     assert sha(candidate) == native.get("candidate_sha", native.get("diagnostic_sha"))
+    decode_start = time.monotonic()
     old, tar, out = map(Raw, (src, target, candidate))
+    qa_start = time.monotonic()
     maps = np.fromfile(stage / "p0.map", DT).reshape(n, n)
     good = np.isin(maps["state"], [1, 2])
     y, x = np.where(good)
@@ -221,6 +221,8 @@ def diagnose(src, target, d, render=False):
         times_ms={k: v for k, v in {**p, **native}.items() if "_ms" in k},
         peak_native_rss_bytes=job["peak_native_rss_bytes"],
     )
+    summary["independent_decode_ms"] = (qa_start - decode_start) * 1000
+    summary["independent_surface_qa_ms"] = (time.monotonic() - qa_start) * 1000
     summary["published"] = job["published"]
     summary["bytes"] = candidate.stat().st_size
     summary["violations"] = job["violations"]
@@ -254,9 +256,7 @@ def run(root, work, selection):
                 "performance": report["performance"],
                 "resources": report["resource_accounting"],
                 "attempts": [
-                    len(p["attempts"])
-                    for lod in report["lod_candidates"]
-                    for p in lod.get("primitives", [])
+                    len(p["attempts"]) for lod in report["lod_candidates"] for p in lod.get("primitives", [])
                 ],
                 "intersection": {
                     phase: {k: v for k, v in data.items() if k not in ("details", "representatives")}

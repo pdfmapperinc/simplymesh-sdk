@@ -4,3 +4,4 @@ out/
 __pycache__/
 *.pyc
 .DS_Store
+/Test AI glb models/

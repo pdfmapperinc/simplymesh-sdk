@@ -1,5 +1,5 @@
-#include "material.hpp"
 #include "linear_maps.hpp"
+#include "material.hpp"
 #include "xatlas.h"
 #include <memory>
 #if defined(_WIN32)
@@ -182,15 +182,25 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
     bool unwrap = plan.at("strategy") == "new";
     need(unwrap || plan.at("strategy") == "reuse", "unsupported_plan");
     need(fs::file_size(src) < 32 * 1024 * 1024 && fs::file_size(dst) < 32 * 1024 * 1024, "glb_limit");
+    auto tick = Clock::now();
     auto original = read_glb(src), out = read_glb(dst);
+    const double input_decode_ms = ms(tick);
     if (n > 128)
         need(out.scene.meshes.size() == 1 && out.scene.meshes[0].primitives.size() == 1,
              "large_atlas_single_primitive");
-    auto tick = Clock::now();
-    Source index(original.scene), target(out.scene);
-    double build_ms = ms(tick);
-    J report = {{"source_sha", sha}, {"target_sha", revision},   {"index_ms", build_ms},
-                {"size", n},         {"accepted_mapping", true}, {"primitives", J::array()}};
+    tick = Clock::now();
+    Source index(original.scene);
+    const double source_ms = ms(tick);
+    Source target(out.scene);
+    const double build_ms = ms(tick);
+    J report = {{"source_sha", sha},
+                {"target_sha", revision},
+                {"index_ms", build_ms},
+                {"source_index_ms", source_ms},
+                {"input_decode_ms", input_decode_ms},
+                {"size", n},
+                {"accepted_mapping", true},
+                {"primitives", J::array()}};
     J keys = J::array(), target_keys = J::array();
     for (const auto &f : index.faces)
         keys.push_back(f.key(sha));

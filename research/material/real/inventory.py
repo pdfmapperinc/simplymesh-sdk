@@ -318,9 +318,7 @@ def inventory(path, root):
     else:
         row["triangles"] = sum(by_mesh.values())
         limits.append("structural_scan_deferred")
-    flags = dict(
-        semantic=sorted(set(semantics)), resources=sorted(set(limits)), strategy=sorted(set(reuse))
-    )
+    flags = dict(semantic=sorted(set(semantics)), resources=sorted(set(limits)), strategy=sorted(set(reuse)))
     row["reuse_raster_observations"] = []
     for prim in row.get("primitives", []):
         uv0 = prim["uv"].get("TEXCOORD_0")

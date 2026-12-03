@@ -53,9 +53,7 @@ def decoded(raw, m, p, faces, weights, name):
     uv = np.column_stack((z.real, -z.imag)) + tr.get("offset", [0, 0])
     tex = raw.d["textures"][binding["index"]]
     s = raw.d["samplers"][tex["sampler"]] if "sampler" in tex else {}
-    pic = raw.image(tex.get("extensions", {}).get("EXT_texture_webp", {}).get("source", tex.get("source")))[
-        0
-    ]
+    pic = raw.image(tex.get("extensions", {}).get("EXT_texture_webp", {}).get("source", tex.get("source")))[0]
     channel = CHANNELS[name][1]
     h, w = pic.shape[:2]
     xy = uv * [w, h]

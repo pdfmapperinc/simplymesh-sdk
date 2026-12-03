@@ -1,7 +1,6 @@
 """Author linear data with known formulas, then run the native caster and two-light visual QA."""
 
 import argparse
-import copy
 import json
 import subprocess
 import sys
@@ -13,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fixtures import fixture, decode_glb, save as write_glb, view, accessor, png_bytes
 from oracle import Raw, digest, save
 from study import one, NATIVE
-from pbr.qa import decoded, effective, CHANNELS
+from pbr.qa import decoded, CHANNELS
 
 
 def generate(path, mode, holdout=False, shape=None):
@@ -90,9 +89,7 @@ def landmark(path, mode, hold):
                 a = -0.33 if hold else 0.18
                 x, y = np.clip(
                     (
-                        np.array(
-                            [0.12 + u * np.cos(a) + v * np.sin(a), 0.04 - u * np.sin(a) + v * np.cos(a)]
-                        )
+                        np.array([0.12 + u * np.cos(a) + v * np.sin(a), 0.04 - u * np.sin(a) + v * np.cos(a)])
                         * 8
                     )
                     - 0.5,
@@ -144,9 +141,7 @@ def main(folder, hold):
         plan = folder / "veto.json"
         save(
             plan,
-            dict(
-                linear_pbr=True, source_sha=digest(path), target_sha=digest(path), size=64, strategy="new"
-            ),
+            dict(linear_pbr=True, source_sha=digest(path), target_sha=digest(path), size=64, strategy="new"),
         )
         dest = folder / "veto"
         proc = subprocess.run([NATIVE, "cast", path, path, plan, dest], capture_output=True, text=True)
@@ -188,7 +183,6 @@ def main(folder, hold):
                 )
             else:
                 assert q.returncode == 0 and states[2] > 0
-                from pbr.qa import evaluate
 
                 # Only a provenance test: target UV has different meaning; do not publish this projection.
                 doc = Raw(stage / "candidate.glb")
@@ -200,9 +194,7 @@ def main(folder, hold):
                 mapping = np.fromfile(stage / "p0.map", DT).reshape(64, 64)
                 good = mapping["state"] == 2
                 assert np.all(mapping["source"][good] < 2) and np.all(image[good, 2] == 0)
-            results[kind] = dict(
-                states=states, accepted_mapping=report["accepted_mapping"], published=False
-            )
+            results[kind] = dict(states=states, accepted_mapping=report["accepted_mapping"], published=False)
     save(folder / "summary.json", results)
 
 

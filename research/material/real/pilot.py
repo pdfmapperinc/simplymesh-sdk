@@ -2,14 +2,14 @@
 
 import argparse
 import json
-import os
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from oracle import digest, save
+from oracle import Raw, digest, save
+from strategy import resolution_plan
 from study import one, CLI, BLENDER
 
 
@@ -49,11 +49,7 @@ def baseline(src, job, levels=1):
 def experiments(src, job, out):
     manifest = json.loads((job / "report.json").read_text())
     accepted = next(
-        (
-            x
-            for x in manifest["accepted_lods"]
-            if not x["fallback"] and x["verification"] == "sampled_visual"
-        ),
+        (x for x in manifest["accepted_lods"] if not x["fallback"] and x["verification"] == "sampled_visual"),
         None,
     )
     cases = [("identity", src, "reuse"), ("new", src, "new")]
@@ -62,8 +58,9 @@ def experiments(src, job, out):
         if digest(target) != accepted["sha256"]:
             raise ValueError("target digest changed")
         cases.append(("optimized", target, "new"))
+    tiers = resolution_plan(Raw(src))["tiers"]
     for name, target, strategy in cases:
-        for size in (256, 512):
+        for size in tiers:
             d = out / (name + str(size))
             start = time.monotonic()
             try:
