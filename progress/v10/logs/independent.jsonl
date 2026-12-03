@@ -1,0 +1,10 @@
+{"event":"started","job_fraction":0.0,"job_id":"independent","schema_version":"2.0","seq":1,"stage":"P00"}
+{"event":"progress","job_fraction":0.04,"job_id":"independent","schema_version":"2.0","seq":2,"stage":"P02"}
+{"event":"progress","job_fraction":0.1,"job_id":"independent","schema_version":"2.0","seq":3,"stage":"P03"}
+{"backend":"cpu/meshoptimizer","device":"CPU","event":"backend_selected","job_fraction":0.18,"job_id":"independent","reason":"CPU baseline","schema_version":"2.0","seq":4,"stage":"P06"}
+{"event":"progress","job_fraction":0.18,"job_id":"independent","lod":0,"schema_version":"2.0","seq":5,"stage":"P06"}
+{"event":"progress","job_fraction":0.3,"job_id":"independent","lod":0,"schema_version":"2.0","seq":6,"stage":"P14"}
+{"event":"progress","job_fraction":0.38,"job_id":"independent","lod":0,"schema_version":"2.0","seq":7,"stage":"P11"}
+{"event":"progress","job_fraction":0.5800000000000001,"job_id":"independent","lod":1,"schema_version":"2.0","seq":8,"stage":"P06"}
+{"event":"progress","job_fraction":0.7,"job_id":"independent","lod":1,"schema_version":"2.0","seq":9,"stage":"P14"}
+{"event":"finished","job_fraction":1.0,"job_id":"independent","manifest":"/Users/georgii/Desktop/Projects/Simplygon SDK/out/v10/regress/independent/manifest.json","schema_version":"2.0","seq":10,"status":"partial"}

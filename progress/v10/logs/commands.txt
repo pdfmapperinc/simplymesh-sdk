@@ -1,0 +1,42 @@
+2026-12-02 America/New_York. Executed from repository root on macOS ARM64.
+The variables below abbreviate paths in the recorded commands.
+py=.deps/research-py/bin/python
+lab=research/reconstruction/volume
+local_lab=research/reconstruction/local
+work=out/v10
+ev=progress/v10
+git status -sb
+git log -4 --oneline
+rg --files 'Test AI glb models/Low level'
+curl -fsSL --retry 2 https://codeload.github.com/libigl/libigl/tar.gz/refs/tags/v2.6.0 -o .deps/volume-v10/libigl.tar.gz
+shasum -a 512 .deps/volume-v10/libigl.tar.gz
+tar xzf .deps/volume-v10/libigl.tar.gz -C .deps/volume-v10
+c++ -std=c++20 -O2 -DNDEBUG -fno-fast-math -ffp-contract=off -I.deps/volume-v10/libigl-2.6.0/include -I.deps/feature-v9/eigen-5.0.1 "$lab/field.cpp" -o "$work/field"
+"$py" "$lab/volume_corpus.py" "$work/corpus" development
+"$py" "$lab/study.py" "$work" development
+# Development repeated after fixing empty MC output and placement of a diagnostic overlap probe.
+git rev-parse 03b0b9a
+"$py" "$lab/volume_corpus.py" "$work/corpus" validation
+"$py" "$lab/study.py" "$work" validation
+/usr/bin/time -l "$py" "$lab/study.py" "$work" scoop
+"$py" "$lab/comparison.py" "$work" "$ev/benchmarks/matched-smooth.json"
+"$py" "$lab/collect_results.py" "$work" "$ev"
+"$py" "$lab/volume_plates.py" "$work" "$ev"
+"$py" "$lab/band_control.py" "$work" "$ev/benchmarks/band-control.json"
+python3 "$lab/verify_evidence.py" "$ev"
+# Fresh synthetic validation, and the accepted development fixture, were repeated in out/v10-repeat.
+# History reruns use writable output directories with source fixtures referenced from out/v7--v9.
+"$py" research/reconstruction/verify.py out/v7 out/v10/history/v7 --cli build/mac-arm64-cpu-release/assetopt
+"$py" "$local_lab/evidence_tests.py" --work out/v10/history/v8 "$ev/reports/v8-counterexamples.json"
+python3 "$local_lab/check_results.py" progress/v8
+"$py" research/reconstruction/feature/controller.py out/v10/history/v9 "$ev/reports/v9-controller.json"
+python3 progress/v9/code-review/verify-evidence.py
+sh "$local_lab/regress.sh" "$work/regress" "$ev/logs"
+python3 "$local_lab/verify_release.py" "$work" "$ev/reports/regressions.json"
+# Existing 4.5.17 DMG mounted read-only. blender45 denotes the binary on that mounted volume.
+python3 tools/test_extension.py "$blender45" out/dist/assetopt-0.6.0-macos_arm64.zip
+python3 tools/test_extension.py "$blender45" out/dist/assetopt-0.6.0-macos_arm64.zip --gui
+git apply --reverse --check "$ev/code-review/implementation.patch"
+python3 tools/check_progress.py "$ev"
+
+For new experiments use a fresh work and evidence directory as in code-review/reproduce.md.

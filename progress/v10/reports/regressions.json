@@ -1,0 +1,238 @@
+{
+  "sha256": {
+    "scoop": "f95ac9875e649b7d77be1566173db6dc2265806ea67aca7f1fa13327b6361b3c",
+    "fish": "7d60f037732a40e42b42151fa1dbe1be31fb315e6b8636f622970c921bd99d52",
+    "webp": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+    "shell": "be8cdcfb2b2102aa9d1b26c6055b19af9b95a38aa67e59065b371b294f7102cf",
+    "extension": "1db658f97dbd9b9436ddba65a7f9d4efdbcdcfc806721d75c66986dc210f2676",
+    "independent/LOD0.glb": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+    "staged/LOD0.glb": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+    "staged/LOD1.glb": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d",
+    "webp/result/LOD0.glb": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1"
+  },
+  "expected_source": "sealed v7 regression-sha",
+  "jobs": {
+    "independent": {
+      "accepted_lods": [
+        {
+          "bytes": 236596,
+          "candidate_id": "LOD0-plan-0",
+          "fallback": false,
+          "file": "LOD0.glb",
+          "kind": "optimized",
+          "lod": 0,
+          "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+          "target_met": false,
+          "triangle_reduction_fraction": 0.2614309106940421,
+          "triangles": 23454,
+          "verification": "sampled_visual"
+        }
+      ],
+      "performance": {
+        "analyze_and_repair_ms": 420.949917,
+        "input_ms": 12.929291,
+        "native_ms": 2764.408332,
+        "total_before_publish_ms": 6384.819208,
+        "visual_wait_ms": 3620.410793
+      },
+      "resource_accounting": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 160694272
+      },
+      "status": "partial",
+      "quality": [
+        {
+          "lod": 0,
+          "target_triangles": 12702,
+          "target_met": false,
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                0.0004255918920585019,
+                0.0004422078911767064
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 13.27435910696461,
+              "rms_over_diagonal": 0.00018422799513483865,
+              "sampled_max_over_diagonal": 0.0011130278674027618,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.0004354348756441497,
+              "surface_p99_over_diagonal": 0.0006580413073852047,
+              "uv_p95": null,
+              "violations": []
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "target_triangles": 7939
+        }
+      ]
+    },
+    "staged": {
+      "accepted_lods": [
+        {
+          "bytes": 236596,
+          "candidate_id": "LOD0-plan-0",
+          "fallback": false,
+          "file": "LOD0.glb",
+          "kind": "optimized",
+          "lod": 0,
+          "sha256": "6762a2dba9472b4fb07e880d0b09242d90f272b515ab7da8b5ea12a6831db239",
+          "target_met": false,
+          "triangle_reduction_fraction": 0.2614309106940421,
+          "triangles": 23454,
+          "verification": "sampled_visual"
+        },
+        {
+          "bytes": 209596,
+          "candidate_id": "LOD1-plan-0",
+          "fallback": false,
+          "file": "LOD1.glb",
+          "kind": "optimized",
+          "lod": 1,
+          "sha256": "76f7248776948e630a178a85028d9f364f8b2bc4c0ad29a6b2f7e35a9fe4ee1d",
+          "target_met": false,
+          "triangle_reduction_fraction": 0.34645421337699966,
+          "triangles": 20754,
+          "verification": "sampled_visual"
+        }
+      ],
+      "performance": {
+        "analyze_and_repair_ms": 419.08675,
+        "input_ms": 10.926041,
+        "native_ms": 2879.512208,
+        "total_before_publish_ms": 8128.11625,
+        "visual_wait_ms": 5248.603958
+      },
+      "resource_accounting": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 125173760
+      },
+      "status": "partial",
+      "quality": [
+        {
+          "lod": 0,
+          "target_triangles": 12702,
+          "target_met": false,
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                0.0004255918920585019,
+                0.0004422078911767064
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 13.27435910696461,
+              "rms_over_diagonal": 0.00018422799513483865,
+              "sampled_max_over_diagonal": 0.0011130278674027618,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.0004354348756441497,
+              "surface_p99_over_diagonal": 0.0006580413073852047,
+              "uv_p95": null,
+              "violations": []
+            }
+          ]
+        },
+        {
+          "lod": 1,
+          "target_triangles": 7939,
+          "target_met": false,
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                0.0007556908460686102,
+                0.000790732833135929
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.005,
+                "surface_p95_over_diagonal": 0.001,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 17.467868707221363,
+              "rms_over_diagonal": 0.0003422732106225436,
+              "sampled_max_over_diagonal": 0.002852658569181024,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 0.0007677860907543302,
+              "surface_p99_over_diagonal": 0.0012310535825446928,
+              "uv_p95": null,
+              "violations": []
+            }
+          ]
+        }
+      ]
+    },
+    "webp/result": {
+      "accepted_lods": [
+        {
+          "bytes": 60664,
+          "candidate_id": "LOD0-plan-1",
+          "fallback": false,
+          "file": "LOD0.glb",
+          "kind": "optimized",
+          "lod": 0,
+          "sha256": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+          "target_met": false,
+          "triangle_reduction_fraction": 0.19999999999999996,
+          "triangles": 2560,
+          "verification": "sampled_visual"
+        }
+      ],
+      "performance": {
+        "analyze_and_repair_ms": 27.396500000000003,
+        "input_ms": 1.159708,
+        "native_ms": 117.50579199999993,
+        "total_before_publish_ms": 5049.156083,
+        "visual_wait_ms": 4931.650208
+      },
+      "resource_accounting": {
+        "method": "getrusage/RUSAGE_SELF; process peak RSS",
+        "peak_rss_bytes": 17629184
+      },
+      "status": "partial",
+      "quality": [
+        {
+          "lod": 0,
+          "target_triangles": 1280,
+          "target_met": false,
+          "decoded_quality": [
+            {
+              "directional_p95_over_diagonal": [
+                2.782887340606054e-05,
+                2.7469265990412087e-05
+              ],
+              "limits": {
+                "normal_p95_degrees": 20.0,
+                "sampled_max_over_diagonal": 0.002,
+                "surface_p95_over_diagonal": 0.0005,
+                "uv_p95": 0.015
+              },
+              "local_bounds_delta_over_diagonal": 0.0,
+              "normal_p95_degrees": 0.07067934874281713,
+              "rms_over_diagonal": 1.1521764430999715e-05,
+              "sampled_max_over_diagonal": 7.679763136416946e-05,
+              "samples": 6144,
+              "surface_p95_over_diagonal": 2.753142048627277e-05,
+              "surface_p99_over_diagonal": 4.632176320216725e-05,
+              "uv_p95": 3.1361373942436552e-06,
+              "violations": []
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

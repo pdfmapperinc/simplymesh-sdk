@@ -1,0 +1,71 @@
+{
+  "solid_fold": [
+    {
+      "width_voxels": 2,
+      "changed_column_counts": 0,
+      "columns": 667,
+      "matched_crossings": 667,
+      "maximum_shift_h": 2.367992242161119e-18
+    },
+    {
+      "width_voxels": 3,
+      "changed_column_counts": 0,
+      "columns": 667,
+      "matched_crossings": 667,
+      "maximum_shift_h": 0.0
+    },
+    {
+      "width_voxels": 4,
+      "changed_column_counts": 0,
+      "columns": 667,
+      "matched_crossings": 667,
+      "maximum_shift_h": 6.3250019670549164e-21
+    }
+  ],
+  "thin_wall": [
+    {
+      "width_voxels": 2,
+      "changed_column_counts": 0,
+      "columns": 667,
+      "matched_crossings": 1334,
+      "maximum_shift_h": 0.00017405686278763833
+    },
+    {
+      "width_voxels": 3,
+      "changed_column_counts": 0,
+      "columns": 667,
+      "matched_crossings": 1334,
+      "maximum_shift_h": 0.0
+    },
+    {
+      "width_voxels": 4,
+      "changed_column_counts": 0,
+      "columns": 667,
+      "matched_crossings": 1334,
+      "maximum_shift_h": 4.5638752166016486e-07
+    }
+  ],
+  "scoop": [
+    {
+      "width_voxels": 2,
+      "changed_column_counts": 0,
+      "columns": 374,
+      "matched_crossings": 305,
+      "maximum_shift_h": 0.0004116546085290674
+    },
+    {
+      "width_voxels": 3,
+      "changed_column_counts": 0,
+      "columns": 374,
+      "matched_crossings": 305,
+      "maximum_shift_h": 0.0
+    },
+    {
+      "width_voxels": 4,
+      "changed_column_counts": 0,
+      "columns": 374,
+      "matched_crossings": 305,
+      "maximum_shift_h": 2.108181018899004e-06
+    }
+  ]
+}

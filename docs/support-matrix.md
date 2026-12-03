@@ -24,3 +24,5 @@ CGAL 6.2.1, отдельный C++ probe, анализ Python и аудит на
 Лаборатория v8 с нативным аудитором и локальным fit проверена на macOS 15.6.1 ARM64. Повторены три конфигурации SDK и Blender 4.5.17 / 5.2.0 GUI и background. Windows x64 NOT_TESTED. [Отчёт v8](../progress/v8/progress-v8.md)
 
 Лаборатория v9 с CGAL 6.2.1 и Eigen 5.0.1 проверена на macOS 15.6.1 ARM64. Release, Debug, ASan/UBSan прошли по 6/6. Расширение SDK 0.6.0 прошло background и GUI в Blender 4.5.17 LTS и 5.2.0. Windows x64 для v9 — NOT_TESTED. [Отчёт v9](../progress/v9/progress-v9.md)
+
+Стенд v10 с libigl 2.6.0 и Eigen 5.0.1 фактически собран и запущен на macOS ARM64 15.6.1. Перепроверены три конфигурации SDK 0.6.0 и Blender 4.5.17/5.2.0, GUI и background. Windows x64 — NOT_TESTED. [v10](../progress/v10/progress-v10.md)

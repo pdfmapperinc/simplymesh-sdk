@@ -1,0 +1,19 @@
+Scoop 124 R6153 False
+        3.26 real         8.93 user         1.38 sys
+           178274304  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+               42019  page reclaims
+                  33  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  24  voluntary context switches
+                6763  involuntary context switches
+         70457052582  instructions retired
+         27309484292  cycles elapsed
+           140445888  peak memory footprint

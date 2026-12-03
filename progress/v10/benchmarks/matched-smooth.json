@@ -1,0 +1,68 @@
+{
+  "development": {
+    "input_sha": "7996fcbab5afbd9e6243780cac104ce36a22e3b566aa98fc1c8f784894c3e4d3",
+    "smooth_reasons": [],
+    "accepted": true,
+    "gates": [],
+    "hash": "130410c592fb6f0929c3733fd310a1eeff747f9ddb1213b6e5ffec89907d8549",
+    "removed": 46,
+    "min_angle": 7.1250119355488994,
+    "visual_iou": 1.0,
+    "geometry": {
+      "directional_p95_over_diagonal": [
+        3.5832294041243823e-17,
+        3.303574279200384e-17
+      ],
+      "limits": {
+        "normal_p95_degrees": 20.0,
+        "sampled_max_over_diagonal": 0.002,
+        "surface_p95_over_diagonal": 0.0005,
+        "uv_p95": 0.015
+      },
+      "local_bounds_delta_over_diagonal": 0.0,
+      "normal_p95_degrees": 0.0,
+      "rms_over_diagonal": 1.6590876892352368e-17,
+      "sampled_max_over_diagonal": 1.0629576194313574e-16,
+      "samples": 6144,
+      "surface_p95_over_diagonal": 3.303574279200384e-17,
+      "surface_p99_over_diagonal": 5.551115123125783e-17,
+      "uv_p95": null,
+      "violations": []
+    },
+    "v8_gate": [],
+    "total_seconds": 3.831463208
+  },
+  "validation": {
+    "input_sha": "157c22b3a9c5ff55cb5cf51570260f90dab739325028c5ac6b5632d640eb4fa6",
+    "smooth_reasons": [],
+    "accepted": true,
+    "gates": [],
+    "hash": "c8ccb75672f26d1174564f6dfe133788d29bd37e1b471e43c90e74c279afaf48",
+    "removed": 46,
+    "min_angle": 7.125014902150486,
+    "visual_iou": 1.0,
+    "geometry": {
+      "directional_p95_over_diagonal": [
+        5.1930861108777744e-17,
+        5.1930861108777744e-17
+      ],
+      "limits": {
+        "normal_p95_degrees": 20.0,
+        "sampled_max_over_diagonal": 0.002,
+        "surface_p95_over_diagonal": 0.0005,
+        "uv_p95": 0.015
+      },
+      "local_bounds_delta_over_diagonal": 0.0,
+      "normal_p95_degrees": 0.0,
+      "rms_over_diagonal": 2.70067196291166e-17,
+      "sampled_max_over_diagonal": 1.1377481623978124e-16,
+      "samples": 6144,
+      "surface_p95_over_diagonal": 5.1930861108777744e-17,
+      "surface_p99_over_diagonal": 9.289674845546171e-17,
+      "uv_p95": null,
+      "violations": []
+    },
+    "v8_gate": [],
+    "total_seconds": 4.161665625
+  }
+}

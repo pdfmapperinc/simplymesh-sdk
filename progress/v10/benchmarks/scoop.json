@@ -1,0 +1,1998 @@
+{
+  "input_sha": "a511bb93e42e422902517f8f27c8381b8f7d1f910f73a49916492e4943689ee4",
+  "output_sha": "a511bb93e42e422902517f8f27c8381b8f7d1f910f73a49916492e4943689ee4",
+  "triangles": 31754,
+  "regions": 124,
+  "inventory": {
+    "address_fields": [
+      "node_part",
+      "mesh",
+      "primitive",
+      "face"
+    ],
+    "allowed_contacts": 193481,
+    "broad_ms": 26.62634699994645,
+    "build_ms": 8.52625,
+    "complete": true,
+    "confirmed": 5307,
+    "degenerate_faces": 0,
+    "details": [
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            180
+          ],
+          [
+            0,
+            0,
+            0,
+            2674
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.42749279622148606,
+            -0.16089802864735248,
+            -0.07984572487112018
+          ],
+          [
+            -0.42262339545050054,
+            -0.14965203162864782,
+            -0.07399085013457807
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            180
+          ],
+          [
+            0,
+            0,
+            0,
+            2804
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.42749279622148606,
+            -0.15405767994525377,
+            -0.07984572487112018
+          ],
+          [
+            -0.42262339545050054,
+            -0.14965203162864782,
+            -0.07399085013457807
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            209
+          ],
+          [
+            0,
+            0,
+            0,
+            2674
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4255218482903729,
+            -0.16089802864735248,
+            -0.0768893029744504
+          ],
+          [
+            -0.41868149958827416,
+            -0.14965203162864782,
+            -0.07201990220346488
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            209
+          ],
+          [
+            0,
+            0,
+            0,
+            2804
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4255218482903729,
+            -0.15405767994525377,
+            -0.0768893029744504
+          ],
+          [
+            -0.41868149958827416,
+            -0.14965203162864782,
+            -0.07201990220346488
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            212
+          ],
+          [
+            0,
+            0,
+            0,
+            2805
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.42262339545050054,
+            -0.15405767994525377,
+            -0.07346912862340105
+          ],
+          [
+            -0.4182177471338946,
+            -0.1457681048232189,
+            -0.07103442823790829
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            212
+          ],
+          [
+            0,
+            0,
+            0,
+            2806
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.41868149958827416,
+            -0.15504315391081036,
+            -0.07201990220346488
+          ],
+          [
+            -0.4152613252372248,
+            -0.15017375313982484,
+            -0.06813597539803595
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            212
+          ],
+          [
+            0,
+            0,
+            0,
+            3217
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4182177471338946,
+            -0.15504315391081036,
+            -0.07103442823790829
+          ],
+          [
+            -0.4152613252372248,
+            -0.15017375313982484,
+            -0.06813597539803595
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            212
+          ],
+          [
+            0,
+            0,
+            0,
+            3218
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4182177471338946,
+            -0.15504315391081036,
+            -0.07103442823790829
+          ],
+          [
+            -0.41578304674840183,
+            -0.15017375313982484,
+            -0.06813597539803595
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            197
+          ],
+          [
+            0,
+            0,
+            0,
+            2204
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4011168753786478,
+            -0.20628780011975323,
+            -0.04564398136062664
+          ],
+          [
+            -0.39479824818772613,
+            -0.20095464689438813,
+            -0.04123833304402069
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            191
+          ],
+          [
+            0,
+            0,
+            0,
+            2204
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4021023493442044,
+            -0.20628780011975323,
+            -0.04564398136062664
+          ],
+          [
+            -0.39479824818772613,
+            -0.20188215180314728,
+            -0.04123833304402069
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            198
+          ],
+          [
+            0,
+            0,
+            0,
+            2204
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4011168753786478,
+            -0.20188215180314728,
+            -0.04564398136062664
+          ],
+          [
+            -0.39479824818772613,
+            -0.19996917292883154,
+            -0.04123833304402069
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            198
+          ],
+          [
+            0,
+            0,
+            0,
+            2483
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4011168753786478,
+            -0.19996917292883154,
+            -0.04564398136062664
+          ],
+          [
+            -0.39479824818772613,
+            -0.19504180310104857,
+            -0.04123833304402069
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            201
+          ],
+          [
+            0,
+            0,
+            0,
+            2482
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.402566101798584,
+            -0.19504180310104857,
+            -0.05004962967723259
+          ],
+          [
+            -0.39479824818772613,
+            -0.19069412384124007,
+            -0.04320928097513388
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            279
+          ],
+          [
+            0,
+            0,
+            0,
+            2482
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.39479824818772613,
+            -0.19996917292883154,
+            -0.04419475494069047
+          ],
+          [
+            -0.3932910527109925,
+            -0.19504180310104857,
+            -0.04123833304402069
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            278
+          ],
+          [
+            0,
+            0,
+            0,
+            2482
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.3962474746076623,
+            -0.19602727706660517,
+            -0.04419475494069047
+          ],
+          [
+            -0.3932910527109925,
+            -0.19069412384124007,
+            -0.04123833304402069
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            198
+          ],
+          [
+            0,
+            0,
+            0,
+            2482
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4011168753786478,
+            -0.19996917292883154,
+            -0.04564398136062664
+          ],
+          [
+            -0.3932910527109925,
+            -0.19504180310104857,
+            -0.04123833304402069
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            197
+          ],
+          [
+            0,
+            0,
+            0,
+            2205
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4011168753786478,
+            -0.20680952163093025,
+            -0.04564398136062664
+          ],
+          [
+            -0.39085635232549976,
+            -0.20095464689438813,
+            -0.03393423188754241
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            197
+          ],
+          [
+            0,
+            0,
+            0,
+            2326
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.39479824818772613,
+            -0.20680952163093025,
+            -0.04123833304402069
+          ],
+          [
+            -0.39085635232549976,
+            -0.20095464689438813,
+            -0.03393423188754241
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            191
+          ],
+          [
+            0,
+            0,
+            0,
+            2205
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4021023493442044,
+            -0.20680952163093025,
+            -0.04564398136062664
+          ],
+          [
+            -0.39085635232549976,
+            -0.20188215180314728,
+            -0.03393423188754241
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            279
+          ],
+          [
+            0,
+            0,
+            0,
+            2481
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.39479824818772613,
+            -0.19996917292883154,
+            -0.04419475494069047
+          ],
+          [
+            -0.3894071259055636,
+            -0.19504180310104857,
+            -0.03689065378421219
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            198
+          ],
+          [
+            0,
+            0,
+            0,
+            2326
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.39479824818772613,
+            -0.20188215180314728,
+            -0.04123833304402069
+          ],
+          [
+            -0.39085635232549976,
+            -0.19799822499771835,
+            -0.03689065378421219
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            198
+          ],
+          [
+            0,
+            0,
+            0,
+            2481
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.39479824818772613,
+            -0.19996917292883154,
+            -0.045180228906247066
+          ],
+          [
+            -0.39085635232549976,
+            -0.19504180310104857,
+            -0.03689065378421219
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            275
+          ],
+          [
+            0,
+            0,
+            0,
+            2497
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.38987087835994316,
+            -0.194578050646669,
+            -0.04367303342951345
+          ],
+          [
+            -0.38552319910013466,
+            -0.18970864987568348,
+            -0.03689065378421219
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            201
+          ],
+          [
+            0,
+            0,
+            0,
+            2494
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.402566101798584,
+            -0.19214335026117624,
+            -0.053933556482661515
+          ],
+          [
+            -0.39479824818772613,
+            -0.18918692836450646,
+            -0.045180228906247066
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            276
+          ],
+          [
+            0,
+            0,
+            0,
+            2555
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.39085635232549976,
+            -0.1935925766811124,
+            -0.04367303342951345
+          ],
+          [
+            -0.38697242552007083,
+            -0.18970864987568348,
+            -0.03538345830747858
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            276
+          ],
+          [
+            0,
+            0,
+            0,
+            2556
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.39282730025661294,
+            -0.1935925766811124,
+            -0.04367303342951345
+          ],
+          [
+            -0.38697242552007083,
+            -0.18970864987568348,
+            -0.03689065378421219
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            275
+          ],
+          [
+            0,
+            0,
+            0,
+            2555
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.38987087835994316,
+            -0.1935925766811124,
+            -0.04367303342951345
+          ],
+          [
+            -0.38552319910013466,
+            -0.18970864987568348,
+            -0.03538345830747858
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            275
+          ],
+          [
+            0,
+            0,
+            0,
+            2556
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.38987087835994316,
+            -0.1935925766811124,
+            -0.04367303342951345
+          ],
+          [
+            -0.38552319910013466,
+            -0.18970864987568348,
+            -0.03689065378421219
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            250
+          ],
+          [
+            0,
+            0,
+            0,
+            2494
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4040732972753176,
+            -0.18628847552463412,
+            -0.053933556482661515
+          ],
+          [
+            -0.3962474746076623,
+            -0.18333205362796434,
+            -0.04860040325729642
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            202
+          ],
+          [
+            0,
+            0,
+            0,
+            2494
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4040732972753176,
+            -0.19069412384124007,
+            -0.053933556482661515
+          ],
+          [
+            -0.3962474746076623,
+            -0.18385377513914136,
+            -0.045180228906247066
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            252
+          ],
+          [
+            0,
+            0,
+            0,
+            2494
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4040732972753176,
+            -0.19069412384124007,
+            -0.053933556482661515
+          ],
+          [
+            -0.3962474746076623,
+            -0.18385377513914136,
+            -0.045180228906247066
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            250
+          ],
+          [
+            0,
+            0,
+            0,
+            2495
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.402566101798584,
+            -0.18628847552463412,
+            -0.053933556482661515
+          ],
+          [
+            -0.3962474746076623,
+            -0.18333205362796434,
+            -0.04860040325729642
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            252
+          ],
+          [
+            0,
+            0,
+            0,
+            2495
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.402566101798584,
+            -0.19069412384124007,
+            -0.053933556482661515
+          ],
+          [
+            -0.3962474746076623,
+            -0.18385377513914136,
+            -0.04419475494069047
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            252
+          ],
+          [
+            0,
+            0,
+            0,
+            2558
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.402566101798584,
+            -0.18970864987568348,
+            -0.053933556482661515
+          ],
+          [
+            -0.3962474746076623,
+            -0.18385377513914136,
+            -0.04419475494069047
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            253
+          ],
+          [
+            0,
+            0,
+            0,
+            2558
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.3962474746076623,
+            -0.18970864987568348,
+            -0.04860040325729642
+          ],
+          [
+            -0.39282730025661294,
+            -0.18628847552463412,
+            -0.04419475494069047
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            253
+          ],
+          [
+            0,
+            0,
+            0,
+            2557
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.3957257530964853,
+            -0.18970864987568348,
+            -0.04860040325729642
+          ],
+          [
+            -0.39085635232549976,
+            -0.18628847552463412,
+            -0.04367303342951345
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            253
+          ],
+          [
+            0,
+            0,
+            0,
+            2556
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.39282730025661294,
+            -0.19069412384124007,
+            -0.04419475494069047
+          ],
+          [
+            -0.38987087835994316,
+            -0.18970864987568348,
+            -0.04320928097513388
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            280
+          ],
+          [
+            0,
+            0,
+            0,
+            2481
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.39085635232549976,
+            -0.19996917292883154,
+            -0.037354406238591764
+          ],
+          [
+            -0.38697242552007083,
+            -0.19602727706660517,
+            -0.032948757921985816
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            282
+          ],
+          [
+            0,
+            0,
+            0,
+            2481
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.3894071259055636,
+            -0.19996917292883154,
+            -0.037354406238591764
+          ],
+          [
+            -0.38697242552007083,
+            -0.19602727706660517,
+            -0.032948757921985816
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            282
+          ],
+          [
+            0,
+            0,
+            0,
+            2480
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.3894071259055636,
+            -0.19799822499771835,
+            -0.037354406238591764
+          ],
+          [
+            -0.38598695155451423,
+            -0.19602727706660517,
+            -0.032948757921985816
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            285
+          ],
+          [
+            0,
+            0,
+            0,
+            2497
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.38697242552007083,
+            -0.194578050646669,
+            -0.03880363265852793
+          ],
+          [
+            -0.38552319910013466,
+            -0.19312882422673283,
+            -0.03689065378421219
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            285
+          ],
+          [
+            0,
+            0,
+            0,
+            2555
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.38697242552007083,
+            -0.1935925766811124,
+            -0.03880363265852793
+          ],
+          [
+            -0.38552319910013466,
+            -0.19312882422673283,
+            -0.03538345830747858
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            285
+          ],
+          [
+            0,
+            0,
+            0,
+            2556
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.38697242552007083,
+            -0.1935925766811124,
+            -0.03880363265852793
+          ],
+          [
+            -0.38552319910013466,
+            -0.19312882422673283,
+            -0.03689065378421219
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          1602,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            1669
+          ],
+          [
+            0,
+            0,
+            0,
+            21465
+          ]
+        ],
+        "origin": "source",
+        "policy": "forbidden",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4382170717290137,
+            -0.19944745141765452,
+            -0.020253534483344993
+          ],
+          [
+            -0.42650732225592947,
+            -0.19017240233006305,
+            -0.018282586552231805
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          1602,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            1668
+          ],
+          [
+            0,
+            0,
+            0,
+            21465
+          ]
+        ],
+        "origin": "source",
+        "policy": "forbidden",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4382170717290137,
+            -0.19898369896327495,
+            -0.020253534483344993
+          ],
+          [
+            -0.42650732225592947,
+            -0.18970864987568348,
+            -0.018282586552231805
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          1602,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            1667
+          ],
+          [
+            0,
+            0,
+            0,
+            21465
+          ]
+        ],
+        "origin": "source",
+        "policy": "forbidden",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.43676784530907753,
+            -0.19898369896327495,
+            -0.020253534483344993
+          ],
+          [
+            -0.4240726218704367,
+            -0.18970864987568348,
+            -0.018282586552231805
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          1602,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            1667
+          ],
+          [
+            0,
+            0,
+            0,
+            21449
+          ]
+        ],
+        "origin": "source",
+        "policy": "forbidden",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.43676784530907753,
+            -0.194578050646669,
+            -0.020253534483344993
+          ],
+          [
+            -0.4240726218704367,
+            -0.18918692836450646,
+            -0.018804308063408826
+          ]
+        ]
+      },
+      {
+        "component_ids": [
+          1602,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            1667
+          ],
+          [
+            0,
+            0,
+            0,
+            21450
+          ]
+        ],
+        "origin": "source",
+        "policy": "forbidden",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4333476709580282,
+            -0.194578050646669,
+            -0.020253534483344993
+          ],
+          [
+            -0.42262339545050054,
+            -0.18918692836450646,
+            -0.018804308063408826
+          ]
+        ]
+      }
+    ],
+    "diagnostics_truncated": true,
+    "index_capacity_bytes": 15135184,
+    "inherited_findings": 0,
+    "inherited_semantic": 0,
+    "inherited_split_simplex": 0,
+    "narrow_ms": 31.624861000053563,
+    "new_forbidden": 0,
+    "new_uncertain": 0,
+    "numerically_ambiguous": false,
+    "pair_tests": 314255,
+    "potential_pairs": 314255,
+    "prepare_ms": 15.379792,
+    "remaining_source_forbidden": 0,
+    "representatives": {
+      "source/forbidden": {
+        "component_ids": [
+          1602,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            1669
+          ],
+          [
+            0,
+            0,
+            0,
+            21465
+          ]
+        ],
+        "origin": "source",
+        "policy": "forbidden",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.4382170717290137,
+            -0.19944745141765452,
+            -0.020253534483344993
+          ],
+          [
+            -0.42650732225592947,
+            -0.19017240233006305,
+            -0.018282586552231805
+          ]
+        ]
+      },
+      "source/semantic_unknown": {
+        "component_ids": [
+          0,
+          1602
+        ],
+        "confidence": "exact_geometry",
+        "id": [
+          [
+            0,
+            0,
+            0,
+            180
+          ],
+          [
+            0,
+            0,
+            0,
+            2674
+          ]
+        ],
+        "origin": "source",
+        "policy": "semantic_unknown",
+        "reason": "source_inventory",
+        "resolution": "unresolved",
+        "type": "proper_intersection",
+        "world_overlap_aabb": [
+          [
+            -0.42749279622148606,
+            -0.16089802864735248,
+            -0.07984572487112018
+          ],
+          [
+            -0.42262339545050054,
+            -0.14965203162864782,
+            -0.07399085013457807
+          ]
+        ]
+      }
+    },
+    "semantic_unknown": 4933,
+    "status": "inventory",
+    "stop_reason": "complete",
+    "total_ms": 82.15725,
+    "triangles_indexed": 31754,
+    "types": {
+      "boundary_contact": 66,
+      "coincident_triangles": 3,
+      "coplanar_overlap": 14,
+      "disjoint": 110534,
+      "point_contact": 2174,
+      "proper_intersection": 7983,
+      "shared_edge": 47371,
+      "shared_vertex": 146110
+    },
+    "unmatched_forbidden": 0
+  },
+  "selected": "R6153",
+  "conflict_count": 54,
+  "fields": [
+    {
+      "shape": [
+        18,
+        14,
+        13
+      ],
+      "voxel": 124.87117349629519,
+      "band": 374.61352048888557,
+      "sigma_voxels": 0.65,
+      "field_bytes": 81900,
+      "unknown_off_surface": 134,
+      "mc_vertices": 503,
+      "mc_triangles": 893,
+      "auxiliary_caps": 0,
+      "boundary_edges": 111
+    },
+    {
+      "shape": [
+        22,
+        17,
+        13
+      ],
+      "voxel": 83.24744899753013,
+      "band": 249.7423469925904,
+      "sigma_voxels": 0.65,
+      "field_bytes": 121550,
+      "unknown_off_surface": 201,
+      "mc_vertices": 598,
+      "mc_triangles": 1090,
+      "auxiliary_caps": 0,
+      "boundary_edges": 104
+    }
+  ],
+  "guide": null,
+  "field_stop": null,
+  "qa": null,
+  "accepted": false,
+  "reevaluation": null,
+  "probes": [],
+  "rays": [],
+  "seconds": 2.780920833,
+  "peak_rss_bytes": 178274304
+}
