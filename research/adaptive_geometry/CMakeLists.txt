@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.25)
+project(adaptive_geometry LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+find_package(meshoptimizer CONFIG REQUIRED)
+add_subdirectory(../geometry_benchmark baseline_study EXCLUDE_FROM_ALL)
+add_executable(placement placement.cpp)
+target_link_libraries(placement PRIVATE assetopt_backend_cpu meshoptimizer::meshoptimizer)
