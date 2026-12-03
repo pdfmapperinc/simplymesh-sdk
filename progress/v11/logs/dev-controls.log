@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<repo>/research/material/controls.py", line 126, in <module>
+    args=p.parse_args();controls(args.work,args.split)
+  File "<repo>/research/material/controls.py", line 75, in controls
+    ref,d=hits[h["id"]];delta=max(np.max(np.abs(ref-h["w"])),abs(d-h["d"]))
+TypeError: unsupported operand type(s) for -: 'list' and 'list'

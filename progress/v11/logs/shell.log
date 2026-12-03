@@ -1,0 +1,2 @@
+{"accepted_moves":240,"budget":1148,"guard":false,"locally_blocked":0,"new_forbidden":12,"new_uncertain":0,"triangles":1160}
+{"accepted_moves":235,"budget":1148,"guard":true,"locally_blocked":33,"new_forbidden":0,"new_uncertain":0,"triangles":1170}

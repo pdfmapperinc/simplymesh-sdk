@@ -1,0 +1,2936 @@
+{
+ "A-p0": [
+  {
+   "x": 2,
+   "y": 6,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.02015053667128086,
+    "tc": 0.0019531232537701726,
+    "sb": 0.02015053667128086,
+    "sc": 0.0019531232537701726,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "rgba": [
+    78,
+    39,
+    33,
+    255
+   ]
+  },
+  {
+   "x": 44,
+   "y": 14,
+   "pixel": {
+    "target": 2,
+    "source": 2,
+    "chart": 1,
+    "state": 1,
+    "tb": 0.17182733118534088,
+    "tc": 0.158203125,
+    "sb": 0.17182733118534088,
+    "sc": 0.158203125,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 2,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 2
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 2
+   },
+   "rgba": [
+    104,
+    46,
+    39,
+    255
+   ]
+  },
+  {
+   "x": 18,
+   "y": 23,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.29787537455558777,
+    "tc": 0.333984375,
+    "sb": 0.29787537455558777,
+    "sc": 0.333984375,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "rgba": [
+    104,
+    51,
+    39,
+    255
+   ]
+  },
+  {
+   "x": 60,
+   "y": 31,
+   "pixel": {
+    "target": 2,
+    "source": 2,
+    "chart": 1,
+    "state": 1,
+    "tb": 0.44955211877822876,
+    "tc": 0.490234375,
+    "sb": 0.44955211877822876,
+    "sc": 0.490234375,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 2,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 2
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 2
+   },
+   "rgba": [
+    82,
+    53,
+    33,
+    255
+   ]
+  },
+  {
+   "x": 42,
+   "y": 40,
+   "pixel": {
+    "target": 3,
+    "source": 3,
+    "chart": 1,
+    "state": 1,
+    "tb": 0.25381094217300415,
+    "tc": 0.41220468282699585,
+    "sb": 0.25381094217300415,
+    "sc": 0.41220468282699585,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 3,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     6,
+     7
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 3
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     6,
+     7
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 3
+   },
+   "rgba": [
+    110,
+    60,
+    39,
+    255
+   ]
+  },
+  {
+   "x": 16,
+   "y": 49,
+   "pixel": {
+    "target": 1,
+    "source": 1,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.5556402206420898,
+    "tc": 0.28615665435791016,
+    "sb": 0.5556402206420898,
+    "sc": 0.28615665435791016,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 1,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "rgba": [
+    103,
+    65,
+    37,
+    255
+   ]
+  }
+ ],
+ "A-p1": [
+  {
+   "x": 4,
+   "y": 6,
+   "pixel": {
+    "target": 5,
+    "source": 5,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.0003633717424236238,
+    "tc": 0.0015897514531388879,
+    "sb": 0.0003633717424236238,
+    "sc": 0.0015897514531388879,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 5,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "rgba": [
+    22,
+    72,
+    78,
+    255
+   ]
+  },
+  {
+   "x": 41,
+   "y": 14,
+   "pixel": {
+    "target": 4,
+    "source": 4,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.5143986344337463,
+    "tc": 0.158203125,
+    "sb": 0.5143986344337463,
+    "sc": 0.158203125,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 4,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "rgba": [
+    25,
+    84,
+    98,
+    255
+   ]
+  },
+  {
+   "x": 22,
+   "y": 23,
+   "pixel": {
+    "target": 5,
+    "source": 5,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.32739824056625366,
+    "tc": 0.006586130708456039,
+    "sb": 0.32739824056625366,
+    "sc": 0.006586130708456039,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 5,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "rgba": [
+    26,
+    92,
+    87,
+    255
+   ]
+  },
+  {
+   "x": 59,
+   "y": 31,
+   "pixel": {
+    "target": 4,
+    "source": 4,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.5094022154808044,
+    "tc": 0.490234375,
+    "sb": 0.5094022154808044,
+    "sc": 0.490234375,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 4,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "rgba": [
+    29,
+    104,
+    106,
+    255
+   ]
+  },
+  {
+   "x": 40,
+   "y": 40,
+   "pixel": {
+    "target": 5,
+    "source": 5,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.6544331312179565,
+    "tc": 0.0115825105458498,
+    "sb": 0.6544331312179565,
+    "sc": 0.0115825105458498,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 5,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "rgba": [
+    30,
+    111,
+    95,
+    255
+   ]
+  },
+  {
+   "x": 21,
+   "y": 49,
+   "pixel": {
+    "target": 5,
+    "source": 5,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.30922964215278625,
+    "tc": 0.5325672626495361,
+    "sb": 0.30922964215278625,
+    "sc": 0.5325672626495361,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 5,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "rgba": [
+    32,
+    119,
+    85,
+    255
+   ]
+  }
+ ],
+ "B-p0": [
+  {
+   "x": 1,
+   "y": 0,
+   "pixel": {
+    "target": 2,
+    "source": 2,
+    "chart": 1,
+    "state": 1,
+    "tb": 0.011320754885673523,
+    "tc": 0.9855542182922363,
+    "sb": 0.011320754885673523,
+    "sc": 0.9855542182922363,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 2,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 2
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 2
+   },
+   "rgba": [
+    81,
+    68,
+    32,
+    255
+   ]
+  },
+  {
+   "x": 42,
+   "y": 9,
+   "pixel": {
+    "target": 2,
+    "source": 2,
+    "chart": 1,
+    "state": 1,
+    "tb": 0.3506401777267456,
+    "tc": 0.3328419625759125,
+    "sb": 0.3506401777267456,
+    "sc": 0.3328419625759125,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 2,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 2
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 2
+   },
+   "rgba": [
+    91,
+    50,
+    35,
+    255
+   ]
+  },
+  {
+   "x": 21,
+   "y": 19,
+   "pixel": {
+    "target": 3,
+    "source": 3,
+    "chart": 1,
+    "state": 1,
+    "tb": 0.3352678418159485,
+    "tc": 0.33189016580581665,
+    "sb": 0.3352678418159485,
+    "sc": 0.33189016580581665,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 3,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     6,
+     7
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 3
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     6,
+     7
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 3
+   },
+   "rgba": [
+    107,
+    60,
+    39,
+    255
+   ]
+  },
+  {
+   "x": 62,
+   "y": 28,
+   "pixel": {
+    "target": 2,
+    "source": 2,
+    "chart": 1,
+    "state": 1,
+    "tb": 0.007429243065416813,
+    "tc": 0.014445730485022068,
+    "sb": 0.007429243065416813,
+    "sc": 0.014445730485022068,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 2,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 2
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 2
+   },
+   "rgba": [
+    114,
+    42,
+    42,
+    255
+   ]
+  },
+  {
+   "x": 41,
+   "y": 44,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.31597039103507996,
+    "tc": 0.34876176714897156,
+    "sb": 0.31597039103507996,
+    "sc": 0.34876176714897156,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "rgba": [
+    105,
+    51,
+    39,
+    255
+   ]
+  },
+  {
+   "x": 20,
+   "y": 54,
+   "pixel": {
+    "target": 1,
+    "source": 1,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.3165178894996643,
+    "tc": 0.3665599226951599,
+    "sb": 0.3165178894996643,
+    "sc": 0.3665599226951599,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 1,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "rgba": [
+    93,
+    60,
+    35,
+    255
+   ]
+  }
+ ],
+ "B-p1": [
+  {
+   "x": 1,
+   "y": 1,
+   "pixel": {
+    "target": 4,
+    "source": 4,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.002161281183362007,
+    "tc": 0.9841269850730896,
+    "sb": 0.002161281183362007,
+    "sc": 0.9841269850730896,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 4,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "rgba": [
+    34,
+    130,
+    104,
+    255
+   ]
+  },
+  {
+   "x": 22,
+   "y": 11,
+   "pixel": {
+    "target": 4,
+    "source": 4,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.17605583369731903,
+    "tc": 0.6507936716079712,
+    "sb": 0.17605583369731903,
+    "sc": 0.6507936716079712,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 4,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "rgba": [
+    30,
+    111,
+    101,
+    255
+   ]
+  },
+  {
+   "x": 43,
+   "y": 21,
+   "pixel": {
+    "target": 4,
+    "source": 4,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.3499504029750824,
+    "tc": 0.3174603283405304,
+    "sb": 0.3499504029750824,
+    "sc": 0.3174603283405304,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 4,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 0
+   },
+   "rgba": [
+    26,
+    93,
+    97,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 32,
+   "pixel": {
+    "target": 5,
+    "source": 5,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.49202805757522583,
+    "tc": 0.49209892749786377,
+    "sb": 0.49202805757522583,
+    "sc": 0.49209892749786377,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 5,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "rgba": [
+    34,
+    127,
+    90,
+    255
+   ]
+  },
+  {
+   "x": 22,
+   "y": 42,
+   "pixel": {
+    "target": 5,
+    "source": 5,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.3325892984867096,
+    "tc": 0.3182043731212616,
+    "sb": 0.3325892984867096,
+    "sc": 0.3182043731212616,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 5,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "rgba": [
+    30,
+    109,
+    86,
+    255
+   ]
+  },
+  {
+   "x": 43,
+   "y": 52,
+   "pixel": {
+    "target": 5,
+    "source": 5,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.17315052449703217,
+    "tc": 0.14430980384349823,
+    "sb": 0.17315052449703217,
+    "sc": 0.14430980384349823,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 5,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 1,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 1,
+    "snapshot": "ad167a6db1d3196ec8b3d574bb3cf870770d54dc44cc859c7a73ecb383de7c0b",
+    "triangle": 1
+   },
+   "rgba": [
+    26,
+    90,
+    82,
+    255
+   ]
+  }
+ ],
+ "C-p0": [
+  {
+   "x": 1,
+   "y": 1,
+   "pixel": {
+    "target": 559,
+    "source": 799,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.6981838345527649,
+    "tc": 0.15090808272361755,
+    "sb": 0.6981838345527649,
+    "sc": 0.15090808272361755,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 799,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     419,
+     440,
+     439
+    ],
+    "primitive": 0,
+    "snapshot": "9fa6e5b1a9669c4cb373da66cb75f6b2777ad1af4ba35a25bcb18bbe34981918",
+    "triangle": 799
+   },
+   "target_key": {
+    "component": 274,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     299,
+     320,
+     319
+    ],
+    "primitive": 0,
+    "snapshot": "e70d01b8d848ce1f2ef5aad42862b3aa7b926686a5ff6f715b3d09bfc77b2659",
+    "triangle": 559
+   },
+   "rgba": [
+    48,
+    157,
+    101,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 22,
+   "pixel": {
+    "target": 553,
+    "source": 793,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.38888880610466003,
+    "tc": 0.4602030813694,
+    "sb": 0.38888880610466003,
+    "sc": 0.4602030813694,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 793,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     416,
+     437,
+     436
+    ],
+    "primitive": 0,
+    "snapshot": "9fa6e5b1a9669c4cb373da66cb75f6b2777ad1af4ba35a25bcb18bbe34981918",
+    "triangle": 793
+   },
+   "target_key": {
+    "component": 274,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     296,
+     317,
+     316
+    ],
+    "primitive": 0,
+    "snapshot": "e70d01b8d848ce1f2ef5aad42862b3aa7b926686a5ff6f715b3d09bfc77b2659",
+    "triangle": 553
+   },
+   "rgba": [
+    48,
+    157,
+    97,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 43,
+   "pixel": {
+    "target": 547,
+    "source": 787,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.07959405332803726,
+    "tc": 0.7694978713989258,
+    "sb": 0.07959405332803726,
+    "sc": 0.7694978713989258,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 787,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     413,
+     434,
+     433
+    ],
+    "primitive": 0,
+    "snapshot": "9fa6e5b1a9669c4cb373da66cb75f6b2777ad1af4ba35a25bcb18bbe34981918",
+    "triangle": 787
+   },
+   "target_key": {
+    "component": 274,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     293,
+     314,
+     313
+    ],
+    "primitive": 0,
+    "snapshot": "e70d01b8d848ce1f2ef5aad42862b3aa7b926686a5ff6f715b3d09bfc77b2659",
+    "triangle": 547
+   },
+   "rgba": [
+    48,
+    157,
+    93,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 64,
+   "pixel": {
+    "target": 539,
+    "source": 779,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.7702991962432861,
+    "tc": 0.07879271358251572,
+    "sb": 0.7702991962432861,
+    "sc": 0.07879271358251572,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 779,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     409,
+     430,
+     429
+    ],
+    "primitive": 0,
+    "snapshot": "9fa6e5b1a9669c4cb373da66cb75f6b2777ad1af4ba35a25bcb18bbe34981918",
+    "triangle": 779
+   },
+   "target_key": {
+    "component": 274,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     289,
+     310,
+     309
+    ],
+    "primitive": 0,
+    "snapshot": "e70d01b8d848ce1f2ef5aad42862b3aa7b926686a5ff6f715b3d09bfc77b2659",
+    "triangle": 539
+   },
+   "rgba": [
+    48,
+    157,
+    89,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 85,
+   "pixel": {
+    "target": 533,
+    "source": 773,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.4610031247138977,
+    "tc": 0.38808876276016235,
+    "sb": 0.4610031247138977,
+    "sc": 0.38808876276016235,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 773,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     406,
+     427,
+     426
+    ],
+    "primitive": 0,
+    "snapshot": "9fa6e5b1a9669c4cb373da66cb75f6b2777ad1af4ba35a25bcb18bbe34981918",
+    "triangle": 773
+   },
+   "target_key": {
+    "component": 274,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     286,
+     307,
+     306
+    ],
+    "primitive": 0,
+    "snapshot": "e70d01b8d848ce1f2ef5aad42862b3aa7b926686a5ff6f715b3d09bfc77b2659",
+    "triangle": 533
+   },
+   "rgba": [
+    48,
+    157,
+    85,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 106,
+   "pixel": {
+    "target": 527,
+    "source": 767,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.15170976519584656,
+    "tc": 0.6973821520805359,
+    "sb": 0.15170976519584656,
+    "sc": 0.6973821520805359,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 767,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     403,
+     424,
+     423
+    ],
+    "primitive": 0,
+    "snapshot": "9fa6e5b1a9669c4cb373da66cb75f6b2777ad1af4ba35a25bcb18bbe34981918",
+    "triangle": 767
+   },
+   "target_key": {
+    "component": 274,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     283,
+     304,
+     303
+    ],
+    "primitive": 0,
+    "snapshot": "e70d01b8d848ce1f2ef5aad42862b3aa7b926686a5ff6f715b3d09bfc77b2659",
+    "triangle": 527
+   },
+   "rgba": [
+    48,
+    157,
+    81,
+    255
+   ]
+  }
+ ],
+ "islands-p0": [
+  {
+   "x": 1,
+   "y": 3,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.005909458734095097,
+    "tc": 0.01171874813735485,
+    "sb": 0.005909458734095097,
+    "sc": 0.01171874813735485,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 0
+   },
+   "rgba": [
+    255,
+    0,
+    0,
+    255
+   ]
+  },
+  {
+   "x": 9,
+   "y": 7,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.4906850755214691,
+    "tc": 0.16796875,
+    "sb": 0.4906850755214691,
+    "sc": 0.16796875,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 0
+   },
+   "rgba": [
+    255,
+    0,
+    0,
+    255
+   ]
+  },
+  {
+   "x": 21,
+   "y": 11,
+   "pixel": {
+    "target": 3,
+    "source": 3,
+    "chart": 1,
+    "state": 1,
+    "tb": 0.26121798157691956,
+    "tc": 0.06300078332424164,
+    "sb": 0.26121798157691956,
+    "sc": 0.06300078332424164,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 3,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 2,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     6,
+     7
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 3
+   },
+   "target_key": {
+    "component": 2,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     6,
+     7
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 3
+   },
+   "rgba": [
+    0,
+    0,
+    255,
+    255
+   ]
+  },
+  {
+   "x": 29,
+   "y": 15,
+   "pixel": {
+    "target": 2,
+    "source": 2,
+    "chart": 1,
+    "state": 1,
+    "tb": 0.42177486419677734,
+    "tc": 0.48046875,
+    "sb": 0.42177486419677734,
+    "sc": 0.48046875,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 2,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 2,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 2
+   },
+   "target_key": {
+    "component": 2,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     5,
+     6
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 2
+   },
+   "rgba": [
+    0,
+    0,
+    255,
+    255
+   ]
+  },
+  {
+   "x": 7,
+   "y": 20,
+   "pixel": {
+    "target": 1,
+    "source": 1,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.49839743971824646,
+    "tc": 0.17738384008407593,
+    "sb": 0.49839743971824646,
+    "sc": 0.17738384008407593,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 1,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 1
+   },
+   "rgba": [
+    255,
+    0,
+    0,
+    255
+   ]
+  },
+  {
+   "x": 19,
+   "y": 24,
+   "pixel": {
+    "target": 3,
+    "source": 3,
+    "chart": 1,
+    "state": 1,
+    "tb": 0.10096155852079391,
+    "tc": 0.7310697436332703,
+    "sb": 0.10096155852079391,
+    "sc": 0.7310697436332703,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 3,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 2,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     6,
+     7
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 3
+   },
+   "target_key": {
+    "component": 2,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     4,
+     6,
+     7
+    ],
+    "primitive": 0,
+    "snapshot": "da71d21de94ca4897b6946718e08e34a695d2852f3aae0bfc12ec996b717c65a",
+    "triangle": 3
+   },
+   "rgba": [
+    0,
+    0,
+    255,
+    255
+   ]
+  }
+ ],
+ "mask-p0": [
+  {
+   "x": 0,
+   "y": 0,
+   "pixel": {
+    "target": 1,
+    "source": 1,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.015625,
+    "tc": 0.0,
+    "sb": 0.015625,
+    "sc": 0.0,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 1,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 1
+   },
+   "rgba": [
+    105,
+    44,
+    34,
+    0
+   ]
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.15625,
+    "tc": 0.171875,
+    "sb": 0.15625,
+    "sc": 0.171875,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 0
+   },
+   "rgba": [
+    125,
+    50,
+    38,
+    0
+   ]
+  },
+  {
+   "x": 20,
+   "y": 10,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.3125,
+    "tc": 0.328125,
+    "sb": 0.3125,
+    "sc": 0.328125,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 0
+   },
+   "rgba": [
+    155,
+    56,
+    44,
+    0
+   ]
+  },
+  {
+   "x": 30,
+   "y": 15,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.46875,
+    "tc": 0.484375,
+    "sb": 0.46875,
+    "sc": 0.484375,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 0
+   },
+   "rgba": [
+    175,
+    62,
+    48,
+    0
+   ]
+  },
+  {
+   "x": 8,
+   "y": 21,
+   "pixel": {
+    "target": 1,
+    "source": 1,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.265625,
+    "tc": 0.40625,
+    "sb": 0.265625,
+    "sc": 0.40625,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 1,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 1
+   },
+   "rgba": [
+    125,
+    74,
+    38,
+    255
+   ]
+  },
+  {
+   "x": 18,
+   "y": 26,
+   "pixel": {
+    "target": 1,
+    "source": 1,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.578125,
+    "tc": 0.25,
+    "sb": 0.578125,
+    "sc": 0.25,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 1,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 1
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     2,
+     3
+    ],
+    "primitive": 0,
+    "snapshot": "cf90940bb51a5386e273d78751d1e35b12833e747e947a1f1c76724423572751",
+    "triangle": 1
+   },
+   "rgba": [
+    145,
+    80,
+    42,
+    255
+   ]
+  }
+ ],
+ "triangle-p0": [
+  {
+   "x": 4,
+   "y": 4,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.03125,
+    "tc": 0.03125,
+    "sb": 0.03125,
+    "sc": 0.03125,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "rgba": [
+    115,
+    50,
+    36,
+    255
+   ]
+  },
+  {
+   "x": 10,
+   "y": 5,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.40625,
+    "tc": 0.09375,
+    "sb": 0.40625,
+    "sc": 0.09375,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "rgba": [
+    125,
+    50,
+    38,
+    255
+   ]
+  },
+  {
+   "x": 17,
+   "y": 6,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.84375,
+    "tc": 0.15625,
+    "sb": 0.84375,
+    "sc": 0.15625,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "rgba": [
+    145,
+    50,
+    42,
+    255
+   ]
+  },
+  {
+   "x": 12,
+   "y": 8,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.53125,
+    "tc": 0.28125,
+    "sb": 0.53125,
+    "sc": 0.28125,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "rgba": [
+    135,
+    56,
+    40,
+    255
+   ]
+  },
+  {
+   "x": 11,
+   "y": 10,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.46875,
+    "tc": 0.40625,
+    "sb": 0.46875,
+    "sc": 0.40625,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "rgba": [
+    125,
+    56,
+    38,
+    255
+   ]
+  },
+  {
+   "x": 6,
+   "y": 13,
+   "pixel": {
+    "target": 0,
+    "source": 0,
+    "chart": 0,
+    "state": 1,
+    "tb": 0.15625,
+    "tc": 0.59375,
+    "sb": 0.15625,
+    "sc": 0.59375,
+    "distance": 0.0,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 0,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "target_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 0,
+    "ordered_wedges": [
+     0,
+     1,
+     2
+    ],
+    "primitive": 0,
+    "snapshot": "8ad50ec4c55ab1835db218a606a4f9c49c23f2ffb19a3c316b236530089bbba8",
+    "triangle": 0
+   },
+   "rgba": [
+    115,
+    62,
+    36,
+    255
+   ]
+  }
+ ],
+ "webp-p0": [
+  {
+   "x": 1,
+   "y": 1,
+   "pixel": {
+    "target": 66,
+    "source": 78,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.6980725526809692,
+    "tc": 0.30079200863838196,
+    "sb": 0.6980725526809692,
+    "sc": 0.30079200863838196,
+    "distance": 5.010369289598637e-16,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 78,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     39,
+     40,
+     80
+    ],
+    "primitive": 0,
+    "snapshot": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+    "triangle": 78
+   },
+   "target_key": {
+    "component": 1453,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     70,
+     72,
+     71
+    ],
+    "primitive": 0,
+    "snapshot": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+    "triangle": 66
+   },
+   "rgba": [
+    43,
+    140,
+    191,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 22,
+   "pixel": {
+    "target": 54,
+    "source": 66,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.07896029204130173,
+    "tc": 0.3009795546531677,
+    "sb": 0.07896029204130173,
+    "sc": 0.3009795546531677,
+    "distance": -1.2728533504979822e-16,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 66,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     33,
+     34,
+     74
+    ],
+    "primitive": 0,
+    "snapshot": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+    "triangle": 66
+   },
+   "target_key": {
+    "component": 1453,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     59,
+     60,
+     58
+    ],
+    "primitive": 0,
+    "snapshot": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+    "triangle": 54
+   },
+   "rgba": [
+    217,
+    78,
+    55,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 43,
+   "pixel": {
+    "target": 45,
+    "source": 52,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.46042850613594055,
+    "tc": 0.30115124583244324,
+    "sb": 0.46042850613594055,
+    "sc": 0.30115124583244324,
+    "distance": -4.654479926480271e-16,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 52,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     26,
+     27,
+     67
+    ],
+    "primitive": 0,
+    "snapshot": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+    "triangle": 52
+   },
+   "target_key": {
+    "component": 1453,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     47,
+     49,
+     48
+    ],
+    "primitive": 0,
+    "snapshot": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+    "triangle": 45
+   },
+   "rgba": [
+    43,
+    140,
+    191,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 64,
+   "pixel": {
+    "target": 32,
+    "source": 39,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.14377833902835846,
+    "tc": 0.1575271040201187,
+    "sb": 0.14377833902835846,
+    "sc": 0.1575271040201187,
+    "distance": -1.330722641454396e-16,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 39,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     20,
+     61,
+     60
+    ],
+    "primitive": 0,
+    "snapshot": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+    "triangle": 39
+   },
+   "target_key": {
+    "component": 1453,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     35,
+     36,
+     34
+    ],
+    "primitive": 0,
+    "snapshot": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+    "triangle": 32
+   },
+   "rgba": [
+    217,
+    78,
+    55,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 85,
+   "pixel": {
+    "target": 19,
+    "source": 26,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.22445905208587646,
+    "tc": 0.30146121978759766,
+    "sb": 0.22445905208587646,
+    "sc": 0.30146121978759766,
+    "distance": -1.3725999503666486e-16,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 26,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     13,
+     14,
+     54
+    ],
+    "primitive": 0,
+    "snapshot": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+    "triangle": 26
+   },
+   "target_key": {
+    "component": 1453,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     22,
+     23,
+     20
+    ],
+    "primitive": 0,
+    "snapshot": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+    "triangle": 19
+   },
+   "rgba": [
+    167,
+    112,
+    139,
+    255
+   ]
+  },
+  {
+   "x": 1,
+   "y": 106,
+   "pixel": {
+    "target": 12,
+    "source": 12,
+    "chart": 0,
+    "state": 2,
+    "tb": 0.605811357498169,
+    "tc": 0.3016361892223358,
+    "sb": 0.605811357498169,
+    "sc": 0.3016361892223358,
+    "distance": 1.5178830414797062e-17,
+    "dot": 1.0,
+    "alternatives": 1,
+    "reason": 1,
+    "first_hypothesis": 12,
+    "other_hypothesis": -1
+   },
+   "source_key": {
+    "component": 0,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     6,
+     7,
+     47
+    ],
+    "primitive": 0,
+    "snapshot": "ee7b933adb31fd61a688c6604db0c31519e67856085a62fe61d6cf98dd3d5990",
+    "triangle": 12
+   },
+   "target_key": {
+    "component": 1453,
+    "material": 0,
+    "mesh": 0,
+    "node": 1,
+    "ordered_wedges": [
+     12,
+     14,
+     13
+    ],
+    "primitive": 0,
+    "snapshot": "f2f5e244ce6c09fcf31093f30df985fc060fd94ecd67518d92ed994e3c2659d1",
+    "triangle": 12
+   },
+   "rgba": [
+    43,
+    140,
+    191,
+    255
+   ]
+  }
+ ]
+}

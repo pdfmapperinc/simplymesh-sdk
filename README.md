@@ -93,3 +93,7 @@ build/mac-arm64-cpu-release/assetopt validate out/scoop-staged/manifest.json
 В лаборатории v9 исследован прямолинейный перегиб двух плоских сторон. На отложенных примерах устранены 288 подтверждённых пар, на Scoop допуск для выбранного участка отклонён. [Запуск исследования](research/reconstruction/feature/README.md) · [Отчёт v9](progress/v9/progress-v9.md)
 
 В v10 проверено локальное объёмное поле с неподвижным внешним контуром. Исследование включает два разрешения, контрольные полости, тонкие стенки, зазоры и 124 региона Scoop. [Стенд](research/reconstruction/volume/README.md) · [Отчёт v10](progress/v10/progress-v10.md)
+
+## Исследовательский перенос Base Color
+
+На macOS ARM64 отдельный CPU-стенд переносит Base Color с original на проверенный статический target, включая новую UV от xatlas. Проверенный выход — `verified.glb`. Поддержаны ограниченные профили OPAQUE и MASK. Кнопка Blender использует штатный pass-through SDK 0.6.0. Инструкция включает запуск одного опыта и полного корпуса. [Запуск v11](progress/v11/code-review/reproduce.md) · [Измерения](progress/v11/progress-v11.md)

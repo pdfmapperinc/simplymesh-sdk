@@ -62,3 +62,5 @@ python3 benchmarks/compare.py \
 ## Локальное объёмное поле v10
 
 Один из 13 holdout-входов получил принятую замену, остальные 12 сохранили исходные байты. Объёмная и гладкая реконструкция устранили те же 46 запрещённых пар на одном замкнутом теле. Полный допуск на Scoop — 0/124. [Измерения и выводы](../progress/v10/progress-v10.md)
+
+**UV/Material, v11.** Для двух procedural split измерены coverage, SHA, chart/material color errors, RSS и времена кастинга, Geometry/Intersection QA и Cycles. WebP сравнивается при одной и той же геометрии LOD0. [Серия](../progress/v11/benchmarks/validation.json) · [Отчёт](../progress/v11/progress-v11.md)

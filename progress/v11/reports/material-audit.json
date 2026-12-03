@@ -1,0 +1,70 @@
+{
+ "decoded_original": {
+  "triangles": 800,
+  "sha": "b6eee743fef90099c7786d47ca5aeb238fdc613c4a5f65605ec05246462df04c",
+  "streams": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TANGENT",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "unchanged_surviving_wedge_rows": true,
+  "metadata_and_image_identical": true,
+  "material_id": 0,
+  "nodes_with_mesh": [
+   1
+  ]
+ },
+ "repaired": {
+  "triangles": 800,
+  "sha": "5bc136cb4c3f7e4a7162e0161dffb1b2427cc0b491a15ab373b703cbbeda0242",
+  "streams": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TANGENT",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "unchanged_surviving_wedge_rows": true,
+  "metadata_and_image_identical": true,
+  "material_id": 0,
+  "nodes_with_mesh": [
+   1
+  ]
+ },
+ "simplified_decoded": {
+  "triangles": 320,
+  "sha": "dff35944a3e02407021f1ab0ccecfdad64a79139f83b578ea0645aed1058361a",
+  "streams": [
+   "COLOR_0",
+   "NORMAL",
+   "POSITION",
+   "TANGENT",
+   "TEXCOORD_0",
+   "TEXCOORD_1"
+  ],
+  "unchanged_surviving_wedge_rows": true,
+  "metadata_and_image_identical": true,
+  "material_id": 0,
+  "nodes_with_mesh": [
+   1
+  ]
+ },
+ "worker": {
+  "bytes": 18408,
+  "candidate_id": "LOD0-plan-0",
+  "fallback": false,
+  "file": "LOD0.glb",
+  "kind": "optimized",
+  "lod": 0,
+  "sha256": "dff35944a3e02407021f1ab0ccecfdad64a79139f83b578ea0645aed1058361a",
+  "target_met": true,
+  "triangle_reduction_fraction": 0.6,
+  "triangles": 320,
+  "verification": "sampled_visual"
+ },
+ "original_unchanged": true
+}

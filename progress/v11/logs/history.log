@@ -1,0 +1,5 @@
+30 ground truths verified; 120 fixed comparisons; exact patch prefixes, ambiguity pair, protected feature controls and v6 SHA checks passed
+20 fixtures, 6 reconstructed surfaces, 8 evidence scenarios, same-region replacement veto, 5307 unique Scoop witness pairs and three local scans verified.
+Verified 24 truth and 24 damaged GLB hashes, 10 reconstructed GLB hashes, 14 unchanged outputs, the outside-face partition and archived graph counts.
+solid_fold 46 1 True None []
+52 source/truth GLB hashes, 2 joined GLB hashes, 24 unchanged outputs, 68 independent solid-angle sums, two ambiguous aperture pairs, 124 Scoop admissions and 54 conflicts verified.

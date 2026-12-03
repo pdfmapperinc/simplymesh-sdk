@@ -1,0 +1,7 @@
+validation A True []
+validation B True []
+validation C True []
+validation webp False ['local_surface_color', 'cycles']
+validation triangle True []
+validation mask True []
+validation islands True []

@@ -1,0 +1,61 @@
+2026-12-02 America/New_York. Commands from repository root, macOS 15.6.1 arm64.
+Main variables below abbreviate the paths used. Output trees were fresh on each run.
+py=.deps/research-py/bin/python
+lab=research/material
+w=out/v11
+ev=progress/v11
+cli=build/mac-arm64-cpu-release/assetopt
+worker=build/mac-arm64-cpu-release/assetopt_worker
+blender=/Applications/Blender.app/Contents/MacOS/Blender
+git status -sb
+git log -4 --oneline
+rg --files 'Test AI glb models/Low level'
+git -C .deps/material-v11/xatlas rev-parse HEAD
+brew list --versions libpng webp
+sh "$lab/build.sh"
+"$py" "$lab/fixtures.py" "$w/corpus" development
+# Initial staging pilots used size=64, source=target=development/panel.glb, strategy=reuse/new.
+# Development was repeated after explicit numeric conversions, seam boundaries and MASK sampler corrections.
+sh research/reconstruction/local/regress.sh "$w/regress" "$ev/logs"
+python3 research/reconstruction/local/verify_release.py "$w" "$ev/reports/regressions.json"
+# On the mounted read-only 4.5.17 LTS image, used the Blender.app binary as blender45.
+python3 tools/test_extension.py "$blender45" out/dist/assetopt-0.6.0-macos_arm64.zip
+python3 tools/test_extension.py "$blender45" out/dist/assetopt-0.6.0-macos_arm64.zip --gui
+python3 tools/run_visual_job.py --worker "$worker" --blender "$blender" "$w/corpus/development/optimized-source.glb" --out "$w/dev-lod" --levels 1
+"$py" "$lab/study.py" "$w" development
+"$py" "$lab/controls.py" "$w" development
+git rev-parse 7d69027
+"$py" "$lab/fixtures.py" "$w/corpus" validation
+python3 tools/run_visual_job.py --worker "$worker" --blender "$blender" "$w/corpus/validation/optimized-source.glb" --out "$w/val-lod" --levels 1
+"$py" "$lab/study.py" "$w" validation
+"$py" "$lab/controls.py" "$w" validation
+"$py" "$lab/audit.py" "$w"
+# Final independent output trees referenced the same immutable snapshots and production LOD directories.
+for split in development validation; do
+    "$py" "$lab/study.py" "$w/verified-series" "$split"
+    "$py" "$lab/controls.py" "$w/verified-series" "$split"
+done
+"$py" "$lab/seam_control.py" "$w/verified-series/cube"
+"$py" "$lab/interrupt_test.py" "$w/verified-series"
+"$py" "$lab/evidence.py" "$w/verified-series" "$ev"
+python3 "$ev/code-review/verify-evidence.py"
+# Configuration-specific research executables, actual PNG/GLB output compared across builds.
+sh "$lab/build.sh" debug
+sh "$lab/build.sh" sanitized
+for config in debug sanitized; do
+    UBSAN_OPTIONS=halt_on_error=1 "$w/$config/material" cast "$w/corpus/development/panel.glb" "$w/corpus/development/panel.glb" "$w/new.json" "$w/$config/panel-verified"
+done
+# Earlier research regression controls. v7/v8/v9 evidence scripts also check archived Scoop diagnostics.
+"$py" research/reconstruction/verify.py out/v7 "$w/history/v7" --cli "$cli"
+"$py" research/reconstruction/local/evidence_tests.py --work "$w/history/v8" "$ev/reports/v8-counterexamples.json"
+python3 research/reconstruction/local/check_results.py progress/v8
+"$py" research/reconstruction/feature/controller.py "$w/history/v9" "$ev/reports/v9-controller.json"
+python3 progress/v9/code-review/verify-evidence.py
+"$py" research/reconstruction/volume/study.py "$w/history/v10" validation --case solid_fold
+python3 research/reconstruction/volume/verify_evidence.py progress/v10
+python3 -m compileall -q research/material
+git diff --full-index f135f5f c49b3f4 -- research/material
+git apply --reverse --check "$ev/code-review/implementation.patch"
+python3 tools/check_progress.py "$ev"
+
+Machine-specific workspace and home prefixes in copied logs are abbreviated. No credentials are required for standalone verification.

@@ -1,6 +1,6 @@
 # Индекс отчётов AI Asset Optimizer SDK
 
-**Последний отчёт** — [Progress Report v10](progress/v10/progress-v10.md), SDK 0.6.0. На замкнутом синтетическом теле объёмная реконструкция устранила 46 пар. Для Scoop обе предварительные проверки прошли 8/124 регионов, полному допуску не соответствовал ни один.
+**Последний отчёт** — [Progress Report v11](progress/v11/progress-v11.md), SDK 0.6.0. Перенос Base Color с новой UV прошёл на синтетическом LOD 800 → 560. На WebP новый atlas отклонён по цвету.
 
 | Папка | Отчёт | SDK | Этап | Статус | Проверенный commit |
 |---|---|---|---|---|---|
@@ -14,6 +14,7 @@
 | [v8](progress/v8/) | [Отчёт v8](progress/v8/progress-v8.md) | 0.6.0 | M2/M6, локальное восстановление подтверждённой складки | COMPLETED | `5e0368c` |
 | [v9](progress/v9/) | [Отчёт v9](progress/v9/progress-v9.md) | 0.6.0 | M2/M6, сохранение конструктивного перегиба и проверка конфликтов | COMPLETED | `f87f88f` |
 | [v10](progress/v10/) | [Отчёт v10](progress/v10/progress-v10.md) | 0.6.0 | M2/M6, локальное объёмное поле и реальное покрытие | COMPLETED | `e34264c` |
+| [v11](progress/v11/) | [Отчёт v11](progress/v11/progress-v11.md) | 0.6.0 | M5, UV и Base Color на CPU | COMPLETED | `c49b3f4` |
 
 - [Обязательная структура и правила архива](progress/README.md)
 - [Точная копия предыдущего PROGRESS.md](progress/v1/archive/PROGRESS-before-migration.md)

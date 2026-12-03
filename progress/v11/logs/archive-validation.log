@@ -1,0 +1,6 @@
+OK: v1, v10, v11, v2, v3, v4, v5, v6, v7, v8, v9
+Two source GLB hashes reconstructed, analytical UV and RGBA verified; all validation mask counts, padding transitions, recorded samples and 9048 thin-wall texels checked.
+OK: v11
+Tampered standalone PNG rejected.
+Release/Debug/ASan+UBSan panel SHA-256: 51000a7987a98a5874bebf98840e590f21bdde1347aa24f25ab99e4817a75466
+Verified implementation patch applies in reverse: True

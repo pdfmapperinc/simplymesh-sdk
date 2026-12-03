@@ -1,0 +1,4 @@
+research/material/color.cpp:41:43: error: chosen constructor is explicit in copy-initialization
+research/material/color.cpp:42:45: error: chosen constructor is explicit in copy-initialization
+research/material/bake.cpp:67:13: error: invalid operands to binary expression ('std::string' (aka 'basic_string<char>') and 'const value_type' (aka 'const nlohmann::basic_json<>'))
+research/material/bake.cpp:67:46: error: invalid operands to binary expression ('std::string' (aka 'basic_string<char>') and 'const value_type' (aka 'const nlohmann::basic_json<>'))

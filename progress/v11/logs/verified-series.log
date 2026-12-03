@@ -1,0 +1,18 @@
+development A True []
+development B True []
+development C True []
+development triangle True []
+development mask True []
+development islands True []
+development 29 checks/groups passed
+validation A True []
+validation B True []
+validation C True []
+validation webp False ['local_surface_color', 'cycles']
+validation triangle True []
+validation mask True []
+validation islands True []
+validation 29 checks/groups passed
+render vertices 8 24 geometry 8 8 material/visual []
+review images, benchmark rows and compact correspondence samples written
+Two source GLB hashes reconstructed, analytical UV and RGBA verified; all validation mask counts, padding transitions, recorded samples and 9048 thin-wall texels checked.
