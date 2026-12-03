@@ -120,7 +120,7 @@ void check_binary_layout(const Json& document, std::size_t declared) {
     }
 }
 
-Json read_document(BytesView bytes) {
+Json read_document(BytesView bytes, bool scalar_specular) {
     if (read_u32(bytes, 0) != glb_magic || read_u32(bytes, 4) != 2 || read_u32(bytes, 8) != bytes.size()) {
         throw InputError("invalid GLB 2 header or file length");
     }
@@ -153,6 +153,20 @@ Json read_document(BytesView bytes) {
     const auto required = document.value("extensionsRequired", Json::array());
     if (!used.is_array() || !required.is_array()) throw InputError("invalid GLB extension list");
     for (const auto& extension : used) {
+        if (scalar_specular && extension == "KHR_materials_specular") {
+            for (const auto& material : document.value("materials", Json::array())) {
+                const auto exts = material.value("extensions", Json::object());
+                if (!exts.contains("KHR_materials_specular")) continue;
+                const auto& spec = exts.at("KHR_materials_specular");
+                if (!spec.is_object()) throw InputError("invalid specular extension");
+                for (const auto& [key, value] : spec.items()) {
+                    if (key != "specularFactor" || !value.is_number() ||
+                        !(value.get<double>() >= 0 && value.get<double>() <= 1))
+                        throw InputError("only scalar specularFactor in [0,1] is supported");
+                }
+            }
+            continue;
+        }
         if (extension != quantization && extension != texture_transform && extension != texture_webp) {
             throw InputError("unsupported GLB extension: " + extension.dump());
         }
@@ -451,11 +465,11 @@ void encode_primitive(Json& document, Json& output, Bytes& bin, const Primitive&
 
 }
 
-GlbAsset read_glb(const std::filesystem::path& path, TopologyView view) {
+static GlbAsset read_profile(const std::filesystem::path& path, TopologyView view, bool scalar_specular) {
     const auto bytes = load_file(path);
     GlbAsset asset;
     try {
-        asset.document = read_document(bytes);
+        asset.document = read_document(bytes, scalar_specular);
     } catch (const Json::exception& error) {
         throw InputError(std::string("invalid GLB metadata: ") + error.what());
     }
@@ -522,6 +536,14 @@ GlbAsset read_glb(const std::filesystem::path& path, TopologyView view) {
     }
     measure(asset.scene);
     return asset;
+}
+
+GlbAsset read_glb(const std::filesystem::path& path, TopologyView view) {
+    return read_profile(path, view, false);
+}
+
+GlbAsset read_glb_scalar_specular(const std::filesystem::path& path) {
+    return read_profile(path, TopologyView::canonical, true);
 }
 
 void write_glb(const GlbAsset& envelope, const SceneAsset& scene, const std::filesystem::path& path, PositionEncoding encoding) {

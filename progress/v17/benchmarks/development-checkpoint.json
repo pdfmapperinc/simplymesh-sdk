@@ -1,0 +1,102 @@
+{
+ "buterfly/endpoint": {
+  "source_sha": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
+  "status": "verified_reduction",
+  "input_triangles": 476,
+  "changed": 1,
+  "parts": 6,
+  "native_s": 0.022690292,
+  "elapsed_s": 4.298363917,
+  "after": 474
+ },
+ "buterfly/mixed": {
+  "source_sha": "8175f88fa47b09ceeb9e7262e9c3647f455ffdf82de0f23a590f3e40d0b47ce6",
+  "status": "verified_reduction",
+  "input_triangles": 476,
+  "changed": 1,
+  "parts": 6,
+  "native_s": 0.022025707999999977,
+  "elapsed_s": 4.289144374999999,
+  "after": 474
+ },
+ "cargo/endpoint": {
+  "source_sha": "8cc5b8aa6112967dafe7101f7717060df3f829b4a3bd0743af6da1402ab23db6",
+  "status": "no_change",
+  "input_triangles": 17444,
+  "changed": 0,
+  "parts": 84,
+  "native_s": 0.168989375,
+  "elapsed_s": 0.18165983399999996,
+  "after": null
+ },
+ "cargo/mixed": {
+  "source_sha": "8cc5b8aa6112967dafe7101f7717060df3f829b4a3bd0743af6da1402ab23db6",
+  "status": "no_change",
+  "input_triangles": 17444,
+  "changed": 0,
+  "parts": 84,
+  "native_s": 0.164333208,
+  "elapsed_s": 0.17696458299999995,
+  "after": null
+ },
+ "closed/endpoint": {
+  "source_sha": "be0b66585eb23f1a01d8ea54abeefe6f4eb3ad026a99b187b97ceeeb80caca5d",
+  "status": "no_change",
+  "input_triangles": 5132,
+  "changed": 0,
+  "parts": 2,
+  "native_s": 0.201704333,
+  "elapsed_s": 0.20270691700000004,
+  "after": null
+ },
+ "closed/mixed": {
+  "source_sha": "be0b66585eb23f1a01d8ea54abeefe6f4eb3ad026a99b187b97ceeeb80caca5d",
+  "status": "verified_reduction",
+  "input_triangles": 5132,
+  "changed": 1,
+  "parts": 2,
+  "native_s": 0.08229170799999996,
+  "elapsed_s": 4.156908667,
+  "after": 2572
+ },
+ "gap/endpoint": {
+  "source_sha": "a207f038b756385407417954eed1c96b1e2628e602909d17268119bb29f36725",
+  "status": "no_change",
+  "input_triangles": 24,
+  "changed": 0,
+  "parts": 2,
+  "native_s": 0.004306499999999991,
+  "elapsed_s": 0.005059749999999974,
+  "after": null
+ },
+ "gap/mixed": {
+  "source_sha": "a207f038b756385407417954eed1c96b1e2628e602909d17268119bb29f36725",
+  "status": "no_change",
+  "input_triangles": 24,
+  "changed": 0,
+  "parts": 2,
+  "native_s": 0.004134874999999982,
+  "elapsed_s": 0.00487837499999999,
+  "after": null
+ },
+ "open/endpoint": {
+  "source_sha": "0a0f61d7e4d6c300034682226a21e5f7aef91d3340c3ec2a52b76dc400c1f04f",
+  "status": "verified_reduction",
+  "input_triangles": 5632,
+  "changed": 1,
+  "parts": 2,
+  "native_s": 0.10514649999999998,
+  "elapsed_s": 4.169467541,
+  "after": 5376
+ },
+ "open/mixed": {
+  "source_sha": "0a0f61d7e4d6c300034682226a21e5f7aef91d3340c3ec2a52b76dc400c1f04f",
+  "status": "verified_reduction",
+  "input_triangles": 5632,
+  "changed": 2,
+  "parts": 2,
+  "native_s": 0.09354958400000002,
+  "elapsed_s": 4.354401417,
+  "after": 2816
+ }
+}

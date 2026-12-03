@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.25)
+project(component_study LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+add_subdirectory(../adaptive_geometry placement_study EXCLUDE_FROM_ALL)
+add_executable(component_study study.cpp)
+target_link_libraries(component_study PRIVATE placement_kernel)
