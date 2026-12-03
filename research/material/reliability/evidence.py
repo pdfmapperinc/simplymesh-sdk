@@ -180,7 +180,7 @@ def run(w, d):
     shutil.copyfile(variants / "projected512/stage/p0.png", c / "atlas-v12.png")
     stage = variants / "projected512/cycles"
     old = history / "cycles"
-    view = "above.png"
+    view = "front.png"
 
     def pic(folder):
         return Image.open(folder / view)
