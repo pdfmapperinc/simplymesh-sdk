@@ -78,12 +78,14 @@ def cycles(source, target, candidate, work):
     return results, round(1000 * (time.monotonic() - start), 2)
 
 
-def one(source, target, work, strategy, size, project=False, lod=None):
+def one(source, target, work, strategy, size, project=False, lod=None, diagnostic_export=False):
     if not __debug__:
         raise RuntimeError("Independent QA requires Python assertions enabled")
     work.mkdir(parents=True, exist_ok=False)
     before = [digest(source), digest(target)]
     packet = dict(source_sha=before[0], target_sha=before[1], size=size, strategy=strategy, project=project)
+    if diagnostic_export:
+        packet["diagnostic_export"] = True
     save(work / "plan.json", dict(packet, cancel_file=str(work / "cancel")))
     stage = work / "stage"
     timer = ["/usr/bin/time", "-l"] if sys.platform == "darwin" else []

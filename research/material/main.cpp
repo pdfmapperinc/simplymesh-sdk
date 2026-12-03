@@ -54,13 +54,20 @@ int main(int argc, char **argv) {
             auto sha = sha256_file(argv[2]);
             std::ifstream in(argv[3]);
             J tests = J::parse(in), rows = J::array();
+            // Retain just one material while probing a mesh with many sample points.
+            int cached_material = -2;
+            Paint texture;
+
             for (auto &req : tests) {
                 int id = req.at("id");
                 auto f = index.faces.at(id);
                 if (req.contains("bary")) {
                     auto v = req.at("bary").get<std::array<double, 3>>();
                     V w(v.data());
-                    auto texture = paint(asset, f.mat);
+                    if (cached_material != f.mat) {
+                        texture = paint(asset, f.mat);
+                        cached_material = f.mat;
+                    }
                     UV uv;
                     auto rgba = shade(asset, f, w, texture, &uv);
                     rows.push_back({{"uv", vec(uv)},

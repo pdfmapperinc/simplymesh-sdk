@@ -6,6 +6,9 @@ J Face::key(const std::string &sha) const {
             {"primitive", prim},      {"triangle", tri}, {"ordered_wedges", wedge},
             {"component", component}, {"material", mat}};
 }
+// One 4K-face increment above the former 8192 ceiling admits the selected
+// ~10K real meshes. The total includes every instance in the active scene.
+static constexpr size_t max_index_faces = 12288;
 Source::Source(const SceneAsset &scene) {
     for (const auto &instance : scene.instances) {
         Eigen::Map<const Eigen::Matrix4f> world(instance.world.data());
@@ -14,7 +17,7 @@ Source::Source(const SceneAsset &scene) {
         const auto &primitives = scene.meshes.at(instance.mesh).primitives;
         for (int k = 0; k < int(primitives.size()); ++k) {
             const auto &pr = primitives[k];
-            need(pr.corners.size() / 3 <= 8192 - faces.size(), "source_face_limit");
+            need(pr.corners.size() / 3 <= max_index_faces - faces.size(), "source_face_limit");
             std::vector<int> parents(pr.corners.size() / 3);
             std::iota(parents.begin(), parents.end(), 0);
             auto root = [&](int i) {
@@ -32,7 +35,7 @@ Source::Source(const SceneAsset &scene) {
                     parents[root(int(i / 3))] = root(it->second);
             }
             for (size_t c = 0; c < pr.corners.size(); c += 3) {
-                need(faces.size() < 8192, "source_face_limit");
+                need(faces.size() < max_index_faces, "source_face_limit");
                 Face f{};
                 f.component = root(int(c / 3));
                 f.node = int(instance.node);
@@ -57,7 +60,7 @@ Source::Source(const SceneAsset &scene) {
             }
         }
     }
-    need(!faces.empty() && faces.size() <= 8192, "source_face_limit");
+    need(!faces.empty() && faces.size() <= max_index_faces, "source_face_limit");
     order.resize(faces.size());
     std::iota(order.begin(), order.end(), 0);
     build(0, int(order.size()));

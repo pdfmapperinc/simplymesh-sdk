@@ -20,8 +20,9 @@ def baseline(src,job,levels=1):
     start=time.monotonic()
     with (job.parent/(job.name+".log")).open("x") as log:
         proc=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT,timeout=300)
-    if proc.returncode not in (0,2) or not (job/"report.json").is_file():raise RuntimeError("missing worker evidence: "+str(job))
+    if proc.returncode not in (0,2,4) or not (job/"report.json").is_file():raise RuntimeError("missing worker evidence: "+str(job))
     row=json.loads((job/"report.json").read_text())
+    assert {"success":0,"partial":2,"failed":4}[row["status"]]==proc.returncode
     save(job.parent/(job.name+"-timing.json"),dict(seconds=time.monotonic()-start,returncode=proc.returncode,status=row["status"]))
     print(job.name,row["status"],[(x["triangles"],x["fallback"]) for x in row["accepted_lods"]],flush=True)
 
@@ -38,7 +39,7 @@ def experiments(src,job,out):
         for size in (256,512):
             d=out/(name+str(size));start=time.monotonic()
             try:
-                row=one(src,target,d,strategy,size,src!=target,job if src!=target else None)
+                row=one(src,target,d,strategy,size,src!=target,job if src!=target else None,diagnostic_export=True)
             except (RuntimeError,ValueError,AssertionError,subprocess.TimeoutExpired) as err:
                 # Never promote a failed QA or an unfinished native staging file.
                 if (d/"verified.glb").exists():raise

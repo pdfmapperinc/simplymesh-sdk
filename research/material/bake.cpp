@@ -470,6 +470,15 @@ bool bake(const fs::path &src, const fs::path &dst, const fs::path &dir, const J
         report["decode_ms"] = ms(tick);
         report["candidate_sha"] = sha256_file(dir / "candidate.glb");
     }
+    // An optional review artifact retains the transparent unknown texels. It has
+    // its own name and digest and cannot enter the verified-candidate path.
+    if (!report.at("accepted_mapping").get<bool>() && plan.value("diagnostic_export", false)) {
+        const auto path = dir / "diagnostic-only.glb";
+        tick = Clock::now();
+        write_glb(out, out.scene, path);
+        report["diagnostic_export_ms"] = ms(tick);
+        report["diagnostic_sha"] = sha256_file(path);
+    }
     report["total_ms"] = ms(budget.start);
     store(report, dir / "cast.json");
     return report.at("accepted_mapping").get<bool>();
